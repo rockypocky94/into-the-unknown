@@ -1,0 +1,28 @@
+id: smooth-scaling-flat-skills
+question: "If every skill in made-up training data is equally common, does loss fall as a power law of width, or in a straight line to a floor?"
+short: "Curve shape when all skills are equally common?"
+area: "Learning"
+parent: why-scaling-is-smooth
+added: "2026-12-30"
+size: big
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "The skills study trained networks on made-up data with 500 small tasks (the 'multitask sparse parity' set) whose frequencies fall as a power law, and got a steady curve, with each task learned suddenly. It never tried all tasks equally common. Its theory assumes every skill needs the same capacity, so with equal frequencies it predicts loss falling in a straight line with parameters until every task is learned. In a different toy model, the superposition study measured loss near 1/width when superposition is strong and feature frequencies are flat."
+missing: "What the multitask sparse parity curve looks like when all tasks are equally common."
+why_unknown: "The original study only used uneven frequencies. It trained for 200,000 steps, and stopping much sooner could make slow training look like limited capacity."
+settled_by: "Run a small pilot first, to find widths and a training length where loss has stopped falling. Then train on multitask sparse parity with power-law and with equal task frequencies, and compare how well a power law and a straight line to a floor fit each curve."
+
+sources:
+  - title: "The quantization model of neural scaling"
+    url: "https://arxiv.org/pdf/2303.13506v3"
+  - title: "Superposition yields robust neural scaling"
+    url: "https://arxiv.org/pdf/2505.10465v4"
+
+findings: []
+ruled_out: []

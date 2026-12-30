@@ -1,0 +1,28 @@
+id: smooth-scaling-random-walk-width
+question: "On random walks with no power laws in the data, does loss fall with model width as the 'limited space' idea predicts, or only as fast as the added parameters would explain?"
+short: "Random walks: what sets the width slope?"
+area: "Learning"
+parent: why-scaling-is-smooth
+added: "2026-12-30"
+size: big
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "One study trained small transformers to predict random walks on a random network, where nothing in the data follows a power law, and still got steady curves. On a network with 1,000 nodes and 5,000 links, its mean fitted exponent was 0.665 against parameters (standard deviation 0.125) and 0.684 against data. It names the 'limited space' (superposition) idea as worth relating to its results but doesn't test it. That idea predicts loss near 1/width when superposition is strong and items are about equally common. The study reports parameters, not width."
+missing: "Whether the width slope on these walks matches 'limited space' or just the parameter slope."
+why_unknown: "The random-walk study didn't look at width on its own, and the superposition study didn't use random walks. By our estimate, the parameter slope would give about 1.2 to 1.3 against width, too close to 1 for a quick test given the spread."
+settled_by: "Design it first: find a setup where the two predicted width slopes differ by clearly more than the spread between fits. Then train at several widths, check that superposition is strong, and see which prediction fits."
+
+sources:
+  - title: "On the origin of neural scaling laws: from random graphs to natural language"
+    url: "https://arxiv.org/pdf/2601.10684v1"
+  - title: "Superposition yields robust neural scaling"
+    url: "https://arxiv.org/pdf/2505.10465v4"
+
+findings: []
+ruled_out: []
