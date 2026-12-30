@@ -1,0 +1,31 @@
+id: teams-and-checking-answers
+question: "With today's strong models, do several agents that debate or check an answer beat one agent that may use just as much effort?"
+short: "Does debating or checking an answer help?"
+area: "Measuring and using AI"
+parent: teams-vs-one-agent
+added: "2026-12-30"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Mostly no so far, but the closest tests used small models. A 2026 check of nine studies found that teams of all kinds scored about 4 points lower on average than one model that answered several times or had a matched budget. In its own test with a small model, debate did not beat answering many times and voting, for the same number of tokens (the chunks of text a model reads and writes). A second study of small models found the same for debate and for a separate checker. In a study with equal limits on thinking, debate was the most reliable kind of team, but on average it beat one agent only at the smallest limit."
+missing: "An equal-effort test on today's strong models, against both one agent that checks its own work and one that answers several times and votes."
+why_unknown: "A second look costs extra tokens, so it is hard to tell whether the other agent helps or just the extra effort. Checkers can also turn a right answer into a wrong one."
+settled_by: "The same hard maths and science questions, answered by today's strong models at the same total token limit in four ways: one agent checking its own work, one agent answering several times and voting, agents debating, and one agent with a separate checker. This is big because past gaps are only a few points, so it needs many hundreds of questions."
+
+sources:
+  - title: "Single-agent LLMs outperform multi-agent systems on multi-hop reasoning under equal thinking token budgets"
+    url: "https://arxiv.org/abs/2604.02460v2"
+  - title: "PACE: more agents, more samples, or more thinking?"
+    url: "https://arxiv.org/abs/2611.17610v2"
+  - title: "Sampling or coordination? Cost-accuracy frontiers for homogeneous small-model LLM agent workflows"
+    url: "https://arxiv.org/abs/2612.15580v1"
+
+findings: []
+ruled_out: []

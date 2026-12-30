@@ -1,0 +1,31 @@
+id: teams-and-equal-effort
+question: "When a job is to gather many separate facts, does a team still beat one agent that may use just as much effort?"
+short: "Do teams win at equal effort?"
+area: "Measuring and using AI"
+parent: teams-vs-one-agent
+added: "2026-12-30"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Teams scored higher on partly correct answers in a test of wide web searches, with all seven models. But they also searched more, so extra effort could explain the win. In a study of 260 setups, the best kind of team scored 81% higher on finance research. That study says in one place that it matched total tokens (the chunks of text a model reads and writes), but in another that it matched steps, and it reports teams needing 1.6 to 6.2 times the tokens to do as well as one agent. In a 2026 study, several teams beat one agent on research reports, and most of them used more tokens."
+missing: "A comparison on wide fact-gathering where total tokens are clearly equal, and the single agent is told to keep going until they are used."
+why_unknown: "Many studies limit the number of steps or let teams use more, and a single agent often stops before its limit."
+settled_by: "The same wide fact-gathering tasks, with an answer key, done by one agent and by a lead with helpers on current models. Both get the same total token limit, and the single agent keeps checking until it is nearly used up. This is big because the lead in the web-search test was only about 3 to 6 points, so it needs many tasks and a way to make one agent use its full limit."
+
+sources:
+  - title: "WideSearch: benchmarking agentic broad info-seeking"
+    url: "https://arxiv.org/abs/2508.07999v2"
+  - title: "Towards a science of scaling agent systems"
+    url: "https://arxiv.org/abs/2512.08296v3"
+  - title: "When to use subagents"
+    url: "https://arxiv.org/abs/2609.19759v3"
+
+findings: []
+ruled_out: []

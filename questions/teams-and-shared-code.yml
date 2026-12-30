@@ -1,0 +1,31 @@
+id: teams-and-shared-code
+question: "When agents change the same code, can a better way of organising them make a team beat one agent?"
+short: "Can teams share code without clashing?"
+area: "Measuring and using AI"
+parent: teams-vs-one-agent
+added: "2026-12-30"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Studies disagree. When two equal partners each added a feature to the same code, they did worse than one agent doing both, and letting them talk didn't help. In another study, a manager gave out the work, each agent had its own copy, and changes were tested as they were joined: that team beat one agent on larger coding jobs with all three models, but cost more. With one model, its lead shrank or vanished when the agents shared one copy. In a third study, on building whole projects, one agent beat three general team methods with both models and roughly tied with the authors' own method."
+missing: "Whether the way the team is organised explains why the studies disagree, or the kind of job does. Neither of the first two ran equal partners and a manager's team on the same jobs."
+why_unknown: "The studies used different jobs, team setups and limits, and each run of a coding test is slow and costly."
+settled_by: "The same coding jobs, both small overlapping features and large projects, done by one agent, by equal partners, and by a manager with helpers, at equal cost and with the same models. This is big because it needs two kinds of job, several setups and enough runs to tell them apart."
+
+sources:
+  - title: "CooperBench: why coding agents cannot be your teammates yet"
+    url: "https://arxiv.org/abs/2601.13295v2"
+  - title: "Effective strategies for asynchronous software engineering agents"
+    url: "https://arxiv.org/abs/2603.21489v2"
+  - title: "When to use subagents"
+    url: "https://arxiv.org/abs/2609.19759v3"
+
+findings: []
+ruled_out: []

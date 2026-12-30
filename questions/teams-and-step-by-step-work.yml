@@ -1,0 +1,31 @@
+id: teams-and-step-by-step-work
+question: "On the step-by-step planning game where teams did much worse, does one agent still beat a team with today's models?"
+short: "Do teams still lose at step-by-step planning?"
+area: "Measuring and using AI"
+parent: teams-vs-one-agent
+added: "2026-12-30"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "In a study of 260 setups, on a planning game where items are crafted step by step, every kind of team did 39% to 70% worse on average, across nine models from 2025 or earlier. One agent solved about 57% of the puzzles, and the teams 17% to 35%. The gaps look smaller on other step-by-step work. On questions that take several linked steps, with the same limit on thinking, one agent was usually level or ahead. On command-line jobs with two newer models, one agent scored about 77%, and four kinds of team scored 67% to 76%."
+missing: "A repeat with newer models. The big gap comes from one game and one research group."
+why_unknown: "New models come out faster than studies are repeated, and the way the teams were set up may have caused part of the gap."
+settled_by: "One test: 100 puzzles from the planning game, PlanCraft, using the code that study shares. Run two models released after that study's models, each as one agent and as a lead with three helpers, with the same total token limit. The answer is yes if one agent is clearly ahead with both models, no if the gap is under 10 points or the team is ahead with both, and unclear otherwise."
+
+sources:
+  - title: "Towards a science of scaling agent systems"
+    url: "https://arxiv.org/abs/2512.08296v3"
+  - title: "Single-agent LLMs outperform multi-agent systems on multi-hop reasoning under equal thinking token budgets"
+    url: "https://arxiv.org/abs/2604.02460v2"
+  - title: "When to use subagents"
+    url: "https://arxiv.org/abs/2609.19759v3"
+
+findings: []
+ruled_out: []

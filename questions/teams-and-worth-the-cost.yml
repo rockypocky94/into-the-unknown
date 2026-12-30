@@ -1,0 +1,29 @@
+id: teams-and-worth-the-cost
+question: "Before a job starts, can you tell whether a team will be worth its extra cost and time, and which size and kind of team to use?"
+short: "Can you tell beforehand if a team is worth it?"
+area: "Measuring and using AI"
+parent: teams-vs-one-agent
+added: "2026-12-30"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Only partly. A formula from one study of 260 setups picked the best setup in 87% of cases it hadn't seen, but those came from the same six tests, and it needs measurements from earlier runs. The study also says teams stop helping once one agent scores above about 45%, yet in a coding study teams were still ahead when one agent scored 53% and 57%. Those coding teams cost more and took longer every time. More agents helped only up to a point: on one coding test, four helpers did better than two or eight."
+missing: "A rule that uses only what is known beforehand, works on kinds of work it wasn't built from, and counts cost and time as well as quality. These two studies also say little about jobs too long for one agent's working memory, teams that mix models or special tools, or when finishing sooner is worth paying for."
+why_unknown: "Whether a team helps seems to depend on several things at once: how well the work splits, how good one agent already is, and how the team is set up. Few studies change more than one or two of them."
+settled_by: "A simple rule, written down before the test, that says from a job's description and one agent's usual score whether to use a team, and which size and kind. Try it on new jobs, including step-by-step work beyond games and jobs too long for one agent's working memory, with teams that mix models or special tools among the choices. It works if its choices beat both always using one agent and always using the same team, counting quality, cost and time. This is big because the rule has to be built first, then tested on many jobs and several teams."
+
+sources:
+  - title: "Towards a science of scaling agent systems"
+    url: "https://arxiv.org/abs/2512.08296v3"
+  - title: "Effective strategies for asynchronous software engineering agents"
+    url: "https://arxiv.org/abs/2603.21489v2"
+
+findings: []
+ruled_out: []
