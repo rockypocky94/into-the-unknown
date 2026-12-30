@@ -22,3 +22,23 @@ jobs:
           python-version: "3.13"
       - run: pip install pyyaml==6.0.3
       - run: python accepted/scripts/check.py submitted --base accepted
+  evidence:
+    # Opens every newly quoted source and looks for the quote.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: accepted
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          path: submitted
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install pyyaml==6.0.3 pypdf==6.0.0
+      - if: hashFiles('accepted/scripts/evidence.py') != ''
+        run: python accepted/scripts/evidence.py check submitted --base accepted

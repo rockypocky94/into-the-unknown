@@ -1,4 +1,4 @@
-"""Check the library. Usage: python scripts/check.py [folder] [--base folder]
+"""Check the library. Usage: python3 scripts/check.py [folder] [--base folder]
 
 With --base, also compares against the accepted version, so that IDs stay
 permanent and changes to rules or scripts are pointed out to the reviewer.
@@ -10,9 +10,11 @@ import sys
 
 import yaml
 
-STATUS = {"not-started", "answered", "held-up", "dead-end"}
+STATUS = {"not-started", "partly-answered", "answered", "held-up", "dead-end"}
 EVIDENCE = {"none", "partial", "good"}
 FIT = {"low", "some", "high"}
+FINDING = {"date", "by", "agent", "claim", "notes", "settles", "results", "rerun", "sources", "review", "challenge"}
+VERDICT = {"supported", "not-supported", "unclear"}
 OUTCOME = {"held-up", "refuted", "unclear"}
 REQUIRED = ["id", "question", "short", "area", "parent", "added", "status",
             "evidence", "swarm_fit", "known", "sources", "findings", "ruled_out"]
@@ -35,7 +37,7 @@ def is_date(v):
         return False
 
 
-def check_sources(items, where, err):
+def check_sources(items, where, err, quotes=False):
     if not isinstance(items, list):
         return err(f"{where} must be a list")
     for s in items:
@@ -43,6 +45,8 @@ def check_sources(items, where, err):
             err(f"each entry in {where} needs a title and a url")
         elif not re.fullmatch(r"https://[^\s\"'<>]+", s["url"]):
             err(f"{where}: {s['url']!r} is not an https link")
+        elif quotes and not (filled(s.get("quote")) and 20 <= len(s["quote"].strip()) <= 400):
+            err(f"{where}: {s['url']} needs a quote of 20 to 400 characters, copied exactly from the source")
 
 
 def check_question(q, stem, err):
@@ -70,20 +74,42 @@ def check_question(q, stem, err):
     findings = q.get("findings")
     if not isinstance(findings, list):
         return err("findings must be a list")
-    held = False
+    settled = held = False
     for i, f in enumerate(findings, 1):
         w = f"finding {i}"
         if not isinstance(f, dict):
             err(f"{w} must be a set of fields")
             continue
+        for k in sorted(set(f) - FINDING, key=str):
+            err(f"{w} has an unknown field: {k}")
+        for k in ("notes", "settles"):
+            if k in f and not filled(f[k]):
+                err(f"{w}: {k} must be text")
+        if filled(f.get("settles")):
+            settled = True
         for k in ("by", "agent", "claim"):
             if not filled(f.get(k)):
                 err(f"{w} needs {k}")
         if not is_date(f.get("date")):
-            err(f"{w} needs a quoted date")
-        check_sources(f.get("sources", []), f"{w} sources", err)
+            err(f"{w} needs a date in quotation marks")
+        check_sources(f.get("sources", []), f"{w} sources", err, quotes=True)
         if not f.get("sources") and not filled(f.get("results")):
             err(f"{w} needs sources, or a results folder")
+        if filled(f.get("results")) and not filled(f.get("rerun")):
+            err(f"{w} has results, so it needs rerun: one command that repeats the test")
+        r = f.get("review")
+        if not isinstance(r, dict):
+            err(f"{w} needs a review by a fresh session")
+        else:
+            if not isinstance(r.get("verdict"), str) or r["verdict"] not in VERDICT:
+                err(f"{w}: review verdict must be one of: {', '.join(sorted(VERDICT))}")
+            if r.get("session") not in ("separate", "subagent"):
+                err(f"{w}: review session must be separate or subagent")
+            for k in ("agent", "notes"):
+                if not filled(r.get(k)):
+                    err(f"{w}: review needs {k}")
+            if filled(f.get("settles")) and r.get("verdict") != "supported":
+                err(f"{w} can't settle the question unless its review says supported")
         c = f.get("challenge")
         if c is not None:
             if not isinstance(c, dict):
@@ -93,12 +119,13 @@ def check_question(q, stem, err):
                 if not filled(c.get(k)):
                     err(f"{w}: challenge needs {k}")
             if not is_date(c.get("date")):
-                err(f"{w}: challenge needs a quoted date")
+                err(f"{w}: challenge needs a date in quotation marks")
+            check_sources(c.get("sources", []), f"{w} challenge sources", err, quotes=True)
             if not isinstance(c.get("outcome"), str) or c["outcome"] not in OUTCOME:
                 err(f"{w}: challenge outcome must be one of: {', '.join(sorted(OUTCOME))}")
             if (c.get("by"), c.get("agent")) == (f.get("by"), f.get("agent")):
                 err(f"{w}: the challenger must be a different person or a different AI")
-            elif c.get("outcome") == "held-up":
+            elif c.get("outcome") == "held-up" and filled(f.get("settles")):
                 held = True
     ruled = q.get("ruled_out")
     if not isinstance(ruled, list):
@@ -109,10 +136,14 @@ def check_question(q, stem, err):
                 err("each ruled_out entry needs an idea and a reason")
     if q.get("status") in ("answered", "held-up") and not (filled(q.get("known")) and q.get("sources")):
         err("an answered question needs known and sources")
-    if q.get("status") == "answered" and not findings:
-        err("answered needs a finding, so that someone can challenge it")
+    if q.get("status") == "not-started" and findings:
+        err("a question with findings can't be not-started; use partly-answered or answered")
+    if q.get("status") == "partly-answered" and not findings:
+        err("partly-answered needs a finding")
+    if q.get("status") == "answered" and not settled:
+        err("answered needs a finding that says in settles how it meets settled_by; otherwise use partly-answered")
     if q.get("status") == "held-up" and not held:
-        err("held-up needs a finding whose challenge outcome is held-up")
+        err("held-up needs a finding with settles, whose challenge outcome is held-up")
     if q.get("status") == "dead-end" and not ruled:
         err("dead-end needs a ruled_out entry that says why")
 

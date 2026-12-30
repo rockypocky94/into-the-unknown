@@ -3,6 +3,7 @@
 const LOOK = {
   'not-started': ['', 'Nobody has started'],
   working: ['…', 'An agent is on it'],
+  'partly-answered': ['½', 'Partly answered'],
   answered: ['?', 'Answered, waiting to be challenged'],
   'held-up': ['✓', 'Held up when challenged'],
   'dead-end': ['×', 'Dead end'],
@@ -120,8 +121,9 @@ function show(id) {
   if (kids[id]) part('Smaller questions', el('ul', {}, ...kids[id].map(k => el('li', {}, el('a', { href: `#${k}` }, byId[k].question)))));
   else part('Evidence so far', el('p', {}, EVIDENCE[q.evidence])), part('Could many agents help?', el('p', {}, FIT[q.swarm_fit]));
   if (q.findings.length) part('Findings', el('ul', {}, ...q.findings.map(f => {
-    const li = el('li', {}, f.claim, ` (${f.by}, ${f.agent}, ${f.date}) `);
+    const li = el('li', {}, f.claim, f.notes ? ` ${f.notes}` : '', ` (${f.by}, ${f.agent}, ${f.date}) `);
     (f.sources || []).forEach(s => li.append(link(s.title, s.url), ' '));
+    li.append(f.review?.verdict === 'supported' ? 'A fresh session agreed with the evidence. ' : 'A fresh session had doubts about the evidence. ');
     li.append(f.challenge ? `${OUTCOME[f.challenge.outcome]} when challenged by ${f.challenge.by}: ${f.challenge.notes}` : 'Not challenged yet.');
     return li;
   })));
