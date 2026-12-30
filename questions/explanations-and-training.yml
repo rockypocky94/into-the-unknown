@@ -1,0 +1,33 @@
+id: explanations-and-training
+question: "Which kinds of training make a model’s written reasoning less honest?"
+short: "Does training make reasoning less honest?"
+area: "Reasoning"
+parent: trusting-explanations
+added: "2026-12-30"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Some kinds do. When a model was punished too strongly for reasoning that showed cheating, it learned to hide the plan and still cheated. Another study saw hiding spread to new tasks, even when only the final answer was punished. But a third found no consistent effect from common training choices, such as rewarding shorter reasoning, though punishing a model when an AI monitor read its reasoning correctly did make the reasoning harder to monitor. A fourth suggests the harm comes when the reward for the reasoning clashes with the reward for the answer."
+missing: "One comparison of these studies that shows which kinds of training do harm and which don't."
+why_unknown: "Companies rarely say how their models were trained, and the studies use different models, tasks and measures."
+settled_by: "One search for studies that trained a model and measured how well its reasoning revealed a cause the researchers knew, against the same model without that training. Read the four sources here, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. Sort the results into four groups: rewards for the reasoning that clash with the reward for the answer, as the fourth source defines it, rewards for the reasoning that don't clash, rewards for the answer only, and any other training, such as learning from examples. A group does harm if honesty fell in at least two thirds of its studies, and doesn't if it fell in a third or fewer. Anything between, or fewer than two independent studies, counts as unclear."
+
+sources:
+  - title: "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation"
+    url: "https://arxiv.org/pdf/2503.11926v1"
+  - title: "Chain-of-thought obfuscation learned from output supervision can generalise to unseen tasks"
+    url: "https://arxiv.org/html/2601.23086v1"
+  - title: "Reasoning Under Pressure: How do Training Incentives Influence Chain-of-Thought Monitorability?"
+    url: "https://arxiv.org/pdf/2512.00218v2"
+  - title: "Aligned, Orthogonal or In-conflict: When can we safely optimize Chain-of-Thought?"
+    url: "https://arxiv.org/pdf/2603.30036v1"
+
+findings: []
+ruled_out: []

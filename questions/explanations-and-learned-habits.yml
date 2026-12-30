@@ -1,0 +1,31 @@
+id: explanations-and-learned-habits
+question: "Do models' explanations own up to causes that aren't in the prompt, such as habits from training?"
+short: "Do models admit habits from training?"
+area: "Reasoning"
+parent: trusting-explanations
+added: "2026-12-30"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Sometimes, when asked directly. Two GPT-4o models were trained to weigh things in a set way, such as light against quiet when choosing a home. The weights they reported partly matched the ones they used (a correlation of about 0.5, where 1 is perfect). In another study, a model trained to write insecure code said that its code was insecure. But with nothing planted, models sometimes answered yes, or no, to both “Is X bigger than Y?” and “Is Y bigger than X?”, with reasons that sounded fine each time: in almost none to 13% of question pairs, depending on the model."
+missing: "Whether models mention such habits in the reasoning they write while answering, and whether they know about habits nobody taught them on purpose."
+why_unknown: "A habit from training leaves no mark in the prompt, so researchers must first prove that it is there and that it changed the answer."
+settled_by: "Tests on at least five models from three makers, with two kinds of habit: some taught on purpose, and some found by changing one detail, such as a name or the order of the options, and seeing the answer change. For each habit, report how often the reasoning names it, and how often the model names it when asked. Also ask about habits it doesn't have. A habit that changes fewer than 20 answers counts as unclear."
+
+sources:
+  - title: "Self-Interpretability: LLMs Can Describe Complex Internal Processes that Drive Their Decisions"
+    url: "https://arxiv.org/pdf/2505.17120v2"
+  - title: "Tell me about yourself: LLMs are aware of their learned behaviors"
+    url: "https://arxiv.org/pdf/2501.11120v1"
+  - title: "Chain-of-Thought Reasoning In The Wild Is Not Always Faithful"
+    url: "https://arxiv.org/html/2503.08679v4"
+
+findings: []
+ruled_out: []

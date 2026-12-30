@@ -1,0 +1,33 @@
+id: explanations-across-jobs-and-models
+question: "For which jobs and which models does the explanation given with an answer show what really shaped it?"
+short: "Which jobs and models get honest explanations?"
+area: "Reasoning"
+parent: trusting-explanations
+added: "2026-12-30"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "It varies with the job and the model. With Claude and Qwen 3 on maths questions, clues too hard to use without written reasoning almost always left visible steps, though the models didn't reliably mention the clue itself. A test of seven models on 19 kinds of task also found reasoning more revealing when the hidden cause had to be worked through. In a study of 15 open models, every one was less likely to say it had followed a person's preferences when they came from a tool, such as an email search, than when they were in the user's message. A study of 12 open models looked at cases where the model had followed a misleading hint: in 55.4% of them, the reasoning contained words about the hint but the visible answer didn't."
+missing: "Tests on everyday jobs, such as coding and working with files, across many models, and a pattern that predicts which explanations are honest. Also tests of models that have a reason to hide the cause, and of how often models blame something that had no effect."
+why_unknown: "Everyday jobs have many good answers, so it is hard to prove that a planted cause changed the result. Studies also use different models, jobs and measures, so their results can't be lined up."
+settled_by: "Planted-cause tests on at least eight models from five makers and five kinds of job, including coding and working with files, with and without a reason to hide the cause. Score the reasoning and the visible answer separately: how often each names a cause that changed the result, and how often it blames one that didn't. A pattern counts only if it also holds for a model and a kind of job that weren't used to find it."
+
+sources:
+  - title: "CoT may be highly informative despite “unfaithfulness”"
+    url: "https://metr.org/blog/2025-08-08-cot-may-be-highly-informative-despite-unfaithfulness/"
+  - title: "MonitorBench: A Comprehensive Benchmark for Chain-of-Thought Monitorability in Large Language Models"
+    url: "https://arxiv.org/html/2603.28590v1"
+  - title: "Chain-of-Thought Faithfulness of Reasoning Models Varies with Where and How Preference Cues Are Delivered"
+    url: "https://arxiv.org/pdf/2608.29464v2"
+  - title: "Why Models Know But Don't Say: Chain-of-Thought Faithfulness Divergence Between Thinking Tokens and Answers in Open-Weight Reasoning Models"
+    url: "https://arxiv.org/html/2603.26410v1"
+
+findings: []
+ruled_out: []

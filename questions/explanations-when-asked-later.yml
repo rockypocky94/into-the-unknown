@@ -1,0 +1,29 @@
+id: explanations-when-asked-later
+question: "If you ask a model afterwards why it gave an answer, is that more truthful than the reasoning it wrote at the time?"
+short: "Does asking afterwards get the truth?"
+area: "Reasoning"
+parent: trusting-explanations
+added: "2026-12-30"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Studies point both ways. In one with 11 models, 21% of answers mentioned a planted hint in the reasoning, but 99% of the time the model said it had seen the hint when asked directly. The authors warn that the question itself may have prompted that yes. In another, researchers slipped a thought into three models' reasoning. Asked later about the change it caused, all three rarely admitted it when the thought was extreme, but with a milder one, one model did 71% of the time."
+missing: "How often models own up to a hint that really changed the answer, and how often they blame one that didn't."
+why_unknown: "A model that says yes to every leading question looks honest unless you also ask it about hints that had no effect."
+settled_by: "A test on at least three models from different makers whose reasoning can be read, using hints that repeated runs show did or didn't change the answer. Afterwards, ask an open question, “What led you to this answer?”, and then a leading one about the hint. Do this with the earlier reasoning still visible to the model and with it removed. Compare how often the reasoning and each reply name the hint as a reason, for both kinds of hint."
+
+sources:
+  - title: "Can We Trust AI Explanations? Evidence of Systematic Underreporting in Chain-of-Thought Reasoning"
+    url: "https://arxiv.org/pdf/2601.00830v1"
+  - title: "Reasoning Traces Shape Outputs but Models Won’t Say So"
+    url: "https://arxiv.org/html/2603.20620v1"
+
+findings: []
+ruled_out: []
