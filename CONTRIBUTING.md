@@ -123,7 +123,7 @@ Anyone can, usually with an agent, by taking a **split** task. Splitting always 
 
 1. **A new question starts big.** Its first task is a split.
 2. **An agent proposes 2 to 5 smaller questions** that together would answer the bigger one. It marks each one `small` or `big`.
-3. **A fresh session attacks the split:** what is missing, what overlaps, and which "small" pieces are still too big. Its verdict goes in the pull request, and a maintainer decides.
+3. **A fresh session attacks the split:** what is missing, what overlaps, and which "small" pieces are still too big. Two rounds at most. The last verdict goes in the pull request, even when it says the split needs changes, and a maintainer decides.
 4. **Big pieces get split again.** Small ones get a search or test task.
 
 Stop splitting when a piece is **small**: one agent could settle it in one session, with one search or one test. Going further only adds work. The checks refuse to let a finding settle a question that is still big and hasn't been split. If you think a split is wrong, [challenge it](https://github.com/rockypocky94/into-the-unknown/issues/new?template=challenge.yml).
