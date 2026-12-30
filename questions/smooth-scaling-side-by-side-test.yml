@@ -1,0 +1,36 @@
+id: smooth-scaling-side-by-side-test
+question: "If skill frequency, data dimension, how fast word correlations fade and how crowded the model's space is are each changed alone, which ones make the curve a steady power law and set its slope, and does the answer change when data or model size is the limit?"
+short: "Which knobs make the curve and set its slope?"
+area: "Learning"
+parent: why-scaling-is-smooth
+added: "2026-12-30"
+size: big
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Each explanation ties the slope to something different: how fast skill frequencies fall, the data's dimension, how crowded the model's space is, or how fast word correlations fade. Made-up data already exists that turns some of these knobs one at a time, including grammar-like data where correlation decay can be set. Two different theories both report a good match on the same TinyStories data, so matching real text alone can't pick a winner."
+missing: "Runs that turn each knob alone in comparable setups, a check of whether several explanations hold at once under different limits, and a check of whether the winning rule also fits real language models."
+why_unknown: "It needs a new dataset design and many training runs, and the explanations overlap (skills and word patterns both rest on frequency power laws)."
+settled_by: "Split this further first. It needs at least: a design where the knobs can be set separately, checked by a small pilot; runs for each knob, some limited by data and some by model size, judged against the predictions table; and a comparison of the winning rule or rules with measured slopes of real language models."
+
+sources:
+  - title: "The quantization model of neural scaling"
+    url: "https://arxiv.org/pdf/2303.13506v3"
+  - title: "Explaining neural scaling laws"
+    url: "https://arxiv.org/pdf/2102.06701v2"
+  - title: "Superposition yields robust neural scaling"
+    url: "https://arxiv.org/pdf/2505.10465v4"
+  - title: "Understanding scaling laws with statistical and approximation theory for transformer neural networks on intrinsically low-dimensional data"
+    url: "https://arxiv.org/pdf/2411.06646v1"
+  - title: "Deriving neural scaling laws from the statistics of natural language"
+    url: "https://arxiv.org/pdf/2602.07488v3"
+  - title: "Towards a theory of how the structure of language is acquired by deep neural networks"
+    url: "https://arxiv.org/pdf/2406.00048v3"
+
+findings: []
+ruled_out: []

@@ -1,0 +1,34 @@
+id: smooth-scaling-earlier-side-by-side
+question: "Has any study already tested the predictions of two or more explanations of the steady curve against each other in the same experiment?"
+short: "Already tested side by side?"
+area: "Learning"
+parent: why-scaling-is-smooth
+added: "2026-12-30"
+size: small
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: none
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Each of the main papers mainly tests its own explanation. The superposition study changed feature frequency, the amount of superposition and model width in one toy setup, and says its weak-superposition results agree with the skills idea, but it doesn't test the other explanations. The parent question's 'we found no study doing all of it' rests on one short web search."
+missing: "A proper search, so the side-by-side test isn't built if it already exists."
+why_unknown: "Nobody has searched carefully yet."
+settled_by: "One search: the papers that cite any of the five sources below (on Semantic Scholar or Google Scholar), plus arXiv searches for 'neural scaling law' with 'mechanism' or 'origin'. Screen by title and abstract, and open the likely ones. List every study, other than the superposition study, that checks the predictions of two or more named explanations in the same experiment. Say where you looked and how many papers you screened. If none is found and a citation list couldn't be opened, the answer is unclear."
+
+sources:
+  - title: "Superposition yields robust neural scaling"
+    url: "https://arxiv.org/pdf/2505.10465v4"
+  - title: "On the origin of neural scaling laws: from random graphs to natural language"
+    url: "https://arxiv.org/pdf/2601.10684v1"
+  - title: "The quantization model of neural scaling"
+    url: "https://arxiv.org/pdf/2303.13506v3"
+  - title: "Explaining neural scaling laws"
+    url: "https://arxiv.org/pdf/2102.06701v2"
+  - title: "From Zipf's law to neural scaling"
+    url: "https://arxiv.org/pdf/2512.13491v3"
+
+findings: []
+ruled_out: []

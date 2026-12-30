@@ -1,0 +1,36 @@
+id: smooth-scaling-predictions
+question: "For each explanation of the steady curve, what slope does it predict against model width, parameter count and data, and where does it say the curve stops?"
+short: "What does each explanation predict?"
+area: "Learning"
+parent: why-scaling-is-smooth
+added: "2026-12-30"
+size: small
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Each paper states its own prediction in its own terms. The skills paper ties the slope to how fast skill frequencies fall, assuming every skill needs the same capacity. The filling-gaps paper predicts a slope near 4/d in one regime, where d is the data's dimension. The superposition paper predicts loss near 1/width when superposition is strong and frequencies are flat, and guesses the curve stops when width reaches the vocabulary size. The language-statistics paper predicts the data slope from how fast word correlations and uncertainty fade with distance."
+missing: "One table that puts these predictions side by side in the same units, so a test can be judged against them before it is run."
+why_unknown: "The papers use different knobs (width, parameters, data) and nobody has lined them up."
+settled_by: "Read the sources below and make a table with one row per explanation and columns for the predicted slope against width, against parameters and against data, the knob that sets it, the conditions it needs, and where the curve stops, each cell with an exact quote or 'not stated'. Note where width and parameter slopes can't be converted without knowing the model's shape."
+
+sources:
+  - title: "The quantization model of neural scaling"
+    url: "https://arxiv.org/pdf/2303.13506v3"
+  - title: "Explaining neural scaling laws"
+    url: "https://arxiv.org/pdf/2102.06701v2"
+  - title: "Superposition yields robust neural scaling"
+    url: "https://arxiv.org/pdf/2505.10465v4"
+  - title: "From Zipf's law to neural scaling"
+    url: "https://arxiv.org/pdf/2512.13491v3"
+  - title: "Deriving neural scaling laws from the statistics of natural language"
+    url: "https://arxiv.org/pdf/2602.07488v3"
+  - title: "Emergent phases of superposition: from partial to full representation"
+    url: "https://arxiv.org/pdf/2609.36455v1"
+
+findings: []
+ruled_out: []
