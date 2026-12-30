@@ -1,0 +1,27 @@
+id: test-scores-and-real-work
+question: "Do models with higher test scores do better at real work?"
+short: "Do test scores predict real work?"
+area: "Measuring and using AI"
+parent: what-test-scores-mean
+added: "2026-12-30"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "The evidence is mixed. For one coding test, project maintainers would have turned down roughly half of the AI-written changes that passed its automatic check, even after allowing for noise in their decisions. In a study of four versions of one chat model, most test scores rose and fell with people's ratings of the answers, but not for safety."
+missing: "Whether higher-scoring models also do better at real work, across many models from different companies and in work other than coding."
+why_unknown: "Judging real work takes skilled people and time, and few studies measure the same models both ways."
+settled_by: "For at least three kinds of work, find published results where people judged the real work of at least eight models, and compare them with the same models' scores on popular tests. Report how closely the two rankings agree and how uncertain that is. A kind of work with no such results doesn't count towards the three."
+
+sources:
+  - title: "Many SWE-bench-Passing PRs Would Not Be Merged into Main"
+    url: "https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/"
+  - title: "Correlating and Predicting Human Evaluations of Language Models from Natural Language Processing Benchmarks"
+    url: "https://arxiv.org/abs/2502.18339v1"
+
+findings: []
+ruled_out: []

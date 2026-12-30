@@ -1,0 +1,27 @@
+id: test-scores-and-small-changes
+question: "How much do scores and rankings move when the same questions are asked in a slightly different way?"
+short: "Do small changes move the score?"
+area: "Measuring and using AI"
+parent: what-test-scores-mean
+added: "2026-12-30"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Scores can move a lot. In a study of older models, changing only the layout of the prompt moved one model's score by up to 76 percentage points on a task. A 2026 study reworded three tests for 23 models. Scores shifted on all three, but the ranking of models barely changed on one test and changed more on the other two."
+missing: "Which popular tests give a ranking you can rely on, and how much of the movement is just chance from one run to the next."
+why_unknown: "Published scores often come from a single setup, and running every variation costs time and money."
+settled_by: "For at least three popular tests, scores for at least five current models on the same sample of questions, with at least five layouts or wordings, plus repeat runs with nothing changed. The result should give the range of scores for each model and how often two models swap places."
+
+sources:
+  - title: "Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design"
+    url: "https://arxiv.org/abs/2310.11324v2"
+  - title: "Same Meaning, Different Scores: Lexical and Syntactic Sensitivity in LLM Evaluation"
+    url: "https://arxiv.org/abs/2602.17316v1"
+
+findings: []
+ruled_out: []
