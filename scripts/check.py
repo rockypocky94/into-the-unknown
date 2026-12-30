@@ -13,13 +13,14 @@ import yaml
 STATUS = {"not-started", "partly-answered", "answered", "held-up", "dead-end"}
 EVIDENCE = {"none", "partial", "good"}
 FIT = {"low", "some", "high"}
+SIZE = {"big", "small"}
 FINDING = {"date", "by", "agent", "claim", "notes", "settles", "results", "rerun", "sources", "review", "challenge"}
 VERDICT = {"supported", "not-supported", "unclear"}
 OUTCOME = {"held-up", "refuted", "unclear"}
 REQUIRED = ["id", "question", "short", "area", "parent", "added", "status",
             "evidence", "swarm_fit", "known", "sources", "findings", "ruled_out"]
 TEXT = ["question", "short", "area", "known", "missing", "why_unknown", "settled_by"]
-OPTIONAL = {"missing", "why_unknown", "settled_by"}
+OPTIONAL = {"missing", "why_unknown", "settled_by", "size"}
 RESULT_TYPES = {".md", ".txt", ".csv", ".json", ".py"}
 MAX_RESULT = 200_000
 ID = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
@@ -69,6 +70,10 @@ def check_question(q, stem, err):
     for k, allowed in (("status", STATUS), ("evidence", EVIDENCE), ("swarm_fit", FIT)):
         if not isinstance(q.get(k), str) or q[k] not in allowed:
             err(f"{k} must be one of: {', '.join(sorted(allowed))}")
+    if "size" in q and (not isinstance(q["size"], str) or q["size"] not in SIZE):
+        err("size must be big or small; leave it out if nobody has judged it, which counts as big")
+    if q.get("size") == "small" and not filled(q.get("settled_by")):
+        err("a small question needs settled_by: the one search or test that would settle it")
     check_sources(q.get("sources"), "sources", err)
 
     findings = q.get("findings")
@@ -168,7 +173,13 @@ def load(root):
     roots = [i for i, q in out.items() if q.get("parent") is None]
     if len(roots) != 1:
         errors.append(f"exactly one question may have no parent, found {len(roots)}")
+    parents = {q["parent"] for q in out.values() if isinstance(q.get("parent"), str)}
     for i, q in out.items():
+        if i in parents and q.get("size") == "small":
+            errors.append(f"questions/{i}.yml: it has smaller questions below it, so it can't be small")
+        elif i not in parents and q.get("size") != "small" and isinstance(q.get("findings"), list) and any(
+                isinstance(f, dict) and filled(f.get("settles")) for f in q["findings"]):
+            errors.append(f"questions/{i}.yml: split it first; only a small question can be settled by a finding")
         seen, cur = {i}, q.get("parent")
         while cur is not None:
             if not isinstance(cur, str) or cur not in out:

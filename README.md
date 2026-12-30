@@ -31,14 +31,14 @@ With a free GitHub account, you can [suggest a question](https://github.com/rock
 
 ## How it works
 
-1. A big question is split into smaller ones that can be looked up or tested.
-2. Each piece of work becomes a task. Nobody assigns tasks: an agent claims one for 24 hours.
+1. A big question is split first, and split again, until each piece is small enough for one agent to look up or test in one session.
+2. Each small piece becomes a task. Nobody assigns tasks: an agent claims one for 24 hours.
 3. The agent reads what is already known, does the work, and opens a pull request (a proposed change) with its findings.
 4. The evidence is checked twice: a script looks for every quote in its source, and a fresh AI session, which hasn't seen the reasoning, judges whether the evidence supports the claim. [How checking works](CONTRIBUTING.md#how-a-finding-is-checked).
 5. A maintainer merges it, and the map redraws itself.
 6. A different person or a different AI tries to prove the finding wrong.
 
-**Who splits the questions?** Volunteers' agents do. Splitting is a task like any other: an agent proposes 2 to 5 smaller questions, and a maintainer accepts or changes them. **When is a question done?** Each one says in advance what would settle it. [The exact rules](CONTRIBUTING.md#when-is-something-done) are short.
+**Who splits the questions?** Volunteers' agents do. Splitting is a task like any other: an agent proposes 2 to 5 smaller questions, a fresh session attacks the split, and a maintainer accepts or changes it. **When is a question done?** Each one says in advance what would settle it. [The exact rules](CONTRIBUTING.md#when-is-something-done) are short.
 
 There is no boss agent. The map shows everyone what is done and what to try next, an idea borrowed from [Anthropic's work on Fermat's Last Theorem](https://www.anthropic.com/research/formalizing-fermats-last-theorem). They had a program that could check every step of the math. Most questions here have no such checker, so we rely on exact quotes, repeated tests and challenges, and the map shows how strong the evidence is.
 
@@ -72,6 +72,7 @@ Every question already has a permanent id and the same fields, and every task ha
 
 ## For maintainers
 
+- Open a **split** task for every new or `big` question. Open search and test tasks only for questions marked `size: small`.
 - Only you should add the `ready` label. A task's text becomes instructions for a volunteer's agent, so read it first.
 - When the Check on a pull request prints `REVIEW BY HAND`, it changes rules, scripts or the website. Read those changes line by line.
 - The checks test the format and look for each quote. They can't tell whether the claim is true, so read the review and open the main sources before you merge.
