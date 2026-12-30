@@ -1,0 +1,33 @@
+id: reward-training-and-training-choices
+question: "Which training choices make a reward-trained model solve problems its original can't?"
+short: "Which training choices lead to new skills?"
+area: "Reasoning"
+parent: reward-training-and-reasoning
+added: "2026-12-30"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Several choices look promising, each in its own study: training longer on more varied tasks, giving partial credit before full credit, teaching basic skills first and then rewarding their combination, and training only on problems the model keeps failing. Some have already shown limits. Partial credit failed on a harder puzzle type, and longer training still lost ground on some math tests."
+missing: "Which choice matters most when everything else is the same, and whether the ones that worked on made-up puzzles also work on ordinary math and coding."
+why_unknown: "Each study used its own model and tasks, and some changed several things at once. A fair comparison means training many models, which is costly."
+settled_by: "Start from one original model and change one choice at a time: training length, variety of tasks, partial credit, basic skills first, and training only on failed problems. Train each version at least three times with the same budget, except when length is what changes. Then compare each with the original on new made-up puzzles, ordinary math and coding, with at least 256 tries. Count a gain only if it repeats in fresh tries, and report problems lost as well as gained. A choice is unclear if repeat runs of the same version differ as much as the versions do."
+
+sources:
+  - title: "ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models"
+    url: "https://arxiv.org/html/2505.24864v1"
+  - title: "RL Grokking Recipe: How Does RL Unlock and Transfer New Algorithms in LLMs?"
+    url: "https://arxiv.org/html/2509.21016v2"
+  - title: "From f(x) and g(x) to f(g(x)): LLMs Learn New Skills in RL by Composing Old Ones"
+    url: "https://arxiv.org/html/2509.25123v3"
+  - title: "Understanding Diversity Collapse in RLVR via the Lens of Overtraining"
+    url: "https://arxiv.org/html/2606.15455v1"
+
+findings: []
+ruled_out: []

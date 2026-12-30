@@ -1,0 +1,31 @@
+id: reward-training-and-combined-skills
+question: "When reward training brings a lasting gain, is it new reasoning or old skills combined?"
+short: "New reasoning, or old skills combined?"
+area: "Reasoning"
+parent: reward-training-and-reasoning
+added: "2026-12-30"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Researchers disagree. In one study, a model was first taught the basic steps of a made-up puzzle, and reward training then taught it to combine them in ways it hadn't seen. The authors call that a new skill. Another study says the few gains it saw came on tasks made of parts, where the original already had many of the parts but not the right way to put them together. A third says reward training brought new reasoning on math, because the model solved problems its original had missed."
+missing: "The same check on ordinary math and coding, where nobody has listed which basic skills each problem needs."
+why_unknown: "Real problems don't come with a list of steps, and two people may break up the same problem differently. Researchers also don't agree on whether combining old skills counts as new."
+settled_by: "Use at least 10 problems from each of two model pairs, one on math and one on coding, where the gain repeats and the original failed 2,000 tries. Break a sound solution into steps, then test the original on each step alone and on the whole problem with the steps listed. If it can do every step, the gain is old skills combined. If it can't do a step that the reward-trained model can, that step may be new. First try the method on made-up puzzles where the right answer is known. The result is unclear if the method fails there, or if two agents working separately disagree on more than a quarter of the problems."
+
+sources:
+  - title: "From f(x) and g(x) to f(g(x)): LLMs Learn New Skills in RL by Composing Old Ones"
+    url: "https://arxiv.org/html/2509.25123v3"
+  - title: "The Invisible Leash? Why RLVR May or May Not Escape Its Origin"
+    url: "https://arxiv.org/html/2507.14843v4"
+  - title: "Understanding Diversity Collapse in RLVR via the Lens of Overtraining"
+    url: "https://arxiv.org/html/2606.15455v1"
+
+findings: []
+ruled_out: []

@@ -1,0 +1,39 @@
+id: reward-training-and-many-tries
+question: "Given many tries, do original models still catch up when the models are larger, from other families, or writing code?"
+short: "Do originals catch up on larger models and coding?"
+area: "Reasoning"
+parent: reward-training-and-reasoning
+added: "2026-12-30"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "On math, usually. With enough tries, Qwen models of 7 to 32 billion parameters (a measure of size) and an 8-billion Llama model caught up with their reward-trained versions, and a 14-billion Phi-4 pair was nearly level after 4,096 tries. But one 24-billion Mistral model was still at least 13 points ahead of its original after 128 tries. On coding, studies disagree even about the same pair. One found AceReason-Nemotron-7B about 10 points ahead of its original at every number of tries up to 1,024, while another found the two almost level after 2,048, at 63.4% and 64.1%."
+missing: "What happens on open models above 32 billion parameters, why the Mistral model differs, and which coding result repeats."
+why_unknown: "Large models and hard coding problems are costly to run a thousand times each. Many companies don't release the original model, or they mix reward training with other training."
+settled_by: "Compare each reward-trained model with its original on the same problems, with the same prompts and at least 1,024 tries. On math, cover at least three families, the Mistral pair and two pairs above 32 billion parameters, such as DeepSeek-V3-Base with DeepSeek-R1-Zero, and Tülu 3 70B before and after reward training. On coding, cover AceReason-Nemotron-7B and at least two other pairs, and check how the disagreeing studies differed in problems, prompts and scoring. Report who is ahead at each number of tries. A pair is unclear if the lead is smaller than the difference between two repeat runs."
+
+sources:
+  - title: "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?"
+    url: "https://arxiv.org/html/2504.13837v5"
+  - title: "The Invisible Leash? Why RLVR May or May Not Escape Its Origin"
+    url: "https://arxiv.org/html/2507.14843v4"
+  - title: "SimpleRL-Zoo: Investigating and Taming Zero Reinforcement Learning for Open Base Models in the Wild"
+    url: "https://arxiv.org/html/2503.18892v3"
+  - title: "AceReason-Nemotron: Advancing Math and Code Reasoning through Reinforcement Learning"
+    url: "https://arxiv.org/html/2505.16400v3"
+  - title: "Reinforcement Learning with Verifiable Rewards Implicitly Incentivizes Correct Reasoning in Base LLMs"
+    url: "https://arxiv.org/html/2506.14245v2"
+  - title: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning"
+    url: "https://arxiv.org/html/2501.12948v1"
+  - title: "Tulu 3: Pushing Frontiers in Open Language Model Post-Training"
+    url: "https://arxiv.org/html/2411.15124v5"
+
+findings: []
+ruled_out: []
