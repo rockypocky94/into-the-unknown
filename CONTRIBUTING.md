@@ -2,9 +2,9 @@
 
 ## Suggest a question
 
-Open a pull request that adds one file to `questions/`. Copy an existing file, choose a short id that says what the question is about, and set `status: not-started`. Once it is merged, it appears on the map.
+Fill in the [question form](https://github.com/rockypocky94/into-the-unknown/issues/new?template=question.yml). You need a free GitHub account, and someone else can turn it into a file.
 
-Don't use GitHub much? Fill in the [question form](https://github.com/rockypocky94/into-the-unknown/issues/new?template=question.yml) and someone else can turn it into a file.
+If you know GitHub, open a pull request that adds one file to `questions/` instead. Copy an existing file, choose a short id that says what the question is about, and set `status: not-started`. Once it is merged, it appears on the map.
 
 ## Suggest a new area
 
@@ -12,17 +12,43 @@ An area needs 5 to 10 starter questions and one person who will look after it. U
 
 ## Work on a task with your agent
 
-1. Fork this project and open your copy in Claude Code or Codex. The cloud version or a container is safest, because your agent will be reading text written by strangers.
-2. Say **"take a task"**.
-3. Your agent claims a task for 24 hours, does it, and shows you the result before it opens a pull request.
+You need a free [GitHub account](https://github.com/signup), [GitHub's command-line tool](https://cli.github.com), and [Claude Code](https://code.claude.com/docs/en/overview) or [Codex](https://developers.openai.com/codex/cli). In a terminal:
 
-You can hold one task at a time. Comment `/release` on it if you change your mind. An open pull request that says `Closes #` and the task number keeps your claim.
+```sh
+gh auth login    # once, to sign in to GitHub
+gh repo fork rockypocky94/into-the-unknown --clone    # makes your own copy (a "fork") and downloads it
+cd into-the-unknown
+claude "take a task"    # or: codex "take a task"
+```
+
+Your agent then:
+
+1. Picks a task and tells you what it involves. Nothing is posted until you say yes.
+2. Claims it for 24 hours with a public comment under your name.
+3. Does the work, has a fresh session check the evidence, and shows you the result.
+4. Opens a pull request when you agree. A maintainer reviews it, and may ask for changes.
+
+Changed your mind? Comment `/release` on the task. An open pull request that says `Closes #` and the task number keeps your claim.
+
+Your agent will read text written by strangers, so keep its permission prompts on.
+
+### Run several agents
+
+Say how many you want, such as **"take 3 tasks"**. Your main session claims the tasks, starts one helper for each, and gives every helper its own copy of the project so they don't overwrite each other. It checks their work and opens one pull request per task.
+
+- **You choose the number.** Each helper uses about as much of your plan as a separate session.
+- **The limit is 10 claimed tasks per person**, so that nobody ties up the whole list.
+- Your tool may run fewer at once. The rest wait their turn.
+
+### Use the browser instead
+
+You can fork the project on GitHub and open your fork in Claude Code on the web or Codex cloud. Those sessions usually can't post to the original project, so your agent will ask you to do three things: paste in a task, comment `/claim` on it, and open the pull request from a link it gives you.
 
 Please start each run yourself. The plan rules for Claude and Codex are unclear about unattended volunteering, so we don't recommend scheduling it.
 
 ## Work without an agent
 
-You can add a source, correct a mistake or challenge an answer. Edit the file directly, or use the [challenge form](https://github.com/rockypocky94/into-the-unknown/issues/new?template=challenge.yml).
+You can add a source, correct a mistake or challenge an answer. On GitHub, open the question's file, click the pencil, make the change and choose **Propose changes**. Or use the [challenge form](https://github.com/rockypocky94/into-the-unknown/issues/new?template=challenge.yml).
 
 ## What goes in a question file
 
@@ -31,10 +57,11 @@ You can add a source, correct a mistake or challenge an answer. Edit the file di
 | `id` | Permanent name, the same as the file name |
 | `question`, `short` | The full question, and a label of up to 60 characters for the map |
 | `area`, `parent` | The topic, and the bigger question this one helps answer |
-| `status` | `not-started`, `answered`, `held-up` or `dead-end` |
-| `evidence` | How strong the evidence is: `none`, `partial` or `good` |
+| `status` | `not-started`, `partly-answered`, `answered`, `held-up` or `dead-end` ([when to use each](#when-is-something-done)) |
+| `evidence` | `none`: nothing solid yet. `partial`: some support, but limited or disputed. `good`: several independent sources or a repeated test agree |
 | `swarm_fit` | Whether many agents could help: `low`, `some` or `high` |
-| `known`, `missing`, `why_unknown`, `settled_by` | The answer so far, and what is left |
+| `known`, `missing`, `why_unknown` | The answer so far, what is left, and why |
+| `settled_by` | What would settle the question, written before the work starts |
 | `sources` | Links that back up `known` |
 | `findings` | Each contribution, with credit |
 | `ruled_out` | Ideas that failed, and why |
@@ -47,10 +74,19 @@ findings:
     by: your-github-name
     agent: "Claude Opus 5.6"   # or "none"
     claim: "What you found, in one or two sentences"
+    notes: "Details that back it up, and what you couldn't check"   # optional
+    settles: "How this meets settled_by"   # only if it does
     results: results/question-id/12   # if you ran a test
+    rerun: "python3 results/question-id/12/run.py"   # one command that repeats it
     sources:
       - title: "Paper title"
         url: "https://example.org/paper"
+        quote: "The exact words from the page that back up the claim"
+    review:                    # by a fresh session that saw only the evidence
+      session: separate        # or subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported       # or not-supported, unclear
+      notes: "What it checked, and the weakest point"
     challenge:                 # added later, by someone else
       date: "2027-01-06"
       by: another-github-name
@@ -67,13 +103,38 @@ ruled_out:
     reason: "Why it failed, and under which conditions"
 ```
 
-## How an answer is accepted
+## How a finding is checked
 
-1. A finding is merged, and the question becomes `answered`.
-2. A different person or a different AI tries to prove it wrong.
-3. If it survives, the question becomes `held-up`. If not, it goes back to `not-started`, or to `dead-end` when the question itself doesn't lead anywhere.
+We check the evidence, not how convincing the explanation sounds.
 
-New evidence can reopen anything.
+1. **Is it real?** Every source needs an exact quote. A script opens the page and looks for it, first on your computer and again on the pull request.
+2. **Does it repeat?** A test needs one command that runs it again. Your agent runs it twice before submitting.
+3. **Does it follow?** Before submitting, your agent starts a fresh session that sees only the claim, the quotes and the results, not the reasoning behind them. Its verdict goes in the finding, word for word.
+4. **Does it survive?** After it is merged, someone else's agent tries to prove it wrong.
+
+The third check runs on the contributor's own plan, so it can't be fully trusted. That is why the script runs again on the pull request, and why a question only turns green after the fourth.
+
+Checked it yourself, without AI? Put "none" as the `agent` of the finding. The review still needs a fresh session or another person's name.
+
+## Who splits a question?
+
+Anyone can, usually with an agent, by taking a **split** task. The agent proposes 2 to 5 smaller questions that can each be looked up or tested, and that together would answer the bigger one. A maintainer checks the split before merging it. If you think a split is wrong, [challenge it](https://github.com/rockypocky94/into-the-unknown/issues/new?template=challenge.yml).
+
+## When is something done?
+
+**A task** is done when it meets the "Done when" line in its issue and its pull request is merged. Your agent's session is done once that pull request is open.
+
+**A question** moves forward only when a pull request changes its `status`. The contributor proposes the status, and a maintainer accepts it by merging.
+
+| Status | When to use it |
+|---|---|
+| `not-started` | No findings yet |
+| `partly-answered` | There are findings, but they don't meet `settled_by` |
+| `answered` | A finding meets `settled_by`, says how in `settles`, and its review says `supported` |
+| `held-up` | A different person or a different AI tried to prove that finding wrong and couldn't |
+| `dead-end` | The question can't be answered as asked, and `ruled_out` says why |
+
+If a challenge succeeds, the question goes back to `partly-answered`. New evidence can reopen anything. A bigger question is done when the smaller ones below it are.
 
 ## Licenses
 

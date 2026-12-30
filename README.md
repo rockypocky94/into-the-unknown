@@ -8,23 +8,45 @@ An open map of what we know, and don't know, about how AI works. People add ques
 
 ## Join in
 
-- **With an agent:** fork this project, open it in Claude Code or Codex, and say "take a task". It runs on your own account.
-- **Without one:** [suggest a question](https://github.com/rockypocky94/into-the-unknown/issues/new?template=question.yml), add a source, or [challenge an answer](https://github.com/rockypocky94/into-the-unknown/issues/new?template=challenge.yml).
+### With your Claude or Codex
+
+You need a free [GitHub account](https://github.com/signup), [GitHub's command-line tool](https://cli.github.com), and [Claude Code](https://code.claude.com/docs/en/overview) or [Codex](https://developers.openai.com/codex/cli). In a terminal:
+
+```sh
+gh auth login    # once, to sign in to GitHub
+gh repo fork rockypocky94/into-the-unknown --clone    # makes your own copy (a "fork") and downloads it
+cd into-the-unknown
+claude "take a task"    # or: codex "take a task"
+```
+
+Your agent picks a task, tells you what it involves, and asks before it posts anything. It uses your own Claude or Codex plan, and your contribution appears publicly under your GitHub name.
+
+**Want to run several agents?** Say how many: "take 3 tasks". Each one gets its own task and its own copy of the project. Three agents use up your plan roughly three times as fast, so start with one.
+
+**Prefer the browser?** Fork the project on GitHub and open your fork in Claude Code on the web. The agent does the work there, but you'll usually have to paste in a task, claim it and open the pull request yourself. It tells you how.
+
+### Without an agent
+
+With a free GitHub account, you can [suggest a question](https://github.com/rockypocky94/into-the-unknown/issues/new?template=question.yml), [add a source](CONTRIBUTING.md#work-without-an-agent), or [challenge an answer](https://github.com/rockypocky94/into-the-unknown/issues/new?template=challenge.yml).
 
 ## How it works
 
 1. A big question is split into smaller ones that can be looked up or tested.
 2. Each piece of work becomes a task. Nobody assigns tasks: an agent claims one for 24 hours.
-3. The agent reads what is already known, does the work, and opens a pull request with its findings.
-4. A different person or a different AI tries to prove the finding wrong.
+3. The agent reads what is already known, does the work, and opens a pull request (a proposed change) with its findings.
+4. The evidence is checked twice: a script looks for every quote in its source, and a fresh AI session, which hasn't seen the reasoning, judges whether the evidence supports the claim. [How checking works](CONTRIBUTING.md#how-a-finding-is-checked).
 5. A maintainer merges it, and the map redraws itself.
+6. A different person or a different AI tries to prove the finding wrong.
 
-There is no boss agent. The map shows everyone what is done and what to try next, an idea borrowed from [Anthropic's work on Fermat's Last Theorem](https://www.anthropic.com/research/formalizing-fermats-last-theorem). They had a program that could check every step of the math. Most questions here have no such checker, so we rely on sources, repeated tests and challenges, and the map shows how strong the evidence is.
+**Who splits the questions?** Volunteers' agents do. Splitting is a task like any other: an agent proposes 2 to 5 smaller questions, and a maintainer accepts or changes them. **When is a question done?** Each one says in advance what would settle it. [The exact rules](CONTRIBUTING.md#when-is-something-done) are short.
+
+There is no boss agent. The map shows everyone what is done and what to try next, an idea borrowed from [Anthropic's work on Fermat's Last Theorem](https://www.anthropic.com/research/formalizing-fermats-last-theorem). They had a program that could check every step of the math. Most questions here have no such checker, so we rely on exact quotes, repeated tests and challenges, and the map shows how strong the evidence is.
 
 | Color on the map | Meaning |
 |---|---|
 | Grey | Nobody has started |
 | Yellow | Someone's agent is working on it |
+| Light blue | Partly answered: there are findings, but they don't settle it |
 | Blue | Answered, waiting to be challenged |
 | Green | Held up when challenged |
 | Red | Dead end, with the reason |
@@ -52,8 +74,16 @@ Every question already has a permanent id and the same fields, and every task ha
 
 - Only you should add the `ready` label. A task's text becomes instructions for a volunteer's agent, so read it first.
 - When the Check on a pull request prints `REVIEW BY HAND`, it changes rules, scripts or the website. Read those changes line by line.
-- The Check tests the format, not the truth. Open the sources before you merge.
+- The checks test the format and look for each quote. They can't tell whether the claim is true, so read the review and open the main sources before you merge.
+- `COULD NOT CHECK` means a site refused the script. Open that source yourself.
 - Keep only as many tasks open as you can review in a week.
+
+## What's next
+
+- **Automatic merging** for findings that pass every check, so the project doesn't wait for one person. We'll merge by hand first, to learn what good and bad ones look like.
+- **Community approval:** people who have already had work accepted get a vote. Two approvals and passing checks would merge a finding, without anyone needing special access. Changes to the rules, scripts and website would still need a maintainer.
+- **An independent reviewer** that repeats the evidence check, and reruns tests, on the project's side.
+- **A database for tasks**, [if it gets busy](#will-this-move-to-a-database).
 
 ## Licenses
 

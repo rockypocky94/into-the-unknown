@@ -13,7 +13,8 @@ This project is an open map of what is known and unknown about how AI works. Eac
 
 ## Honesty
 
-- Open every source you cite, and link to it.
+- Open every source you cite, link to it, and quote it exactly.
+- Record a reviewer's verdict word for word, even when you disagree.
 - "I didn't find it" is not "nobody knows". Say where you looked.
 - Report results that failed or surprised you. Never fill a gap with a guess.
 - Name the AI that did the work in `agent`, such as "Claude Opus 5.6".
@@ -22,5 +23,5 @@ This project is an open map of what is known and unknown about how AI works. Eac
 
 - A normal contribution changes only `questions/` and `results/`. Keep changes to rules, scripts or the website in a separate pull request.
 - An id never changes, and a question file is never deleted.
-- `status: held-up` needs a challenge by a different person or a different AI.
-- Run `python scripts/check.py` before submitting.
+- `status: answered` needs a finding that meets the question's `settled_by`. `held-up` also needs a challenge by a different person or a different AI. See `CONTRIBUTING.md`.
+- Run `python3 scripts/check.py` before submitting.

@@ -1,6 +1,7 @@
 // Handles /claim and /release comments, and frees claims that have run out.
 // Comment text is only ever compared with two fixed words.
 const HOURS = 24;
+const LIMIT = 10; // open claims per person, so that nobody ties up the whole list
 const BOT = 'github-actions[bot]';
 const MARK = /<!-- claim user=([A-Za-z0-9-]+(?:\[bot\])?) until=(\S+) -->/;
 const names = issue => issue.labels.map(l => (typeof l === 'string' ? l : l.name));
@@ -37,7 +38,7 @@ async function comment({ github, context, now = Date.now() }) {
   }
   const mine = await github.paginate(github.rest.issues.listForRepo,
     { ...context.repo, state: 'open', labels: 'claimed', assignee: user, per_page: 100 });
-  if (mine.length) return say(github, at, `You already have #${mine[0].number}. Finish it, or comment \`/release\` there first.`);
+  if (mine.length >= LIMIT) return say(github, at, `You already have ${mine.length} tasks. Finish one, or comment \`/release\` on it first.`);
 
   const until = new Date(now + HOURS * 3600e3).toISOString();
   await github.rest.issues.addAssignees({ ...at, assignees: [user] });

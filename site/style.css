@@ -1,4 +1,4 @@
-:root{--bg:#16140f;--ink:#f6f3ea;--mute:#b9b3a4;--line:#4b473c;--not-started:#8f8a7d;--working:#ffcb1f;--answered:#55a8ff;--held-up:#3ccb74;--dead-end:#ff6654}
+:root{--bg:#16140f;--ink:#f6f3ea;--mute:#b9b3a4;--line:#4b473c;--not-started:#8f8a7d;--working:#ffcb1f;--partly-answered:#bcdcff;--answered:#3f97f5;--held-up:#3ccb74;--dead-end:#ff6654}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Familjen Grotesk',system-ui,sans-serif}
 header,main,footer{max-width:1500px;margin:auto;padding:20px max(3vw,16px)}
@@ -20,7 +20,7 @@ input[type=search]{min-height:44px;width:260px;max-width:100%;padding:8px 12px;f
 #board{position:relative;margin:auto}
 #board svg{position:absolute;inset:0;pointer-events:none}#board line{stroke:var(--line);stroke-width:2}
 .dot{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;color:#16140f;font-weight:700;font-size:15px;line-height:1}
-.not-started{background:var(--not-started)}.working{background:var(--working)}.answered{background:var(--answered)}.held-up{background:var(--held-up)}.dead-end{background:var(--dead-end)}
+.not-started{background:var(--not-started)}.working{background:var(--working)}.partly-answered{background:var(--partly-answered)}.answered{background:var(--answered)}.held-up{background:var(--held-up)}.dead-end{background:var(--dead-end)}
 .dot.group{background:var(--ink);width:38px;height:38px;font-size:13px}
 .node{position:absolute;width:136px;transform:translate(-50%,-19px);border:0;background:none;color:inherit;font:inherit;font-size:14px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:0}
 .node span:last-child{background:var(--bg);padding:2px 5px;border-radius:3px}
