@@ -1,0 +1,25 @@
+id: test-scores-and-new-questions
+question: "How far do scores fall on new questions that are just as hard?"
+short: "Do scores hold up on new questions?"
+area: "Measuring and using AI"
+parent: what-test-scores-mean
+added: "2026-12-30"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Sometimes they fall. Researchers wrote 1,205 new questions to match a well-known school maths test. Some models did up to 8% worse on the new ones, and partly memorising the old test seems to be one reason. Many models, especially the strongest of 2024, showed little drop."
+missing: "How big the drop is for other popular tests and for newer models."
+why_unknown: "Most companies don't publish their training data, and it is hard to write new questions that are exactly as hard as the old ones."
+settled_by: "For at least three popular tests, the scores of at least five current models on the original questions and on newer ones, run the same way. The newer questions must come with evidence that they are equally hard, such as how well people do on both sets."
+
+sources:
+  - title: "A Careful Examination of Large Language Model Performance on Grade School Arithmetic"
+    url: "https://arxiv.org/abs/2405.00332v4"
+
+findings: []
+ruled_out: []

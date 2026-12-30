@@ -1,0 +1,25 @@
+id: test-scores-and-named-skills
+question: "Do popular tests measure the skill they say they measure?"
+short: "Do tests measure what they claim?"
+area: "Measuring and using AI"
+parent: what-test-scores-mean
+added: "2026-12-30"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "There is often reason to doubt it. Twenty-nine experts reviewed 445 published AI tests, and nearly every paper had a weak spot in at least one area. Only about half gave evidence that the test measures what it is meant to. The review also offers a checklist for judging a test."
+missing: "Which of the tests that AI companies quote today have these problems. The review covered tests from research conferences up to 2024, so it can miss tests released by companies."
+why_unknown: "Skills such as reasoning have no single agreed definition, so each test has to be judged by hand, and careful reviewers don't always agree."
+settled_by: "Take the ten tests quoted most often in recent model launches by five AI companies. Two reviewers check each one separately against the review's published checklist, using the test's own paper and a sample of its questions. For each test, they say whether its tasks and scoring back up its claim, and where they disagreed. Leave memorised questions and changes in wording to the other two questions."
+
+sources:
+  - title: "Measuring what Matters: Construct Validity in Large Language Model Benchmarks"
+    url: "https://arxiv.org/abs/2511.04703v1"
+
+findings: []
+ruled_out: []
