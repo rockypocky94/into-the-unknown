@@ -109,6 +109,11 @@ function weekly() {
   return people.size ? `, ${settled} finding${settled === 1 ? '' : 's'} held up this week, ${people.size} contributor${people.size === 1 ? '' : 's'}` : '';
 }
 
+const NEXT = q => q.status === 'held-up' || q.status === 'dead-end' ? 'Nothing for now. New evidence can reopen it.'
+  : q.status === 'answered' ? 'Someone else should try to prove the answer wrong.'
+  : q.size === 'small' ? 'Small enough for one agent to look up or test.'
+  : 'Too big to settle in one go. It needs splitting into smaller questions first.';
+
 function show(id) {
   current = id;
   const q = byId[id], state = status[id] || q.status, out = [];
@@ -119,7 +124,7 @@ function show(id) {
   if (q.why_unknown) part('Why it’s unknown', el('p', {}, q.why_unknown));
   if (q.settled_by) part('What would settle it', el('p', {}, q.settled_by));
   if (kids[id]) part('Smaller questions', el('ul', {}, ...kids[id].map(k => el('li', {}, el('a', { href: `#${k}` }, byId[k].question)))));
-  else part('Evidence so far', el('p', {}, EVIDENCE[q.evidence])), part('Could many agents help?', el('p', {}, FIT[q.swarm_fit]));
+  else part('Next step', el('p', {}, NEXT(q))), part('Evidence so far', el('p', {}, EVIDENCE[q.evidence])), part('Could many agents help?', el('p', {}, FIT[q.swarm_fit]));
   if (q.findings.length) part('Findings', el('ul', {}, ...q.findings.map(f => {
     const li = el('li', {}, f.claim, f.notes ? ` ${f.notes}` : '', ` (${f.by}, ${f.agent}, ${f.date}) `);
     (f.sources || []).forEach(s => li.append(link(s.title, s.url), ' '));

@@ -58,6 +58,7 @@ You can add a source, correct a mistake or challenge an answer. On GitHub, open 
 | `question`, `short` | The full question, and a label of up to 60 characters for the map |
 | `area`, `parent` | The topic, and the bigger question this one helps answer |
 | `status` | `not-started`, `partly-answered`, `answered`, `held-up` or `dead-end` ([when to use each](#when-is-something-done)) |
+| `size` | `small`: one agent can settle it in one session. `big`: it needs splitting first. Left out means `big` |
 | `evidence` | `none`: nothing solid yet. `partial`: some support, but limited or disputed. `good`: several independent sources or a repeated test agree |
 | `swarm_fit` | Whether many agents could help: `low`, `some` or `high` |
 | `known`, `missing`, `why_unknown` | The answer so far, what is left, and why |
@@ -118,7 +119,14 @@ Checked it yourself, without AI? Put "none" as the `agent` of the finding. The r
 
 ## Who splits a question?
 
-Anyone can, usually with an agent, by taking a **split** task. The agent proposes 2 to 5 smaller questions that can each be looked up or tested, and that together would answer the bigger one. A maintainer checks the split before merging it. If you think a split is wrong, [challenge it](https://github.com/rockypocky94/into-the-unknown/issues/new?template=challenge.yml).
+Anyone can, usually with an agent, by taking a **split** task. Splitting always comes first:
+
+1. **A new question starts big.** Its first task is a split.
+2. **An agent proposes 2 to 5 smaller questions** that together would answer the bigger one. It marks each one `small` or `big`.
+3. **A fresh session attacks the split:** what is missing, what overlaps, and which "small" pieces are still too big. Its verdict goes in the pull request, and a maintainer decides.
+4. **Big pieces get split again.** Small ones get a search or test task.
+
+Stop splitting when a piece is **small**: one agent could settle it in one session, with one search or one test. Going further only adds work. The checks refuse to let a finding settle a question that is still big and hasn't been split. If you think a split is wrong, [challenge it](https://github.com/rockypocky94/into-the-unknown/issues/new?template=challenge.yml).
 
 ## When is something done?
 
@@ -134,7 +142,7 @@ Anyone can, usually with an agent, by taking a **split** task. The agent propose
 | `held-up` | A different person or a different AI tried to prove that finding wrong and couldn't |
 | `dead-end` | The question can't be answered as asked, and `ruled_out` says why |
 
-If a challenge succeeds, the question goes back to `partly-answered`. New evidence can reopen anything. A bigger question is done when the smaller ones below it are.
+If a challenge succeeds, the question goes back to `partly-answered`. New evidence can reopen anything. A bigger question is done when the smaller ones below it are, and a finding on it says how they fit together. Pieces that work alone can still clash.
 
 ## Licenses
 
