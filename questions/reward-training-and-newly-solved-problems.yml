@@ -1,0 +1,31 @@
+id: reward-training-and-newly-solved-problems
+question: "When a reward-trained model solves a problem its original missed, could the original already solve it, just rarely?"
+short: "Could the original already solve the new ones, rarely?"
+area: "Reasoning"
+parent: reward-training-and-reasoning
+added: "2026-12-30"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Sometimes. In one study, a reward-trained model solved about 5 problems in a 500-problem math set that its original had missed in 128 tries, and the original solved them all when given 1,024. In another, a reward-trained model solved 70 of 265 harder problems that its original had missed in 256 tries. But it solved 43 of the 70 only once in 256 tries, so some may be luck."
+missing: "Whether gains on harder math repeat when the reward-trained model tries again, whether the original solves the same problems with many more tries, and the same check on coding."
+why_unknown: "Zero successes in 256 tries can mean that a skill is missing or just rare. No number of tries can prove it is missing, only that it is very rare."
+settled_by: "For at least one math pair and one coding pair, list the problems that only the reward-trained model solved. Give both models thousands of fresh tries at each one, and check that right answers rest on sound reasoning. If the original has a sound answer, it was a rare old skill. If it has none and the reward-trained model has at least five, the skill is new or too rare for that many tries to show. Anything else is unclear."
+
+sources:
+  - title: "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?"
+    url: "https://arxiv.org/html/2504.13837v5"
+  - title: "Understanding Diversity Collapse in RLVR via the Lens of Overtraining"
+    url: "https://arxiv.org/html/2606.15455v1"
+  - title: "SimpleRL-Zoo: Investigating and Taming Zero Reinforcement Learning for Open Base Models in the Wild"
+    url: "https://arxiv.org/html/2503.18892v3"
+
+findings: []
+ruled_out: []

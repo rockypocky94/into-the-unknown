@@ -1,0 +1,31 @@
+id: reward-training-and-lucky-guesses
+question: "When an original model catches up on math, is its reasoning right or did it guess the answer?"
+short: "Does catching up on math come from lucky guesses?"
+area: "Reasoning"
+parent: reward-training-and-reasoning
+added: "2026-12-30"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "The evidence conflicts. Most math tests check only the final answer, so a lucky guess counts as solved. One study found Qwen2.5-7B ahead of its reward-trained version on the AIME 2024 math contest after 1,024 tries. It removed problems that were easy to guess, then read the original's right answers to the hardest ones it solved, and found sound reasoning for 5 of the 6 it could judge. Another study had an AI judge check a larger pair on AIME 2024 and 2025, and there the original stayed behind, but the same check on a smaller pair showed no clear gap."
+missing: "The same check on every problem the 7-billion pair solves, not just the hardest few, and on AIME 2025, with the judge itself tested."
+why_unknown: "Reading thousands of solutions by hand takes too long, and AI judges make mistakes."
+settled_by: "One test. Give Qwen2.5-7B and its SimpleRL-Zoo reward-trained version 1,024 tries each at the 60 problems of AIME 2024 and 2025. For each problem a model got right, have two AI judges read its right answers in random order, until both call one sound or 50 have been read. First test the judges on 20 sound and 20 flawed solutions. Count how many problems each model solves by final answer alone and with sound reasoning. The original has caught up if it is at most 3 problems behind. If it catches up only by final answer, guessing explains it. If it catches up both ways, guessing doesn't. The result is unclear if it never catches up, if the judges get more than 4 of the 40 test solutions wrong, or if problems with unread answers could change the result."
+
+sources:
+  - title: "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?"
+    url: "https://arxiv.org/html/2504.13837v5"
+  - title: "Reinforcement Learning with Verifiable Rewards Implicitly Incentivizes Correct Reasoning in Base LLMs"
+    url: "https://arxiv.org/html/2506.14245v2"
+  - title: "SimpleRL-Zoo: Investigating and Taming Zero Reinforcement Learning for Open Base Models in the Wild"
+    url: "https://arxiv.org/html/2503.18892v3"
+
+findings: []
+ruled_out: []
