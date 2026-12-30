@@ -1,0 +1,29 @@
+id: explanations-and-ai-checkers
+question: "Can an AI checker tell a true explanation from one that only sounds right?"
+short: "Can an AI checker spot a false explanation?"
+area: "Reasoning"
+parent: trusting-explanations
+added: "2026-12-30"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Partly, at best. One study built a test set, BonaFide, of 1,120 whole explanations where part of the real cause was known; only about 15% were true. On a scale where 0.5 is guessing and 1 is perfect, a general AI checker scored 0.67 on these. One given the study's own definition of a true explanation scored 0.82, but the authors don't count that as a fair test, because AI had also been used to make the labels. In another study, an AI checker did worse when the model's answer was wrong."
+missing: "How well checkers do on explanations that weren't labelled by AI, and whether checkers from different makers miss the same false ones."
+why_unknown: "For most explanations nobody knows the real cause, so there are few examples to test a checker on."
+settled_by: "A test on true and false explanations of answers whose real cause the researchers planted, with labels that don't come from an AI. Give them to checkers from at least three makers, with and without a definition of a true explanation. Report how many false ones each caught, how many true ones it wrongly flagged, and which false ones all of them missed. Count explanations that leave the cause out separately from those that state a false one."
+
+sources:
+  - title: "Faithfulness Metrics Don’t Measure Faithfulness: A Meta-Evaluation with Ground Truth"
+    url: "https://arxiv.org/html/2605.25052v1"
+  - title: "Two Regimes of Chain-of-Thought Unfaithfulness: Metric-Based Detection Fails Where Models Are Wrong"
+    url: "https://arxiv.org/pdf/2607.23458v2"
+
+findings: []
+ruled_out: []
