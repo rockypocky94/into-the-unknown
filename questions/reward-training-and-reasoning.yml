@@ -6,20 +6,92 @@ parent: reasoning
 added: "2026-12-30"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # How strong the evidence is: none, partial, good
 evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: high
 
-known: "One study let models try many times. The original models eventually did better than the reward-trained ones, which suggests the training mostly sharpened existing skills."
-missing: "Whether that holds for longer training, newer methods and other tasks."
+known: "Mostly sharpening on standard math tests: given enough tries, the original models usually catch up with the reward-trained ones or pass them. But it isn't a rule. Some later studies found reward-trained models solving problems the original missed in 128 or 256 tries, often after changes to the training or on made-up tasks. Results on coding conflict, and researchers disagree on whether the gains are new reasoning or old skills combined."
+missing: "Whether the gains hold for larger models on ordinary math and coding, and an agreed way to tell a new skill from a rare old one."
 why_unknown: "The answer may depend on the training setup, and few setups have been compared."
 settled_by: "The same test across many open models, methods and training lengths."
 
 sources:
-  - title: "Does reinforcement learning really incentivize reasoning?"
-    url: "https://arxiv.org/abs/2504.13837"
+  - title: "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?"
+    url: "https://arxiv.org/html/2504.13837v5"
+  - title: "The Invisible Leash? Why RLVR May or May Not Escape Its Origin"
+    url: "https://arxiv.org/html/2507.14843v4"
+  - title: "ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models"
+    url: "https://arxiv.org/html/2505.24864v1"
+  - title: "Reinforcement Learning with Verifiable Rewards Implicitly Incentivizes Correct Reasoning in Base LLMs"
+    url: "https://arxiv.org/html/2506.14245v2"
+  - title: "RL Grokking Recipe: How Does RL Unlock and Transfer New Algorithms in LLMs?"
+    url: "https://arxiv.org/html/2509.21016v2"
+  - title: "From f(x) and g(x) to f(g(x)): LLMs Learn New Skills in RL by Composing Old Ones"
+    url: "https://arxiv.org/html/2509.25123v3"
+  - title: "Understanding Diversity Collapse in RLVR via the Lens of Overtraining"
+    url: "https://arxiv.org/html/2606.15455v1"
 
-findings: []
+findings:
+  - date: "2026-12-30"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: >-
+      The claim still stands as the usual result on standard math tests scored by final answer, but not as a general rule.
+      Some later studies found reward-trained models solving problems the original model missed in 128 or 256 tries,
+      though researchers disagree on whether that is new reasoning.
+    notes: >-
+      What the disagreeing studies did differently: ProRL trained longer, on more varied tasks.
+      RL Grokking gave partial credit first, on made-up coding puzzles.
+      "From f(x) and g(x)" first taught the model basic skills, then rewarded combining them.
+      "Implicitly Incentivizes" had an AI judge check the reasoning, not just the answer.
+      "Overtraining" counted problems gained and lost separately: by the end of training it had 38 gained and 152 lost on held-out tests, a net loss.
+      Each has limits. Invisible Leash says the original model partly had the skill for boxnet, one of ProRL's new tasks,
+      but used the wrong answer format. Partial credit failed on a harder puzzle type.
+      In the check quoted here, most problems newly solved in the Overtraining study were solved only once in 256 tries, so some may be luck.
+      Coding results conflict: the original study saw the math pattern there, while "Implicitly Incentivizes" saw lasting gains.
+      I read the main sections of each paper, not every appendix, and couldn't read values off charts. No test was repeated.
+    sources:
+      - title: "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?"
+        url: "https://arxiv.org/html/2504.13837v5"
+        quote: "as k increases, with steeper curves, base models consistently catch up to and eventually surpass RL-trained models across all benchmarks"
+      - title: "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?"
+        url: "https://arxiv.org/html/2504.13837v5"
+        quote: "the effects of RLVR on three code generation benchmarks exhibit trends that are highly consistent with those observed in mathematical benchmarks"
+      - title: "The Invisible Leash? Why RLVR May or May Not Escape Its Origin"
+        url: "https://arxiv.org/html/2507.14843v4"
+        quote: "while RLVR models outperform bases at low k, base models dominate at high k due to broader solution coverage (e.g., AIME2024 base pass@8192=93.3% vs. ProRL-1.5B’s 83.3%)"
+      - title: "The Invisible Leash? Why RLVR May or May Not Escape Its Origin"
+        url: "https://arxiv.org/html/2507.14843v4"
+        quote: "In several expanding tasks, especially dice and boxnet, the base model demonstrates partial competence but fails to follow the response format required by the reward function."
+      - title: "ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models"
+        url: "https://arxiv.org/html/2505.24864v1"
+        quote: "the base model exhibits no capability of solving the task. In contrast, the model trained with ProRL demonstrates a significant ability to solve the problem"
+      - title: "ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models"
+        url: "https://arxiv.org/html/2505.24864v1"
+        quote: "In some benchmarks (particularly in the math domain), Nemotron-Research-Reasoning-Qwen-1.5B exhibit decreased or unchanged reasoning capacity compared to the base model"
+      - title: "Reinforcement Learning with Verifiable Rewards Implicitly Incentivizes Correct Reasoning in Base LLMs"
+        url: "https://arxiv.org/html/2506.14245v2"
+        quote: "the CoT-Pass@K results on AIME 2024 and AIME 2025 reveal a consistent and significant performance gap between the models across all values of K (up to 1024)"
+      - title: "Reinforcement Learning with Verifiable Rewards Implicitly Incentivizes Correct Reasoning in Base LLMs"
+        url: "https://arxiv.org/html/2506.14245v2"
+        quote: "AceReason-Nemotron-7B exhibits clear Pass@K improvements over DeepSeek-R1-Distill-Qwen-7B on most benchmark versions"
+      - title: "RL Grokking Recipe: How Does RL Unlock and Transfer New Algorithms in LLMs?"
+        url: "https://arxiv.org/html/2509.21016v2"
+        quote: "the reference model Qwen3-4B-Instruct-2507 achieves 0% full pass rate at pass@128. As shown in Figure 4, our staged RL training strategies enables the model to fully solve this family, achieving 100% full pass rate."
+      - title: "RL Grokking Recipe: How Does RL Unlock and Transfer New Algorithms in LLMs?"
+        url: "https://arxiv.org/html/2509.21016v2"
+        quote: "A two-phase training—warming up with per-test pass rate, then switching to full-pass reward."
+      - title: "From f(x) and g(x) to f(g(x)): LLMs Learn New Skills in RL by Composing Old Ones"
+        url: "https://arxiv.org/html/2509.25123v3"
+        quote: "at Level 5, the performance gap over the RFT base grows from 4% at pass@1 to approximately 25% at pass@1024"
+      - title: "Understanding Diversity Collapse in RLVR via the Lens of Overtraining"
+        url: "https://arxiv.org/html/2606.15455v1"
+        quote: "At epoch 2, 70/265=26.4% of these base-unsolved problems enter the empirical Pass@256 boundary. Of these 70 entries, 27 have at least two correct samples and 3 have at least five correct samples"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all seven arXiv pages and found every quote in context. The numbers check out: 38 gained vs 152 lost at epoch 20 on held-out tests, 0% at pass@128 rising to 100%, and most new solves were single successes (43 of 70 at epoch 2, 21 of 38 at epoch 20). The extra details also hold: boxnet was unseen in ProRL's training, partial credit failed on the harder Manufactoria-PREPEND family, and the coding results do conflict; I couldn't read values off charts, so ProRL's boxnet gain rests on its text. The finding does not claim to settle the question, and it doesn't meet the \"same test across many open models, methods and training lengths\" bar, since it compares separate studies with different setups. The weakest point is that \"usual result on standard math tests\" is generalised from a handful of papers and leaves out that the Overtraining paper raised Pass@256 above the base model on difficult math benchmarks by updating only on problems with no observed success, and argues that a net decline does not show an absence of new reasoning; also, \"the claim\" is never spelled out (that base models catch up with or pass reward-trained ones given many tries)."
 ruled_out: []
