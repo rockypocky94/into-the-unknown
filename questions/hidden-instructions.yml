@@ -1,0 +1,25 @@
+id: hidden-instructions
+question: "Can we stop hidden instructions from hijacking an AI?"
+short: "Can hidden instructions be stopped?"
+area: "Safety"
+parent: safety
+added: "2026-12-30"
+
+# How far the work has got: not-started, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: none
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "A web page or email can contain text that tricks an AI into obeying it. The 12 defences in one study did not hold up."
+missing: "A defence that holds against attackers who know how it works."
+why_unknown: "Defences were often tested against fixed attacks, not ones that adapt."
+settled_by: "A defence that survives open, repeated attack by independent teams."
+
+sources:
+  - title: "The attacker moves second"
+    url: "https://arxiv.org/abs/2510.09023v1"
+
+findings: []
+ruled_out: []

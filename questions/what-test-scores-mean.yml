@@ -1,0 +1,25 @@
+id: what-test-scores-mean
+question: "What do AI test scores really tell us?"
+short: "What do AI test scores really tell us?"
+area: "Measuring and using AI"
+parent: measuring-ai
+added: "2026-12-30"
+
+# How far the work has got: not-started, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "We know common ways tests go wrong, and there is advice on fixing them."
+missing: "Which popular scores actually predict how useful a model is in real work."
+why_unknown: "Checking each test is slow work, and new tests keep appearing."
+settled_by: "Comparing test scores with results on real tasks, for many models."
+
+sources:
+  - title: "Measuring what matters"
+    url: "https://arxiv.org/abs/2511.04703v1"
+
+findings: []
+ruled_out: []

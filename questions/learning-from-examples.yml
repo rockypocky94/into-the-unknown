@@ -1,0 +1,27 @@
+id: learning-from-examples
+question: "How does a model learn from a few examples in your prompt?"
+short: "How does it learn from examples in a prompt?"
+area: "Inside the model"
+parent: inside-a-model
+added: "2026-12-30"
+
+# How far the work has got: not-started, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Pattern-copying parts explain some of it, especially in small models."
+missing: "The full mechanism in large models."
+why_unknown: "Each theory explains only part of what large models do."
+settled_by: "Switching off a suspected part in a large open model and seeing exactly the predicted ability disappear."
+
+sources:
+  - title: "Foundational challenges for LLMs"
+    url: "https://arxiv.org/pdf/2404.09932"
+  - title: "Induction heads"
+    url: "https://arxiv.org/pdf/2209.11895"
+
+findings: []
+ruled_out: []

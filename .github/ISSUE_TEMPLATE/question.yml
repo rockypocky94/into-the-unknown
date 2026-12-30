@@ -1,0 +1,19 @@
+name: Suggest a question
+description: Something about AI that you think nobody has settled
+labels: [suggestion]
+body:
+  - type: input
+    id: question
+    attributes: {label: "The question"}
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: "Why does it matter?"}
+    validations: {required: true}
+  - type: textarea
+    id: answer
+    attributes: {label: "What would count as an answer?"}
+    validations: {required: true}
+  - type: textarea
+    id: sources
+    attributes: {label: "Links that helped you (optional)"}

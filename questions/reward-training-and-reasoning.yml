@@ -1,0 +1,25 @@
+id: reward-training-and-reasoning
+question: "Does training with rewards teach new reasoning, or sharpen what was there?"
+short: "Does reward training teach new reasoning?"
+area: "Reasoning"
+parent: reasoning
+added: "2026-12-30"
+
+# How far the work has got: not-started, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "One study let models try many times. The original models eventually did better than the reward-trained ones, which suggests the training mostly sharpened existing skills."
+missing: "Whether that holds for longer training, newer methods and other tasks."
+why_unknown: "The answer may depend on the training setup, and few setups have been compared."
+settled_by: "The same test across many open models, methods and training lengths."
+
+sources:
+  - title: "Does reinforcement learning really incentivize reasoning?"
+    url: "https://arxiv.org/abs/2504.13837"
+
+findings: []
+ruled_out: []

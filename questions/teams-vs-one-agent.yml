@@ -1,0 +1,25 @@
+id: teams-vs-one-agent
+question: "When does a team of agents beat a single agent?"
+short: "When does a team of agents beat one?"
+area: "Measuring and using AI"
+parent: measuring-ai
+added: "2026-12-30"
+
+# How far the work has got: not-started, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "In one study of 180 setups, teams helped when work split into parallel pieces. On step-by-step tasks, every team did 39% to 70% worse."
+missing: "A rule that still holds for newer models and other kinds of work."
+why_unknown: "Models change quickly, and there are many ways to arrange a team."
+settled_by: "The same tasks run with one agent and with several team setups, on current models."
+
+sources:
+  - title: "Towards a science of scaling agent systems"
+    url: "https://arxiv.org/abs/2512.08296v1"
+
+findings: []
+ruled_out: []

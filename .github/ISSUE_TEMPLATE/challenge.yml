@@ -1,0 +1,16 @@
+name: Challenge an answer
+description: Something on the map looks wrong or is already known
+labels: [suggestion]
+body:
+  - type: input
+    id: question
+    attributes: {label: "Which question?", description: "Its id or its title on the map"}
+    validations: {required: true}
+  - type: textarea
+    id: problem
+    attributes: {label: "What looks wrong?"}
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes: {label: "Links or evidence"}
+    validations: {required: true}

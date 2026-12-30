@@ -1,0 +1,22 @@
+id: learning
+question: "How do models learn?"
+short: "Learning"
+area: "Learning"
+parent: what-is-a-model
+added: "2026-12-30"
+
+# How far the work has got: not-started, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Bigger models improve along a steady curve. With more data, size and computing power, a model’s errors fall along a smooth curve. That is why labs can plan bigger models in advance."
+
+sources:
+  - title: "On the origin of neural scaling laws"
+    url: "https://arxiv.org/html/2601.10684"
+
+findings: []
+ruled_out: []

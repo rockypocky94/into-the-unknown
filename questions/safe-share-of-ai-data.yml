@@ -1,0 +1,27 @@
+id: safe-share-of-ai-data
+question: "How much AI-written data is safe to train on?"
+short: "How much AI-written data is safe?"
+area: "Data and memory"
+parent: data-and-memory
+added: "2026-12-30"
+
+# How far the work has got: not-started, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Keeping real data alongside AI-written data avoided collapse in experiments."
+missing: "A safe amount for the messy real internet, where no one knows what was written by AI."
+why_unknown: "Testing it at full scale is expensive, and the mix online keeps changing."
+settled_by: "Many small training runs with different mixes, to see whether one rule holds."
+
+sources:
+  - title: "Is model collapse inevitable?"
+    url: "https://arxiv.org/abs/2404.01413"
+  - title: "A closer look at model collapse"
+    url: "https://arxiv.org/pdf/2509.16499"
+
+findings: []
+ruled_out: []

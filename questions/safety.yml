@@ -1,0 +1,22 @@
+id: safety
+question: "How do we keep AI safe?"
+short: "Safety"
+area: "Safety"
+parent: what-is-a-model
+added: "2026-12-30"
+
+# How far the work has got: not-started, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Twelve published defences were broken by determined attackers. The attackers adjusted their approach to each defence. Most defences then failed over 90% of the time, though most had first reported almost no successful attacks."
+
+sources:
+  - title: "The attacker moves second"
+    url: "https://arxiv.org/abs/2510.09023v1"
+
+findings: []
+ruled_out: []

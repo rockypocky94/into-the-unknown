@@ -1,0 +1,27 @@
+id: trusting-explanations
+question: "When can we trust a model’s explanation of itself?"
+short: "When can we trust its explanation?"
+area: "Reasoning"
+parent: reasoning
+added: "2026-12-30"
+
+# How far the work has got: not-started, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Reading a model’s reasoning helps catch problems, but it can’t prove there are none."
+missing: "A way to tell a faithful explanation from a convincing one."
+why_unknown: "We can’t see the true reason directly, so there is little to compare the explanation with."
+settled_by: "Tests with a planted, known cause, repeated across many models and kinds of task."
+
+sources:
+  - title: "Reasoning models don’t always say what they think"
+    url: "https://arxiv.org/abs/2505.05410"
+  - title: "Chain-of-thought in the wild"
+    url: "https://arxiv.org/html/2503.08679v4"
+
+findings: []
+ruled_out: []

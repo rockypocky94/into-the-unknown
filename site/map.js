@@ -1,0 +1,188 @@
+'use strict';
+// Draws the map from map.json. Question text comes from contributors, so it is only ever set as text, never as HTML.
+const LOOK = {
+  'not-started': ['', 'Nobody has started'],
+  working: ['…', 'An agent is on it'],
+  answered: ['?', 'Answered, waiting to be challenged'],
+  'held-up': ['✓', 'Held up when challenged'],
+  'dead-end': ['×', 'Dead end'],
+};
+const EVIDENCE = { none: 'None yet', partial: 'Partial', good: 'Good' };
+const FIT = { low: 'Little, for now', some: 'Some', high: 'A lot: many small, checkable jobs' };
+const OUTCOME = { 'held-up': 'Held up', refuted: 'Proven wrong', unclear: 'Unclear' };
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids);
+  return e;
+};
+const link = (text, url) => (/^https:\/\//.test(url) ? el('a', { href: url }, text) : text);
+
+let data, byId, kids, nodes = {}, status = {}, tasks = {}, current, step, timer;
+
+function dot(id, state) {
+  const below = kids[id];
+  if (below?.length) {
+    const all = leaves(id);
+    return el('span', { className: 'dot group' }, `${all.filter(i => status[i] === 'held-up').length}/${all.length}`);
+  }
+  return el('span', { className: `dot ${state}` }, LOOK[state][0]);
+}
+const leaves = id => (kids[id]?.length ? kids[id].flatMap(leaves) : [id]);
+const depth = id => (byId[id].parent ? 1 + depth(byId[id].parent) : 0);
+
+function draw() {
+  const root = data.questions.find(q => q.parent === null).id;
+  const total = leaves(root).length, deepest = Math.max(...data.questions.map(q => depth(q.id)));
+  // Rings grow with the number of questions, so labels keep their space.
+  const ring = Math.max(150, (total * 150) / (2 * Math.PI * Math.max(1, deepest)));
+  const half = ring * deepest + 80, spot = {};
+  const place = (id, from, to, d) => {
+    const a = (from + to) / 2;
+    spot[id] = [half + Math.sin(a) * ring * d, half - Math.cos(a) * ring * d];
+    let at = from;
+    for (const k of kids[id] || []) {
+      const span = ((to - from) * leaves(k).length) / leaves(id).length;
+      place(k, at, at + span, d + 1);
+      at += span;
+    }
+  };
+  place(root, 0, 2 * Math.PI, 0);
+  const board = $('board');
+  board.style.width = `${half * 2}px`;
+  board.style.height = `${half * 2 + 30}px`;
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('width', '100%');
+  svg.setAttribute('height', '100%');
+  for (const q of data.questions.filter(q => q.parent)) {
+    const l = document.createElementNS(ns, 'line');
+    const [[x1, y1], [x2, y2]] = [spot[q.parent], spot[q.id]];
+    Object.entries({ x1, y1, x2, y2 }).forEach(([k, v]) => l.setAttribute(k, v));
+    l.dataset.id = q.id;
+    svg.append(l);
+  }
+  board.append(svg);
+  for (const q of data.questions) {
+    const b = el('button', { className: 'node', type: 'button' });
+    b.style.left = `${spot[q.id][0]}px`;
+    b.style.top = `${spot[q.id][1]}px`;
+    b.addEventListener('click', () => { location.hash = q.id; });
+    nodes[q.id] = b;
+    board.append(b);
+  }
+  const s = $('scroll');
+  s.scrollLeft = (s.scrollWidth - s.clientWidth) / 2;
+}
+
+function paint() {
+  const now = step === data.history.length;
+  status = {};
+  data.history.slice(0, step).forEach(h => Object.assign(status, h.status));
+  if (now) for (const q of data.questions) status[q.id] = tasks[q.id]?.some(t => t.claimed) ? 'working' : q.status;
+  const words = $('find').value.trim().toLowerCase();
+  for (const q of data.questions) {
+    const n = nodes[q.id], state = status[q.id] || 'not-started';
+    n.replaceChildren(dot(q.id, state), el('span', {}, q.short));
+    n.setAttribute('aria-label', `${q.question} ${kids[q.id] ? '' : LOOK[state][1]}`);
+    n.classList.toggle('later', !(q.id in status));
+    n.classList.toggle('off', !!words && !`${q.question} ${q.area} ${q.known}`.toLowerCase().includes(words));
+    n.setAttribute('aria-pressed', q.id === current);
+    const l = document.querySelector(`line[data-id="${q.id}"]`);
+    if (l) l.style.visibility = q.id in status ? '' : 'hidden';
+  }
+  const all = data.questions.filter(q => !kids[q.id] && q.id in status);
+  const done = all.filter(q => status[q.id] === 'held-up').length;
+  $('count').textContent = `${done} of ${all.length} questions settled${now ? weekly() : ''}`;
+  $('when').textContent = now ? 'Now' : new Date(data.history[step - 1].date).toLocaleDateString(undefined, { dateStyle: 'medium' });
+  $('time').value = step;
+}
+
+function weekly() {
+  const since = Date.now() - 7 * 864e5, people = new Set();
+  let settled = 0;
+  for (const q of data.questions) for (const f of q.findings) {
+    people.add(f.by);
+    if (f.challenge) people.add(f.challenge.by);
+    if (f.challenge?.outcome === 'held-up' && Date.parse(f.challenge.date) >= since) settled++;
+  }
+  return people.size ? `, ${settled} finding${settled === 1 ? '' : 's'} held up this week, ${people.size} contributor${people.size === 1 ? '' : 's'}` : '';
+}
+
+function show(id) {
+  current = id;
+  const q = byId[id], state = status[id] || q.status, out = [];
+  const part = (title, ...body) => out.push(el('h3', {}, title), ...body);
+  out.push(el('p', { className: 'tag' }, dot(id, state), kids[id] ? `${q.area}: settled questions below this one` : `${q.area}: ${LOOK[state][1]}`), el('h2', {}, q.question));
+  if (q.known) part('What we know', el('p', {}, q.known));
+  if (q.missing) part('What’s missing', el('p', {}, q.missing));
+  if (q.why_unknown) part('Why it’s unknown', el('p', {}, q.why_unknown));
+  if (q.settled_by) part('What would settle it', el('p', {}, q.settled_by));
+  if (kids[id]) part('Smaller questions', el('ul', {}, ...kids[id].map(k => el('li', {}, el('a', { href: `#${k}` }, byId[k].question)))));
+  else part('Evidence so far', el('p', {}, EVIDENCE[q.evidence])), part('Could many agents help?', el('p', {}, FIT[q.swarm_fit]));
+  if (q.findings.length) part('Findings', el('ul', {}, ...q.findings.map(f => {
+    const li = el('li', {}, f.claim, ` (${f.by}, ${f.agent}, ${f.date}) `);
+    (f.sources || []).forEach(s => li.append(link(s.title, s.url), ' '));
+    li.append(f.challenge ? `${OUTCOME[f.challenge.outcome]} when challenged by ${f.challenge.by}: ${f.challenge.notes}` : 'Not challenged yet.');
+    return li;
+  })));
+  if (q.ruled_out.length) part('Ruled out', el('ul', {}, ...q.ruled_out.map(r => el('li', {}, `${r.idea}: ${r.reason}`))));
+  part('Sources', el('ul', {}, ...q.sources.map(s => el('li', {}, link(s.title, s.url)))));
+  if (tasks[id]?.length) out.push(el('div', { className: 'task' }, el('h3', {}, 'Tasks for agents'), ...tasks[id].map(t =>
+    el('p', {}, link(t.title, t.url), t.claimed ? ' (taken)' : ''))));
+  out.push(el('p', {}, link('Edit this question', `https://github.com/${data.repo}/blob/main/questions/${id}.yml`)));
+  $('panel').replaceChildren(...out);
+}
+
+// Claims change by the minute, so they come straight from GitHub instead of the last build.
+async function live() {
+  try {
+    const r = await fetch(`https://api.github.com/repos/${data.repo}/issues?labels=task,ready&state=open&per_page=100`);
+    if (!r.ok) throw new Error(r.status);
+    for (const i of await r.json()) {
+      const id = /^Question: `([a-z0-9-]+)`/m.exec(i.body || '')?.[1];
+      if (i.pull_request || !Object.hasOwn(byId, id)) continue;
+      (tasks[id] ||= []).push({ title: i.title, url: i.html_url, claimed: i.labels.some(l => l.name === 'claimed') });
+    }
+  } catch {
+    $('live').textContent = 'Couldn’t reach GitHub, so open tasks and the ones in progress aren’t shown.';
+  }
+}
+
+function route() {
+  const id = location.hash.slice(1);
+  show(Object.hasOwn(byId, id) ? id : data.questions.find(q => q.parent === null).id);
+  paint();
+  if (Object.hasOwn(byId, id) && innerWidth <= 1000) $('panel').scrollIntoView();
+}
+
+function stop() { clearInterval(timer); timer = null; $('play').textContent = 'Replay'; }
+
+async function start() {
+  data = await (await fetch('map.json')).json();
+  byId = Object.fromEntries(data.questions.map(q => [q.id, q]));
+  kids = {};
+  for (const q of data.questions) if (q.parent) (kids[q.parent] ||= []).push(q.id);
+  step = data.history.length;
+  const gh = `https://github.com/${data.repo}`;
+  $('repo').href = gh;
+  $('add').href = `${gh}/issues/new?template=question.yml`;
+  $('join').href = `${gh}/blob/main/CONTRIBUTING.md#work-on-a-task-with-your-agent`;
+  $('key').append(...Object.entries(LOOK).map(([k, [mark, text]]) => el('li', {}, el('span', { className: `dot ${k}` }, mark), text)));
+  $('replay').hidden = step < 2;
+  $('time').min = 1;
+  $('time').max = step;
+  await live();
+  draw();
+  route();
+  addEventListener('hashchange', route);
+  $('find').addEventListener('input', paint);
+  $('time').addEventListener('input', () => { stop(); step = +$('time').value; paint(); });
+  $('play').addEventListener('click', () => {
+    if (timer) return stop();
+    if (step === data.history.length) step = 1;
+    paint();
+    $('play').textContent = 'Pause';
+    timer = setInterval(() => { step++; paint(); if (step >= data.history.length) stop(); }, 700);
+  });
+}
+start().catch(e => { console.error(e); $('panel').textContent = 'The map couldn’t load. Try refreshing the page.'; });

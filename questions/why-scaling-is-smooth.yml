@@ -1,0 +1,27 @@
+id: why-scaling-is-smooth
+question: "Why does improvement follow such a steady curve?"
+short: "Why is the improvement curve so steady?"
+area: "Learning"
+parent: learning
+added: "2026-12-30"
+
+# How far the work has got: not-started, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "One idea is that models pick up many small skills, most common first. Another study got the same kind of curve from very simple made-up data."
+missing: "Agreement on the cause, and on when the curve would stop."
+why_unknown: "Several explanations fit, so experts still debate it."
+settled_by: "Small training runs where the competing explanations predict different curves."
+
+sources:
+  - title: "On the origin of neural scaling laws"
+    url: "https://arxiv.org/html/2601.10684"
+  - title: "The quantization model"
+    url: "https://arxiv.org/pdf/2303.13506"
+
+findings: []
+ruled_out: []

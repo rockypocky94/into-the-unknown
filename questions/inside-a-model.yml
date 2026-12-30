@@ -1,0 +1,22 @@
+id: inside-a-model
+question: "What happens inside a model?"
+short: "Inside"
+area: "Inside the model"
+parent: what-is-a-model
+added: "2026-12-30"
+
+# How far the work has got: not-started, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "We can trace some small parts of a model. Researchers found parts that spot a repeated pattern and copy what came next. In small models they showed cause and effect. In larger ones the evidence is only a correlation."
+
+sources:
+  - title: "In-context learning and induction heads"
+    url: "https://arxiv.org/pdf/2209.11895"
+
+findings: []
+ruled_out: []

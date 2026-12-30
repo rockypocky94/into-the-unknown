@@ -1,0 +1,25 @@
+id: supervising-smarter-ai
+question: "How could we supervise an AI that is smarter than us?"
+short: "How do we supervise AI smarter than us?"
+area: "Safety"
+parent: safety
+added: "2026-12-30"
+
+# How far the work has got: not-started, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: none
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "In one test, a weak model supervised a much stronger one, and the stronger one kept much of its ability."
+missing: "Whether that carries over to people supervising a system beyond them."
+why_unknown: "The real situation doesn’t exist yet, so researchers use stand-ins."
+settled_by: "Hard to settle in advance. Better stand-ins would narrow it down."
+
+sources:
+  - title: "Weak-to-strong generalization"
+    url: "https://openai.com/index/weak-to-strong-generalization/"
+
+findings: []
+ruled_out: []

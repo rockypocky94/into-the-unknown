@@ -1,0 +1,25 @@
+id: reading-a-whole-model
+question: "Can we read what a whole model is doing?"
+short: "Can we read what a whole model is doing?"
+area: "Inside the model"
+parent: inside-a-model
+added: "2026-12-30"
+
+# How far the work has got: not-started, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: none
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "We can explain some individual parts and behaviours."
+missing: "A method that covers a whole model, and a way to know the explanation is right."
+why_unknown: "The tools are young and there is no agreed test for a correct explanation."
+settled_by: "Predicting a model’s unusual behaviour from its insides, before anyone sees it happen."
+
+sources:
+  - title: "Open problems in mechanistic interpretability"
+    url: "https://arxiv.org/abs/2501.16496"
+
+findings: []
+ruled_out: []

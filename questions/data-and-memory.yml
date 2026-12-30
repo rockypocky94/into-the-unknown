@@ -1,0 +1,22 @@
+id: data-and-memory
+question: "How do data and memory shape a model?"
+short: "Data"
+area: "Data and memory"
+parent: what-is-a-model
+added: "2026-12-30"
+
+# How far the work has got: not-started, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Replacing real data with AI output makes models worse. When each generation trained only on the last one’s output, quality fell. Keeping the original real data in the mix avoided the collapse in those experiments."
+
+sources:
+  - title: "Is model collapse inevitable?"
+    url: "https://arxiv.org/abs/2404.01413"
+
+findings: []
+ruled_out: []

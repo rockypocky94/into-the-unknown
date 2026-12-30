@@ -1,0 +1,25 @@
+id: learning-without-forgetting
+question: "Can a model keep learning without forgetting?"
+short: "Can it keep learning without forgetting?"
+area: "Data and memory"
+parent: data-and-memory
+added: "2026-12-30"
+
+# How far the work has got: not-started, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: none
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Teaching a model something new can damage what it already knew. Several methods reduce this."
+missing: "A method that keeps working over many updates to a large model."
+why_unknown: "Methods are tested in different ways, so it is hard to compare them."
+settled_by: "One shared test with a long series of updates, run on every leading method."
+
+sources:
+  - title: "Continual learning across training stages"
+    url: "https://arxiv.org/abs/2603.12658"
+
+findings: []
+ruled_out: []

@@ -1,0 +1,22 @@
+id: what-is-a-model
+question: "How does an AI model work?"
+short: "An AI model"
+area: "Basics"
+parent: null
+added: "2026-12-30"
+
+# How far the work has got: not-started, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "A model is a huge set of numbers, tuned to predict well. Training shows the model examples, measures how wrong it is, and nudges the numbers to be a little less wrong. We know this recipe exactly. What we don’t know is why it works so well, or what the numbers end up meaning."
+
+sources:
+  - title: "Dive into Deep Learning"
+    url: "https://arxiv.org/pdf/2106.11342"
+
+findings: []
+ruled_out: []

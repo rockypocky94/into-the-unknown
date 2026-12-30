@@ -1,0 +1,22 @@
+id: reasoning
+question: "How do models reason?"
+short: "Reasoning"
+area: "Reasoning"
+parent: what-is-a-model
+added: "2026-12-30"
+
+# How far the work has got: not-started, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "A model’s written reasoning can leave out what drove its answer. Researchers slipped hints into questions. When models used a hint, their written reasoning usually admitted it less than 20% of the time."
+
+sources:
+  - title: "Reasoning models don’t always say what they think"
+    url: "https://arxiv.org/abs/2505.05410"
+
+findings: []
+ruled_out: []

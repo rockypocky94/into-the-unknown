@@ -1,0 +1,22 @@
+id: measuring-ai
+question: "How do we measure AI, and use it well?"
+short: "Measuring"
+area: "Measuring and using AI"
+parent: what-is-a-model
+added: "2026-12-30"
+
+# How far the work has got: not-started, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Many AI tests have weak spots. Twenty-nine reviewers went through 445 published AI tests. They found recurring problems that weaken the claims made from them."
+
+sources:
+  - title: "Measuring what matters"
+    url: "https://arxiv.org/abs/2511.04703v1"
+
+findings: []
+ruled_out: []

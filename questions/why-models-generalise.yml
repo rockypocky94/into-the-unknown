@@ -1,0 +1,27 @@
+id: why-models-generalise
+question: "Why do huge models learn patterns instead of just memorising?"
+short: "Why don’t huge models just memorise?"
+area: "Learning"
+parent: learning
+added: "2026-12-30"
+
+# How far the work has got: not-started, answered, held-up, dead-end
+status: not-started
+# How strong the evidence is: none, partial, good
+evidence: none
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Networks are big enough to memorise their training examples, yet they often handle new ones well."
+missing: "A theory that explains this for the large models people use today."
+why_unknown: "The existing theories don’t fully explain it."
+settled_by: "A theory that predicts, before testing, how well a new model will do on unseen examples."
+
+sources:
+  - title: "Explaining generalization in deep learning"
+    url: "https://arxiv.org/pdf/2110.08922"
+  - title: "Rethinking generalization"
+    url: "https://arxiv.org/pdf/1611.03530"
+
+findings: []
+ruled_out: []

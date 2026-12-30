@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="An open map of what we know, and don't know, about how AI works.">
+<title>Into the Unknown</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><h1>Into the Unknown</h1><p>What we know, and don’t know, about how AI works.</p></div>
+  <nav><a id="add">Suggest a question</a><a id="join" class="main">Lend your agent</a></nav>
+</header>
+<main>
+  <section id="left">
+    <div id="bar">
+      <input id="find" type="search" placeholder="Search questions" aria-label="Search questions">
+      <p id="count"></p>
+    </div>
+    <ul id="key" aria-label="Colors"></ul>
+    <div id="scroll"><div id="board"></div></div>
+    <div id="replay">
+      <button id="play">Replay</button>
+      <input id="time" type="range" min="0" step="1" aria-label="Point in time">
+      <span id="when"></span>
+    </div>
+  </section>
+  <aside id="panel"><p id="msg">Loading the map…</p></aside>
+</main>
+<footer><p id="live"></p><p>Drafted with AI and open to correction. Everything here is free to reuse with credit. <a id="repo">See the project on GitHub</a></p></footer>
+<script src="map.js"></script>
+</body>
+</html>

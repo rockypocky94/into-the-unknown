@@ -1,0 +1,16 @@
+name: Suggest a new area
+description: A new topic with 5 to 10 starter questions
+labels: [suggestion]
+body:
+  - type: input
+    id: area
+    attributes: {label: "The area"}
+    validations: {required: true}
+  - type: textarea
+    id: questions
+    attributes: {label: "5 to 10 starter questions", description: "One per line"}
+    validations: {required: true}
+  - type: input
+    id: owner
+    attributes: {label: "Who will look after it?", description: "A GitHub name"}
+    validations: {required: true}

@@ -1,0 +1,24 @@
+name: Check
+# Runs the accepted version of the checker on the submitted files, with read-only access.
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: accepted
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          path: submitted
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install pyyaml==6.0.3
+      - run: python accepted/scripts/check.py submitted --base accepted
