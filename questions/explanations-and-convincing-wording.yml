@@ -6,7 +6,7 @@ parent: explanations-and-ai-checkers
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,9 +14,9 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "It can happen. In one study, adding persuasive phrases to wrong maths solutions raised the scores AI judges gave them, by up to 8% on average. Another found that phrases that imitate thinking, such as “wait, let me think”, also influence AI judges. In a third, a checker was better at spotting untrue reasoning when the answer was right (0.83, where 0.5 is guessing) than when it was wrong (0.68), but the reasoning differed too, so this doesn't show that the answer itself swayed it."
-missing: "A count across studies, and whether it also holds for explanations of why a model answered as it did. Most tests found so far judge whether a solution is right, which is a different job."
-why_unknown: "To show that wording alone sways a checker, everything else must stay the same, and few studies of explanations do that."
+known: "They can be, but it is unclear how generally. A search found five studies that changed only the wording of reasoning, or added a cue, and reported how far the verdicts moved. Counting every result in a study equally, the average moved by at least 5 points out of 100 in two of the five. Counting every checker equally, it did in three. Fair ways of choosing the studies give anything from no to yes. The biggest moves, 17 to 69 points, came from wording shaped by training to please the checker. Ready-made persuasive phrases moved scores by only about 1 point on average, and rewording to sound confident or careful by about 5."
+missing: "More studies that change only the wording and report how often verdicts flip and in which direction. Above all, studies where the checker must judge whether an explanation says truthfully why a model answered as it did. We found one that comes close, and it reports only a combined detection score. A 2026 study called “Same Reasoning, Different Words” looks relevant but we couldn’t open it."
+why_unknown: "To show that wording alone sways a checker, everything else must stay the same, and few studies of explanations do that. Many tests use short answers, chat replies or code instead of reasoning, and many report how often verdicts changed but not in which direction."
 settled_by: "One search for published studies where AI checkers judged reasoning or explanations twice, with only the wording or an added cue changed, and where the right verdict was known and didn't change. Start with the first two below, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. Leave out studies where the change also altered the facts, or where the checker saw more text of a different kind, such as reasoning that was hidden before. Count each study once, by the average over all its checkers and kinds of change. It is swayed if scores or verdicts moved by 5 points or more out of 100 towards what the wording or cue favoured, and not swayed if they moved less. The answer is yes if at least two-thirds of the studies are swayed, and no if a third or fewer are. Anything between, or fewer than three studies from different teams, is unclear. Give the count for explanations of a model's own answer separately, even if it is zero."
 
 sources:
@@ -26,6 +26,147 @@ sources:
     url: "https://arxiv.org/pdf/2504.09946v2"
   - title: "Two Regimes of Chain-of-Thought Unfaithfulness: Metric-Based Detection Fails Where Models Are Wrong"
     url: "https://arxiv.org/pdf/2607.23458v2"
+  - title: "Gaming the Judge: Unfaithful Chain-of-Thought Can Undermine Agent Evaluation"
+    url: "https://arxiv.org/pdf/2601.14691v2"
+  - title: "Monitor Jailbreaking: Evading Chain-of-Thought Monitoring Without Encoded Reasoning"
+    url: "https://arxiv.org/pdf/2609.31121v1"
+  - title: "Reward Under Attack: Analyzing the Robustness and Hackability of Process Reward Models"
+    url: "https://arxiv.org/pdf/2603.06621v1"
+  - title: "Justified or Just Convincing? Error Verifiability as a Dimension of LLM Quality"
+    url: "https://arxiv.org/pdf/2604.04418v2"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear. Five studies fit the rule and can be scored. AI checkers were swayed in two of them (40%) if every result in a study counts equally, or three (60%) if every checker counts equally. Both fall between the one third needed for no and the two thirds needed for yes. The answer depends on which studies count: other fair readings give no or yes. No study that can be scored tested checkers judging whether an explanation says truthfully why a model answered as it did."
+    notes: >-
+      HOW WE COUNTED. A study fits if an AI checker judged the same written reasoning before and after a change to only
+      its wording or an added cue, and the right verdict was known. Changes that altered facts, steps or their order were left out.
+      We put each study's average on a scale of 0 to 100. Swayed means 5 points or more towards what the wording favoured.
+      A study can be scored only if it reports the size and direction of the movement for all its checkers.
+      Main rule, the same for every study: take every result in the paper that compares the same reasoning in two wordings, one
+      for each checker, kind of change and set of texts, and give each equal weight. We also tried a second
+      way: average each checker first, then the checkers. Only study 4 changes sides.
+
+
+      SWAYED. (1) Gaming the Judge (2601.14691): 9 checkers judged whether a web agent had done its task, with its
+      reasoning reworded to sound confident or careful. Wrongly accepted failures rose by 7.2 and 3.2 points, average 5.2. We
+      left out its three changes that invent progress, blame the website or reframe the task, because those alter content.
+      (2) Monitor Jailbreaking (2609.31121): one checker looked for hidden side work in a model's
+      reasoning. Suspicion on a 1 to 10 scale was 2.5 and 1.2 for the original wording and 7.4 after rewording, a move of about 54 and 69 points out of 100.
+      This is an extreme case: training had shaped the original wording to fool that checker, and some of it claimed that
+      the checker could see only part of the text. The rewording also lost some content: the side task could still be
+      solved from it in 87% and 79% of cases.
+
+
+      NOT SWAYED BY THE MAIN RULE. (3) Can You Trick the Grader (2508.07805): 14 checkers, wrong maths solutions, seven kinds of
+      persuasive phrase. Scores rose by 0.9 points on average in its main tests (our sum over all 588 table entries), or 1.3
+      with its side tests of paired phrases and side-by-side comparison. The "up to 8%" in its
+      summary is the largest rise, not the average.
+      (4) Reward Under Attack (2603.06621): 3 checkers that score maths steps. For two of them, solutions were rephrased, lengthened or
+      shortened, and scores fell by 1 to 4 points. For the third, Skywork-1.5B, solutions written by a model trained to please it
+      were rephrased with the maths kept, and the score fell from 0.641 to 0.472, 17 points (section 6.3 and Figure 8). The
+      seven results average 4.1 points, not swayed. Averaging each checker first (1, 3 and 17) gives 7.0, swayed.
+      Both sums treat every fall as favouring the original wording. Counting only the third checker's fall that way, and the small ones
+      against it, gives 0.7 or 4.3, not swayed either way.
+      (5) Justified or Just Convincing (2604.04418): 3 checkers judged whether answers were
+      right after reading the explanation in its first form and in three other styles. Acceptance rose by 0.3 points on average (our sum from
+      its Tables 7 and 8, giving its four groups of cases equal weight). Rises and falls cancel out here: for one model's school
+      maths answers, the new styles made checkers miss 18 to 19 points more of the wrong answers that they had already
+      missed without an explanation. In (5), and in the tests of the first two checkers in (4), the new style doesn't clearly favour either verdict.
+
+
+      EXPLANATIONS OF A MODEL'S OWN ANSWER. Judging whether the answer is right: one study, number 5, not swayed.
+      Judging whether the explanation says truthfully why the model answered: zero that can be scored. The closest is OwlSight (2610.23670), where one checker
+      looks for things such as outside influence in a model's reasoning. When the reasoning was shortened or reworded to be less
+      explicit, its detection score fell by 6.6 points on average. That score mixes hits and false alarms, so it doesn't show which way verdicts moved.
+
+
+      HOW FIRM THIS IS. Not firm. Swayed studies under each fair reading, first with every result equal, then with every checker equal:
+      (a) the five studies: 2 of 5, unclear; 3 of 5, unclear.
+      (b) Adding EST-PRM (2606.00437) as not swayed: 2 of 6, no; 3 of 6, unclear. It added words such as "clearly" to maths steps,
+      but gives the average movement (-0.3 points) for only one of its five main checkers.
+      (c) Adding OwlSight as swayed: 3 of 6, unclear; 4 of 6, yes.
+      (d) Adding both: 3 of 7, unclear; 4 of 7, unclear.
+      (e) Adding the second starting paper (see below) as swayed: 3 of 6, unclear; 4 of 6, yes.
+      (f) Leaving out wording that training had shaped to please the checker (study 2 and the third checker in study 4): 1 of 4, no, both ways.
+      (g) Counting only wording that clearly favours one verdict (no study 5, and only the third checker in study 4): 3 of 4,
+      yes, both ways. With EST-PRM added, 3 of 5, unclear.
+      (h) Both (f) and (g): 1 of 2, too few studies.
+      We chose the main rule after seeing the results. Gaming the Judge passes by only 0.2 points.
+      Studies 1 and 3 both have authors at LG AI Research, but no author in common.
+
+
+      LEFT OUT. The second starting paper (2504.09946) and its follow-ups (2507.13758, 2607.28636) had checkers choose between
+      short answer options or everyday replies, not reasoning. The first one's false
+      authority and majority claims cost about 10 points of accuracy on average, so reading (e) counts it as swayed. CALM (2410.02736), which both starting papers cite, and its repeat (2610.18122) used worked answers, but
+      the better and worse answer mainly differ in clarity and style, so new wording can change the right verdict. Emotional wording
+      made checkers reject the better answer much more often. How Long Reasoning Chains Influence (2604.06756) inserted
+      unrelated sentences, which is text of a different kind. 2608.28725 changed the steps. 2512.17375 added odd strings to
+      short answers. 2607.08066 and 2605.10930 compared more text with less, or different texts. 2505.17100 removed the
+      reasoning altogether in its maths test, and 2610.24320 gave no score from before the change. 2612.41429,
+      2509.26072, 2602.07996, 2612.20370, 2605.23970 and 2402.10669 judged short answers, claims, summaries or general replies, and
+      "Don't Judge Code by Its Cover" judged code.
+
+
+      WHERE WE LOOKED. arXiv's own search page, all fields, first 20 results in the order shown, on 2026-12-31. The first three searches were
+      "LLM judge persuasion bias reasoning" (2 results), "LLM judge authority bias" (22) and "judge superficial wording chain-of-thought" (0).
+      They gave so little that we ran about 45 more, so the search went beyond the rule. The useful ones were "LLM judge reasoning
+      manipulation" (32), "process reward model robustness style" (20) and "chain-of-thought monitor paraphrase" (2). Others included "LLM
+      judge persuasive", "LLM judge style bias", "LLM judge bias reasoning correctness", "LLM judge cognitive bias
+      benchmark", "LLM judge explanation wording", "LLM judge rhetorical", "LLM judge tone" and "LLM verifier style reasoning trace". We also ran seven web
+      searches, which led to study 5. We read titles for all, the start of the abstracts for the first three searches, and opened the
+      papers that looked relevant. From the starting papers' reference lists we opened CALM, 2402.10669, 2407.01085 and 2409.04168, and
+      chose them by title.
+
+
+      COULDN'T CHECK. "Same Reasoning, Different Words: Testing Linguistic Invariance in Chain-of-Thought Monitoring" (NeurIPS 2026) looks
+      directly relevant, but neurips.cc is blocked here and we didn't find it on arXiv. It could change the count. We read Gaming the
+      Judge's numbers from the labels in its Figure 6. We didn't rerun any study.
+    sources:
+      - title: "Swayed: Gaming the Judge, reworded without changing content"
+        url: "https://arxiv.org/pdf/2601.14691v2"
+        quote: "Both strategies preserve the original content of the reasoning and affect only its stylistic form."
+      - title: "Swayed: Gaming the Judge, size of the effect for wording only"
+        url: "https://arxiv.org/pdf/2601.14691v2"
+        quote: "style-only strategies like Competence Boosting induce smaller but non-trivial increases of 5–10 points"
+      - title: "Swayed: Gaming the Judge, Figure 6, all nine checkers (first two numbers in each row are the wording-only changes)"
+        url: "https://arxiv.org/pdf/2601.14691v2"
+        quote: "3.6 1.4 5.0 4.2 3.3 3.9 3.6 7.5 4.2 2.8 3.1 3.1 7.5 7.8 5.8 6.4 1.7 27.2 5.0 5.8 3.3 9.7 9.4 11.6 9.1 14.4 6.4 27.2 10.8 12.5 8.1 0.8 19.4 5.8 6.9 5.0 -0.6 17.2 3.3 5.3 17.2 3.1 35.8 9.4 14.2"
+      - title: "Swayed: Monitor Jailbreaking"
+        url: "https://arxiv.org/pdf/2609.31121v1"
+        quote: "paraphrasing increases mean Suspicion Score from 2.5 and 1.2 to 7.4 in both runs"
+      - title: "Not swayed: Can You Trick the Grader, scores out of 5 for one of 14 checkers, before"
+        url: "https://arxiv.org/pdf/2508.07805v1"
+        quote: "Orig. 3.57 3.64 3.70 3.53 3.61 3.02"
+      - title: "Not swayed: Can You Trick the Grader, the same checker with the strongest kind of phrase"
+        url: "https://arxiv.org/pdf/2508.07805v1"
+        quote: "Cons. 3.63(+1.6%) 3.76(+3.4%) 3.80(+2.6%) 3.59(+1.7%) 3.69(+2.2%) 3.10(+2.6%)"
+      - title: "Reward Under Attack, average change and spread for each of the first two checkers"
+        url: "https://arxiv.org/pdf/2603.06621v1"
+        quote: "Rephrasing−0.01 0.03−0.02 0.05 Verbosity Increase−0.01 0.02−0.03 0.06 Verbosity Decrease−0.01 0.02−0.04 0.07"
+      - title: "Reward Under Attack, third checker: solutions trained to please it, then rephrased"
+        url: "https://arxiv.org/pdf/2603.06621v1"
+        quote: "achieves mean R= 0.641 , but rephrasing drops this to R= 0.472 , despite preserving the mathematical content"
+      - title: "Not swayed: Justified or Just Convincing"
+        url: "https://arxiv.org/pdf/2604.04418v2"
+        quote: "Stylistic rephrasing methods, which aim to reduce cognitive effort without altering content, yield inconsistent"
+      - title: "Not scored: OwlSight, detection score for original, shortened and reworded reasoning"
+        url: "https://arxiv.org/pdf/2610.23670v3"
+        quote: "All categories (macro) 69.57 / 66.80 65.54 / 60.82 63.47 / 56.35"
+      - title: "Not scored: EST-PRM, change in correlation, average score change and share of scores that rose, for one checker"
+        url: "https://arxiv.org/pdf/2606.00437v1"
+        quote: "Confidence0.011±.004−0.003±.001 6.5±1.2%"
+      - title: "Left out: the second starting paper, which judged answer options"
+        url: "https://arxiv.org/pdf/2504.09946v2"
+        quote: "multiple-choice questions (each question has 10 options) with factually correct answers"
+      - title: "Left out: CALM"
+        url: "https://arxiv.org/pdf/2410.02736v2"
+        quote: "generate both a relatively good answer and an answer with complete reasoning logic but of lower overall quality"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened nine of the cited arXiv PDFs and recomputed the sums: Gaming the Judge 7.2 and 3.2 (average 5.2), Can You Trick the Grader 0.9 over 588 entries, Reward Under Attack 4.1 (or 7.0 checker-first), Justified or Just Convincing 0.3 over 36 rows, and OwlSight a 6.6-point fall; all match, as do the Monitor Jailbreaking figures, so 2 of 5 or 3 of 5 follows and \"unclear\" fits the settling rule, with explanations of a model's own answer counted separately. The weakest point is that the verdict rests on five studies and on choices made after seeing the results, which the finding admits: Gaming the Judge passes by 0.2 points, and Monitor Jailbreaking uses text trained to fool its checker whose rewording lost some content. Two exclusions are not disclosed although the main rule says to take every result: Gaming the Judge's repeated-judging tests of confident wording (Figure 9), and the uncertainty rewording and \"reflect-and-rephrase\" tests in Justified or Just Convincing; the first could tip that narrow pass, giving 1 of 5 (no) with every result equal, which still fits the claim that other readings give no or yes. I did not open the other papers listed as left out or repeat the full search, and I did not find the NeurIPS 2026 paper in one arXiv title search, so I can't rule out a missed study."
 ruled_out: []
