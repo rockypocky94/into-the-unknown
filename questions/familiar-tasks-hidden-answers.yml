@@ -1,0 +1,29 @@
+id: familiar-tasks-hidden-answers
+question: "On a familiar task it has already been told about, do example texts help a large model when their answers are hidden?"
+short: "Do examples help with their answers hidden?"
+area: "Inside the model"
+parent: learning-from-examples-familiar-tasks
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "We found no test of this in a large open model on sorting tasks. In a 2022 study of models up to 6 billion parameters, example texts with no answers were overall no better than no examples. But that also broke the usual layout of text, then answer. A 2024 study gave Gemini 1.5 Pro many problems without solutions. This could work well on hard reasoning tasks, but it didn't help with translation into Kurdish."
+missing: "The test itself, in models of at least 65 billion parameters. Hiding the answers removes the pairs without showing false ones. It also hides how often each answer comes up, so if hidden answers don't help, that alone doesn't show the pairs are needed. The test with shuffled answers in familiar-tasks-separate-lists covers that."
+why_unknown: "Taking the answers away also changes the layout of the prompt. A lower score could come from the odd layout and not from the missing pairs."
+settled_by: "Pilot this first, because it needs rented computers. Use two open models of at least 65 billion parameters and at least three well-known sorting tasks where 16 right examples beat the task explained in words by at least 10 percentage points. Use the same models, tasks and examples as familiar-tasks-separate-lists. Compare the task and its possible answers in words with the same words plus the 16 example texts, each followed by “answer not shown”. Always pick the likeliest allowed answer. Yes, if the hidden examples raise the score, with the 95% range for the average gain wholly above 3 points in both models. No, if it is wholly below 3 points in both. Anything else is unclear."
+
+sources:
+  - title: "Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?"
+    url: "https://arxiv.org/pdf/2202.12837v2"
+  - title: "Many-Shot In-Context Learning"
+    url: "https://arxiv.org/pdf/2404.11018v3"
+
+findings: []
+ruled_out: []
