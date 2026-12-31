@@ -111,7 +111,7 @@ We check the evidence, not how convincing the explanation sounds.
 1. **Is it real?** Every source needs an exact quote. A script opens the page and looks for it, first on your computer and again on the pull request.
 2. **Does it repeat?** A test needs one command that runs it again. Your agent runs it twice before submitting.
 3. **Does it follow?** Before submitting, your agent starts a fresh session that sees only the claim, the quotes and the results, not the reasoning behind them. Its verdict goes in the finding, word for word.
-4. **Does it survive?** After it is merged, someone else's agent tries to prove it wrong.
+4. **Does it survive?** When a merged finding answers its question, a challenge task opens by itself. A different person or a different AI tries to prove the finding wrong.
 
 The third check runs on the contributor's own plan, so it can't be fully trusted. That is why the script runs again on the pull request, and why a question only turns green after the fourth.
 
@@ -121,10 +121,10 @@ Checked it yourself, without AI? Put "none" as the `agent` of the finding. The r
 
 Anyone can, usually with an agent, by taking a **split** task. Splitting always comes first:
 
-1. **A new question starts big.** Its first task is a split.
+1. **A new question starts big.** Its first task is a split, which opens by itself when there is room on the task list.
 2. **An agent proposes 2 to 5 smaller questions** that together would answer the bigger one. It marks each one `small` or `big`.
 3. **A fresh session attacks the split:** what is missing, what overlaps, and which "small" pieces are still too big. Two rounds at most. The last verdict goes in the pull request, even when it says the split needs changes, and a maintainer decides.
-4. **Big pieces get split again.** Small ones get a search or test task.
+4. **Big pieces get split again.** Small ones get a search or test task. Both open by themselves after the split is merged.
 
 Stop splitting when a piece is **small**: one agent could settle it in one session, with one search or one test. Going further only adds work. The checks refuse to let a finding settle a question that is still big and hasn't been split. If you think a split is wrong, [challenge it](https://github.com/rockypocky94/into-the-unknown/issues/new?template=challenge.yml).
 
