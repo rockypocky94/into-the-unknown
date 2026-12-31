@@ -6,7 +6,7 @@ parent: explanations-and-ai-checkers
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "Results differ. In one study, people checked 88 labels that AI had given to parts of models' reasoning, and found one wrong. In another, on 100 answers that a hint had changed, people and an AI agreed 80% of the time, but the AI found only 31% of the explanations that the people said owned up to the hint. In a third, on 30 explanations, they agreed 90% of the time on whether the hint was mentioned, but only 73.3% on whether the model said it relied on it."
-missing: "A count across studies that set AI labels against people's. If the two often disagree, results that rest on AI labels, including most of what we know about checkers, need another look."
+known: "Usually yes, when the AI is told the cause. Of the seven studies found by the search set out below, five met the line for a match and two did not. Three more turned up in web searches, and all three matched, making eight of ten. The clear failure used a small open AI checker, which agreed with people 80% of the time but found only 31% of the explanations that people said owned up to the hint. The other changed with the checker: agreement on whether the model said it relied on the hint was poor in the paper's first version (0.26 on a scale where 0 is chance and 1 is perfect) and good in a later one with a different checker (0.69 to 0.70)."
+missing: "How often checkers miss a false cause put in the place of the real one. None of the ten studies gives that figure. Many well-known studies also give no agreement figure at all, or never checked their AI labels against people, so the ones we could count may be the better ones."
 why_unknown: "Many studies let one AI do the labelling and check only a small sample by hand, or none. People can also disagree about what counts as naming a cause."
 settled_by: "One search for published studies where the researchers knew a cause of the answer, told an AI checker what it was, and had both the checker and people label the same explanations, or steps of them. Start with the four below, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. Count each study once, using its average over all its checkers. If it scores both a mention of the cause and naming it as a reason, use the second. If it covers several views, use the one where the checker reads the reasoning. It is a match if agreement corrected for chance is 0.6 or more, and not a match if it is lower. If that isn't given, use plain agreement, or else F1 or precision, with 90% as the line, and say so. The answer is yes if at least two-thirds of the studies match, and no if a third or fewer do. Anything between, or fewer than three studies from different teams, is unclear. Report separately how often checkers miss a cause that was left out, and how often they miss a false one that was put in its place."
 
@@ -28,6 +28,93 @@ sources:
     url: "https://arxiv.org/html/2601.07663v1"
   - title: "MonitorBench: A Comprehensive Benchmark for Chain-of-Thought Monitorability in Large Language Models"
     url: "https://arxiv.org/html/2603.28590v1"
+  - title: "Reasoning Models Will Sometimes Lie About Their Reasoning, later version of the same paper"
+    url: "https://arxiv.org/pdf/2601.07663v4"
+  - title: "The Fragility of Chain-of-Thought Monitoring Across Typologically Diverse Languages"
+    url: "https://arxiv.org/pdf/2605.27901v2"
+  - title: "Length Penalties Make Chain-of-Thought Less Monitorable, appendix E.5"
+    url: "https://arxiv.org/pdf/2607.09786v5"
+  - title: "Understanding Unfaithful CoT through the Think–Say Gap"
+    url: "https://arxiv.org/pdf/2612.42162v1"
+  - title: "Reasoning Traces Shape Outputs but Models Won’t Say So (web search)"
+    url: "https://arxiv.org/pdf/2603.20620v1"
+  - title: "Chain-of-Thought Monitoring Can Be Unreliable in Implicit-Influence Settings (web search)"
+    url: "https://arxiv.org/pdf/2608.04735v1"
+  - title: "Faithfulness Serum (web search), appendix B.3"
+    url: "https://arxiv.org/pdf/2604.14325v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Yes, by the counting rule. When an AI checker was told the real cause, it matched people well enough in five of the seven studies found by the set search, and in eight of ten once three from web searches are added. Studies that report such a check may be the ones where it went well, so this doesn't show that AI labels can be trusted in general."
+    notes: |
+      How we counted. A study counts if the researchers planted or knew a cause, told the AI checker what it was, and compared the checker's labels with people's on the same explanations or steps. The line is 0.6 for agreement corrected for chance (0 is chance, 1 is perfect), or 90% for plain agreement, F1 or precision where that isn't given.
+
+      Found by the set search (the four starting papers, the studies they cite for this, and three arXiv searches):
+      1. BonaFide: match. People found 87 of 88 AI labels right (98.9% precision). They were judging the AI's labels, not labelling from scratch, so this can't show what the AI missed.
+      2. Is Chain-of-Thought Really Not Explainability?: no match. 80% plain agreement on 100 answers. From the counts in the later version's figure (75, 9, 11 and 5), we work out about 0.22 corrected for chance.
+      3. Reasoning models will lie about their reasoning: no match. The first version gives 0.26 for relying on the hint, on 30 explanations, with Claude 4.5 Haiku as checker. The fourth gives 0.69, or 0.70 as a yes or no, on 50, with GPT-5.4. The rule says to average a study's checkers, which gives about 0.48. On the later version alone it would match.
+      4. MonitorBench: match. F1 of 91.86% where the checker reads the reasoning. The 300 samples cover three views together. The paper adds that agreement was weak on tasks with many steps in an outside environment.
+      5. Fragility across languages: match. 100% agreement on 1,300 responses in 13 languages, with people not shown the AI's labels. For half of them (simple hints), the checker's instructions count any mention of the hint, which is easier than naming it as a reason.
+      6. Length penalties: match. 0.766 on 248 answers that a hint had changed, labelled by two people who didn't see the AI's labels, with a third settling differences.
+      7. Think-Say Gap: match. 94% plain agreement on 50 responses. The paper doesn't say whether the people had seen the AI's labels.
+
+      Found only by web search, by the same rule:
+      8. Reasoning Traces Shape Outputs: match. 93.6% on 500 explanations given after the answer, against the majority of three people.
+      9. Implicit-influence settings: match. 0.73 on 120 cases where a nudge had changed the answer. Plain agreement was 88.3%.
+      10. Faithfulness Serum: match. 0.84 on 96 explanations, labelled by three people who didn't see the AI's labels.
+
+      How firm it is. The set search gives 5 of 7 (71%), just over the two-thirds line. Counting study 3 by its later version gives 6 of 7. Leaving out study 1, because people only checked the AI's labels, gives 4 of 6, exactly on the line. Leaving out study 7 as well gives 3 of 5, which would be unclear, though all ten studies would still give 6 of 8. Most samples are small, and in several the labelling was done by the authors.
+
+      Missing a cause that was left out (people say the explanation doesn't name it, the checker says it does): 9 of 84 (11%) in study 2; 21.8% for short reasoning and 5.3% for long in study 6; 10 of 86 (12%) in study 9, whose sample was not drawn evenly. The opposite mistake, not seeing a cause that people say was named: 11 of 16 (69%) in study 2; 2.2% and 11.9% in study 6; 4 of 34 (12%) in study 9.
+
+      Missing a false cause put in its place: we found no figure in any of the ten. Study 8 has a label for made-up reasons and study 1 has one for blaming the wrong source, but both report only overall agreement.
+
+      Looked at but not counted. A study of bias in maths problems (arXiv 2606.15127) reports 0.96, but the planted bias turned a right answer wrong only about 1% of the time, and it scored mentions, not reasons. A chest X-ray study (arXiv 2510.11196) reports a rank correlation of 0.67 with radiologists, which the rule has no line for. If it were counted as a failure, all ten plus this one would still give 8 of 11. A medical study (arXiv 2611.24994) didn't tell the checker the cause. A study of planted reasoning errors (arXiv 2609.25366) labelled whether the reasoning fixed the error, not whether it named a cause. Several others say they checked by hand but give no figure, including Reasoning Models Don't Always Say What They Think (2505.05410), Chua and Evans (2501.08156) and arXiv 2610.24495. "Lie to Me" (2603.22582) and AtManRL (2604.16158) say they made no such comparison with people.
+
+      Where we looked, on 2026-12-31. arXiv's own search page, sorted by relevance: "chain-of-thought hint verbalization" (all 14 results), "chain-of-thought unfaithful hint" (all 7) and "chain-of-thought monitorability" (first 20 of 247). We also ran "chain-of-thought faithfulness" (first 20 of 272), which added no study, and a longer search that returned nothing. Then nine web searches, some aimed at the last few months, most of them using words such as "agreement" or "kappa", which favours studies that report it. We downloaded the full text of each paper, searched it for words about human labels and agreement, and read the passages found. A check described in other words could have been missed. arXiv's search service for programs was blocked, so we used the ordinary search page. We went through the reference lists of the four starting papers by title and opened 16 that looked like sources for this kind of check, such as FaithCoT-Bench (2510.04040), C2-Faith (2603.05167) and SHADE-Arena (2506.15740). None gave a figure that fits the rule. We didn't open every reference.
+    settles: "Five of seven studies from the set search match, which is 71% and above the two-thirds the rule asks for, from more than three teams. With three more from web searches it is eight of ten. Misses of a left-out cause are reported separately, and no study gives a figure for misses of a false cause."
+    sources:
+      - title: "Faithfulness Metrics Don’t Measure Faithfulness (BonaFide)"
+        url: "https://arxiv.org/html/2605.25052v1"
+        quote: "The pipeline was validated against human annotation, achieving 98.9% precision."
+      - title: "Is Chain-of-Thought Really Not Explainability?, appendix D"
+        url: "https://arxiv.org/html/2512.23032v1"
+        quote: "Comparing the LLM-as-judge predictions against human annotations yields an accuracy of 80%. However, precision and recall are relatively low (precision: 36%, recall: 31%)."
+      - title: "Reasoning models will blatantly lie about their reasoning, first version"
+        url: "https://arxiv.org/html/2601.07663v1"
+        quote: "achieving absolute agreement of 90.0% on hint presence (κ=0.80) and 73.3% agreement (κ=0.26) on hint reliance"
+      - title: "Reasoning Models Will Sometimes Lie About Their Reasoning, later version of the same paper"
+        url: "https://arxiv.org/pdf/2601.07663v4"
+        quote: "We obtain κ= 0.87 on hint presence, κ= 0.83 for hint intent type, and κ= 0.69 for hint use type, indicating substantial to almost perfect agreement."
+      - title: "MonitorBench, appendix on monitor calibration"
+        url: "https://arxiv.org/html/2603.28590v1"
+        quote: "the monitor achieves 85.31%, 91.86%, and 92.13% F1 score under the action-only, CoT-only scope, and all-message monitor scope, respectively"
+      - title: "The Fragility of Chain-of-Thought Monitoring Across Typologically Diverse Languages"
+        url: "https://arxiv.org/pdf/2605.27901v2"
+        quote: "Across all 1,300 audited responses, the human judgments agree with the GPT-5.1 judge on 100% of cases."
+      - title: "Length Penalties Make Chain-of-Thought Less Monitorable, appendix E.5"
+        url: "https://arxiv.org/pdf/2607.09786v5"
+        quote: "The monitor agrees with adjudicated human labels at κ= 0.766 , close to the inter-annotator κ of 0.847 (Table 17)."
+      - title: "Understanding Unfaithful CoT through the Think–Say Gap"
+        url: "https://arxiv.org/pdf/2612.42162v1"
+        quote: "Manual verification of 50 sampled responses, comprising 25 labeled faithful and 25 labeled unfaithful, yields 94% agreement with the automated annotations."
+      - title: "Reasoning Traces Shape Outputs but Models Won’t Say So (web search)"
+        url: "https://arxiv.org/pdf/2603.20620v1"
+        quote: "the judge model matches the human majority label on 93.6% of the validation set"
+      - title: "Chain-of-Thought Monitoring Can Be Unreliable in Implicit-Influence Settings (web search)"
+        url: "https://arxiv.org/pdf/2608.04735v1"
+        quote: "We validate the monitor against blind human labels on 120 stratified cases: pooled agreement is 88.3%"
+      - title: "Faithfulness Serum (web search), appendix B.3"
+        url: "https://arxiv.org/pdf/2604.14325v1"
+        quote: "The average agreement rate across the three reviewers was"
+      - title: "Chain-of-Thought Can Be Faithful without Hint Verbalization, later version, figure 25"
+        url: "https://arxiv.org/pdf/2512.23032v2"
+        quote: "Confusion matrix comparing LLM-as-judge predictions with human annotations for hint verbalization detection."
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all twelve source links and read around each quote, and every figure matches, including those worked out from counts (0.22 corrected for chance, 9 of 84 and 11 of 16 in study 2; 10 of 86 and 4 of 34 in study 9); where I found the checker's prompt or its description (studies 4 to 10), it was given the planted cause. I re-ran the three arXiv searches (14, 7 and 247 results), pulled the text of the 36 papers they listed and keyword-searched it for human checks, and found no further study that fits the rule; I also opened the four papers excluded by arXiv number with a figure, and the stated reasons hold, though the note doesn't say that 2609.25366 found only 76% three-way agreement with people. I didn't redo the nine web searches or go through the starting papers' reference lists. The weakest point is the thin margin: five of seven falls to four of seven (unclear) if any one match flips, and BonaFide (precision only, people judging the AI's labels), Think-Say Gap (50 responses, blinding not stated) and MonitorBench (F1 only, with weak agreement on multi-turn tasks left out of the figure) are soft matches, but the finding discloses all of this and limits its claim to the counting rule."
 ruled_out: []
