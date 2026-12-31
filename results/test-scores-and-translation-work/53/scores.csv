@@ -1,0 +1,16 @@
+model,contest_version,mmlu_prox_english,mmlu_prox_average,source
+GPT-4.1,gpt-4.1,79.8,72.7,"MMLU-ProX paper, Table 6 (arXiv 2503.10497v2)"
+DeepSeek V3,deepseek-ai/DeepSeek-V3 on Together (date not stated),79.6,70.5,"MMLU-ProX paper, Table 6; one of its figures says V3 0324"
+Qwen3 235B,Qwen3-235B-A22B (thinking off),73.5,66.7,"MMLU-ProX paper, Table 6 (row without Think)"
+Gemma 3 27B,gemma-3-27b-it,66.5,56.6,"MMLU-ProX paper, Table 6"
+Gemma 3 12B,gemma-3-12b-it,59.8,48.5,"MMLU-ProX paper, Table 6"
+Qwen2.5 7B,Qwen2.5-7B-Instruct-Turbo,57.5,37.6,"MMLU-ProX paper, Table 6"
+Llama 3.1 8B,Meta-Llama-3.1-8B-Instruct-Turbo,45.2,22.9,"MMLU-ProX paper, Table 6"
+Gemini 2.5 Pro,gemini-2.5-pro (thinking on),,,no usable score found
+Claude Sonnet 4,claude-sonnet-4-20250514 (thinking off),,,no usable score found
+Mistral Medium 3,mistral-medium-latest (mid-2025),,,no usable score found
+Command A,command-a-03-2025,,,no usable score found
+Command R7B,command-r7b-12-2024,,,no usable score found
+Aya Expanse 32B,c4ai-aya-expanse-32b,,,no usable score found (the paper has the older Aya 23)
+Aya Expanse 8B,c4ai-aya-expanse-8b,,,no usable score found (the paper has the older Aya 23)
+Llama 4 Maverick,Llama-4-Maverick-17B-128E-Instruct,,,no usable score found (the paper has the smaller Llama 4 Scout)

@@ -6,7 +6,7 @@ parent: test-scores-and-real-work
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,14 +14,67 @@ evidence: none
 # Could many agents help? low, some, high
 swarm_fit: low
 
-known: "The results needed for a comparison are partly there. In a 2025 contest, professional annotators scored translations by people, chat models and translation systems in about 15 language pairs. In some pairs, such as English to Italian, at least eight general AI models were scored. The order of the models changed from one language pair to another."
-missing: "A comparison of those human scores with the same models' scores on popular tests that aren't about translation. We haven't looked for one yet."
+known: "In a 2025 contest, professional annotators scored translations by people, chat models and translation systems in 16 language pairs. Five pairs had at least eight general AI models. We could match only 7 of those 15 models to test scores from one source. In three pairs, the four matched models ranked in the same order on the test and with people. In English to Maasai, five models showed no match. That is too few models to say, so the answer is unclear."
+missing: "Test scores for the other eight models, which include some of the contest's best, such as Gemini 2.5 Pro and Claude Sonnet 4. They need to come from one source that ran every model the same way. Several sites that publish such scores couldn't be opened from where we worked."
 why_unknown: "The contest compares translation systems with each other, not with general AI tests. People scored only some of the systems, partly chosen by automatic scores, so weak models are often missing and any link is harder to see."
 settled_by: "One search for the same models' published test scores, matched to the 2025 contest's human scores. Use every language pair where people scored at least eight general AI models, and leave out systems built only for translation. For each pair, compare the human ranking with one popular general test and one test of many languages, both named before comparing. Report how closely the rankings agree (a rank correlation), a 95% range for each, and how much the answer changes between language pairs. Don't treat the pairs as independent, because the same models appear in them. If the ranges include both no agreement and strong agreement, the answer is unclear."
 
 sources:
   - title: "Findings of the WMT25 General Machine Translation Shared Task"
     url: "https://aclanthology.org/2025.wmt-1.22.pdf"
+  - title: "MMLU-ProX: A Multilingual Benchmark for Advanced Large Language Model Evaluation"
+    url: "https://arxiv.org/pdf/2503.10497v2"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear. Five language pairs in the 2025 contest had human scores for at least eight general AI models, but we found usable test scores for only 7 of the 15 models involved, and for two to five models in any one pair. In English to Italian, Czech to German and English to Korean, the four matched models ranked in the same order on the test and with people. In English to Maasai, five models showed no clear match (-0.11). Egyptian Arabic had only two matched models, too few to compare."
+    notes: |
+      We used MMLU-ProX, a test in 29 languages. Its English part is built from MMLU-Pro and stood in for the general test. Its 29-language average was the test of many languages. Both put these seven models in the same order, so they gave the same results (rank correlation, where 1 is a perfect match and 0 is none):
+      - English to Egyptian Arabic, 2 of 8 models: not compared
+      - English to Maasai, 5 of 12: -0.11 (95% range -0.90 to 0.85; resampling the models, -1.00 to 1.00)
+      - English to Italian, 4 of 9: 1.00
+      - Czech to German, 4 of 8: 1.00
+      - English to Korean, 4 of 8: 1.00
+      We can't calculate a 95% range from a perfect match of four models. Four models would match perfectly by luck about 1 time in 24. The three perfect matches aren't separate evidence, because they share most of the same models.
+      Models with no usable score: Gemini 2.5 Pro, Claude Sonnet 4, Mistral Medium 3, Command A, Command R7B, Aya Expanse 8B, Aya Expanse 32B and Llama 4 Maverick.
+      This doesn't meet settled_by. Most of the models are missing, and the final choice of test wasn't blind. We had named MMLU-Pro and Global-MMLU-Lite first, with MMLU-ProX as a fallback, but this computer's network settings block vals.ai, benchlm.ai, benchmarklist.com, llmrun.dev, Hugging Face, Artificial Analysis and Kaggle. An earlier draft read some of them through a web tool. We removed those scores, but had already seen its results when we switched to MMLU-ProX.
+      We counted chat models that the organisers ran unchanged. We left out contest entries, online translators, NLLB, and the two model families the paper marks as tuned for translation (TowerPlus and EuroLLM). In Maasai, even the human translation scored only 9.6 out of 100, so that ranking says little. The contest doesn't say which release of DeepSeek V3 it used.
+      We searched for a study that had already made this comparison and didn't find one.
+    results: results/test-scores-and-translation-work/53
+    rerun: "python3 results/test-scores-and-translation-work/53/run.py"
+    sources:
+      - title: "Findings of the WMT25 General Machine Translation Shared Task"
+        url: "https://aclanthology.org/2025.wmt-1.22.pdf"
+        quote: "While we disabled the \"reasoning\" mode for Qwen3-235B to prevent collection errors, we did not disable it for Gemini 2.5 Pro"
+      - title: "Findings of the WMT25 General Machine Translation Shared Task (how human scores are averaged)"
+        url: "https://aclanthology.org/2025.wmt-1.22.pdf"
+        quote: "The human ESA or MQM scores are the micro-average of the segment-level scores."
+      - title: "MMLU-ProX, Table 6: GPT-4.1 (average, then English)"
+        url: "https://arxiv.org/pdf/2503.10497v2"
+        quote: "GPT-4.1 72.7 79.8 75.7 76.4 77.8"
+      - title: "MMLU-ProX, Table 6: DeepSeek V3 (average, then English)"
+        url: "https://arxiv.org/pdf/2503.10497v2"
+        quote: "DeepSeek-V3 70.5 79.6 76.3 75.1 76.9"
+      - title: "MMLU-ProX, Table 6: Qwen3 235B (average, then English)"
+        url: "https://arxiv.org/pdf/2503.10497v2"
+        quote: "Qwen3-235B 66.7 73.5 72.5 71.3 73.2"
+      - title: "MMLU-ProX, Table 6: Gemma 3 27B (average, then English)"
+        url: "https://arxiv.org/pdf/2503.10497v2"
+        quote: "Gemma3-27B 56.6 66.5 63.5 61.0 63.0"
+      - title: "MMLU-ProX, Table 6: Gemma 3 12B (average, then English)"
+        url: "https://arxiv.org/pdf/2503.10497v2"
+        quote: "Gemma3-12B 48.5 59.8 55.6 54.3 55.8"
+      - title: "MMLU-ProX, Table 6: Qwen2.5 7B (average, then English)"
+        url: "https://arxiv.org/pdf/2503.10497v2"
+        quote: "Qwen2.5-7B 37.6 57.5 48.9 46.9 49.3"
+      - title: "MMLU-ProX, Table 6: Llama 3.1 8B (average, then English)"
+        url: "https://arxiv.org/pdf/2503.10497v2"
+        quote: "Llama3.1-8B 22.9 45.2 31.2 32.2 20.7"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened both papers and the contest's code: all 45 human scores in the data match the WMT25 rankings, exactly five language pairs have eight or more general models left untuned by the organisers (15 models in total), and the seven MMLU-ProX rows match Table 6, with the non-thinking Qwen3-235B row correctly used. Rerunning the script and working the Maasai figure by hand both gave -0.11, and the 1.00 matches, the -0.90 to 0.85 range and the 1-in-24 chance figure are right. The finding does not claim to settle the question: it says that too few models matched and that the test was chosen after earlier results were seen, so \"unclear\" follows; I did not search for scores for the eight missing models, so I can't confirm that none exist in open sources. The weakest point is how little the three perfect matches show: Italian and Korean use the same four models, and GPT-4.1 and DeepSeek V3 differ by only 0.2 points on the English test and have overlapping human rank ranges in Czech to German and Korean, which the finding doesn't mention."
 ruled_out: []
