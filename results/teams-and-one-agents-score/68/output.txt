@@ -1,0 +1,69 @@
+192 rows, 3 ties left out
+
+Main count: 38 studies, 189 cases | 45% line 45.6% | fitted line 65.2% (lines 72 to 96) | always team 73.6% | always one agent 26.4%
+
+Per study: cases, right with the 45% line, right with the fitted line, team wins
+  Data agents            7   100%    57% (line 93)    57%
+  CAID                   6    67%   100% (line 93)   100%
+  SAIGE                  8    38%    62% (line 93)    62%
+  WideSearch             7    86%    86% (line 93)    86%
+  CooperBench            5    40%     0% (line 93)     0%
+  BenchAgent             2    50%    50% (line 93)    50%
+  Customer service      13    85%    15% (line 93)     8%
+  Tuned agents          14    64%     7% (line 93)     7%
+  Business procedures    1     0%   100% (line 93)   100%
+  Parallel subagents     6    17%    50% (line 73)    83%
+  TeamBench             13    54%    54% (line 93)    54%
+  Computer use           4    75%   100% (line 93)   100%
+  Equal calls            2     0%     0% (line 73)    50%
+  FlyAOC                12    42%    92% (line 93)    92%
+  OpenCollab             3     0%    67% (line 73)   100%
+  Security               1     0%   100% (line 93)   100%
+  SpecLM                 4     0%    25% (line 73)   100%
+  ParallACT             13    69%    31% (line 93)    31%
+  AgentArch             10    60%    50% (line 93)    50%
+  GISclaw                6    83%    83% (line 93)    17%
+  PaperArena             9   100%   100% (line 93)   100%
+  Diagnosis              8    50%    50% (line 93)    50%
+  WebSwarm              10    70%   100% (line 93)   100%
+  ArcticSwarm            1     0%   100% (line 93)   100%
+  MiroFlow               2    50%    50% (line 93)    50%
+  Travel planning        2   100%   100% (line 93)   100%
+  AutoSwarm              4    50%   100% (line 93)   100%
+  Asset upkeep           1     0%     0% (line 73)   100%
+  AgentForge             1   100%   100% (line 93)   100%
+  Business reports       1     0%     0% (line 72)   100%
+  Kimi K2.5              3    33%   100% (line 93)   100%
+  Truck faults           1     0%   100% (line 93)   100%
+  Asking first           2     0%   100% (line 93)   100%
+  Molecules              1     0%   100% (line 93)   100%
+  Supply chain           2    50%    50% (line 96)    50%
+  Refactoring            1   100%     0% (line 93)     0%
+  Small agents           2   100%   100% (line 93)   100%
+  AgentRoom              1     0%   100% (line 93)   100%
+
+All cases: at or below 45 the team won 58 of 79; above 45 one agent won 52 of 110.
+Best any single line can do on all studies at once: 76.6%
+
+Side checks
+Studies that don't put a team forward as their own system: 18 studies, 130 cases | 45% line 55.5% | fitted line 64.4% (lines 68 to 72) | always team 51.9% | always one agent 48.1%
+Studies that do: 20 studies, 59 cases | 45% line 36.6% | fitted line 86.9% (lines 91 to 98) | always team 93.1% | always one agent 6.9%
+Gaps over 2 points: 37 studies, 154 cases | 45% line 46.6% | fitted line 66.7% (lines 72 to 93) | always team 70.7% | always one agent 29.3%
+Only shares of jobs solved: 33 studies, 135 cases | 45% line 45.4% | fitted line 64.8% (lines 72 to 96) | always team 72.6% | always one agent 27.4%
+Without TeamBench (shares authors with the 45% study): 37 studies, 176 cases | 45% line 45.4% | fitted line 65.5% (lines 72 to 96) | always team 74.1% | always one agent 25.9%
+Only studies with scores on both sides of 45: 12 studies, 90 cases | 45% line 57.1% | fitted line 62.4% (lines 61 to 77) | always team 63.6% | always one agent 36.4%
+Only studies with four or more cases: 19 studies, 159 cases | 45% line 60.4% | fitted line 67.3% (lines 67 to 73) | always team 63.0% | always one agent 37.0%
+
+By kind of work
+  coding                 14 studies | 45% line 44% | always team 67%
+  computer use            1 studies | 45% line 75% | always team 100%
+  data analysis           5 studies | 45% line 47% | always team 65%
+  games and planning      3 studies | 45% line 33% | always team 83%
+  office and business     6 studies | 45% line 33% | always team 57%
+  science and medicine    5 studies | 45% line 38% | always team 88%
+  security                1 studies | 45% line 0% | always team 100%
+  web research            9 studies | 45% line 53% | always team 76%
+
+How much the result depends on which studies were found
+  Leaving out 1: 38 ways | 45% line 44.1% to 46.8%, passes in 0 | fitted line 64.3% to 74.2%, passes in 0
+  Leaving out 2: 703 ways | 45% line 42.6% to 48.1%, passes in 0 | fitted line 62.6% to 77.2%, passes in 10
