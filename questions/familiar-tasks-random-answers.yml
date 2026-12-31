@@ -6,7 +6,7 @@ parent: learning-from-examples-familiar-tasks
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "Results differ. A 2022 study found that random answers cost nearly all its models, GPT-3 included, no more than 5 percentage points. A 2023 study gave Llama 2 70B as many examples as would fit. Random answers cost it more than 13 points on eight of nine tasks. Its charts also show the scores with no examples, which are needed to work out the share of the help that survives, but it doesn't work out that share. Our rough reading of the charts near 16 examples is about half, both for Llama 2 70B and for LLaMA 65B."
-missing: "The share itself, for several large models at the same number of examples. If most of the help survives, the right pairs aren't needed. If less survives, that doesn't show they are needed, because random answers may do harm of their own (familiar-tasks-misled-by-random-answers)."
+known: "It differs between models. With 16 examples, Llama 2 70B kept about 50% of the help and LLaMA 65B about 46%, each over seven tasks. With as many examples as would fit, that fell to about 29% and 42%. GPT-3 kept all of it with 16 examples, but on only two tasks where right answers helped enough to measure. The Llama shares are our readings from the charts of one 2023 study. The GPT-3 scores are from a table in another."
+missing: "Task-by-task scores for a third large model on at least three tasks where right answers clearly help, at the same number of examples. The two Llama models come from one maker and one study. If less than all of the help survives, that doesn’t show the right pairs are needed, because random answers can do harm of their own (familiar-tasks-misled-by-random-answers)."
 why_unknown: "Studies report how many points are lost, not what share of the gain that is. They also use very different numbers of examples, and the loss often grows with more examples."
 settled_by: "One search. Read the sources here, the studies they cite for this, and the first 20 results of three searches, and list the search words. Count a model if it is known to have at least 65 billion parameters and a study gives its scores on the same well-known sorting tasks with no examples, with right answers and with random ones. Reading scores off a chart is fine if you say so. Use the number of examples nearest 16, between 8 and 32. The starting score is the score with no examples or the score from guessing, whichever is higher. Keep tasks where right answers add at least 10 points to it. For each model, add up the points gained with random answers over all kept tasks, counting losses as minus, and divide by the points gained with right answers. If two studies test the same model, average their shares. The answer is “most” if the share is above 60%, “about half” from 40% to 60%, and “less than half” below 40%, whichever fits at least two thirds of the models. Unclear if none does, or with fewer than two models or fewer than three kept tasks in a model. Also report the share at the largest number of examples."
 
@@ -26,6 +26,98 @@ sources:
     url: "https://arxiv.org/pdf/2202.12837v2"
   - title: "Ground-Truth Labels Matter: A Deeper Look into Input-Label Demonstrations"
     url: "https://arxiv.org/pdf/2205.12685v2"
+  - title: "Z-ICL: Zero-Shot In-Context Learning with Pseudo-Demonstrations"
+    url: "https://arxiv.org/pdf/2212.09865v2"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear by this question's rule, because the third model has too few usable tasks. With 16 examples, random answers kept about 50% of the help in Llama 2 70B and about 46% in LLaMA 65B, over seven tasks each. GPT-3 kept all of it (104%), but on only two tasks, and the rule asks for three. With as many examples as would fit, the share fell to about 29% in Llama 2 70B and 42% in LLaMA 65B."
+    notes: |
+      How the share is worked out. The start is the score with no examples or from guessing, whichever is higher. A task is kept if right answers add at least 10 points to it. The share is all the points gained with random answers, divided by all the points gained with right ones.
+
+      Llama 2 70B at 16 examples: 108.8 of 217.2 points, or 50%. Points gained with right answers, then with random ones:
+      - Subjectivity 41.8, 13.2
+      - Financial Phrasebank 28.0, 13.0
+      - Hate Speech 35.6, 16.2
+      - AG News 19.4, 1.0
+      - Medical Question Pairs 34.0, 23.8
+      - RTE 32.0, 23.4
+      - WNLI 26.3, 18.1
+      Left out: SST-2 (right answers add 9.4) and MRPC (8.6).
+
+      LLaMA 65B at 16 examples: 94.0 of 205.0 points, or 46%. RTE is read at 12 examples, the most that fit.
+      - Subjectivity 35.4, 10.0
+      - Financial Phrasebank 28.8, 15.2
+      - Hate Speech 34.6, 21.0
+      - AG News 19.8, minus 20.6
+      - Medical Question Pairs 28.4, 24.4
+      - RTE 32.8, 25.8
+      - WNLI 25.1, 18.1
+      Left out: SST-2 (8.6) and MRPC (8.2).
+
+      GPT-3 (175 billion) at 16 examples: 33.3 of 32.1 points, or 104%. The study asks the model in two ways. In the direct way, two of five tasks are kept: CR 11.1, 12.6, and SST-2 21.0, 20.7. In the other way ("channel"), right answers never add 10 points, so nothing is kept.
+
+      At the largest number of examples:
+      - Llama 2 70B: 65.0 of 222.6 points, or 29%, over seven tasks with 27 to 78 examples.
+      - LLaMA 65B: 94.9 of 228.5 points, or 42%, over eight tasks with 12 to 36 examples. MRPC now counts too.
+      - GPT-3 was tried only with 16.
+
+      Why this is unclear. GPT-3 has scores of all three kinds on the same tasks, so it is a counted model, but it has only two kept tasks. The rule says unclear with fewer than three kept tasks in a model. If the rule was meant only to set such a model aside, the answer would be "about half", from the two Llama models. Counting GPT-3 as "most" would give "about half" too, for two of three models. We took the rule as written, because GPT-3 points the other way and both Llama models come from one study.
+
+      How steady the shares are. Moving the number of examples between 12 and 20 moves the share between about 42 and 55% for Llama 2 70B, and about 40 and 49% for LLaMA 65B. So "about half" fits both, but LLaMA 65B is near the lower edge.
+
+      How we read the charts. For the two Llama models the study gives charts, not tables (figures F.5 and F.8). The charts are stored as lines with exact positions, so we measured the positions with a small script instead of judging by eye. The values land on steps of 0.2 points, which fits the 500 draws behind each point. They are still our readings, not numbers the study prints. Each point can be off by a few points by chance.
+      Studies left out, and why.
+      - The 2022 study by Min and others tested GPT-3, but gives only averages over groups of three tasks. An average doesn't show which tasks would be kept.
+      - Yoo and others also tested GPT-3. The first version of their paper (2205.12685v1) gives only averages over two and four tasks, and works out the random score from other scores instead of measuring it. The later version (v2) gives task-by-task tables only for models of 6 and 20 billion.
+      - Lin and Lee (2402.18819) tested Llama 2 70B and GPT-4, but show only an average over five tasks. GPT-4's size isn't public.
+      - Pan and others (2305.09731) tested LLaMA 65B, OPT 66B and GPT-3, but give no scores with no examples.
+      - Wei and others (2303.03846) and Shi and others (2405.19592) flip a share of the answers in models of 70 billion or more. We found no scores with no examples in either.
+      - Zero-to-Strong (2409.12425) tests a 70-billion model with wrong examples, but only on maths problems.
+      - When Correct Demonstrations Hurt (2605.26350) tests models of 70 and 72 billion, but its examples are altered and still correct, not random.
+
+      What the averages suggest. They can't be counted, and they disagree.
+      - Min and others, GPT-3 on three tasks with 16 examples: the average rose from about 33 to 51 with right answers and 53 with random ones when asked directly, and from about 41 to 58 and 55 the other way. These are F1 scores (a score that weighs every answer type equally), not the share of right answers.
+      - Yoo and others, first version, GPT-3 on SST-2 and TREC: random answers lost about 67% of the gain, so about a third survived.
+      - Lin and Lee, GPT-4 on five tasks with 16 examples: the error fell from about 35% to 17% with right answers and 28% with random ones, so roughly 40% survived.
+      - Lin and Lee, Llama 2 70B on the same five tasks with 16 examples: about 51% errors with right answers and 73% with random ones. The start is off the chart, above 80% errors. This is a much worse result for random answers than the one we counted.
+
+      Where we looked, on 2026-12-31. We read the sources listed in this question and the studies they cite for this. The three searches, on arXiv's own search page, first 20 results each, newest first: "randomized labels in-context learning large language models" (33 results), "noisy labels in-context learning classification" (52) and "demonstrations labels in-context learning large language models sensitivity" (24). Most hits were off the subject, so we ran 24 more there and 9 on the web, with words such as random labels, flipped labels, label noise, wrong labels, input-label mapping, misleading demonstrations, and zero-shot. Several brought up papers from July to December 2026. We read titles, then downloaded about 50 papers and searched their full text for model sizes, random or wrong labels, and scores with no examples.
+
+      What we couldn't check. One workshop paper on OpenReview (pV_oqkv2CH) was refused, and one paper (2509.21012) couldn't be turned into text. arXiv's search covers titles and summaries, not full papers, so a table deep inside another paper could have been missed. The GPT-3 table is an example: its paper's title and summary don't mention random answers. We didn't check every paper that cites these.
+    sources:
+      - title: "In-Context Learning Learns Label Relationships but Is Not Conventional Learning, section 5"
+        url: "https://arxiv.org/pdf/2307.12375v4"
+        quote: "replacing all labels of in-context examples with labels drawn randomly from the training set of the task"
+      - title: "The same paper, on the number of examples"
+        url: "https://arxiv.org/pdf/2307.12375v4"
+        quote: "They use a fixed ICL dataset size of 16, but effects of random labels increase with growing contexts."
+      - title: "The same paper, figure F.5 (Llama 2 70B chart)"
+        url: "https://arxiv.org/pdf/2307.12375v4"
+        quote: "Figure F.5: Few-shot ICL with randomized labels for LLaMa-2-70B"
+      - title: "The same paper, figure F.8 (LLaMA 65B chart)"
+        url: "https://arxiv.org/pdf/2307.12375v4"
+        quote: "Figure F.8: Few-shot ICL with randomized labels for LLaMa-65B"
+      - title: "Z-ICL, table 5, GPT-3 with right answers (each score is followed by its spread)"
+        url: "https://arxiv.org/pdf/2212.09865v2"
+        quote: "ICL-gold (Oracle) 79.59.5 97.00.2 98.50.1"
+      - title: "Z-ICL, table 5, GPT-3 with random answers"
+        url: "https://arxiv.org/pdf/2212.09865v2"
+        quote: "ICL-random (Oracle) 81.06.8 95.40.6 93.72.1"
+      - title: "Rethinking the Role of Demonstrations (average only, not counted)"
+        url: "https://arxiv.org/pdf/2202.12837v2"
+        quote: "models see performance drop in the range of 0–5% absolute"
+      - title: "Ground-Truth Labels Matter, first version, figure 4 (average only, not counted)"
+        url: "https://arxiv.org/pdf/2205.12685v1"
+        quote: "score is 67.42% and 51.19% respectively"
+      - title: "Dual Operating Modes of In-Context Learning, section 6.3 (average only, not counted)"
+        url: "https://arxiv.org/pdf/2402.18819v2"
+        quote: "the error rate of ICL with random labels increases at a much smaller k value"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I downloaded the papers myself, reran the supplied measuring script on fresh copies of figures F.5 and F.8, compared the results with the charts by eye, and got the same shares: 108.8 of 217.2 points (50%) and 94.0 of 205.0 (46%) at 16 examples, and 29% and 42% at the largest number, with the same kept tasks. The GPT-3 table gives 33.3 of 32.1 points (104%) on only CR and SST-2 when asked directly and no kept task the other way, so \"fewer than three kept tasks in a model\" read as written gives unclear; the averages quoted from Min, Yoo and Lin and Lee also match their figures. I did not rerun the searches or check most of the other left-out studies. The weakest point is that the verdict rests on that reading of the rule, since setting GPT-3 aside would give \"about half\", and the Llama shares move by up to about 13 points between 12 and 20 examples; the finding says both."
 ruled_out: []
