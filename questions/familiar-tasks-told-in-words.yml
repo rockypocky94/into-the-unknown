@@ -6,7 +6,7 @@ parent: learning-from-examples-familiar-tasks
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,9 +14,9 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "Often not by much, but it varies. A 2024 study tested four models on well-known sorting tasks. Once the prompt listed the allowed answers, adding five examples changed the average score by about 3 percentage points or less in three of them, but raised it by about 12 in Llama 2 13B. None of the four is known to have 65 billion parameters or more. In a 2025 study, five examples took Llama 3 70B from 78.9% to 80.6% at sorting requests to a voice assistant, but Llama 2 70B from 60.8% to 70.8%. On sorting news in the same study, five examples took both models to 0%, which looks like unusable output and not a fair comparison."
-missing: "A count across models of at least 65 billion parameters. If examples add little, a reminder in words is enough for the bigger question. If they add more, that alone doesn't show the model needs the pairs: it could be the example texts that help (familiar-tasks-hidden-answers)."
-why_unknown: "Many studies compare examples with a bare question that never lists the possible answers. That makes the examples look more useful than they are."
+known: "Mostly no, but only just. We found 41 results that can be scored, from eight teams' tests of models with at least 65 billion parameters. Examples added less than 5 percentage points, or lowered the score, in 28 (68%). A no needs two thirds, which is also 28 of 41, so one result fewer would make it unclear. Examples added at least 5 points in the other 13. The older Llama 2 70B gained that much in four of its six results. In three of the 28, the model already scored about 97% or more without examples, so there was almost no room to gain."
+missing: "More tests that say how the examples were picked and print a score for each task and number of examples. The count only just reaches a no, and it changes with which studies are counted. A reminder in words looks enough for most of these tasks, but not all. Where examples do help, that alone doesn't show the model needs the pairs: it could be the example texts that help (familiar-tasks-hidden-answers)."
+why_unknown: "Many studies compare examples with a bare question that never lists the possible answers. That makes the examples look more useful than they are. Others give only averages or best scores, or don't say how the examples were picked."
 settled_by: "One search. Read the sources here, the studies they cite for this, and the first 20 results of three searches, and list the search words. Count a result if the model is known to have at least 65 billion parameters and had no extra training for the task, the task is a well-known sorting task with fixed answers, and both prompts state the task and list the answers. One prompt must add four or more examples with right answers, picked without looking at the question being tested. Leave out a result if the score with examples is less than 10 percentage points above guessing, or if the output was mostly unusable. Use one result per model and task: the one with the number of examples nearest 16. Yes, if examples add at least 5 points in at least two thirds of the results. No, if they add less than 5 points, or lower the score, in at least two thirds. Unclear for anything else, or with fewer than two models, three tasks or two independent studies. List models of unknown size separately."
 
 sources:
@@ -24,6 +24,94 @@ sources:
     url: "https://arxiv.org/pdf/2404.07546v2"
   - title: "Advancing Single and Multi-task Text Classification through Large Language Model Fine-tuning"
     url: "https://arxiv.org/pdf/2412.08587v2"
+  - title: "Calibrate to Discriminate: Improve In-Context Learning with Label-Free Comparative Inference"
+    url: "https://arxiv.org/pdf/2410.02210v1"
+  - title: "Entropy-Guided Few-Shot Selection for Toxic Language Detection"
+    url: "https://aclanthology.org/2025.woah-1.5.pdf"
+  - title: "When Does Few-Shot Prompting Help? A Systematic Empirical Study of Shot-Count Effects"
+    url: "https://arxiv.org/pdf/2607.22969v1"
+  - title: "Explainable Sentiment Analysis with DeepSeek-R1"
+    url: "https://arxiv.org/pdf/2503.11655v5"
+  - title: "Task Complexity Matters: An Empirical Study of Reasoning in LLMs for Sentiment Analysis"
+    url: "https://arxiv.org/pdf/2602.24060v1"
+  - title: "Magic Words or Methodical Work? Challenging Conventional Wisdom in LLM-Based Political Text Annotation"
+    url: "https://arxiv.org/pdf/2603.26898v2"
+  - title: "Where to show Demos in Your Prompt"
+    url: "https://aclanthology.org/2025.emnlp-main.1503.pdf"
+  - title: "The Few-shot Dilemma: Over-prompting Large Language Models"
+    url: "https://arxiv.org/pdf/2509.13196v2"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "No, but only just. In models of at least 65 billion parameters already told the task and its answers, examples added less than 5 percentage points, or lowered the score, in 28 of the 41 results we could score (68%). They added at least 5 points in the other 13. A no needs two thirds, so this is on the line: one result fewer would make it unclear, and the answer changes with which studies are counted."
+    notes: "RULE USED. We applied settled_by with these readings, the same way for every study. A task counts if it is a public set of texts, labelled before the study, where each text gets one answer from a fixed list. That leaves out sets made for the study, word tagging, pulling out facts and exam questions. The paper must show a prompt, or describe one, that lists the answers. A model that uses only some of its parts at a time counts at its total size. We used accuracy where a study prints it, and otherwise its main F1 score. Guessing means 1 divided by the number of answers. Where two results have equally many examples, we averaged them. 'Mostly unusable' means more than half the answers were missing. Numbers below are points gained with examples. EXAMPLES ADDED 5 OR MORE (13). Llama 2 70B: voice requests +10.0, AG News +31, hate speech +10, emotion +7. Llama 3 70B: financial mood +27, TREC question types +8, AG News +6, Brexit hate speech +5.2. DeepSeek-R1: Amazon +7.6, IMDB about +20. DeepSeek-R1 70B: Amazon +8.2, GoEmotions about +10. DeepSeek-V3: software requirements (PROMISE) +16.4. LESS THAN 5, OR LOWER (28). Llama 2 70B: TREC +3, financial mood +4. Llama 3 70B: voice requests +1.7, emotion +4, hate speech +2.5, sexism (EDOS) +4.4, GAB +0.4, SBIC +0.5, offensive tweets (MD) -5.1. Llama 3.1 70B: economic mood -2.3, manifesto topics -1.6, approval in EU debates +1.1. Llama 4 Scout (109 billion in total, 17 billion in use at a time): AG News -18.2. Llama 3.3 70B: AG News -12.6, and at most +1.3 on IMDB, +4.0 on Amazon and +1.2 on GoEmotions. DeepSeek-V3: at most +1.4 on IMDB and +3.1 on GoEmotions. DeepSeek-R1: at most +3.2 on GoEmotions. DeepSeek-R1 70B: at most +0.9 on IMDB, economic mood -1.4, manifesto topics -3.1, approval -2.3. Qwen 2.5 72B: economic mood -2.3, manifesto topics -2.7, approval -0.3. Qwen 72B (version not given): AG News between -1.5 and 0, depending on where the examples sit in the prompt. 'At most' means the study prints only the best score over 5 to 50 examples, so the gain at any one number can't be larger. CAN'T BE SCORED (1). DeepSeek-V3 on Amazon: at most +5.0, with the number of examples not given. If it is under 5, the count is 29 of 42 (69%). If not, it is 28 of 42, exactly two thirds. Both are a no. READ OFF CHARTS. The ten results from the calibration study (arXiv 2410.02210) are bar heights we measured by script. Their averages, 0.51 to 0.62 and 0.70 to 0.80, match its printed averages to within 0.01, though its two tables seem to swap accuracy and F1 for Llama 2 70B. The two 'about' figures for DeepSeek-R1 are read by eye. The PROMISE scores (75.5 to 91.9 with 20 random examples) are printed on the bars of a chart. For Llama 3 70B on AG News we used the calibration study's 10 examples, as that is nearer 16. A second study, with five, found +5 to +9, so the side is the same. THE COUNT IS FRAGILE. Two studies, with 12 results, don't say how they picked the examples: the calibration study and the voice request study. The calibration study also shows its prompt for only one of five tasks. Without both, and with the second study's Llama 3 70B result on AG News taking the place of the first, it is 23 of 30 (77%), a no. Without the political texts study, which uses the examples in its codebook (four for economic mood, five for approval), it is 19 of 32 (59%), unclear. Sexism gained 3.1 or 5.7 depending on the order of the examples. Using 5.7 makes it 27 of 41 (66%), unclear. Without Scout it is 27 of 40 (67.5%), still a no. The two DeepSeek studies share authors, so we treat them as one team. LISTED SEPARATELY, SIZE NOT CONFIRMED. text-davinci-003, which the authors call 175 billion parameters: 16 random examples added 0.5 to 2.5 points on five tasks. GPT-4 on voice requests: +1.4. GPT-4o: +19.3. GPT-3.5: +3.3. On AG News with eight examples: GPT-4o-mini +5.2, Gemini Flash Lite +2.6. BORDERLINE, LEFT OUT. Sets made for the study itself: AfriHate (Llama 3.1 70B, 20 examples, 37.2 to 57.3) and X-Sensitive (Llama 3 70B, +2.7 and +5.6), a financial news study with DeepSeek-R1 (+5), Ukrainian court outcomes with five examples (Qwen3 235B -26.4, Nemotron Super 3 -15.8), and psychological distance in the political texts study. Counting the first three studies alone would make it 29 of 45 (64%), unclear. Prompt not shown: Llama 3.3 70B on Banking77 (about +13 with 77 random examples, arXiv 2603.05829), which would make it 28 of 42, exactly two thirds. Prompt and number of examples not shown: Llama 3.3 70B on Ukrainian news topics (58.3% to 55.9%) and court outcomes (35.7% to 34.7%). Too close to guessing: Llama 3 70B and Qwen 72B on whether one sentence follows from another (MNLI), 33% to 35% with three answers. Word tagging: the Llama models on the voice request set's second task. Qwen 2.5 72B on five toxic language sets: 58% to 87% of its answers without examples were missing. The Llama models on sorting news in the voice request study: 0% with examples. A study of prompt formats (ACL Findings 2024.375) and a study of label relationships (arXiv 2307.12375) don't list the answers in the main prompts. Others used fewer than four examples, or picked examples similar to the question. WHERE WE LOOKED. The sources here, the studies they cite for this, and 18 web searches on 31 December 2026. Our search tool shows at most 10 results a time, not 20, so we ran more than three. We fetched the text of 89 papers for the first count, then went back through them for a recount that added six results, searched each for models of 65 billion parameters or more, and read the relevant parts of those that had them. Search words, shortened: (1, twice) zero-shot vs few-shot text classification Llama 70B label list; (2) do few-shot examples help when instructions and label set are given; (3) 2026 benchmark open-source LLMs text classification Llama-3.3-70B Qwen2.5-72B; (4) few-shot hurt or no gain over zero-shot instruction, AG News SST-2; (5) intent classification Banking77 all intents listed; (6) hate speech zero-shot few-shot Llama 3 70B; (7) number of shots sentiment Llama 405B DeepSeek-V3 2026; (8) GPT-3 175B zero-shot few-shot label options 16-shot; (9) zero-shot and five-shot emotion, topic or hate, multilingual 2025; (10) few-shot versus zero-shot DeepSeek-V3 Llama 405B Mistral Large 2026; (11) financial sentiment Llama 70B number of examples; (12) social science annotation Llama 70B codebook; (13) SIB-200 Llama 70B 405B; (14) many-shot classification Llama 3 70B; (15) instruction-only versus instruction plus demonstrations, SST-5 TREC; (16) 70B random demonstrations, October to December 2026; (17) SemEval emotion Llama-3.3-70B Qwen2.5-72B. COULDN'T OPEN. 14 results, on sites including PLOS, PubMed Central, Nature, Springer, MDPI, ScienceDirect, HAL and ResearchGate. One is a 2026 study of open models sorting Bengali text with and without examples, which may fit. We also couldn't open the DeepSeek authors' full results on GitHub, which should settle the result we couldn't score. We didn't try to open a cited study by Chae and Davidson."
+    sources:
+      - title: "Advancing Single and Multi-task Text Classification through Large Language Model Fine-tuning (five examples; the voice request score is the fifth number)"
+        url: "https://arxiv.org/pdf/2412.08587v2"
+        quote: "Llama2-70B Five-shot w/o FT 0% 0% 0% 0% 70.8% 9.5% 62.7% 5.1%"
+      - title: "Advancing Single and Multi-task Text Classification through Large Language Model Fine-tuning (no examples)"
+        url: "https://arxiv.org/pdf/2412.08587v2"
+        quote: "Llama2-70B Zero-shot w/o FT 64.1% 44.9% 48.6% 62.7% 60.8% 0% 0% 0%"
+      - title: "Calibrate to Discriminate: Improve In-Context Learning with Label-Free Comparative Inference (averages; each task is in its figures 6 to 10)"
+        url: "https://arxiv.org/pdf/2410.02210v1"
+        quote: "L3-70B 0.71 0.78 0.80 0.76 0.77 0.80 0.81"
+      - title: "Calibrate to Discriminate (the prompt without examples lists the answers)"
+        url: "https://arxiv.org/pdf/2410.02210v1"
+        quote: "A question can be one of the following six types. ###Types: Abbreviation, Entity"
+      - title: "Entropy-Guided Few-Shot Selection for Toxic Language Detection (sexism; Llama3-70B is the fifth model)"
+        url: "https://aclanthology.org/2025.woah-1.5.pdf"
+        quote: "random-shuffled 0.628 (0.496) 0.575 (0.502) 0.598 (0.534) 0.694 (0.598) 0.729 (0.646) 0.650 (0.578)"
+      - title: "Entropy-Guided Few-Shot Selection for Toxic Language Detection (number of examples)"
+        url: "https://aclanthology.org/2025.woah-1.5.pdf"
+        quote: "we select 20 shots, 10 for the positive class"
+      - title: "When Does Few-Shot Prompting Help? A Systematic Empirical Study of Shot-Count Effects (0, 1, 2, 3, 5 and 8 examples, then the best)"
+        url: "https://arxiv.org/pdf/2607.22969v1"
+        quote: "0.90660.7569 0.6351 0.7154 0.7850 0.7805 0.9066 0"
+      - title: "Explainable Sentiment Analysis with DeepSeek-R1 (Amazon, 0, 5, 10, 20, 30, 40 and 50 examples)"
+        url: "https://arxiv.org/pdf/2503.11655v5"
+        quote: "Acc (%) 60.25 62.79 67.15 68.42 71.14 67.70 69.51"
+      - title: "Explainable Sentiment Analysis with DeepSeek-R1 (how examples were picked)"
+        url: "https://arxiv.org/pdf/2503.11655v5"
+        quote: "exemplars are randomly selected from the training set"
+      - title: "Task Complexity Matters: An Empirical Study of Reasoning in LLMs for Sentiment Analysis (Amazon, no examples then best score, for Llama 3.3 70B and DeepSeek-R1 70B)"
+        url: "https://arxiv.org/pdf/2602.24060v1"
+        quote: "Llama3.3-70B 82.5 86.5 64.1 73.8"
+      - title: "Magic Words or Methodical Work? Challenging Conventional Wisdom in LLM-Based Political Text Annotation (F1, then accuracy)"
+        url: "https://arxiv.org/pdf/2603.26898v2"
+        quote: "LLaMA 3.1 Few-Shot sentiment 0.474 0.717 0.475 0.475 0.421 0.427"
+      - title: "Magic Words or Methodical Work? (no examples)"
+        url: "https://arxiv.org/pdf/2603.26898v2"
+        quote: "LLaMA 3.1 Zero-Shot sentiment 0.488 0.740 0.487 0.491 0.466 0.467"
+      - title: "When Does Few-Shot Prompting Help? (Llama 4 Scout on AG News, 0, 1, 2, 3, 5 and 8 examples)"
+        url: "https://arxiv.org/pdf/2607.22969v1"
+        quote: "17B0.87710.6948 0.8202 0.7037 0.7456 0.6952"
+      - title: "Efficient Speculative Decoding for Llama at Scale (Scout's total size)"
+        url: "https://arxiv.org/html/2508.08192v1"
+        quote: "Llama4 Scout (total and active parameters are about 109B and 17B respectively)"
+      - title: "Magic Words or Methodical Work? (approval with examples, F1 then accuracy)"
+        url: "https://arxiv.org/pdf/2603.26898v2"
+        quote: "LLaMA 3.1 Few-Shot approval 0.461 0.484 0.498 0.459 0.309 0.652"
+      - title: "Magic Words or Methodical Work? (approval without examples)"
+        url: "https://arxiv.org/pdf/2603.26898v2"
+        quote: "LLaMA 3.1 Zero-Shot approval 0.434 0.473 0.505 0.422 0.280 0.606"
+      - title: "Where to show Demos in Your Prompt (Table 13, AG News: the first four numbers are for Qwen 72B, as answers changed, improved, made worse, and the net count out of 200)"
+        url: "https://aclanthology.org/2025.emnlp-main.1503.pdf"
+        quote: "sum 2.00 1.00 1.00 0 11.50 5.50 6.00 -1"
+      - title: "The Few-shot Dilemma: Over-prompting Large Language Models (its prompt lists the answers; scores are in its figure 5)"
+        url: "https://arxiv.org/pdf/2509.13196v2"
+        quote: "the task, present the target classes, and define the required"
+      - title: "Text Classification via Large Language Models (listed separately)"
+        url: "https://arxiv.org/pdf/2305.08377v3"
+        quote: "(text-davinci-003, 175B) as the backbone"
+      - title: "AfriHate (left out: the set was made for the study)"
+        url: "https://arxiv.org/pdf/2501.08284v2"
+        quote: "(Gemma 2 27B and LLaMa 3.1 70B) improve by about +20 points"
+    settles: "The rule says no if examples add less than 5 points, or lower the score, in at least two thirds of the results. They did in 28 of 41 (68%), and two thirds of 41 is 27.3. The results cover more than two models, three tasks and two independent studies. The one result that could not be scored cannot change the answer. The margin is a single result."
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened the main papers and recomputed all 41 scored results from their tables and charts (including measuring the bars in arXiv 2410.02210 figures 6 to 10 and reading the DeepSeek-R1 and PROMISE charts); every gain fell on the side stated, giving 28 of 41 (68%), which meets the two-thirds rule as the finding reads it, and scoring DeepSeek-V3 on Amazon either way keeps it a no. I did not open the Scout size paper, repeat the searches, or check the studies left out as borderline (AfriHate, X-Sensitive, Banking77 and others), so those exclusions rest on the finding's own account. The weakest point is which tasks count: approval in EU Council debates is hardly a \"well-known\" task, and the political texts paper's printed template for it gives only a number range with lowest and highest, though its text says response options come from the codebook; dropping just those three results gives 25 of 38 (66%), unclear, a case the finding does not list. The claim says openly that it is on the line and depends on which studies are counted, so it should be read as a bare pass of the rule and not as firm evidence that examples stop helping."
 ruled_out: []
