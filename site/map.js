@@ -48,15 +48,12 @@ function draw() {
 
 // Fits the whole map in the space there is, and opens up the branch being read.
 function arrange() {
-  const root = data.questions.find(q => q.parent === null).id, wide = $('scroll').clientWidth;
-  const size = Math.max(300, innerWidth > 1000 ? Math.min(wide, innerHeight * 0.8) : wide);
-  const deepest = Math.max(...data.questions.map(q => above(q.id).length), 1);
-  const ring = (size / 2 - (size < 600 ? 34 : 66)) / deepest, open = kids[current] ? current : byId[current].parent;
+  const root = data.questions.find(q => q.parent === null).id, open = kids[current] ? current : byId[current].parent;
   const share = {}, goal = {};
   const weigh = id => (share[id] = kids[id] ? kids[id].reduce((n, k) => n + weigh(k), 3) : byId[id].parent === open && open !== root ? 3 : 1);
   const place = (id, from, to, d) => {
     const a = (from + to) / 2;
-    goal[id] = [size / 2 + Math.sin(a) * ring * d, size / 2 - Math.cos(a) * ring * d];
+    goal[id] = [Math.sin(a) * d, -Math.cos(a) * d];
     let at = from;
     const all = (kids[id] || []).reduce((n, k) => n + share[k], 0);
     for (const k of kids[id] || []) place(k, at, at += ((to - from) * share[k]) / all, d + 1);
@@ -64,9 +61,19 @@ function arrange() {
   weigh(root);
   place(root, 0, 2 * Math.PI, 0);
   const board = $('board');
-  board.classList.toggle('small', size < 600);
-  board.style.width = `${size}px`;
-  board.style.height = `${size + 24}px`; // room for the labels under the lowest dots
+  const wide = $('scroll').clientWidth, small = wide < 560;
+  // What's left of the window once the controls above and below the map have their space.
+  const left = innerHeight - $('scroll').getBoundingClientRect().top - scrollY - $('replay').offsetHeight - $('key').offsetHeight - 36;
+  const tall = innerWidth > 1000 ? Math.max(380, left) : Math.min(wide, 640);
+  board.classList.toggle('small', small);
+  board.style.height = `${tall}px`;
+  // Stretch the drawing to fill that space, with room at the edges for dots and labels.
+  const fit = (i, from, to) => {
+    const all = Object.values(goal).map(p => p[i]), low = Math.min(...all), high = Math.max(...all);
+    for (const p of Object.values(goal)) p[i] = high > low ? from + ((p[i] - low) / (high - low)) * (to - from) : (from + to) / 2;
+  };
+  fit(0, small ? 20 : 62, wide - (small ? 20 : 62));
+  fit(1, 22, tall - (small ? 56 : 68));
   const start = { ...spot }, t0 = performance.now();
   const still = !spot[root] || matchMedia('(prefers-reduced-motion: reduce)').matches;
   cancelAnimationFrame(moving);
@@ -93,17 +100,25 @@ function label() {
     : q.parent === open ? 2 : above(current).includes(q.id) ? 3 : kids[q.id] ? 3 + above(q.id).length : 9);
   const seen = data.questions.filter(q => q.id in status).sort((a, b) => rank(a) - rank(b));
   const box = e => e.getBoundingClientRect(), edge = box($('board'));
-  const dots = seen.map(q => [q.id, box(nodes[q.id].firstChild)]), used = [];
+  const dots = seen.map(q => box(nodes[q.id].firstChild)), used = [];
   const hits = (a, b) => a.left < b.right + 3 && b.left < a.right + 3 && a.top < b.bottom + 2 && b.top < a.bottom + 2;
   for (const q of seen) {
-    const text = nodes[q.id].lastChild;
+    const text = nodes[q.id].lastChild, own = box(nodes[q.id].firstChild);
     text.style.transform = '';
-    let r = box(text);
-    const shift = Math.max(0, edge.left - r.left) - Math.max(0, r.right - edge.right);
-    if (shift) { text.style.transform = `translateX(${shift}px)`; r = box(text); }
-    const free = q.id === current || !(used.some(u => hits(r, u)) || dots.some(([id, d]) => id !== q.id && hits(r, d)));
-    text.style.visibility = free ? '' : 'hidden';
-    if (free) used.push(r);
+    text.style.visibility = 'hidden';
+    if (rank(q) > 8) continue;
+    const r = box(text), up = -(r.height + own.height + 8), side = (r.width + own.width) / 2 + 4, mid = -(r.height + own.height) / 2 - 4;
+    // Below the dot if that's free, else above it or beside it.
+    const spots = [[0, 0], [0, up], [side, mid], [-side, mid]].map(([x, y]) => {
+      x += Math.max(0, edge.left - r.left - x) - Math.max(0, r.right + x - edge.right);
+      return { x, y, left: r.left + x, right: r.right + x, top: r.top + y, bottom: r.bottom + y };
+    });
+    const best = spots.find(p => p.top >= edge.top && p.bottom <= edge.bottom && !used.some(u => hits(p, u)) && !dots.some(d => hits(p, d)))
+      || (q.id === current && spots[0]);
+    if (!best) continue;
+    text.style.transform = `translate(${best.x}px, ${best.y}px)`;
+    text.style.visibility = '';
+    used.push(best);
   }
 }
 
