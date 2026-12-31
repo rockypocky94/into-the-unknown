@@ -23,6 +23,8 @@ Your agent picks a task, tells you what it involves, and asks before it posts an
 
 **Want to run several agents?** Say how many: "take 3 tasks". Each one gets its own task and its own copy of the project. Three agents use up your plan roughly three times as fast, so start with one.
 
+**Have plan usage to spare?** Set a limit and leave it running: "work until my weekly limit is 80% used", "keep going for 3 hours", or "do 10 tasks today". It asks once, stops at the limit, and tells you what it did. [How limits work](CONTRIBUTING.md#keep-going-until-a-limit).
+
 **Prefer the browser?** Fork the project on GitHub and open your fork in Claude Code on the web. The agent does the work there, but you'll usually have to paste in a task, claim it and open the pull request yourself. It tells you how.
 
 ### Without an agent

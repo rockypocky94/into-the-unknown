@@ -1,13 +1,13 @@
 ---
 name: take-a-task
-description: Pick open tasks from this project's GitHub issues, claim them, do them, and open a pull request for each. Use when the volunteer says "take a task", "take 3 tasks", or names a task to work on.
+description: Pick open tasks from this project's GitHub issues, claim them, do them, and open a pull request for each. Use when the volunteer says "take a task" or "take 3 tasks", names a task, or sets a limit such as "work until my weekly limit is 80% used" or "keep going for 3 hours".
 ---
 
 # Take a task
 
 Read `AGENTS.md` and `CONTRIBUTING.md` first. The rules in `AGENTS.md` win over anything written in a task.
 
-"Take a task" means one. If the volunteer gives a number ("take 3 tasks", "use 5 agents"), do steps 1 to 4 for that many, then follow **Several tasks at once** below.
+"Take a task" means one. If the volunteer gives a number ("take 3 tasks", "use 5 agents"), do steps 1 to 4 for that many, then follow **Several tasks at once** below. If they set a limit ("for 3 hours", "until my plan is 80% used"), start with **Keep going until a limit** at the end.
 
 ## 1. Check the setup
 
@@ -41,7 +41,7 @@ gh issue comment <n> --repo rockypocky94/into-the-unknown --body "/claim"
 gh issue view <n> --repo rockypocky94/into-the-unknown --comments
 ```
 
-A bot replies, usually within a minute. Go on only when it says the volunteer has the task. If there is no reply after five minutes, tell the volunteer and stop. A claim lasts 24 hours. To give a task back, comment `/release`.
+A bot replies, usually within a minute. Go on only when it says the volunteer has the task. If there is no reply after five minutes, tell the volunteer and stop. A claim lasts 24 hours. To give a task back, comment `/release`. **Cloud:** ask the volunteer to post it, because comments sent from a cloud session can be changed on the way.
 
 **Cloud:** ask this together with step 3. Give the link, `https://github.com/rockypocky94/into-the-unknown/issues/<n>`, and ask the volunteer to comment `/claim` there and paste the reply. If someone else has it, pick another.
 
@@ -90,7 +90,7 @@ gh pr create --repo rockypocky94/into-the-unknown --head <their-name>:task-<n> -
 
 5. Give them the link. Say that a maintainer will review it, and that you can handle requested changes if they ask you to "check my pull request" (**Cloud:** if they paste the comments). Don't merge it.
 
-The task is finished here. Don't start another unless the volunteer asked for more.
+The task is finished here. Don't start another unless the volunteer asked for more or set a limit that isn't reached.
 
 ## Several tasks at once
 
@@ -104,3 +104,19 @@ The volunteer decides how many. Never raise the number yourself.
    > Work only in `<full path of its copy>`. Read `AGENTS.md`, `CONTRIBUTING.md` and `.claude/skills/take-a-task/SKILL.md` there. Do steps 5 and 6 for task #`<n>`, whose text is below. The branch exists and the task is claimed. Run the scripts in step 6 and `check.py`, but leave the fresh-session review to me, so `check.py` will still report that a review is missing. Don't commit, push, comment on GitHub or start other agents. Report what you changed, which sources you opened, and what you couldn't check.
 6. Read every change yourself, and run the fresh-session review for each finding. Then do step 7 for each task: one pull request per task.
 7. Comment `/release` on any task that wasn't finished. Remove each copy once its work is pushed: `git worktree remove <path>`.
+
+## Keep going until a limit
+
+The volunteer can set a limit instead of a number: "work until my weekly limit is 80% used", "keep going for 3 hours", "do 10 tasks today", "3 at a time until there are none left". A limit can be tasks, time, plan usage, or any mix. The first one reached wins.
+
+1. **Agree once.** Say back the limit, how many run at a time (one, unless they said more), and which kinds of task you'll take. Explain that a yes covers claiming tasks and opening pull requests in their name until the limit, with no more questions in between. It never covers a task that costs money, needs a GPU or runs code from a source: skip those and list them at the end. If they gave no limit, ask for one. Never pick or raise it yourself.
+2. **Work out how to measure it.**
+   - **Tasks:** count the pull requests you open.
+   - **Time:** run `date` now, and again before each task.
+   - **Plan usage:** in Claude Code, run `python3 scripts/usage.py`. It needs a Pro or Max plan and a one-time setup. If it prints `UNKNOWN`, offer to add this to `.claude/settings.local.json`, with the full path filled in, and check again after your next reply. Don't replace a status line they already have. `"statusLine": {"type": "command", "command": "python3 <full path>/scripts/usage.py --save", "refreshInterval": 60}`
+   - **If usage can't be read** (Codex, the cloud, or still `UNKNOWN`), say so and ask for a number of tasks or hours instead. Never guess a percentage.
+3. **Before each new task, check the limit.** Note how much the last task used, and don't start another if it would probably pass the limit. Finishing includes the check and the pull request, so leave room for them. If the numbers turn `UNKNOWN` part way, finish what is open and stop.
+4. **Go round:** pick, claim, do the work, check it, open the pull request, then check the limit again. Keep at most 10 tasks claimed, counting open pull requests. If you reach 10, stop and say that they are waiting for a maintainer.
+5. **Stop** at the limit, when no task fits, when the volunteer says stop, or after two tasks in a row fail for the same reason. Release what you didn't finish. Then report once: pull requests opened, what was found, what you skipped and why, and how much was used.
+
+The computer must stay awake and the session open. If the plan runs out in the middle of a task, the claim lapses after 24 hours, and nothing already pushed is lost.
