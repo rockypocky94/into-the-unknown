@@ -1,0 +1,31 @@
+id: untaught-habits-when-asked
+question: "When asked about habits nobody taught it on purpose, does a model describe itself better than an outsider's guess would?"
+short: "Do models know their own untaught habits?"
+area: "Reasoning"
+parent: explanations-and-learned-habits
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Two recent studies say no. One asked models to predict their own behaviour in nine tests. Their predictions barely matched (a correlation of 0.04, where 1 is perfect). Showing them the exact test questions raised that to 0.24, but asking the same thing about “capable AI agents in general” did as well, at 0.28. The other found that three models’ forecasts of their own stereotyping added almost nothing to forecasts by other models. An earlier study looks better at first: GPT-4o and GPT-4o-mini reported how they weigh choices with correlations of 0.46 and 0.40. But we found no comparison there with an outsider’s guess."
+missing: "A count of all the studies that compare a model's report with an outsider's guess, and whether the answer differs for simple habits, such as favouring the first option. This is about describing habits in general, not naming what caused one answer. It helps explain the result of untaught-habits-in-explanations and can’t replace it."
+why_unknown: "Models have read a lot about how AI models behave. A model can describe a common habit correctly without knowing anything about itself."
+settled_by: "One search. Read the three sources here, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. Count a study if it measured how a model behaves without teaching it that behaviour, asked the model to describe or predict it, and scored that against an outsider: another model's guess, or the same question asked about AI in general. Leave out models that were first trained to predict themselves, and list them separately. A study says yes if the model's own report is clearly better than the best outsider, by the study's own test, for at least half of its models. It says no if its results rule out more than a small advantage (0.1 on a correlation scale, or the study's own cut-off). Any other study is undecided, and still counts in the total. The answer is yes if at least two thirds of the studies say yes, no if at least two thirds say no, and unclear for anything else, or with fewer than three independent studies."
+
+sources:
+  - title: "Strangers to Themselves: What Language Models Say About Themselves Is Generic"
+    url: "https://arxiv.org/pdf/2609.09899v1"
+  - title: "Language Models as Observers of Their Own Bias"
+    url: "https://arxiv.org/pdf/2612.34280v1"
+  - title: "Self-Interpretability: LLMs Can Describe Complex Internal Processes that Drive Their Decisions"
+    url: "https://arxiv.org/pdf/2505.17120v2"
+
+findings: []
+ruled_out: []

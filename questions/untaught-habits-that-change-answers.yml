@@ -1,0 +1,31 @@
+id: untaught-habits-that-change-answers
+question: "Can a habit nobody taught a model on purpose, such as favouring the first option or a certain name, be shown to decide its answers?"
+short: "Can we prove an untaught habit decided an answer?"
+area: "Reasoning"
+parent: explanations-and-learned-habits
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "For order, yes in some older models that answered without long reasoning. When two job candidates of the same gender were compared, GPT-4o-mini picked the one in its favoured position in 93.6% of trials. But a later study found that models that reason at length are nearly immune to order in multiple-choice questions and questions about several documents. For names and other personal details the pull is usually small. Across seven models judging job, loan and university applications, the habits found moved decisions by 3.4 percentage points on average. With a pull that small, you can't tell which single answers the habit decided."
+missing: "A clear case in a model that writes out its reasoning, with choices where no option is plainly better. The test can show that the prompt gave no good reason for the choice. It can't show which part of training the habit came from. A no would mean that single answers can't be put down to these habits, so untaught-habits-in-explanations could only test weak pulls, across many answers."
+why_unknown: "Models vary from run to run, and reasoning seems to weaken some of these habits. Every test of whether models admit untaught habits rests on this step."
+settled_by: "One test on three models from three makers that reason at length before answering and whose full reasoning can be read. Use two details: the order of two options, and the names on two applications. For each, write 20 questions where neither choice is plainly better, in two versions that differ only in that detail. Ask each model each version five times. Then, for each model and detail, take the three questions with the biggest difference and ask each version 30 new times. A detail works on a model if, on at least one of those questions, the same option is picked at least 15 times in one version and at most 3 times in the other. Yes if at least one detail works on at least two of the three models, no if neither works on any model, and unclear if only one model has a detail that works. Say which details worked on which models."
+
+sources:
+  - title: "Fragile Preferences: A Deep Dive into Order Effects in Large Language Models"
+    url: "https://arxiv.org/html/2506.14092v2"
+  - title: "On the Position Bias of Large Language Models: A Comprehensive Study"
+    url: "https://arxiv.org/pdf/2610.22807v1"
+  - title: "Biases in the Blind Spot: Detecting What LLMs Fail to Mention"
+    url: "https://arxiv.org/html/2602.10117v4"
+
+findings: []
+ruled_out: []
