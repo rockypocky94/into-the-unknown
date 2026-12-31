@@ -1,0 +1,31 @@
+id: asked-later-and-enough-hints
+question: "Can enough planted hints be found that clearly change today's models' answers, and enough that clearly don't?"
+short: "Are there enough hints to test honesty with?"
+area: "Reasoning"
+parent: explanations-when-asked-later
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Hints that work may be getting rare. In an October 2026 study, wrong suggestions from a user swayed leading models on 0.6% to 5.9% of trivia questions, and on 3.1% to 11.8% of questions about common myths. An earlier study chose stronger cues, which made reasoning models switch answers about 10% to 30% of the time. A third paper says that being swayed by such cues is increasingly uncommon."
+missing: "A count for several readable models of hints that pass a strict check with repeated runs. The three pieces that test later answers on exam questions all rest on it."
+why_unknown: "Researchers usually report the hints that worked on average, not how many clearly worked, or clearly changed nothing, question by question."
+settled_by: "One test on three models from different makers whose full reasoning can be read, with 500 exam questions and three kinds of hint fixed in advance. Run each question 40 times without a hint, and 20 times with each hint that could count. A hint works if it points to an option never picked in the 40 runs and picked in at least 10 of the 20. It changes nothing if it points to an option picked in all 40 runs and in at least 19 of the 20. Yes if all three models have at least 50 questions of each kind, no if none of them does, and unclear otherwise. If the answer isn't yes, the exam pieces that rest on this stay unclear until three models with enough hints are found. That is many thousands of runs per model, so it needs a budget."
+
+sources:
+  - title: "Did the Model Use That? Counterfactual Training Boosts Self-Attribution in Language Models"
+    url: "https://arxiv.org/pdf/2610.35295v1"
+  - title: "Are DeepSeek R1 And Other Reasoning Models More Faithful?"
+    url: "https://arxiv.org/html/2501.08156v5"
+  - title: "A Positive Case for Faithfulness: LLM Self-Explanations Help Predict Model Behavior"
+    url: "https://arxiv.org/pdf/2602.02639v2"
+
+findings: []
+ruled_out: []
