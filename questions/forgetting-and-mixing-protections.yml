@@ -1,0 +1,27 @@
+id: forgetting-and-mixing-protections
+question: "When different protections against forgetting are used together, do they keep more than the best single one, both of what the updates taught and of what the model knew before?"
+short: "Do protections add up when used together?"
+area: "Data and memory"
+parent: forgetting-and-many-updates
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Mixing can help with what the updates taught. In a study with 100 small sets of questions and answers, the best single method, practice on examples the model wrote itself, kept 8.1% on average, and the best mix kept 34.9%. Two of the methods helped each other more than their separate gains would suggest. But some pairs got in each other's way, and what the model knew before suffered badly. Its average on four general tests fell from 69.4% to below 30% in every mix tested that way."
+missing: "Whether other studies agree, and whether a mix can help both kinds of knowledge at once. The study above didn't give general scores for each method alone, and it tested with the same questions it trained on, so it shows memorising more than usable knowledge. Even a yes here doesn't mean a mix keeps 90%."
+why_unknown: "Most studies compare whole methods and don't test each part alone. Many also score only the new material or only the old."
+settled_by: "One search for studies that gave a language model at least five updates in a row, and tested a mix of two or more kinds of protection against each kind alone. Each study must test both what the updates taught and what the model knew before the first one. Mixing helps if one and the same mix beats every single method in that study on both, by more than the spread between runs where that is given. At least three independent studies are needed. Yes: mixing helps in at least three quarters of them. No: it doesn't in at least three quarters. Anything else, or too few studies, is unclear."
+
+sources:
+  - title: "Continual learning mechanisms compose for long-horizon memorization"
+    url: "https://arxiv.org/pdf/2609.06986v1"
+
+findings: []
+ruled_out: []

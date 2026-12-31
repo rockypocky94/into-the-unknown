@@ -1,0 +1,31 @@
+id: forgetting-with-stand-in-practice
+question: "Can practice on stand-in text, written by the model itself or taken from public sources, protect a model's earlier knowledge as well as practice on the real old data, over many rounds?"
+short: "Can stand-in text replace the real old data?"
+area: "Data and memory"
+parent: forgetting-and-many-updates
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "The text a model first learned from is often secret or unavailable, so its earlier knowledge has to be practised with a stand-in. Early results are good but cover few rounds. One study found that a model's own writing worked as well as its real training text, in one round of new training. A second, with 5 or 10 tasks in a row, had models write their own practice examples from a few samples. They forgot no more than models practising on 1% or 10% of the real examples. A third found that one fixed set of ordinary web text helped models keep both general ability and earlier tasks."
+missing: "Whether it lasts over many rounds. When a model that has already changed writes the next practice text, small mistakes could pile up, and rare facts may never come up."
+why_unknown: "Real training text is rarely public for the models people use, so a fair comparison is often impossible."
+settled_by: "One search for studies of language models that compare, in the same set-up, practice on stand-in text with practice on the same amount of real earlier material, and test earlier knowledge or skills. For each study, divide the score kept with the stand-in by the score kept with the real material. At least three independent studies are needed, one with a model of at least 1 billion parameters and one with at least 10 updates in a row. Yes: the result is at least 90% in at least three quarters of them, including the one with the most updates. No: it is below 90% in at least three quarters, including the one with the most updates. Anything else, or too few studies, is unclear. Report results for facts the model rarely saw separately, if any study gives them."
+
+sources:
+  - title: "Forgetting in language models: capacity, optimization, and self-generated replay"
+    url: "https://arxiv.org/pdf/2605.26097v1"
+  - title: "Mitigating catastrophic forgetting in large language models with self-synthesized rehearsal"
+    url: "https://arxiv.org/pdf/2403.01244v2"
+  - title: "GeRe: towards efficient anti-forgetting in continual learning of LLM via general samples replay"
+    url: "https://arxiv.org/pdf/2508.04676v1"
+
+findings: []
+ruled_out: []

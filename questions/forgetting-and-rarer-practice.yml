@@ -1,0 +1,29 @@
+id: forgetting-and-rarer-practice
+question: "If a model practises an old set of facts less and less often as newer facts pile up, does its score on them level off instead of fading away?"
+short: "Is ever-rarer practice enough to keep a fact?"
+area: "Data and memory"
+parent: forgetting-and-many-updates
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "With fixed training per update, practice on each old update must shrink. If half of every update is practice, shared equally, each earlier update gets about 0.5% of the training by the 100th. A study with 113 monthly updates shared practice this way and kept general web-text scores close to those of models retrained from scratch, but it didn't follow single facts. With no practice at all, another study found that models lose the benefit of seeing a fact in step with the logarithm of training time: fast at first, then ever more slowly, but without stopping. So forgetting slows down, and practice shrinks. Nobody has shown which one wins, as far as we have found."
+missing: "A direct test on single facts. How the pieces of forgetting-and-many-updates combine: every method needs room (forgetting-room-for-old-and-new). The practice route also needs this question and forgetting-with-stand-in-practice to be yes. The route without practice needs forgetting-without-any-practice to be yes. If neither route is open, a mix could still work, and forgetting-and-mixing-protections shows if mixing helps old and new knowledge at once. If there is no room, the bigger question is a no for the amounts tested. If both routes are closed and mixing doesn't help, it leans no for the methods known. Otherwise it is open, and only its own large run can give a yes, because no piece shows one method doing everything at once, at 1 billion and 7 billion parameters. The pieces also leave open whether one fixed amount of practice can cover both the past updates and the much larger body of knowledge from before them. Small models may forget differently from large ones, and unequal or well-timed practice may do better than equal sharing. Whether the model still learns new things well is a separate question, forgetting-and-later-learning."
+why_unknown: "Studies of long series mostly report averages over all old material, so the effect of ever-rarer practice on one set of facts is hidden."
+settled_by: "One small test with an open model of 100 to 200 million parameters. Teach it 20 invented facts, the early group, until it gets at least 90% right. Then give it 100 updates, each with 1,000 short training examples about other invented facts, new ones every time. After update 50, pause and teach it another 20 facts, the middle group, in the same way. Compare three set-ups, three runs each, with the same settings. In the first, there is no practice on either group. In the second, each group fills 5% of every update after it was taught. In the third, each group fills 1/(2n) of update n after it was taught. So the early group gets 50% of the first update, the middle group starts at about 1%, and both end at 0.5%. Test both groups every 10 updates, with the taught wording and a new wording. The test counts only if both groups fall below half of their starting score in the first set-up and stay at 90% or more in the second. Yes: in all three runs, both groups in the third set-up end with at least 90% of their starting score on both wordings, and neither falls over the last 25 updates by more than the spread between runs. No: in all three runs, at least one group ends below 90% on either wording. Anything else is unclear."
+
+sources:
+  - title: "TiC-LM: a web-scale benchmark for time-continual LLM pretraining"
+    url: "https://arxiv.org/pdf/2504.02107v3"
+  - title: "How do large language models acquire factual knowledge during pretraining?"
+    url: "https://arxiv.org/pdf/2406.11813v3"
+
+findings: []
+ruled_out: []
