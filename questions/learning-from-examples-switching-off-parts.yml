@@ -1,0 +1,31 @@
+id: learning-from-examples-switching-off-parts
+question: "Does a large model need one small group of parts to use examples, both on familiar tasks and on made-up rules?"
+short: "Does one group of parts use the examples?"
+area: "Inside the model"
+parent: learning-from-examples
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Studies of smaller models disagree on which parts matter. There are two suspects. 'Induction heads' spot a repeated pattern and copy what came next. 'Function vector heads' carry a signal that says what the task is. A study of 12 models of up to 7 billion parameters found that the second kind matters most, and more so as models grow. A study of an 8-billion and a 20-billion model found that switching off 1% of heads, chosen as the strongest induction heads, cut the help from examples far more than switching off random ones on most tasks. A third study, of models with 3 to 34 billion parameters, found one set of parts that recognises the possible answers and a different set that picks the right one."
+missing: "The switch-off test in a model of at least 65 billion parameters, on both kinds of task. We didn't find one. It needs rules the model can really pick up (learning-from-examples-made-up-rules). Other parts could also hide the effect (learning-from-examples-stand-in-parts)."
+why_unknown: "Big models need costly computers to open up, the two kinds of parts overlap, and most studies use only familiar tasks."
+settled_by: "Split this first. In at least two open models of 65 billion parameters or more, find the parts that matter using one set of tasks, then switch off up to 5% of heads on new ones. A group counts if switching it off removes at least half of the help from examples, random heads remove less than a quarter, and scores on simple facts and on tasks explained in words fall by 5 percentage points or less. Yes, if one group counts for both familiar tasks and made-up rules. No, if each kind has its own group that removes less than a quarter of the help in the other kind, or if removing half the help always takes more than 5% of heads. Anything else is unclear, including models that differ, or a 'no' where other parts take over or nobody has checked that group. For each group that counts, also write down beforehand which abilities it should remove and which it should spare: using the pairs, following a made-up rule, and passing on the signals found in learning-from-examples-signals-to-the-answer. The account passes only if exactly the predicted abilities go."
+
+sources:
+  - title: "Which Attention Heads Matter for In-Context Learning?"
+    url: "https://arxiv.org/pdf/2502.14010v1"
+  - title: "Induction Heads as an Essential Mechanism for Pattern Matching in In-context Learning"
+    url: "https://arxiv.org/pdf/2407.07011v3"
+  - title: "Localizing Task Recognition and Task Learning in In-Context Learning via Attention Head Analysis"
+    url: "https://arxiv.org/pdf/2509.24164v1"
+
+findings: []
+ruled_out: []

@@ -1,0 +1,31 @@
+id: learning-from-examples-made-up-rules
+question: "When a large model picks up a made-up rule from examples, does it follow the rule or go by how alike the new question and the examples look?"
+short: "Made-up rules: follow the rule or go by likeness?"
+area: "Inside the model"
+parent: learning-from-examples
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Large models can pick up something new. Llama 2 70B learned to tell which of two people wrote a private message, which it can't have seen in training. A 2022 study of a 70-billion-parameter model that isn't open found that its answers partly followed a rule and weren't based only on likeness to the examples. Its 1-billion version went almost entirely by likeness. Another idea is that the model does something like a small round of training as it reads, but a check on a 7-billion model found the two behave differently."
+missing: "A test on open models where the rule and likeness to all the examples, not just the closest one, point to different answers."
+why_unknown: "In most tests, going by likeness and following the rule give the same answer, so a good score can't tell them apart."
+settled_by: "Split or pilot this first, because it needs rented computers. Use two open models of at least 65 billion parameters. Make rules that depend on a pattern, not on any one word, such as whether the first and third made-up words are the same. Ask plain questions where every word is new, and trap questions whose words come only from examples with the other answer, so likeness to the examples as a whole points the wrong way. The model follows the rule if it gets at least 70% of both kinds right. It goes by likeness if it gets at most 30% of the trap questions right. Anything else is unclear, including a model that never picks up the rules, or models that differ."
+
+sources:
+  - title: "In-Context Learning Learns Label Relationships but Is Not Conventional Learning"
+    url: "https://arxiv.org/pdf/2307.12375v4"
+  - title: "Transformers generalize differently from information stored in context vs in weights"
+    url: "https://arxiv.org/pdf/2210.05675v2"
+  - title: "Do pretrained Transformers Learn In-Context by Gradient Descent?"
+    url: "https://arxiv.org/pdf/2310.08540v5"
+
+findings: []
+ruled_out: []
