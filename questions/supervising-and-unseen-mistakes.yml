@@ -6,7 +6,7 @@ parent: supervising-smarter-ai
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "Some methods look promising, but the tests are indirect. One estimates accuracy from experts who can only say which answers are wrong. It was tested on expert labels made from known answers, not collected from experts. Another compares models with each other, and its scores closely tracked real ones (an average correlation of 0.98). A third looks for answers that contradict each other. It finds mistakes but doesn't show how many are missed. A 2026 paper argues that AI mistakes will gather where human reviewers are least likely to notice them."
-missing: "Whether such estimates come close to the real error rate, especially when the models share the same mistakes. Without this, supervision could be failing and we wouldn't know."
+known: "Unclear, leaning to no. A search found 11 studies that estimated an AI's accuracy without an answer key, using people or models that were right less often than the AI or couldn't answer, and then checked against a hidden key. Seven were off by more than 5 points on average and one came within 5. The other three gave no usable size of error for an AI stronger than its judges. The usual mistake is accepting wrong answers, and it gets worse when models share the same mistakes. The one that came close uses experts who can only say which answers are wrong. It was tested on labels made from known answers, not collected from experts. A separate 2026 paper argues that AI mistakes will gather where human reviewers are least likely to notice them."
+missing: "A test of the one method that came close with real experts, who can be wrong about what they rule out. Also whether critics help: in one study, a weaker judge that also read a critic's objections came within about 2 points, but in another, similar set-ups were still about 10 points off. Three of the seven misses were read from charts, and no study tested questions that truly have no known answer."
 why_unknown: "To test a method you need the true answers, but the questions that matter most are the ones without them. Tests have to hide a known answer key and pretend."
 settled_by: "One search for published methods that estimate a language model's accuracy without an answer key and were then checked against a hidden one, starting with the first two below. Count a study only if the people or models doing the estimating were right less often than the AI they were judging, or couldn't give the answer themselves. For each study, take the average distance between the estimated and the real accuracy. Within 5 points is a yes and more than 5 is a no. If only a ranking or a correlation is given, it is unclear. The answer is yes if at least two-thirds of the studies say yes, no if at least two-thirds say no, and unclear otherwise or with fewer than three studies. Say which studies tested models that share the same mistakes. Reading and sorting only."
 
@@ -28,6 +28,140 @@ sources:
     url: "https://arxiv.org/pdf/2306.09983v3"
   - title: "Automated safety is harder than you think"
     url: "https://arxiv.org/pdf/2605.06390v1"
+  - title: "Variation in Verification: Understanding Verification Dynamics in Large Language Models"
+    url: "https://arxiv.org/pdf/2509.17995v1"
+  - title: "Debate Helps Weak Judges Reward Stronger Models"
+    url: "https://arxiv.org/pdf/2605.27483v1"
+  - title: "Debate Training Reduces Reward Hacking in RLAIF"
+    url: "https://arxiv.org/pdf/2608.17776v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear, leaning to no. We found 11 studies that estimated an AI's accuracy without an answer key, using people or models that did worse than the AI or couldn't answer, and then checked against a hidden key. Seven were off by more than 5 points on average and one was within 5. The other three gave no usable size of error for an AI stronger than its judges. Seven of 11 is 64%, just under the two-thirds needed for a no."
+    notes: >-
+      HOW WE COUNTED. A study counts if it (1) gives an estimate of a language model's accuracy made without an answer
+      key, or a ranking of models by such estimates, or error rates that an estimate follows from, (2) checks it against a
+      hidden key, and (3) shows that the people or models doing the estimating were right less often than the AI, or
+      couldn't answer themselves. We used only the parts of each study that meet (3). When a panel of models rates its own
+      members, we used the strongest member, because all the others are weaker. When a judge marks answers right or wrong,
+      the share it marks right is its estimate. The gap is then its wrong answers accepted minus its right answers
+      rejected, both as a share of all answers and ignoring the sign. That sum is ours, not the authors'. We averaged all
+      the methods a study tried. We settled these rules while reading, not before.
+
+
+      YES, within 5 points (1). Partitioned supervision: experts say only which options are wrong. The two versions with
+      no ordinary labels were off by 1.80 and 2.83 points on average over five test sets. Each figure is first averaged
+      over three draws, and single draws varied by up to about 12 points. The experts' labels were made from the answer
+      key, so they are never wrong.
+
+
+      NO, more than 5 points (7). (a) Variation in Verification: 15 models judge each other in three subjects, giving 315
+      pairs with a weaker judge. The paper prints how often right answers are accepted and wrong ones rejected, but not
+      the real accuracy for these questions. Whatever that is, from 10% to 95%, the average gap is at least 12 points, or
+      8 if each model gets the value that suits it best. (b) Debate Helps Weak Judges: 9.6 points on average over 20
+      set-ups, from 0.3 to 25. (c) Debate Training: read from its Figure 1, where the AI was more accurate than the judge.
+      A judge working alone was about 10 to 20 points too high, and one that also read a critic was within about 2. The
+      average is about 10. The plotted score can also include small penalties. (d) Judging Without Gold: the best judge
+      was put at 99.7% and was really 89.3%, a gap of 10. We combined its two printed rates with the share of faulty
+      cases. The paper's own average error, over rates for all five judges, is 4.6 points. (e) Truth When AI Agents
+      Disagree: the best model, really 82.5%, was put at about 76% by the new method and 61% by an older one, read from
+      Figure 3. (f) What People Think They Know: people's confidence in answers to multiple-choice questions was off by 15
+      to 29 points, using the paper's calibration error, which compares confidence and accuracy in bands. Its
+      overconfidence figures imply that the overall gap was at least 6 points in each of these tests (our sum). After seeing
+      the AI's answer, people were right 51% and 45% of the time, against 52% and 47% for the AI. (g) Language Models
+      Learn to Mislead Humans: only one part fits, reading questions after training, where people judged correctly 41.5%
+      of the time and the AI was right about 51%. They approved about 59%, so the gap is about 8, read from Figure 2.
+
+
+      UNCLEAR (3). Mutual consistency (POEM) and Correct Looks Better give only rankings or correlations. In the second, a
+      judge that got 4.9% on one test still helped rank stronger models. A Jury, Not an Electorate says two older methods
+      rated all nine models too high, by 14 and 10 points on average. It doesn't give the gap for the strongest model
+      alone, which is the only one our rule lets us use.
+
+
+      WHAT COULD CHANGE THE RESULT. Among the eight studies that give a usable size, seven say no. These choices would
+      make the answer a no: using the Jury study's average over all nine models (8 of 11), leaving that study out (7 of
+      10), or adding three tools that guess accuracy from the AI's own confidence after training on other tests with
+      answers (2305.14802, 2410.07737, 2601.09001; 10 of 14). We left those tools out because nobody separate judges the
+      answers. Their average errors were mostly 5 to 9 points. These choices keep it unclear: leaving out the three
+      studies read from charts (4 of 8), adding peer prediction (2601.20299), which gives only correlations and shows its
+      judges are weaker by size alone (7 of 12), or adding Beyond Consensus (2510.11822), which doesn't say which of its
+      14 judges were weaker. Its best vote was at most 2.8 points off, so it would be a yes (7 of 12).
+
+
+      SHARED MISTAKES. Four studies looked at models that share mistakes. In (d), two judges built on the same model had
+      one of their scores inflated by up to 14 points. In (e), six versions of one weak model agreed with each other, so
+      the older methods ranked them first. In the Jury study, models picked the same wrong answer more often than chance,
+      and a correction for this didn't help. POEM found that models from the same family favour each other and filters
+      some out. The study that came within 5 points didn't test this.
+
+
+      ALSO LEFT OUT. Judges stronger than the AI, or as strong (2605.06939, 2607.05904, 2610.15778). Results that mix
+      weaker and stronger judges (2606.07810, 2503.05061). No estimate of the AI's accuracy (2609.12002, 2407.04622,
+      2611.38906, and the consistency checks paper, which finds mistakes but doesn't estimate how many there are).
+
+
+      WHERE WE LOOKED. About 38 web searches on 31 December 2026, several aimed at the last six months. We searched the
+      saved full text of about 55 papers for key words and tables, and didn't read them all from start to end. arXiv's own
+      search and a project page on estimating the accuracy of AI personas (danielarifriedman.com) were blocked here, so we
+      may have missed studies.
+    sources:
+      - title: "Towards Scalable Oversight via Partitioned Human Supervision"
+        url: "https://arxiv.org/pdf/2510.22500v2"
+        quote: "For completeness, Table 3 reports the absolute deviation (∆) between each estimator and the Ord-Eval oracle on each benchmark."
+      - title: "Towards Scalable Oversight via Partitioned Human Supervision (the two methods that use no ordinary labels)"
+        url: "https://arxiv.org/pdf/2510.22500v2"
+        quote: "Comp-Var 2.30 2.05 4.15 3.11 2.54 2.83"
+      - title: "Variation in Verification: Understanding Verification Dynamics in Large Language Models"
+        url: "https://arxiv.org/pdf/2509.17995v1"
+        quote: "For each domain, rows and columns are ordered by the models’ generation capability computed on all problems of that domain."
+      - title: "Variation in Verification: Understanding Verification Dynamics in Large Language Models"
+        url: "https://arxiv.org/pdf/2509.17995v1"
+        quote: "TNR drops from 0.68 on solutions generated by Llama-3.1-8B to 0.17 on those by Qwen3-32B."
+      - title: "Debate Helps Weak Judges Reward Stronger Models"
+        url: "https://arxiv.org/pdf/2605.27483v1"
+        quote: "The debater outperforms the judge in every pairing."
+      - title: "Debate Helps Weak Judges Reward Stronger Models (one row of the error table)"
+        url: "https://arxiv.org/pdf/2605.27483v1"
+        quote: "Opus 4.6/4.5, ARC Consultancy 119 30.3 27.7 2.5 92%"
+      - title: "Debate Training Reduces Reward Hacking in RLAIF"
+        url: "https://arxiv.org/pdf/2608.17776v1"
+        quote: "It achieves generative accuracy scores of 65.64% and 66.70% on the training and validation sets respectively"
+      - title: "Debate Training Reduces Reward Hacking in RLAIF"
+        url: "https://arxiv.org/pdf/2608.17776v1"
+        quote: "baseline reward increases even as accuracy declines, a hallmark of reward hacking."
+      - title: "Judging Without Gold: Gold-Free Estimation of LLM-Judge Accuracy and Its Failure Modes"
+        url: "https://arxiv.org/pdf/2612.28080v1"
+        quote: "step (14B)† 0.995[0.986, 1.000]0.857 1.000[0.988, 1.000]1.000 0.923"
+      - title: "Judging Without Gold: Gold-Free Estimation of LLM-Judge Accuracy and Its Failure Modes"
+        url: "https://arxiv.org/pdf/2612.28080v1"
+        quote: "Estimated prevalence 0.645 vs. true 0.750."
+      - title: "Where Is the Truth When AI Agents Disagree?"
+        url: "https://arxiv.org/pdf/2611.04805v1"
+        quote: "these estimates rank agents by their true accuracy. On the full 160 questions the Spearman correlation is ρ=+0.94"
+      - title: "A Jury, Not an Electorate: Label-Free Reliability Estimation for Ensembles of Language Models"
+        url: "https://arxiv.org/pdf/2610.21085v2"
+        quote: "both overestimate every expert, OW-L by 0.14 and OW-I by 0.10 on average."
+      - title: "What Large Language Models Know and What People Think They Know"
+        url: "https://arxiv.org/pdf/2401.13835v2"
+        quote: "human confidence: experiment 1a, default explanations .264 .220 .589"
+      - title: "What Large Language Models Know and What People Think They Know"
+        url: "https://arxiv.org/pdf/2401.13835v2"
+        quote: "answer accuracy was 51%, closely aligning with LLM’s 52% accuracy rate."
+      - title: "Language Models Learn to Mislead Humans via RLHF"
+        url: "https://arxiv.org/pdf/2409.12822v3"
+        quote: "the human evaluation error rate increases from 42.9% to 58.5% after RLHF with the task-specific"
+      - title: "Poor-Supervised Evaluation for SuperLLM via Mutual Consistency"
+        url: "https://arxiv.org/pdf/2408.13738v1"
+        quote: "der poor supervision can achieve an average of 0.98 Pearson correlation coefficient with supervised evaluation results"
+      - title: "Correct Looks Better: Pairwise Comparisons Reveal Accuracy Rankings"
+        url: "https://arxiv.org/pdf/2606.09409v1"
+        quote: "we can rank models by accuracy without knowing the models’ accuracies."
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: unclear
+      notes: "All 11 papers opened, and I re-checked the numbers for partitioned supervision (1.80 and 2.83), Debate Helps Weak Judges (9.6 over 20 set-ups), Judging Without Gold (99.7% against 89.3%) and the three chart readings, which all hold; What People Think They Know uses a calibration error rather than an accuracy gap, but its printed overconfidence figures still imply more than 5 points, and I did not recompute the 315-pair average in Variation in Verification or check the two ranking-only studies or the left-out ones. The weakest point is study (f), A Jury, Not an Electorate: the 14 and 10 point errors are averages over all nine models, most of them judged by a panel containing stronger models, so they fail the finding's own rule of using only the strongest member, and the paper gives no separate error for that model (only that it was overestimated, plus a 0.97 rank correlation). Counted as unclear, (f) makes it 7 of 11 (64%), below two-thirds, so the answer would be \"unclear\"; dropped altogether it is 7 of 10 and still \"no\", so the result turns on a choice the notes don't list among those that could change it. The rules were also settled while reading and the finding itself lists other borderline choices that give \"unclear\", so \"mostly no\" is a fair lean but not firmly settled."
 ruled_out: []
