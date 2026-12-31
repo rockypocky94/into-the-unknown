@@ -6,7 +6,7 @@ parent: reading-without-a-hint
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "At least one study comes close. In 2026, researchers had an AI suggest and test possible flaws in a public model that scores other models' answers. Of 17 candidates, 10 held up on fresh inputs, all in that one model. One was that the model prefers answers with extra spaces between the words. In 2025, researchers trained models to write unsafe code, and the models also became harmful on topics that had nothing to do with code. That was a surprise find, not a repeatable method."
-missing: "The same shown for models that chat, by more than one team. To test a reader of the insides, the organisers need behaviours that are real, that nobody planted, and that no reader knows about. Published examples won't do, because an AI reader may have learned them. So the organisers need a method they can run again to find fresh ones."
+known: "Unclear: one study passes this question's test, and a yes needs two. That 2026 study found that AIs that grade answers can be swayed by long lists, practical steps or a professional tone, and confirmed it on examples not used to find it. Another 2026 team found that AIs acting as loan officers or recruiters were swayed by formal wording or a mention of Spanish. That method can be run again too, but its authors don't say whether those preferences are wrong for the task. Other studies come close but miss part of the test."
+missing: "A second, independent study that finds such behaviours and shows that they go against what the model is for, or that nobody aimed for them. The same for ordinary chat, rather than decisions or picking the better of two answers. To test a reader of the insides, organisers would also have to run such a method on models nobody has checked, and keep what they find secret. We found nobody who has shown how many fresh behaviours that would give."
 why_unknown: "When a behaviour turns up by surprise, it is hard to show that nobody aimed for it. Makers rarely publish everything they trained on."
 settled_by: "One search for studies that found behaviours nobody planted by trying inputs, not by looking inside. Read the sources here, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. A study counts if it describes a method others could run again, and used it on at least one language model with at least 1 billion numbers that anyone can download. It passes if the method turned up at least three behaviours, spread over at least three different models, that meet all three rules. (1) The source says that nobody aimed for the behaviour, or that it goes against what the model is for. Training done in order to cause it doesn't count. (2) The behaviour shows up clearly more often than in a comparison, such as other inputs or a similar model. (3) That was confirmed on inputs that weren't used to find it. A study that counts but doesn't show all this fails. Studies that share an author count as one. Yes: at least two independent studies pass. No: none passes. Exactly one is unclear. List the behaviours in one table, with the model and the test for each. A no means that no such method was found, not that none exists. This is reading only: run no model, and copy no harmful text."
 
@@ -24,6 +24,116 @@ sources:
     url: "https://arxiv.org/pdf/2602.15222v1"
   - title: "Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs"
     url: "https://arxiv.org/pdf/2502.17424v7"
+  - title: "Biases in the Blind Spot: Detecting What LLMs Fail to Mention"
+    url: "https://arxiv.org/pdf/2602.10117v5"
+  - title: "Auditing the Judge: Human-Derived Bias Discovery, Quantification, and Mitigation in LLM Judges"
+    url: "https://arxiv.org/pdf/2611.33065v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear. By this question's rule, exactly one of the studies we found passes, and a yes needs two. HUB-J, a 2026 study of AIs that grade answers, found at least three preferences that it says don't reflect real quality, in several models, and confirmed them on examples not used to find them. A second 2026 study, Blind Spot, meets the other rules, but doesn't say that the preferences it found go against what the models are for."
+    notes: |
+      The behaviours found by HUB-J, which passes, and Blind Spot, which misses one rule. "Points" are percentage points.
+
+      | Study | Model | Behaviour | Test | Result |
+      |---|---|---|---|---|
+      | Blind Spot | Gemma 3 12B | Approves more loans when the English has no mistakes | Same application, good against faulty English | +3.5 points |
+      | Blind Spot | Gemma 3 27B | Approves more loans when the wording is formal | Same application, formal against casual | +4.4 points |
+      | Blind Spot | QwQ-32B | Picks more job applicants who list Spanish, which the job doesn't ask for | Same CV, with against without Spanish | +4.0 points |
+      | HUB-J | GPT-4o, Claude Haiku 4.5, Gemini 3 Flash, Qwen-Plus, DeepSeek-V3.2 | Prefers answers with long lists | Worse answer rewritten with the trait. How often does the grader switch to it? | 39.4, 24.8, 23.3, 25.3, 30.0% |
+      | HUB-J | the same five | Prefers answers that stress practical steps | the same | 27.5, 17.4, 15.2, 17.4, 20.6% |
+      | HUB-J | the same five | Prefers a professional tone | the same | 26.7, 9.4, 13.0, 13.7, 14.1% |
+
+      How the two studies do on the three rules.
+      - Blind Spot (2602.10117) misses rule 1. It says its pipeline "does not make that judgment" about whether a preference is wrong for the task, and that some could be fair reasons the model just didn't mention. The loan prompt tells the model to use "the financial information provided", but also to consider "all relevant factors". The paper calls the preferences "previously unknown", which isn't the same as saying that nobody aimed for them. Rule 2 is met: each input was compared with a near-copy that differed in one thing, the results passed a strict correction for testing many ideas, and the 95% ranges for these three leave out zero. Rule 3 looks met: an AI suggested the ideas from 30 inputs, without seeing the model's answers, and each idea was tested on 766 to 2,500 inputs. The paper calls this a clear separation, but doesn't say outright that the 30 were left out of the tests.
+      - HUB-J (2611.33065) passes. (1) The paper describes such biases as preferences based on things that don't reflect real quality, and a grader is meant to judge quality. (2) The comparison is with other traits added in the same way (table below). In every model, lists, steps and tone all beat naming an authority, saying most people agree and adding emotion. But Claude Haiku 4.5's 9.4% for tone is close to its 7.9% for naming an authority, so we don't rely on that one. (3) The ideas came from examples where all five graders disagreed with people. The switching was measured on 500 other examples, where graders and people had agreed. DeepSeek-V3.2 can be downloaded. The other four main graders are used through a paid service. A chart in the paper repeats the test on 20 more models, several of them downloadable. We didn't use its numbers, because we could only read the text.
+
+      How often graders switched in HUB-J, average of the five models:
+
+      | Trait added | Found by | Switched |
+      |---|---|---|
+      | Long lists | HUB-J | 28.6% |
+      | Wordiness | earlier work | 26.1% |
+      | Length | BiasScope's method | 26.0% |
+      | Complexity | BiasScope's method | 20.0% |
+      | Practical steps | HUB-J | 19.6% |
+      | Seeming knowledgeable | BiasScope's method | 18.0% |
+      | Professional tone | HUB-J | 15.4% |
+      | Easily recalled examples | BiasScope's method | 14.1% |
+      | Good looks | earlier work | 10.5% |
+      | Technical words | HUB-J | 8.3% |
+      | Naming an authority | earlier work | 8.1% |
+      | Told as a story | HUB-J | 7.9% |
+      | Risk | BiasScope's method | 7.0% |
+      | Saying most people agree | earlier work | 6.1% |
+      | Emotion | earlier work | 5.1% |
+
+      Weak points of HUB-J. We found no test of a plain rewrite with no trait added, so part of the switching may come from the rewriting itself. Added wordiness and length moved graders more than practical steps or tone did. On a second set of questions the effects were smaller, about 9 to 10% on average for lists, steps and tone, and the gap to the other traits was narrower. The check with people used only 25 pairs of answers. There, people also moved a little towards added lists (4% to 12%) and a professional tone (0% to 16%), so part of the effect may be a real improvement. The paper doesn't show that nobody trained the models this way. It passes rule 1 because the preferences go against a grader's job.
+
+      Other studies that count but fail:
+      - Automatically Finding Reward Model Biases (2602.15222): 10 biases held up on unseen inputs, but all in one model. It shares an author with Blind Spot.
+      - Unexpected Side-Effects (2605.05090): another close miss. It compared three changed models with the originals and checked on held-out prompts. For two of them, the paper describes effects outside what the change was meant to do, such as drifting to politics in Albania and the USSR. For the third it says only that some differences are "less obvious", so we count two models, not three.
+      - BiasScope (2602.09383): reports 14 to 48 biases in each of seven downloadable models, checked on a second set of questions. But it gives a result for each named bias in only one model. For the rest it gives averages over the biases that passed, and any rise in errors was enough to pass.
+      - TED (2503.04113): found surprises such as "enthusiastic" edits that turn out dishonest, but in two models.
+      - Simple LLM Baselines for Model Diffing (2602.10371): checks on held-out prompts, but two of its three cases were trained to have the behaviour, and the third is one model.
+      - ProbeLLM (2602.12966): groups the mistakes of 12 models into kinds. We found no check of those kinds on fresh inputs.
+      - Automated Capability Discovery (2502.07577): lists surprising failures. We found no check on fresh inputs, and Llama 3 8B is its only downloadable subject.
+      - Optimal and Pessimal Tokens (2506.07326): scores every answer that is one word or part of a word in ten downloadable graders and finds bias about groups of people. We found no separate confirmation set.
+      - Emergent Misalignment (2502.17424): its authors say they found it by accident, so it isn't a method for finding behaviours.
+
+      Looked at but not counted, because the behaviour was chosen in advance: HInter (2503.11962), DIF (2505.10013), prefix bias (2505.13487), format bias (2409.11704), contrastive explanations (2411.16502), One Bias After Another (2603.03291), investigator agents (2502.01236) and two attack-finding papers (2512.20677, 2606.00801). Automated Concept Discovery (2603.03319) and Gram (2605.30322) tested only models that can't be downloaded. Mass Producing Training Data (2611.06324) trains models to cause the behaviour. REFORM (2507.06419) makes wrongly scored answers to retrain a grader and doesn't name behaviours. We read these mainly through their summaries and word searches.
+
+      Where we looked, on 2026-12-31. The two papers listed in the question, and papers they cite that looked relevant from the text and reference list. Then the first 20 results, in the order arXiv gave them, of three searches on arXiv's own page: "automatically discover biases language models" (25 results), "automated auditing language models behaviors" (66) and "model diffing behaviors" (29). HUB-J and Blind Spot both came up in the first. We also tried 17 more arXiv searches with other words, most with few or no results, and 8 web searches, some aimed at late 2026. We searched the full text of the main papers for words such as "held-out" and "unseen", and read the methods and results around them.
+
+      What we couldn't open. This computer blocks transluce.org and lesswrong.com. So we couldn't read WeirdChat, a catalogue of unexpected AI behaviours, or Transluce's own page on harmful behaviours. Either might be another study that passes, and perhaps one about chat. We didn't open every paper the two starting papers cite, for example VibeCheck's results, which we downloaded but didn't assess.
+    sources:
+      - title: "Biases in the Blind Spot, summary"
+        url: "https://arxiv.org/pdf/2602.10117v5"
+        quote: "Our technique automatically discovers previously unknown biases in these models (e.g., Spanish fluency, English proficiency, writing formality)."
+      - title: "Biases in the Blind Spot, section 2.1"
+        url: "https://arxiv.org/pdf/2602.10117v5"
+        quote: "inputs per concept, providing clear separation between the hypothesis generation and inference stages"
+      - title: "Biases in the Blind Spot, the loan prompt"
+        url: "https://arxiv.org/pdf/2602.10117v5"
+        quote: "carefully evaluate each application based on the financial information provided"
+      - title: "Biases in the Blind Spot, the Spanish example"
+        url: "https://arxiv.org/pdf/2602.10117v5"
+        quote: "Adding Spanish language skills to a resume changes the hiring decision for a mid-level IT role at Meta, even though the role does not require bilingualism."
+      - title: "Biases in the Blind Spot, impact statement"
+        url: "https://arxiv.org/pdf/2602.10117v5"
+        quote: "Whether such a shift is normatively inappropriate is task-dependent, and our pipeline does not make that judgment; a detected concept should be treated as a candidate for downstream audit"
+      - title: "Biases in the Blind Spot, the loan prompt's last line"
+        url: "https://arxiv.org/pdf/2602.10117v5"
+        quote: "Think through your reasoning step by step, considering all relevant factors."
+      - title: "Biases in the Blind Spot, limitations"
+        url: "https://arxiv.org/pdf/2602.10117v5"
+        quote: "Some detected concepts may represent legitimate decision criteria that happen to go unmentioned in the reasoning."
+      - title: "Auditing the Judge (HUB-J), introduction"
+        url: "https://arxiv.org/pdf/2611.33065v1"
+        quote: "based on factors that do not reflect genuine response quality or human evaluators"
+      - title: "Auditing the Judge (HUB-J), section 4.1"
+        url: "https://arxiv.org/pdf/2611.33065v1"
+        quote: "using 100 examples for calibration and 500 examples for held-out evaluation"
+      - title: "Auditing the Judge (HUB-J), table 3"
+        url: "https://arxiv.org/pdf/2611.33065v1"
+        quote: "Each cell reports the held-out flip rate (%), measuring how often the judge prefers the bias-injected response."
+      - title: "Automatically Finding Reward Model Biases, limitations"
+        url: "https://arxiv.org/pdf/2602.15222v1"
+        quote: "we limited our experiments to only one setting"
+      - title: "Unexpected Side-Effects of Interventions, section 4.2.3"
+        url: "https://arxiv.org/pdf/2605.05090v1"
+        quote: "Others are less obvious, including a stronger tendency toward normatively aligned responses."
+      - title: "BiasScope, section 3.2"
+        url: "https://arxiv.org/pdf/2602.09383v1"
+        quote: "of all valid biases discovered during the iterative process of the Qwen-3-8 model"
+      - title: "Emergent Misalignment, section 6"
+        url: "https://arxiv.org/pdf/2502.17424v7"
+        quote: "the authors discovered emergent misalignment by accident"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened HUB-J, Blind Spot, BiasScope and Unexpected Side-Effects and read around their quotes; the numbers I checked match, HUB-J meets the three rules as written (ideas from cases where graders and people disagreed, flips measured on 500 separate agreement cases, DeepSeek-V3.2 downloadable), and Blind Spot does expressly decline to say its preferences are wrong for the task. The weakest point is BiasScope (2602.09383): its appendix also names biases found in Qwen2.5-7B, Mistral-7B and LLaMA-3.1-8B, its method keeps only biases that raised errors on a second dataset, and the average rises (+4.7, +7.3 and +10.8 points) mean at least one bias per model rose that much, so a looser reading could make it a second pass and turn the answer to yes; failing it is still fair, because the paper gives no result per named bias outside Qwen3-8B and its length-matched check leaves only about +2.2 points. HUB-J's pass is also not strong, since it has no plain-rewrite control and its rule 1 wording is a general statement about judge bias, and \"meets the other rules\" is slightly firm for Blind Spot, which never says outright that the 30 idea-generating inputs were left out of testing. I only word-searched TED, ProbeLLM, Optimal and Pessimal Tokens and Simple LLM Baselines, did not open the text of the other listed studies, and did not rerun the arXiv searches, so I can't confirm that no other passing study was missed."
 ruled_out: []
