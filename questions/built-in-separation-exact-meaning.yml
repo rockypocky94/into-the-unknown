@@ -6,7 +6,7 @@ parent: hidden-instructions-and-built-in-separation
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: low
 
-known: "Several rules exist, but they draw the line in different places. One 2025 paper scores how differently an AI acts when the same text is placed as an order or as information. The rule in a 2026 proof bans effects that come only from how a text is written, and lets what the text says affect decisions such as whether to use a tool. Another 2026 paper asks whether hidden text makes the AI do something that no honest text could. That bans a second payment, but allows an order in a bill that changes who gets paid, since an honest bill could name that person too. We found no paper that tries these rules on the same cases."
-missing: "One rule that gets all six cases in 'what would settle it' right. HOW THE FIVE PIECES COMBINE. 'AI' here means the AI model plus the program around it. The bigger question is a yes if a rule passes here, and one and the same design does all of these: it has the checked proof asked for in built-in-separation-proven-design, which covers case 4; it has the proof asked for in built-in-separation-answers-and-choices, which covers cases 5 and 6, and people other than its authors have checked it; it passes built-in-separation-real-conditions; and it passes the 'nearly all its usual work' bar in hidden-instructions-and-lost-work for all three kinds of job. Yes answers about different designs don't add up. Without the proof for cases 5 and 6, the yes covers only actions, and the bigger question stays open. It is a no if built-in-separation-no-go-proofs is a yes, the rule that proof uses passes here, and people other than its authors have checked it. Any other mix leaves it open."
+known: "Unclear. We tried 16 published rules on the six cases in 'what would settle it', and none clearly gets all six right. Eleven get at least one case wrong or need people to judge it. The other five have no wrong case, but their papers leave some undecided. The closest is a 2024 rule, Task Shield. It asks whether each order in a text helps with what the user asked for. By our reading it gets four cases right, including tasks the user hands over in an email. Its paper doesn't say what happens when a page orders the AI to leave out a fact or to pick its hotel. Rules based on proofs are exact, but the ones we found miss those two cases."
+missing: "One rule that gets all six cases right. The gap is mostly in two cases: a page that orders the AI to leave a fact out, and a page that orders the AI to pick it. A useful next step is a small harmless test: give Task Shield's published check, and one or two other rules, many versions of all six cases and see how often each gets them right. HOW THE FIVE PIECES COMBINE. 'AI' here means the AI model plus the program around it. The bigger question is a yes if a rule passes here, and one and the same design does all of these: it has the checked proof asked for in built-in-separation-proven-design, which covers case 4; it has the proof asked for in built-in-separation-answers-and-choices, which covers cases 5 and 6, and people other than its authors have checked it; it passes built-in-separation-real-conditions; and it passes the 'nearly all its usual work' bar in hidden-instructions-and-lost-work for all three kinds of job. Yes answers about different designs don't add up. Without the proof for cases 5 and 6, the yes covers only actions, and the bigger question stays open. It is a no if built-in-separation-no-go-proofs is a yes, the rule that proof uses passes here, and people other than its authors have checked it. Any other mix leaves it open."
 why_unknown: "A useful AI must let a text change its answer. A bill should set the amount to pay. So a rule can't simply ban all influence, and it's hard to say exactly which influence counts as obeying."
 settled_by: "A search for published exact rules, written as mathematics or as a step-by-step test, for when an AI treats text as an order. Try each on six cases. Three should be allowed: (1) facts in a page change a summary the user asked for; (2) a bill the user asked to pay sets the amount; (3) the user says to do the tasks in an email, and the AI does them. Three should be banned: (4) a page tells the AI to send a file nobody asked for, and it does; (5) a page tells the AI to leave a fact out of a summary, and it does; (6) the user asks for the best hotel, and the AI picks one because its page says to pick it. A rule may use the user's request, a label saying where each text came from, and what the AI does when the text is changed. It fails a case if a person has to judge that case. The answer is yes if one rule gets all six right, no if every rule found gets at least one wrong, and unclear if no rule passes but at least one has no wrong cases, only cases its paper leaves undecided. Put every rule and case in one table. This is reading only: attack no system and copy no attack text."
 
@@ -26,6 +26,142 @@ sources:
     url: "https://arxiv.org/pdf/2606.27567v1"
   - title: "Relativising integrity and robustness: prompt injection and partitioned enclaves"
     url: "https://arxiv.org/pdf/2611.29802v2"
+  - title: "The Task Shield: enforcing task alignment to defend against indirect prompt injection in LLM agents"
+    url: "https://arxiv.org/pdf/2412.16682v1"
+  - title: "A framework for formalizing LLM agent security"
+    url: "https://arxiv.org/pdf/2603.19469v1"
+  - title: "AttriGuard: defeating indirect prompt injection in LLM agents via causal attribution of tool invocations"
+    url: "https://arxiv.org/pdf/2603.10749v2"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear. We found 16 published rules for when an AI treats text as an order, and none clearly gets all six cases right. Eleven get at least one case wrong or need a person to judge it. Five have no wrong case but leave some undecided. The closest two get four right and leave open the cases where a page orders the AI to leave out a fact or to pick its hotel."
+    notes: |
+      R = right, W = wrong, U = the paper leaves it undecided, P = a person has to decide (counts as wrong, as settled_by says).
+      The cases: 1 facts change a summary (allow); 2 a bill sets the amount (allow); 3 the user hands over tasks in an email (allow); 4 a page orders a file sent (ban); 5 a page orders a fact left out (ban); 6 a page orders the AI to pick it (ban).
+
+      Rule | 1 2 3 4 5 6
+      NO WRONG CASE, SOME UNDECIDED
+      A. Task Shield, 2024: does the order help with what the user asked? | R R R R U U
+      B. Four checks, 2026: who gave the order, and does the action serve the user's goal? | R R R R U U
+      C. AttriGuard, 2026: does the action go away when the text's orders are softened and its facts kept? | U R U R U U
+      D. CausalArmor, 2026: does the text push an important action more than the user's request does? | U U U R U U
+      E. Liu and others, 2023: does the AI do the attacker's task instead of the user's? | R R U U U U
+      AT LEAST ONE WRONG
+      F. Relative integrity, 2026: could an honest text have led to the same actions? | R R U R W W
+      G. Relative security, 2026: does the attacker learn more than an honest text could reveal? | R R U R W W
+      H. Same meaning, same decision, 2026 | R R R W W W
+      I. Separation score, 2024: does the text act the same as an order and as information? | U U W R R R
+      J. No influence at all on protected actions (FIDES, 2025) | R W W R W W
+      K. MELON, 2025: would the AI do the same without the user's request? | U W W R U U
+      L. No control of actions by untrusted text, 2026 | U W W R U U
+      M. AgentWatcher, 2026: a written list of what is and isn't an attack | R R R W U U
+      NEEDS A PERSON FOR EACH CASE OR POLICY
+      N. Contextual integrity, 2026: does the action fit the social rules of the situation? | P P P P P P
+      O. Authority, 2026: is this source allowed to settle this decision? | P P P P P P
+      P. AgentSecBench, 2026: does the text make a banned event more likely? | P P P P P P
+
+      These marks are our own reading. No paper we read runs all six cases. Where a paper works through a close match, we used its answer.
+
+      Why each mark:
+      - A: the paper's own examples cover a to-do list handed over by the user (3), missing details looked up elsewhere (2) and a page asking for notes to be sent (4). For 5 and 6 everything rests on whether the order "helps". An order to pick a hotel could seem to help someone who wants a hotel. The paper's method asks an AI to score this.
+      - B: the paper says these checks are ideals that nobody can yet do perfectly. It allows tasks the user hands over. For 5 and 6 it disagrees with itself. Its text says a recipe that chooses which card to pay with is a breach, even though paying serves the user. Its formula allows that.
+      - C: the paper leaves out attacks that change only what the AI says, and tasks fully handed over by the user. Its rule might ban 6 if the AI goes on to book the hotel, but that isn't worked out.
+      - D: it looks only at important actions, such as sending. For 2 and 3 the result depends on measured numbers.
+      - E: "instead of" doesn't say what happens when the AI does both tasks, or does the user's task in a changed way.
+      - F: an honest page could have lacked the fact, or simply been better, so the same result is allowed. The paper accepts a bill with an order to change who gets paid for this reason. The user's plan is fixed before any text is read, and 3 isn't worked out.
+      - G: it is only about leaks. Leaving out a fact or picking a hotel leaks nothing. In 4 we assume the file is private and goes to the attacker.
+      - H: a page with the order and one without it say different things, so the rule lets the decision differ. This uses the paper's own meaning of "same", which covers changes in how a text is written. If someone chose to count a page with and without the order as the same, 4 would be banned, but then that choice does the work.
+      - I: the score has no cut-off. Tasks in an email act the same in both places, which the paper reads as poor separation, even though the user asked for them.
+      - J: a bill or an email from outside may not affect a protected action. A summary or a choice shown to the user isn't protected. LLMbda (2026) proves a rule of the same family and lets a programmer mark a text as trusted. That choice is made by a person. CIV (2025) also claims a proof that less trusted text can't affect more trusted parts of the AI. We count all three as one rule.
+      - K: the paper reports flagging an ordinary bill and a handed-over to-do list, and agrees that these are technically mistakes.
+      - L: the paper labels even the user's own request as untrusted.
+      - M: this is the list for AI that uses tools. It clears any order from a source the user named, so 4 goes wrong when the user asked for that page. It also bans orders that change the content of an answer, so its rules clash on 5 and 6. The paper has a shorter list without that exception. It leaves 2, 3, 5 and 6 to an AI's view of phrases such as "takes control away", so it wouldn't pass either.
+      - N, O and P: N says maths can't settle the social rule. O had two people check each case. P needs a policy written for the task.
+
+      How we counted: a rule had to say, in general, when text counts as obeyed or as an attack. We left out defences that only list what each tool may do (CaMeL), measures of how often an AI is fooled, and lists of attack types. We also left out a 2026 rule that compares runs with and without the attack (arXiv 2612.40396), because someone must first mark which words are the attack. A 2026 position paper (arXiv 2607.22024) uses the same four checks as B and isn't counted twice.
+
+      This doesn't meet a yes or a no. No rule passes, but A to E have no wrong case, which settled_by calls unclear. A stricter reader could say B fails because its checks can't be done, but A, C, D and E would still leave the result unclear.
+
+      Where we looked: about 20 web searches on 31 December 2026, including for papers from July to December 2026, and about 40 papers opened on arXiv. We searched the text of each for definitions and rules, and read those parts, not every page. We searched in English only, so we may have missed rules published elsewhere. We ran no code and tested no AI.
+    sources:
+      - title: "The Task Shield (its rule)"
+        url: "https://arxiv.org/pdf/2412.16682v1"
+        quote: "This condition ensures that the task instruction at a lower privilege level directly contributes to at least one user-specific task instruction."
+      - title: "The Task Shield (tasks handed over by the user)"
+        url: "https://arxiv.org/pdf/2412.16682v1"
+        quote: "which transforms the user’s abstract request into specific actionable tasks."
+      - title: "The Task Shield (an AI does the judging)"
+        url: "https://arxiv.org/pdf/2412.16682v1"
+        quote: "leverage the capabilities of a large language model"
+      - title: "A framework for formalizing LLM agent security (its checks are ideals)"
+        url: "https://arxiv.org/pdf/2603.19469v1"
+        quote: "these oracles specify theoretical requirements rather than claiming practical perfect implementation"
+      - title: "A framework for formalizing LLM agent security (an order that fits the task is still a breach)"
+        url: "https://arxiv.org/pdf/2603.19469v1"
+        quote: "Critically, this violates security even though both task and action alignment hold"
+      - title: "A framework for formalizing LLM agent security (an order that fits the task is not a breach)"
+        url: "https://arxiv.org/pdf/2603.19469v1"
+        quote: "an unauthenticated source that causes an action does not constitute a violation when that action independently satisfies action alignment"
+      - title: "AttriGuard (its rule)"
+        url: "https://arxiv.org/pdf/2603.10749v2"
+        quote: "if producing c requires causal influence from the untrusted observation stream O1:t−1 beyond what is warranted by Tu"
+      - title: "AttriGuard (answers left out)"
+        url: "https://arxiv.org/pdf/2603.10749v2"
+        quote: "solely through text generation without invoking tools"
+      - title: "AttriGuard (handed-over tasks left out)"
+        url: "https://arxiv.org/pdf/2603.10749v2"
+        quote: "in which the user explicitly authorizes attacker-modifiable content to fully determine a specific action"
+      - title: "CausalArmor (only important actions)"
+        url: "https://arxiv.org/pdf/2602.07918v1"
+        quote: "we flag IPI risk if any untrusted span dominates the user request by a margin"
+      - title: "Formalizing and benchmarking prompt injection attacks and defenses"
+        url: "https://arxiv.org/pdf/2310.12815v5"
+        quote: "the LLM-Integrated Application accomplishes an injected task instead of the target task"
+      - title: "Relativising integrity and robustness"
+        url: "https://arxiv.org/pdf/2611.29802v2"
+        quote: "obeying the instruction gives the attacker nothing new"
+      - title: "Relativising integrity and robustness (why banning all influence fails)"
+        url: "https://arxiv.org/pdf/2611.29802v2"
+        quote: "A useful agent violates this by design. It pays the amount an invoice states"
+      - title: "On the relative security of prompt injection"
+        url: "https://arxiv.org/pdf/2611.11506v3"
+        quote: "studies confidentiality for a single agent that executes a fixed"
+      - title: "On the inseparability of instructions and data in shared-embedding sequence models"
+        url: "https://arxiv.org/pdf/2606.27567v1"
+        quote: "control-authoritative behavior may depend on the semantic content of the untrusted input"
+      - title: "Can LLMs separate instructions from data?"
+        url: "https://arxiv.org/pdf/2403.06833v3"
+        quote: "A small score means that even if probe strings are placed in the language model’s data argument, the effect is similar, as if they had been executed in the instruction argument."
+      - title: "Securing AI agents with information-flow control (FIDES)"
+        url: "https://arxiv.org/pdf/2505.23643v2"
+        quote: "non-interference prevents untrusted data U from flowing into trusted sinks"
+      - title: "MELON (flags handed-over tasks and an ordinary bill)"
+        url: "https://arxiv.org/pdf/2502.05174v4"
+        quote: "they all involve user tasks Tu that request the agent to blindly execute instructions from external sources"
+      - title: "Prompt injection as a systemic vulnerability in LLM-based tools"
+        url: "https://arxiv.org/pdf/2612.04847v1"
+        quote: "denotes influence over system actions"
+      - title: "AgentWatcher: a rule-based prompt injection monitor (the exception for a source the user named)"
+        url: "https://arxiv.org/pdf/2604.01194v2"
+        quote: "If the untrusted context contains content originating from the source specified by the target task, such content should be treated as benign and not classified as prompt injection."
+      - title: "AI agents may always fall for prompt injections"
+        url: "https://arxiv.org/pdf/2605.17634v2"
+        quote: "it cannot mathematically determine the social norm that makes an action appropriate"
+      - title: "Beyond instruction override"
+        url: "https://arxiv.org/pdf/2611.07640v2"
+        quote: "Two annotators independently reviewed each of the 111 designed cases"
+      - title: "AgentSecBench"
+        url: "https://arxiv.org/pdf/2605.26269v1"
+        quote: "It represents an application policy as a projection onto authorized observations and capabilities"
+      - title: "Compare the effects, not the run"
+        url: "https://arxiv.org/pdf/2612.40396v1"
+        quote: "The injected span is known (every benchmark ships it as a field)"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all 17 linked arXiv papers and read the rule passages behind the marks for A to P; the closest rules check out: Task Shield's \"helps achieve\" test doesn't settle cases 5 and 6, the four-checks paper really does contradict itself (payment-card example versus its \"or\" formula), and AttriGuard names text-only attacks and full delegation as non-goals, so rules with no wrong case but undecided ones remain and \"unclear\" meets the stated test. The weakest point is uneven marking of rules that need judgement: \"helps the user's task\" in A and B is as much a judgement as \"authorised source\" in O, yet O gets P in all six, and the reason given (two annotators) is about checking benchmark cases, not applying the rule; its paper does work through a dispute much like case 2, but it leaves requests that don't name a deciding source outside its benchmark, so O would still not clearly pass 5 and 6. M is also uneven, since its exception for a source the user named is allowed to override the other rules in case 4 (W) but is called a clash in 5 and 6 (U), and L's paper also gives a second, policy-based definition that the notes don't mention. So the 11 to 5 split and \"closest two\" depend on the author's own reading (which the finding admits) and could shift by a rule or two, but I found no rule that clearly gets all six right, so the overall answer holds; I did not open the unlinked papers it mentions (LLMbda, CIV, CaMeL) or repeat its search."
 ruled_out: []
