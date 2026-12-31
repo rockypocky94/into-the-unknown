@@ -1,0 +1,31 @@
+id: reward-training-and-missing-steps
+question: "On made-up puzzles, can reward training teach a step that the original model never gets right?"
+short: "Can reward training teach a step that was missing?"
+area: "Reasoning"
+parent: reward-training-and-combined-skills
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Not in the one direct test we found. Researchers taught three small models one of the two steps a puzzle needed. After reward training, all three still solved none of the puzzles. Another study, on made-up biographies, found that leaving out either of two basic skills stopped reward training from working well on new cases. A third took coding puzzles that the original never solved in 128 tries, and training brought it to 100%. But that result is for whole puzzles, so it doesn't show whether any single step was missing."
+missing: "Whether anyone has tested the missing step itself, before and after training, and seen it appear. A result on made-up puzzles shows what is possible, not what happens on ordinary math and coding. That is a separate question, reward-training-and-steps-in-new-solves."
+why_unknown: "Reward training strengthens what a model already tries. If it never tries a step, there is nothing to reward, unless it hits on the step by chance. Most studies report only whether the whole puzzle was solved."
+settled_by: "One search for studies of language models on made-up puzzles with known steps. A study counts if the model got a needed step right in none of at least 100 tries before reward training, was never shown how to do it, and was tested on that same step afterwards. If the step can't be done without another one, a study that tests it inside a whole puzzle, with the earlier steps already done, counts too. If the whole puzzle needs the step and is still never solved in at least 100 tries, count the step as still missing. The step was learned if the model gets it right in at least half of its tries afterwards, and not learned if it gets it right in fewer than 1 in 20. The answer is yes if at least two studies by different teams saw a step learned. It is no if at least two teams tested this and no study saw any gain above 1 in 20. Anything else is unclear. List every study found, including those that don't count, and say why."
+
+sources:
+  - title: "Primitives and Paths: Predicting What Post-Training Can Do from What the Base Model Already Has"
+    url: "https://arxiv.org/html/2611.11260v1"
+  - title: "Atomic Skills are the Prerequisite: When Reinforcement Learning Synthesizes Compositional Reasoning, and When It Only Amplifies"
+    url: "https://arxiv.org/html/2512.01970v3"
+  - title: "RL Grokking Recipe: How Does RL Unlock and Transfer New Algorithms in LLMs?"
+    url: "https://arxiv.org/html/2509.21016v2"
+
+findings: []
+ruled_out: []

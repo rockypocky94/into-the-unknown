@@ -1,0 +1,29 @@
+id: reward-training-and-testing-single-steps
+question: "Can breaking a solution into steps, and testing each one, show whether a model lacks a step?"
+short: "Can a step-by-step test show what a model lacks?"
+area: "Reasoning"
+parent: reward-training-and-combined-skills
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Not reliably so far. In one study, three small models learned a puzzle step only from examples of whole solutions. Asked to do that step alone, they got it right about 0% of the time, yet they used it correctly in some whole solutions. In another, two AIs broke up the same 39 math problems. One listed about 2 steps to test per problem, and the other about 7. The tested model could do every step in 35 of the problems with the first list, but in only 2 with the second."
+missing: "Three things have to hold: the test is right when a model's gaps are known, two AIs reach the same verdict, and the verdict doesn't flip when the steps are made smaller. Each needs its own test. Even then, a test that works on puzzles may work less well on ordinary math and coding, where no answer key exists."
+why_unknown: "There is no single right size for a step. Smaller steps give more chances to fail one by mistake, but cut finely enough, almost any skill can look like a string of old ones."
+settled_by: "One written rule for the size of a step, and one for passing it: the model can do a step if, over 1,000 tries with the right earlier results supplied, the whole 95% range of its success rate is above 1 in 100. The method must pass three checks. First, on made-up puzzles of five or more steps, with small models trained to have known gaps, its verdict on the whole solution, 'can do every step' or 'lacks one', is right at least 90% of the time for each kind of model. Second, on ordinary math and on coding, two AIs from different makers who break up the same solutions separately reach the same verdict at least 75% of the time. Third, cutting the same steps in half changes at most a quarter of the verdicts. For each check, the whole 95% range must be on the right side of the line. The answer is yes if all three pass, no if the whole range of any one is on the wrong side, and unclear otherwise. The second and third checks are also unclear if one verdict makes up more than 80% of the results, because then agreement could be chance. This needs rented computing."
+
+sources:
+  - title: "Primitives and Paths: Predicting What Post-Training Can Do from What the Base Model Already Has"
+    url: "https://arxiv.org/html/2611.11260v1"
+  - title: "Solving Every Step Is Not Enough: Milestone Oracles Reveal a Composition Gap in LLM Math Reasoning"
+    url: "https://arxiv.org/html/2609.32235v1"
+
+findings: []
+ruled_out: []
