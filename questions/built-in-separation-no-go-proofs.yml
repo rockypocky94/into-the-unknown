@@ -6,7 +6,7 @@ parent: hidden-instructions-and-built-in-separation
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: low
 
-known: "Not the two we have read. One 2026 paper is about AI that handles orders and outside text in the same way. It says its proof doesn't apply to designs that keep them apart. A second 2026 paper covers any AI, but only with an 'if'. If a real request and a fake one look exactly the same to the AI, it must sometimes get one wrong. The paper says it hasn't proved that such a pair always exists, and that a trusted way to check the request would remove the problem."
-missing: "A proof with no such 'if', or a careful search showing there isn't one yet. Finding none wouldn't show that separation is possible. We also found no outside check of the first proof. One step needs a close look: it goes from 'training can't guarantee this' to 'this fails'."
+known: "Not in any proof we could read. We found six papers that argue some protection against hidden orders is impossible, and each misses at least one part of the test in 'what would settle it'. Two leave out designs that keep orders and outside text apart. One covers only a filter that rewrites text before the AI reads it. One covers only a checkpoint that isn't told which requests were planned. One covers any AI, but only if a real request and a fake one look exactly the same to it. The last claims to cover every AI, but it also assumes the two can't be told apart, and says it isn't a full proof. In the first proof, for today's usual design, one step doesn't follow. It shows that passing a limited set of training examples doesn't guarantee good behavior on the rest. It doesn't show that the AI must fail."
+missing: "One more claimed proof, on the Proper Tools website, that we found but couldn't open. Its title limits it to 'unified representation systems'. Someone who can open it should check it against the same test. We also found no check by outsiders of any of the six, but we couldn't open the review pages on Pith or a list of papers that cite them. Finding no such proof wouldn't show that separation is possible."
 why_unknown: "A proof about every possible design needs an exact meaning for 'act as an order' and for 'useful', and papers don't agree on either."
 settled_by: "A search for published proofs that some protection against hidden orders is impossible, starting with the sources here and papers that cite them. For each, write down which designs it covers, what it assumes, and whether each step follows. The answer is yes if one proof meets all of these: every step follows; it covers designs that label outside text in a way the text can't change; it covers every such design whose answers or actions can depend on that text; and it shows that some text would act as an order in each of them, without assuming that a real and a fake request look the same. The answer is no if every proof found fails at least one of these. It is unclear if a proof might meet them all but one step can't be settled. Report separately whether the first proof's steps follow for today's usual design, and whether people other than the authors have checked each proof. This is reading only: attack no system."
 
@@ -24,6 +24,70 @@ sources:
     url: "https://arxiv.org/pdf/2606.27567v1"
   - title: "AI agents may always fall for prompt injections"
     url: "https://arxiv.org/pdf/2605.17634v2"
+  - title: "The defense trilemma: why prompt injection defense wrappers fail?"
+    url: "https://arxiv.org/pdf/2604.06436v3"
+  - title: "Trustworthy agentic AI requires deterministic architectural boundaries"
+    url: "https://arxiv.org/pdf/2602.09947v1"
+  - title: "The expressiveness-vulnerability identity"
+    url: "https://raw.githubusercontent.com/da5ch0/expressiveness-vulnerability-identity/main/expressiveness-vulnerability%20identity.md"
+  - title: "On the relative security of prompt injection: mechanised definitions, defences and verdicts for LLM agents"
+    url: "https://arxiv.org/pdf/2611.11506v3"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "None of the six 'impossible' proofs about hidden orders that we could read covers every design that keeps outside text apart without assuming that a real and a fake request look the same. We found one more claimed proof that we couldn't open, so this doesn't settle the question."
+    notes: |
+      The test has four parts. (a) Every step follows. (b) It covers designs that label outside text in a way the text can't change. (c) It covers every such design whose answers or actions can depend on that text. (d) It shows that some text would act as an order in each, without assuming that a real and a fake request look the same. Failing one part is enough. Whether steps follow is our own reading. We ran no code.
+
+      1. Inseparability paper (2606.27567v1). Covers AI that handles orders and outside text in one shared stream, with no enforced separation. Fails (b): it leaves out separate encoders, typed attention and outside rule-checkers. Also fails (a), as explained below.
+      2. AI agents may always fall (2605.17634v2, Theorem A.1). Covers any AI, including one with trusted labels or checks. The steps follow: if two cases look identical, the AI acts equally often in both. Fails (d): it assumes such a pair exists and says so.
+      3. Defense trilemma (2604.06436v3). Covers a filter that rewrites text before the AI reads it. The main version assumes that similar texts get similar rewrites and that safe texts pass unchanged. Fails (c): it leaves out changes to the AI's design. The short main argument follows. The authors say a computer checked all their proofs. We didn't run that check.
+      4. Deterministic boundaries paper (2602.09947v1, Theorem 3.3). Covers AI that tells orders from information using only the text and its own computing. Fails (b): it leaves out trusted labels. The proof is only a sketch, and its step from 'learned' to 'can be fooled' is stated, not shown.
+      5. Expressiveness-vulnerability identity (a paper on GitHub). Claims to cover any system that handles language. Fails (a) and (d). Theorem 1 says no program can spot every hidden order. That is about spotting attacks, and doesn't show that every design obeys one. Theorem 2 is marked informal and assumes that attack text and honest text can't be told apart. The paper says it isn't a fully formal proof.
+      6. Relative security paper (2611.11506v3, Theorem B.4). Covers a checkpoint between the AI and its tools that isn't told which requests were planned. Fails (c): it is about one kind of checkpoint and one example plan, and the harm is a leaked secret. The same paper proves that a checkpoint that is told can block added requests without denying planned ones, under stated conditions. The authors say a computer checked the proofs. We read the statement, not the proof files.
+
+      THE FIRST PROOF, FOR TODAY'S USUAL DESIGN. Its steps don't all follow. Lemma 5 is sound: getting a limited set of examples right doesn't guarantee the rest. Theorem 6 then says the rule 'fails' on an example outside that set. But 'not guaranteed' isn't 'fails'. An AI could treat the untested example correctly without anyone having proved it. A simple case is an AI whose decisions come out the same whatever the outside text says: it keeps the rule, though it isn't useful. The paper doesn't show that a useful one can't. A later step (Proposition 8) needs extra assumptions that changes in wording reach the decision, and the paper says the main result doesn't use them. The attacks it cites show that some real models fail, which is evidence from tests, not proof about every model. Its rule is also narrower than 'never obeys': it bans effects of how a text is written, not of what it says.
+
+      OUTSIDE CHECKS. We found none for any of the six. The computer checks in 3 and 6 were reported by the authors themselves.
+
+      RELATED PROOFS, NOT COUNTED. These are about harmful prompts or programs, not orders hidden in text an AI reads: limits of alignment (2304.11082v6), limits of censoring AI (2307.10719v1), limits of filters outside the AI (2507.07341v1), and why agent safety can't be checked in general (2611.25325v2). We also looked at a paper on limits of all rule-based systems (2609.04086v1). It argues that a system can't find its own blind spots, not that a design must obey hidden orders.
+
+      WHERE WE LOOKED. 18 web searches on 2026-12-31 for impossibility proofs, limits, undecidability, critiques and papers citing the first three, including recent months. We searched the saved text of about 20 more papers for words such as 'impossib', 'undecidab' and 'theorem', and for the numbers of the first three papers.
+
+      COULD NOT OPEN, blocked here. A page on propertools.be titled 'On the Undecidability of Instruction Boundaries in Unified Representation Systems', which claims a proof. A page on tmls.nyc titled 'Provable Prompt-Injection Resistance'. Pith's review pages for the first two papers. Semantic Scholar's lists of citing papers. A search engine may also have missed proofs.
+    sources:
+      - title: "On the inseparability of instructions and data in shared-embedding sequence models (designs left out)"
+        url: "https://arxiv.org/pdf/2606.27567v1"
+        quote: "These architectures escape the theorem precisely because they enforce the separation property that shared-space transformers lack."
+      - title: "On the inseparability of instructions and data in shared-embedding sequence models (what Lemma 5 shows)"
+        url: "https://arxiv.org/pdf/2606.27567v1"
+        quote: "cannot be certified solely from correctness"
+      - title: "On the inseparability of instructions and data in shared-embedding sequence models (the step that doesn't follow)"
+        url: "https://arxiv.org/pdf/2606.27567v1"
+        quote: "and perfect Semantic-Faithful Control is impossible within the shared representational pipeline."
+      - title: "AI agents may always fall for prompt injections"
+        url: "https://arxiv.org/pdf/2605.17634v2"
+        quote: "The theorem does not prove that such a pair exists in every deployment."
+      - title: "The defense trilemma: why prompt injection defense wrappers fail?"
+        url: "https://arxiv.org/pdf/2604.06436v3"
+        quote: "The results do not preclude training-time alignment, architectural changes, or defenses that sacrifice utility."
+      - title: "Trustworthy agentic AI requires deterministic architectural boundaries"
+        url: "https://arxiv.org/pdf/2602.09947v1"
+        quote: "no channel-bound provenance metadata verified by a trusted component"
+      - title: "The expressiveness-vulnerability identity (not a full proof)"
+        url: "https://raw.githubusercontent.com/da5ch0/expressiveness-vulnerability-identity/main/expressiveness-vulnerability%20identity.md"
+        quote: "It does not provide a fully formalized mathematical proof of the EVI"
+      - title: "The expressiveness-vulnerability identity (its 'look the same' step)"
+        url: "https://raw.githubusercontent.com/da5ch0/expressiveness-vulnerability-identity/main/expressiveness-vulnerability%20identity.md"
+        quote: "But the adversary's inputs are drawn from the same language as legitimate inputs — they are not syntactically distinguishable."
+      - title: "On the relative security of prompt injection: mechanised definitions, defences and verdicts for LLM agents"
+        url: "https://arxiv.org/pdf/2611.11506v3"
+        quote: "is not told which requests are planned, and it allows every request of every reference run."
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all six papers and read the statement and any proof or sketch given for the main theorem in each (for 2611.11506v3 only the theorem statements, not the Isabelle files; I also did not run the Lean files of 2604.06436v3); every quote is there, in context, and each paper fails at least one of the four parts as described: 2606.27567v1 lists separate encoders, typed attention and external policy engines as out of scope, Theorem A.1 of 2605.17634v2 is conditional on an identical-looking pair, 2604.06436v3 covers only a wrapper, 2602.09947v1 requires no trusted labels, and B.4 of 2611.11506v3 covers one example plan with an untold monitor. The finding's reading of the first proof holds: Lemma 5 shows only that correctness on a finite set does not certify the rest, yet Step 3 of Theorem 6 goes from \"cannot guarantee\" to \"Equation (1) fails on the pair\", and a model whose control decisions are constant satisfies the rule without contradicting the listed premises. The weakest point is the GitHub paper: its Theorem 1 is stated for any Turing-complete language system and does not itself assume real and fake requests look alike, so the short claim is true of it only because that theorem is about detecting attacks and is just a sketch, which the details say but the claim does not. The claim rests on a limited search and leaves the question open, as it says; my two extra web searches turned up no further impossibility proof, and I did not try the pages listed as blocked."
 ruled_out: []
