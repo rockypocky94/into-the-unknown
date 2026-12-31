@@ -1,0 +1,33 @@
+id: reward-training-and-stepping-stones
+question: "Does practice on basic skills, or on other kinds of tasks, let a model solve ordinary math and coding problems its original never solves?"
+short: "Does other practice unlock problems never solved?"
+area: "Reasoning"
+parent: reward-training-and-training-choices
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "On made-up tasks, sometimes. In one study, a model that already knew the basic steps learned to combine them, but only when the training included combined problems. In another, adding easier versions of a puzzle let a model solve one it had always failed, but two other easy versions didn't help. In a third, extra training on puzzles alone took a model from 16% to 36% of hard math problems solved within 32 tries. Part of that came from studying worked examples first, and part from a bonus for unusual solutions. A fourth study, on made-up arithmetic and logic, found no reliable benefit from going in order from easy to hard."
+missing: "A test on ordinary math and coding where only the mix of practice changes, with the same number of training tries. It is also unknown how to tell beforehand which easier tasks will help. Whether the gains are new reasoning or old skills combined is its own question, reward-training-and-combined-skills."
+why_unknown: "A model gets no useful signal from problems it always fails, so what it learns has to come from others it can sometimes solve. Nobody can yet say which skills carry over. Studies often change the tasks, their order and the amount of training together."
+settled_by: "Start every version from the same open original of 4 to 8 billion parameters, the same one in all the tests under this parent question. Train each version at least three times, or more if reward-training-and-repeat-runs shows that three is too few. Compare three training mixes with the same total number of tries, counting any practice given first: ordinary math and coding only; basic skills for the first half of the tries, then the ordinary mix; and the ordinary mix with half of the tries spent on puzzles and other subjects throughout. To choose the basic skills, break worked solutions to the training problems into steps, and keep the kinds of step the original gets right sometimes, but in fewer than half of its tries. Choose them before looking at the test problems. Test on at least 300 other problems in math and 300 in coding that the original fails 1,024 times. A problem is newly solved if the original fails it 1,024 times and the trained model solves it at least once in each of two separate sets of 256 tries. For each of the two added kinds of practice, the gain is the share newly solved minus the share with the ordinary mix. Work out 95% ranges by redrawing both the problems and the training runs at random. In each subject, a kind of practice works if the whole range is above 5 points, doesn't work if it is all below 5, and is unclear otherwise. Yes: at least one kind works in both math and coding. 'It depends on the subject': none works in both, but at least one works in one subject and doesn't in the other. No: neither kind works in either subject. Anything else is unclear. Always give a separate verdict for basic skills first and for more varied tasks, and name the one that worked. Also repeat the comparison with made-up puzzles in place of the ordinary problems, testing on puzzles the model hasn't seen, and judge it by the same rule, but report it separately. It doesn't change the answer for ordinary problems. Also report lost problems, and how many never-solved problems each version newly solves, including the ordinary one."
+
+sources:
+  - title: "From f(x) and g(x) to f(g(x)): LLMs Learn New Skills in RL by Composing Old Ones"
+    url: "https://arxiv.org/html/2509.25123v3"
+  - title: "What Can You Do When You Have Zero Rewards During RL?"
+    url: "https://arxiv.org/html/2510.03971v1"
+  - title: "When RL Suppresses Its Own Vocabulary: Recovering Reasoning Diversity in Puzzle-to-Math Transfer"
+    url: "https://arxiv.org/pdf/2605.29190v1"
+  - title: "Rethinking Easy-to-Hard: Limits of Curriculum Learning in Post-Training for Deductive Reasoning"
+    url: "https://arxiv.org/pdf/2603.27226v1"
+
+findings: []
+ruled_out: []

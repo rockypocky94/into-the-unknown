@@ -1,0 +1,31 @@
+id: reward-training-and-longer-training
+question: "Does training for longer, or only on problems the model keeps failing, bring more new problems within reach than it loses?"
+short: "Does longer or harder training gain more than it loses?"
+area: "Reasoning"
+parent: reward-training-and-training-choices
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Studies disagree. One that trained longer on varied tasks saw gains keep growing on coding and puzzles, but some math scores stayed the same or fell. Another saw most gains come early while losses piled up: by the end, 38 problems were gained and 152 lost. Training only on problems the model had just failed eight times raised its score within 256 tries above the original's. A third study found that hard problems help most at first, but long training on them can make a model forget easy ones."
+missing: "A test that changes the length and the choice of problems separately, on ordinary math and coding, with repeat runs. The study with 38 gained and 152 lost trained each version only once."
+why_unknown: "Longer training gives more chances for a rare right answer, which can then be rewarded. It also keeps pushing on answers the model already knows, which can crowd out other ways of solving a problem. Most studies report only the total, so gains and losses are mixed together."
+settled_by: "Start every version from the same open original of 4 to 8 billion parameters, the same one in all the tests under this parent question. Train each version at least three times, or more if reward-training-and-repeat-runs shows that three is too few. Train four versions on the same pool of ordinary math and coding problems: on all of them or only on those the model has just failed in all of 8 tries, each for a normal length and for eight times that length. Count length as the number of tries made, including those that are skipped. Test on other problems: in each subject, at least 300 that the original fails 1,024 times and at least 300 that it solves in each of two separate sets of 256 tries. A problem is newly solved if the original fails it 1,024 times and the trained model solves it at least once in each of two separate sets of 256 tries. A problem is lost if the original solves it at least once in each of two separate sets of 256 tries and the trained model fails it 1,024 times. Work out both as shares of a fresh, ordinary set of problems, so that the choice of test problems doesn't tilt the balance. Work out 95% ranges by redrawing both the problems and the training runs at random. The normal-length version trained on all problems is the baseline. In each subject, each of the other three versions passes if its share of never-solved problems newly solved is more than 5 points above the baseline's and it gains more problems than it loses, with the whole range clear on both counts. It fails if the whole range is on the wrong side on either count, and is unclear otherwise. Yes: at least one version passes in both subjects. 'It depends on the subject': none passes in both, but at least one passes in one subject and fails in the other. No: all three fail in both subjects. Anything else is unclear. Name the versions that passed. Also repeat the comparison with made-up puzzles in place of the ordinary problems, testing on puzzles the model hasn't seen, and judge it by the same rule, but report it separately. It doesn't change the answer for ordinary problems. Also report how many never-solved problems each version newly solves, including the baseline."
+
+sources:
+  - title: "ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models"
+    url: "https://arxiv.org/html/2505.24864v1"
+  - title: "Understanding Diversity Collapse in RLVR via the Lens of Overtraining"
+    url: "https://arxiv.org/html/2606.15455v1"
+  - title: "On the Primacy Bias in RLVR Training"
+    url: "https://arxiv.org/pdf/2611.04061v1"
+
+findings: []
+ruled_out: []
