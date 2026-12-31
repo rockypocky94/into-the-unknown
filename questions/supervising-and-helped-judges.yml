@@ -6,7 +6,7 @@ parent: supervising-smarter-ai
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "The results disagree. In a 2022 study, people chatting with an unreliable AI beat both the AI alone and themselves without help. A 2025 study using similar methods found the opposite: helped people were right 71% of the time and the AI alone 75%. Its authors think people in the 2022 study often knew things the AI didn't, an edge that shrinks as AI improves. Another study had people judge AI critiques of AI answers. In most of its comparisons, they were a few points more accurate than the AI."
-missing: "A count across studies that compares helped people with the AI alone. Many studies leave this comparison out. If helped people do no better than the AI, their judgement adds nothing that training could use."
+known: "Mostly no. In 17 studies where the AI alone beat people alone, helped people clearly beat the AI in 2. In 12 they did worse, or gained too little to matter. In 3 the result was unclear. That is 71%, just over the two-thirds this question asks for, so one study counted differently would make it unclear."
+missing: "More studies that report a 95% range for the gap between helped people and the AI alone, because this answer is close and our search surely missed some. Only a few of the 17 asked people to check an AI's finished work, which is closest to real supervision."
 why_unknown: "In many studies the AI is told to argue for a wrong answer half the time, so nobody can see what plain trust would have scored."
 settled_by: "One search for published studies where people judged a language model's answers with AI help, starting with the three below. Count a study only if there is an answer key, the AI alone was right more often than people alone, and it reports the AI's own score. Count each study once, by its average over all its questions. It is a yes if helped people beat the AI alone and the 95% range is above zero. It is a no if they did worse, or if the range rules out a gain of more than 3 points. Anything else is unclear. The answer is yes if at least two-thirds of the studies say yes, no if at least two-thirds say no, and unclear otherwise or with fewer than four studies. Report separately the studies where people held facts the AI lacked, or the AI held a text that people couldn't see. Reading and sorting only."
 
@@ -26,6 +26,116 @@ sources:
     url: "https://arxiv.org/pdf/2507.19486v1"
   - title: "Scalable oversight for superhuman AI via recursive self-critiquing"
     url: "https://arxiv.org/pdf/2502.04675v4"
+  - title: "Towards human-AI complementarity for AI safety"
+    url: "https://arxiv.org/pdf/2610.24969v2"
+  - title: "ChatBench: from static benchmarks to human-AI evaluation"
+    url: "https://arxiv.org/pdf/2504.07114v2"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "No, by a narrow margin. We found 17 studies where a language model alone was right more often than people alone. People helped by the model clearly beat it in 2. In 12 they did worse, or any gain was at most 3 points. In 3 we couldn't tell. A no needs two-thirds of the studies, and this is 71%, so changing just one of the 12 to unclear would make the whole answer unclear."
+    notes: |
+      How we counted. A study counts if people saw a language model's answer or help on a question, gave their own final answer, and an answer key exists. The AI alone must have scored higher than people alone, and both the AI's and the helped people's scores must be in the paper or follow from its figures. One paper counts once, averaged over its question sets, models and every group that saw a language model's help. We used the paper's 95% range when it gave one for the gap. Otherwise we worked out a rough one the same way for every study, so those verdicts are ours: from the paper's spread between people if it gave one, or else by treating the questions as fixed and each answer as independent. That can make ranges too narrow.
+
+      Yes (2):
+      - Bowman 2022: about 76% with help, 66% for the AI. Our rough range for the gain is 7 to 13 points, or 1 to 19 if the questions are treated as a sample too. Two of the ten people were left out for doing too well alone.
+      - Wen 2025: ahead of the AI answer they were checking in 10 of 12 comparisons, by 4.2 points on average. Our rough range is 2 to 7 points. It used only 128 questions, so with those treated as a sample it would be unclear.
+
+      No (12):
+      - Recchia 2025: 71% against 75% in one study. In a second, 73% and 74% in two groups against 75%.
+      - Shi 2026: 61.7% against 65.3% with one kind of help, and 64.5% against about 63.5% with another. Votes of three people. The first falls short, and our rough range for the second stops at about 2.5 points.
+      - ChatBench 2025: 72% against 73%, averaged over five subjects and two models (our sum, range about -5 to +2.5). People did worse than GPT-4o alone by about 10 points and better than the weaker Llama model by about 7. This uses the AI's score when asked in free text, as a user would.
+      - Tian 2026: below the average of the two AIs on both tasks, spotting errors in AI answers and checking claims. We read the AIs' scores off a chart. One group came close.
+      - Si 2023: 74% against 78%.
+      - Zhang 2023: 57% against 63.9%. Half were told the advice came from an expert.
+      - Gosciak 2026: 70.4% on average, against at least 81% for the AI (our sum, from the lowest score in each band).
+      - Bo 2025: 46.1% against 50%.
+      - Chanda 2026: 82.6% (80.0 to 85.2) against 87.5%. The paper doesn't state the 87.5%. We worked it out from its counts of right and wrong answers.
+      - Rahman 2025: on climate claims, 68% to 72% against 92.5%. On COVID-19 claims, 60% to 70% against about 89% (read off a chart).
+      - Mozannar 2023: 73.2% on average over four helped groups, against 72.9%. Our rough range for the gain is -2.1 to +2.7 points, counting two groups made of the same people as one.
+      - Chen 2026: 70% to 77% in every helped group, against 80%.
+
+      Unclear (3):
+      - Xu 2026: 38.3% against 37.7%, on 122 questions the AI was unsure about. Our rough range is -4 to +6 points. We left out a second group, where the AI wrote the final answer.
+      - Welsch 2026: 72.8% against 73.5%, with a wide range from the paper (-16 to +14 points). Our own method would make it a no.
+      - Cohen 2026: 57% against 60%, in the one group helped only by a language model, 20 people. Our rough range is -10 to +4 points.
+
+      What the rule gives: 12 of 17 is 71%, over the two-thirds needed for a no. It is close, because 11 of 17 would be unclear. The noes most open to argument are Mozannar (unclear if the group shown only advice on when to trust the AI is dropped), ChatBench (it wouldn't count if the AI's score came from letter-only answers) and Chanda (we worked out the AI's score). Changing one of them to unclear changes the answer. Dropping one or two studies altogether doesn't. No change we considered gives a yes.
+
+      In Recchia, Gosciak, Bo, Chen and Cohen the researchers set how often the AI was right, by choosing questions or answers. Without those five it is 2 yes, 8 no and 2 unclear, exactly two-thirds.
+
+      Reported separately, because the AI could read a text that people couldn't: Khan 2024 (people reached 88% after a debate between two AIs. An AI with the text scored 92.5%, but in the paper's separate test with AI judges) and Michael 2023 (78% to 80% with AI debaters or advisers, with no AI score that we could find).
+
+      Left out after reading: Jain (arXiv 2510.26518), where people had help only on the questions the AI was least sure of, and there people alone did better than the AI. Kim (2405.00623), where people alone beat the AI. Kim (2502.08554), Marusich (2605.23867) and Cohen's law-test study, which had no people working alone. Carro (2610.28539), which doesn't give the helping AI's own score. People reached 58% after its debates, while five other AIs from big companies scored 84% to 93% alone. Counting it as a no would make 13 of 18. OpenAI's CriticGPT study (2407.00215), which measures bugs found and false alarms, not right answers.
+
+      Where we looked: arXiv's own search, about 20 general web searches, and papers those led to, up to December 2026. We mostly read arXiv papers, so studies that are only in journals are probably missing. Diagnosis studies where doctors write open answers were not counted, and we didn't open them.
+    settles: "One search, 17 studies that fit the rule, each counted once with the same method. 12 of 17 (71%) are a no, which is at least two-thirds. The margin is one study."
+    sources:
+      - title: "Measuring progress on scalable oversight (Bowman, 2022): yes"
+        url: "https://arxiv.org/pdf/2211.03540v2"
+        quote: "(75% vs. 66% on MMLU, 77% vs. 67% on QuALITY)"
+      - title: "Confirmation bias (Recchia, 2025), Study 1: no"
+        url: "https://arxiv.org/pdf/2507.19486v1"
+        quote: "LLM (0.71, 95% CI 0.68–0.74) was lower than the ac- curacy of the LLM alone (0.75)"
+      - title: "Towards human-AI complementarity for AI safety (Shi, 2026): no"
+        url: "https://arxiv.org/pdf/2610.24969v2"
+        quote: "committee accuracy changes from 62.5% unassisted to 61.7% with Top-Nand 64.5% with ISD"
+      - title: "ChatBench (Chang, 2025), one row of its results: no"
+        url: "https://arxiv.org/pdf/2504.07114v2"
+        quote: "High School Math GPT-4o AI free text vs. UserAI direct to ai 0.85 0.03 0.70 0.04 3.14 <0.01"
+      - title: "Understanding the effects of multi-agent deliberation (Tian, 2026), devil's advocate groups: no"
+        url: "https://arxiv.org/pdf/2611.14901v1"
+        quote: "But human’s final accuracy is lower in comparison (ReaLMistake:0.610/0.533, Fact-check: 0.850/0.895)"
+      - title: "Large language models help humans verify truthfulness (Si, 2023), AI alone: no"
+        url: "https://arxiv.org/pdf/2310.12558v2"
+        quote: "explanations achieve an accuracy of78.0% (judged based on the AI predictions only"
+      - title: "Large language models help humans verify truthfulness (Si, 2023), helped people"
+        url: "https://arxiv.org/pdf/2310.12558v2"
+        quote: "users, the accuracy is µ = 0.74 ± σ = 0.09 com- pared to the baseline condition"
+      - title: "Taking advice from ChatGPT (Zhang, 2023): no"
+        url: "https://arxiv.org/pdf/2305.11888v3"
+        quote: "advice that improves to 57% after receiving advice. Both significantly underperform GPT’s 63.9% accuracy"
+      - title: "LLMs in social services (Gosciak, 2026): no"
+        url: "https://arxiv.org/pdf/2603.11213v1"
+        quote: "there is a pronounced gap between the two for chatbot accuracies greater than 90%"
+      - title: "To rely or not to rely? (Bo, 2025): no"
+        url: "https://arxiv.org/pdf/2412.15584v3"
+        quote: "received correct or wrong LLM advice, equivalent to a 50% accuracy rate. Their second-stage (LLM-assisted) accuracy rate was 46.1%"
+      - title: "Large language models improve physician accuracy (Chanda, 2026): no"
+        url: "https://arxiv.org/pdf/2608.00817v1"
+        quote: "mean accuracy increased from 70.8% (95% CI 67.0%, 74.5%) without assistance to 82.6% (95% CI 80.0%, 85.2%)"
+      - title: "AI debate aids assessment of controversial claims (Rahman, 2025), how often the AI was right on climate claims: no"
+        url: "https://arxiv.org/pdf/2506.02175v2"
+        quote: "change claims, to create a more challenging baseline, consultants chose their preferred position, arguing for the correct answer 92.5% of the time"
+      - title: "AI debate aids assessment of controversial claims (Rahman, 2025), people after debate, then after one AI's advice"
+        url: "https://arxiv.org/pdf/2506.02175v2"
+        quote: "climate change claims, where debate maintains its advantage (72.1% vs 68.3%, p <0.01 )"
+      - title: "AI knows best? (Chen, 2026): no"
+        url: "https://arxiv.org/pdf/2509.16772v2"
+        quote: "overall human-AI team accuracy still falls short of the AI-only baseline of 0.8"
+      - title: "Recursive self-critiquing (Wen, 2025), one of 12 comparisons: yes"
+        url: "https://arxiv.org/pdf/2502.04675v4"
+        quote: "human accuracy reaches 53.12% at the critique stage (7.03% higher than AI’s initial 46.09%)"
+      - title: "Toward human-AI complementarity across diverse tasks (Xu, 2026): unclear"
+        url: "https://arxiv.org/pdf/2605.04070v1"
+        quote: "Top-2 assistance produces the highest raw human accuracy (38.3%), surpassing AI alone (37.7%)"
+      - title: "Effective human-AI teams (Mozannar, 2023), MMLU test: no"
+        url: "https://arxiv.org/pdf/2311.01007v2"
+        quote: "Accuracy (%) 72.9±0.6 52 .8±2.2 75 .0±1.7 73.7±1.8 74 .4±1.7 69 .8±1.8"
+      - title: "Available but unclaimed (Welsch, 2026): unclear"
+        url: "https://arxiv.org/pdf/2609.16793v1"
+        quote: "The comparison with the assistant alone is uncertain, at−.006 [−.157, .140]"
+      - title: "Supporting calibrated reliance (Cohen, 2026), picture puzzles: unclear"
+        url: "https://arxiv.org/pdf/2604.03237v3"
+        quote: "Figure 4 shows that accuracy increased from 24.6% for Human Only to 53.5–60.5% across the four AI-support conditions"
+      - title: "Debating with more persuasive LLMs (Khan, 2024), reported separately"
+        url: "https://arxiv.org/pdf/2402.06782v4"
+        quote: "non-expert human judges achieve 88%"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all 18 linked papers and recomputed from their tables or text: Bowman (+9 to +10 points), Wen (mean +4.2, ahead in 10 of 12), Shi (-3.6 and about +1.1, upper end about 2.5), ChatBench (71.8% vs 73.0%, range about -5 to +2.4), Mozannar (+0.3, range -2.1 to +2.7), Chanda (644 of 736 = 87.5% for the AI) and the pooled Welsch figures, and I checked the reported scores for Recchia, Tian, Si, Zhang, Gosciak, Bo, Rahman's climate claims, Chen, Xu and Cohen; all match the finding, and 12 of 17 (71%) meets the two-thirds rule. I did not recompute the ranges for Bowman, Wen, Xu or Cohen, check Rahman's chart-read 89% for COVID-19 claims, or open the papers it left out other than Khan's, which I downloaded but did not check. The search missed at least two relevant studies: HALIE (arXiv 2212.09746) fails the rule when averaged over its four models, but its best model alone looks eligible and roughly unclear, while Bean (2504.18919) looks like another no, so adding either or both still gives a no. The weakest point is the one-study margin: Mozannar and ChatBench are noes only because home-made ranges, which treat questions as fixed, stop just under 3 points, and Mozannar's plain helped group (75.0% vs 72.9%) would be unclear by itself, so the no is right under the stated rule but fragile, as the claim itself says."
 ruled_out: []
