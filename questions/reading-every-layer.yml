@@ -6,7 +6,7 @@ parent: reading-a-whole-model
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "Not in the examples found so far. To read a model, researchers split its activity into many simple parts, then check whether the model still works when it runs on those parts. In one 18-layer model, the parts replaced one kind of layer (the ones that aren't attention) throughout. The model's top choice of next word then matched the original's on only about 50% of prompts. When parts replaced the activity at one layer of GPT-4, it predicted text only as well as a model trained with 10% of the computing effort. In a test on made-up data, three of four methods found almost only the parts that turn up often."
-missing: "One list of the best results on bigger models, with every layer swapped, and on unusual text as well as everyday text."
+known: "Not with today's methods, in the studies found. To read a model, researchers split its activity into many simple parts, then check whether the model still works when it runs on those parts. Two independent studies did this at several layers of models with over 1 billion numbers, and measured the prediction error. Swapping 3 of 32 layers raised the error by about 17% at best, and swapping 15 more than doubled it. In the other study, swapping 4 of 24 layers raised it by roughly 30%. The target was 2%. In an 18-layer model of unstated size, parts replaced one kind of layer (the ones that aren't attention) throughout, and the top choice of next word matched the original's on only about 50% of prompts. No study found swapped every layer of a model this big, attention included, and reported either measure."
+missing: "A test on a big model with every layer swapped, attention included, that reports the matching next words or the prediction error, on unusual text as well as everyday text. One group describes a method that also covers attention, but its page couldn't be opened here."
 why_unknown: "Most studies swap one layer, or a few, and report scores that can't be compared with each other. Small errors at each layer can also add up."
 settled_by: "One search for studies that ran a language model of at least 1 billion numbers on readable parts at many layers at once, without adding the error back in. Read the sources here, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. Take the best result from each study. It passes if every layer was swapped, attention included, and the top next word matched the original at least 95% of the time, or the prediction error rose by 2% or less, on everyday text and on at least one unusual kind, such as code or rare topics. It fails if it misses those marks on any kind of text, even with only some layers swapped. Yes: at least two independent studies pass. No: none pass and at least two fail. Anything else is unclear. A no is about today's methods, not all possible ones."
 
@@ -26,6 +26,53 @@ sources:
     url: "https://arxiv.org/pdf/2406.04093v1"
   - title: "Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines?"
     url: "https://arxiv.org/pdf/2602.14111v2"
+  - title: "Low-Rank Adapting Models for Sparse Autoencoders"
+    url: "https://arxiv.org/pdf/2501.19406v2"
+  - title: "ReSAE: Residualized Sparse Autoencoders for Multi-Layer Transformer Interventions"
+    url: "https://arxiv.org/pdf/2605.27819v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "No, not with today's methods, in the studies found. Two independent studies ran language models of over 1 billion numbers on readable parts at several layers at once. Both missed the 2% limit on prediction error by a wide margin, though they swapped only some of the layers. No study found passed."
+    notes: >-
+      THE TWO STUDIES THAT COUNT.
+      (1) Chen and others, Llama-3.1-8B (32 layers), tested on mixed web text. The untouched model's error is a dashed line in Figure 6 with no number; we measured it at about 2.1. With 3 layers swapped, the error was 3.55, or 2.45 after the authors also retrained the model a little to suit the parts. That best case is about 17% worse. With 15 layers swapped it was 11.00, or 5.78 after retraining.
+      (2) Poduval and others, two models, parts trained on mixed web text. In Pythia-1.4B, 4 layers (of 24) were swapped. The best error when the model really ran on the parts was about 2.95, read off Figure 3, against 2.260 for the untouched model: roughly 30% worse. An easier test, where each part is fed the untouched model's activity, gave 2.398, still 6% worse. In Gemma-2-9B, with 4 to 7 of 42 layers swapped, the error rose by at least 0.743. The paper doesn't give the starting error, but it would have to be above 37 for that to be within 2%, and guessing evenly among a million words gives only about 14.
+      The two studies have different authors, models and parts. Neither reports matching next words, or separate results for unusual text. Neither swapped every layer, so they show failure at an easier job than the one asked about.
+      FOUND BUT NOT COUNTED.
+      The 18-layer model with about 50% matching: the review doesn't state its size, and the original page was blocked here.
+      Transcoder adapters (arxiv.org/pdf/2602.20904): 90.8% matching at best on a 7-billion model, but the parts cover only the change made by extra training, and the original layers stay in.
+      Neurons against transcoders (2610.24521): swaps one kind of layer in several big models, but reports a different measure (KL divergence).
+      Sparse feature circuits (2403.19647): says that removing the error terms for the main stream "severely disrupts the model", without either measure.
+      Hierarchical circuits (2601.12879): up to 70 billion numbers, but scores small circuits on set tasks.
+      Sparse weight decomposition (2608.03913) swaps attention too, and Sparse-to-Sparse (2611.33640) swaps every layer, but only in GPT-2 models under 1 billion numbers. Interpreting Language Model Parameters (2610.20748) uses a 4-layer model.
+      Parity Transformer (2607.20652): a 1.3-billion model built from readable parts from the start, so nothing was swapped.
+      GPT-4 and the third source listed in the question swap one layer at a time.
+      Models of proteins or images were left out.
+      WHERE WE LOOKED (31 December 2026). The three sources in the question and the studies they cite for this. The first 20 results, in arXiv's default order, for: "transcoder replacement model language model" (7 results in all), "sparse autoencoders all layers language model" (29) and "cross-layer transcoder" (22). That is 44 different papers. We searched the full text of 43 by keyword (all layers, replace, cross-entropy, top-1, KL) and read the matching parts. The other, 2605.22902, was withdrawn by its authors. We also ran more arXiv and web searches, including for the last six months.
+      COULDN'T OPEN (blocked here): Anthropic's "Circuit Tracing", the source of the 50% figure; a LessWrong post, "You don't need error nodes, you need better features"; and OpenMOSS's "Bridging the Attention Gap: Complete Replacement Models for Complete Circuit Tracing", which from its title covers attention too. If these last two hold passing results, the answer would change to unclear or yes.
+    settles: "The rule says no if no study passes and at least two fail, and that a study fails if it misses the marks on any kind of text, even with only some layers swapped. None found passes. Two independent studies fail on everyday text: the error rose by about 17% and roughly 30% at best, against a limit of 2%. This is a no about today's methods, not all possible ones."
+    sources:
+      - title: "Low-Rank Adapting Models for Sparse Autoencoders"
+        url: "https://arxiv.org/pdf/2501.19406v2"
+        quote: "the compound CE loss for 7 SAEs goes from 7.83 nats to 2.78 nats, while the compound CE loss for 3 SAEs goes from 3.55 nats to 2.45 nats"
+      - title: "Low-Rank Adapting Models for Sparse Autoencoders"
+        url: "https://arxiv.org/pdf/2501.19406v2"
+        quote: "we find that inserting 5 SAEs leads to a cross entropy error of almost 10 nats"
+      - title: "ReSAE: Residualized Sparse Autoencoders for Multi-Layer Transformer Interventions"
+        url: "https://arxiv.org/pdf/2605.27819v1"
+        quote: "The ReSAE teacher-forced curve is best at every sparsity level, reaching CE 2.398 at k= 320 compared with the clean-model CE of 2.260."
+      - title: "ReSAE: Residualized Sparse Autoencoders for Multi-Layer Transformer Interventions"
+        url: "https://arxiv.org/pdf/2605.27819v1"
+        quote: "sequential-online ∆CE is roughly half of the raw baseline across the sweep (0.743–1.093 vs. 1.591–2.371)"
+      - title: "Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety"
+        url: "https://arxiv.org/pdf/2611.08438v2"
+        quote: "top-1 predictions match the original model’s on only about 50% of prompts from the Pile dataset"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened both counted papers and viewed their figures: Chen et al. Figure 6 (Llama-3.1-8B) shows 3.55, or 2.45 after retraining, with 3 layers swapped, against a dashed baseline near 2.1, and Poduval et al. Figure 3 (Pythia-1.4B) shows about 2.95 at best when run online against 2.260, plus a rise of at least 0.743 in Gemma-2-9B; both are far beyond 2%, and the author lists differ, so the \"at least two fail, none pass\" rule is met. My own arXiv searches and keyword checks of eight more papers found no passing study; the nearest, 2512.05865, keeps OLMo-7B's error within about 2% (target 2.29 against 2.25) but only makes attention sparse through retraining and doesn't swap the other layers, and the finding doesn't list it. The weakest point is that the failures rest on two studies swapping only some layers, with the 2.1 and 2.95 figures read off charts, and I did not open the three sources it says were blocked (Anthropic's, LessWrong's and OpenMOSS's), so \"no study found passed\" holds only for what could be read. One small slip: 2610.24521 names top-1 accuracy as well as KL divergence as a measure, though I found only KL results for the swapped models."
 ruled_out: []
