@@ -1,0 +1,29 @@
+id: explanations-with-unplanted-causes
+question: "Do AI checkers that do well on explanations with planted causes do as well when nobody planted the cause?"
+short: "Do checkers do as well without planted causes?"
+area: "Reasoning"
+parent: explanations-and-ai-checkers
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Nobody has shown this in the studies we read. Such causes can be found by changing one detail and running the model again. In one example, a model said it picked a show because it was a big hit, but it picked it in 30 of 30 runs when it came first in the list and in only 4 of 30 when it came last. The same researchers tried using an AI to judge whether open-ended explanations were correct, and found it unreliable, because explanations often name something close to the real cause without matching it."
+missing: "A direct comparison of the same checkers on both kinds of cause. Tests with planted causes only tell us about everyday use if the results carry over."
+why_unknown: "A planted hint is one clear cause that researchers chose. In everyday use there may be several causes at once, and nobody knows them in advance."
+settled_by: "This is big because the causes have to be found first, by many repeated runs. Collect at least 100 true and 100 false explanations of answers to ordinary requests, where changing one detail that nobody planted moved the model's choice by at least 50 points in repeated runs. Collect as many with planted causes of the same strength, from the same models and kinds of request. People label all of them. Give both sets to the same checkers, from at least three makers. Score each by the average of the share of false ones caught and the share of true ones passed. The answer is yes if the average score without planted causes is no more than 5 points lower and the 95% range rules out a drop of more than 10. It is no if the score is more than 10 points lower and the 95% range is below zero. Anything else is unclear. If the checkers score under 60% with planted causes, it is also unclear, because there is no skill to carry over."
+
+sources:
+  - title: "Would this change your answer? Evaluating Explanations of LLM Behavior In The Wild with Counterfactual Experiments"
+    url: "https://arxiv.org/pdf/2608.16747"
+  - title: "Faithfulness Metrics Don’t Measure Faithfulness: A Meta-Evaluation with Ground Truth"
+    url: "https://arxiv.org/html/2605.25052v1"
+
+findings: []
+ruled_out: []

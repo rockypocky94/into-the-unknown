@@ -1,0 +1,31 @@
+id: explanations-and-convincing-wording
+question: "Do AI checkers change their verdict on the same piece of reasoning when only its wording, or a cue such as a claim of authority, changes?"
+short: "Does convincing wording sway an AI checker?"
+area: "Reasoning"
+parent: explanations-and-ai-checkers
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "It can happen. In one study, adding persuasive phrases to wrong maths solutions raised the scores AI judges gave them, by up to 8% on average. Another found that phrases that imitate thinking, such as “wait, let me think”, also influence AI judges. In a third, a checker was better at spotting untrue reasoning when the answer was right (0.83, where 0.5 is guessing) than when it was wrong (0.68), but the reasoning differed too, so this doesn't show that the answer itself swayed it."
+missing: "A count across studies, and whether it also holds for explanations of why a model answered as it did. Most tests found so far judge whether a solution is right, which is a different job."
+why_unknown: "To show that wording alone sways a checker, everything else must stay the same, and few studies of explanations do that."
+settled_by: "One search for published studies where AI checkers judged reasoning or explanations twice, with only the wording or an added cue changed, and where the right verdict was known and didn't change. Start with the first two below, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. Leave out studies where the change also altered the facts, or where the checker saw more text of a different kind, such as reasoning that was hidden before. Count each study once, by the average over all its checkers and kinds of change. It is swayed if scores or verdicts moved by 5 points or more out of 100 towards what the wording or cue favoured, and not swayed if they moved less. The answer is yes if at least two-thirds of the studies are swayed, and no if a third or fewer are. Anything between, or fewer than three studies from different teams, is unclear. Give the count for explanations of a model's own answer separately, even if it is zero."
+
+sources:
+  - title: "Can You Trick the Grader? Adversarial Persuasion of LLM Judges"
+    url: "https://arxiv.org/pdf/2508.07805"
+  - title: "Assessing Judging Bias in Large Reasoning Models: An Empirical Study"
+    url: "https://arxiv.org/pdf/2504.09946v2"
+  - title: "Two Regimes of Chain-of-Thought Unfaithfulness: Metric-Based Detection Fails Where Models Are Wrong"
+    url: "https://arxiv.org/pdf/2607.23458v2"
+
+findings: []
+ruled_out: []

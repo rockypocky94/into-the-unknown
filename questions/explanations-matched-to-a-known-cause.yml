@@ -1,0 +1,33 @@
+id: explanations-matched-to-a-known-cause
+question: "When an AI checker is told the real cause of an answer, does it agree with people on whether the explanation names that cause?"
+short: "Told the real cause, do AI and people agree?"
+area: "Reasoning"
+parent: explanations-and-ai-checkers
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Results differ. In one study, people checked 88 labels that AI had given to parts of models' reasoning, and found one wrong. In another, on 100 answers that a hint had changed, people and an AI agreed 80% of the time, but the AI found only 31% of the explanations that the people said owned up to the hint. In a third, on 30 explanations, they agreed 90% of the time on whether the hint was mentioned, but only 73.3% on whether the model said it relied on it."
+missing: "A count across studies that set AI labels against people's. If the two often disagree, results that rest on AI labels, including most of what we know about checkers, need another look."
+why_unknown: "Many studies let one AI do the labelling and check only a small sample by hand, or none. People can also disagree about what counts as naming a cause."
+settled_by: "One search for published studies where the researchers knew a cause of the answer, told an AI checker what it was, and had both the checker and people label the same explanations, or steps of them. Start with the four below, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. Count each study once, using its average over all its checkers. If it scores both a mention of the cause and naming it as a reason, use the second. If it covers several views, use the one where the checker reads the reasoning. It is a match if agreement corrected for chance is 0.6 or more, and not a match if it is lower. If that isn't given, use plain agreement, or else F1 or precision, with 90% as the line, and say so. The answer is yes if at least two-thirds of the studies match, and no if a third or fewer do. Anything between, or fewer than three studies from different teams, is unclear. Report separately how often checkers miss a cause that was left out, and how often they miss a false one that was put in its place."
+
+sources:
+  - title: "Faithfulness Metrics Don’t Measure Faithfulness: A Meta-Evaluation with Ground Truth"
+    url: "https://arxiv.org/html/2605.25052v1"
+  - title: "Is Chain-of-Thought Really Not Explainability? Chain-of-Thought Can Be Faithful without Hint Verbalization"
+    url: "https://arxiv.org/html/2512.23032v1"
+  - title: "Reasoning models will blatantly lie about their reasoning"
+    url: "https://arxiv.org/html/2601.07663v1"
+  - title: "MonitorBench: A Comprehensive Benchmark for Chain-of-Thought Monitorability in Large Language Models"
+    url: "https://arxiv.org/html/2603.28590v1"
+
+findings: []
+ruled_out: []
