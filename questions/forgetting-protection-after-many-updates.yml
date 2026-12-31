@@ -1,0 +1,33 @@
+id: forgetting-protection-after-many-updates
+question: "After 100 updates, does a model that had protection against forgetting all along learn unrelated new material at least 97.5% as well as the same model after 100 updates with no protection?"
+short: "Does protection add to or ease the wear on learning?"
+area: "Data and memory"
+parent: forgetting-and-later-learning
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "We found no study that measures this in a language model, after about a dozen web searches. A study with image models comes close. A limit on changing important parts made a model much worse at picking up later tasks from a few examples as the series grew, while practice on old examples and no protection did not. Protection could make later learning worse: limits on change pile up after every update, separate parts use up free room, and practice takes training away from new material. Authors of two 2026 papers say this happens: one writes that accumulated constraints 'gradually exhaust the effective parameter space, limiting plasticity over long task sequences', and another says much the same of rigid limits on change. Neither passage gives a measurement. Protection could also help, by keeping the model closer to its starting state, which learned well. The ratio can therefore be above 100%."
+missing: "The protection's cost early in a series is forgetting-protection-and-new-learning. This piece needs the same set-up as forgetting-long-training-and-learning, plus protection strong enough to keep old knowledge, which needs a pilot to choose."
+why_unknown: "Studies of protection seldom test learning of unrelated material after a long series. Studies of lost learning ability seldom use protection."
+settled_by: "Use the set-up of forgetting-long-training-and-learning. Add set-ups with practice on old facts, a limit on changing important parts, and separate parts for each update, each at the weakest strength that keeps at least 90% of earlier facts after 100 updates, chosen in a pilot. Drop a method if no strength does that. After 100 updates, give each copy, with its protection on, the same probe training as the plain copy. A method passes if it gets at least 97.5% of the plain copy's gain in all five runs, and fails if it gets less than 95% in all five. Anything else is unclear. Yes if any method passes, no if all fail, otherwise unclear. Name the methods that pass. If no method is left after the pilot, the answer is unclear. Also compare each protected copy directly with the starting copy trained with no protection, using the bigger question's own limits (95% and 90%). That gives its answer at this size without multiplying two results. This is big because choosing the strengths needs a pilot."
+
+sources:
+  - title: "Re-evaluating continual learning with few-shot adaptation (image models)"
+    url: "https://arxiv.org/pdf/2606.03843"
+  - title: "Continual fine-tuning of large language models via program memory"
+    url: "https://aclanthology.org/2026.findings-emnlp.1048.pdf"
+  - title: "Harmonizing the past, present, and future: a null-space constrained region-specific method for continual learning in LLMs"
+    url: "https://aclanthology.org/2026.acl-long.1244.pdf"
+  - title: "Continual learning mechanisms compose for long-horizon memorization"
+    url: "https://arxiv.org/pdf/2609.06986v1"
+
+findings: []
+ruled_out: []
