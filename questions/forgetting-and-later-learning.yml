@@ -1,0 +1,33 @@
+id: forgetting-and-later-learning
+question: "After 100 updates with its old knowledge protected, does a model still learn something new as well as it did at the start with no protection?"
+short: "Does it still learn new things well?"
+area: "Data and memory"
+parent: learning-without-forgetting
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Two things can get in the way. The first is long training itself. One study trained models of 5 million to 314 million parameters (the numbers inside a model that training adjusts) on a long series of languages. It found models across that range getting worse at learning a further language, though bigger models lasted longer. In another study, a model with about 1 billion parameters did over 2% worse after fine-tuning (extra training for a job) when it had first been trained on 3 trillion chunks of text instead of 2.3 trillion. The same study didn't see this in a 7-billion model within that range. The second is the protection. In a study with six tasks in a row, a mild limit on changing important parts of a model nearly removed forgetting and raised its average score, but a strong limit held back later learning. In another, with 113 monthly updates, practising ever more old text kept old knowledge best but clearly hurt learning of the newest text."
+missing: "Whether one method can protect old knowledge and still leave a large model able to learn after a long series of updates."
+why_unknown: "Lost ability to learn may only show after very long training, which is costly in large models. Many studies also report one average over old and new tasks, which hides what was given up."
+settled_by: "Use the same run as the question on whether old knowledge lasts through 100 updates (forgetting-and-many-updates): same series, model sizes, set-ups, training per update and settings, three runs each, and no growth. Copy each model after 25, 50 and 100 updates. Give every copy the same training on the same new material, unrelated to the series, with that set-up's protection still on, and measure how much its score improves. Compare with a copy of the starting model trained on that material with no protection. A method passes if, after 100 updates, it improves at least 95% as much, and at least 90% in every run. It fails if it improves less than 90% as much, and less than 95% in every run. Anything else, or model sizes that disagree, is unclear. Yes if any protected method passes, no if all fail, otherwise unclear. Name the methods that pass. To combine: the bigger question is a yes only if one and the same method passes both here and on old knowledge. Two yeses from different methods are not enough. This is big because it needs a pilot and a lot of computing."
+
+sources:
+  - title: "Can scale save us from plasticity loss in large language models?"
+    url: "https://arxiv.org/pdf/2606.24752v1"
+  - title: "Overtrained language models are harder to fine-tune"
+    url: "https://arxiv.org/pdf/2503.19206v2"
+  - title: "CoLES: a continual learning evaluation suite for forgetting and plasticity in LLM post-training"
+    url: "https://arxiv.org/pdf/2612.40958v1"
+  - title: "TiC-LM: a web-scale benchmark for time-continual LLM pretraining"
+    url: "https://arxiv.org/pdf/2504.02107v3"
+
+findings: []
+ruled_out: []

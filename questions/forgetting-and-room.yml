@@ -1,0 +1,31 @@
+id: forgetting-and-room
+question: "When a model forgets after a series of updates, could a model of the same size have held all of it if taught everything at once?"
+short: "Does it forget because it runs out of room?"
+area: "Data and memory"
+parent: learning-without-forgetting
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Room doesn't look like the limit in the cases we found. In a study of 15 language tasks, a model taught them one after another ended at 4.2% average accuracy. Taught all at once it reached 76.3%, close to the 78.1% from training separately for each task. In a study that edited single facts inside models, two leading step-by-step methods failed after 2,000 edits, while making all the edits together still worked after 10,000. A separate study estimates that a model can store about 2 bits of facts per parameter (the numbers inside it that training adjusts)."
+missing: "Whether this holds across studies, and for the largest amounts of new material tried. This piece doesn't decide yes or no by itself. It shows whether a bigger model or a better way of updating is the thing to work on."
+why_unknown: "Most studies set out to compare methods, so they rarely ask if the model was full."
+settled_by: "One search for studies of language models with at least 10 updates that report both ways of teaching the same material to the same starting model: step by step and all at once. In each study, plain step-by-step teaching must have lost at least a tenth of its score on old material. Compare the all-at-once score with the score the model gets on each part right after learning it, or when trained on that part alone. Room was there if all-at-once keeps at least 90% of that score. At least four independent studies are needed, one of them with 100 or more updates or 10,000 or more facts. Studies that edit single facts inside a model count, with all the edits made together as 'all at once', but at least two of the four must use ordinary training. If editing and ordinary training point different ways, the answer is unclear. Yes: room was there in at least three quarters of them, including the largest. No: room was missing in at least three quarters, including the largest. Anything else, or too few studies, is unclear. The answer covers only amounts up to the largest one found."
+
+sources:
+  - title: "SuRe: surprise-driven prioritised replay for continual LLM learning"
+    url: "https://arxiv.org/pdf/2511.22367v1"
+  - title: "Rethinking sequential locate-then-edit: optimality and stability"
+    url: "https://arxiv.org/pdf/2611.33692v1"
+  - title: "Physics of language models: part 3.3, knowledge capacity scaling laws"
+    url: "https://arxiv.org/abs/2404.05405v1"
+
+findings: []
+ruled_out: []
