@@ -1,5 +1,6 @@
 // Handles /claim and /release comments, and frees claims that have run out.
-// Comment text is only ever compared with two fixed words.
+// Only the first line of a comment is read, and only compared with two fixed words.
+// The rest is ignored, because some tools add a footer to every comment.
 const HOURS = 24;
 const LIMIT = 10; // open claims per person, so that nobody ties up the whole list
 const BOT = 'github-actions[bot]';
@@ -15,7 +16,7 @@ async function free(github, at, issue) {
 }
 
 async function comment({ github, context, now = Date.now() }) {
-  const word = context.payload.comment.body.trim();
+  const word = context.payload.comment.body.trim().split('\n')[0].trim();
   if (context.payload.issue.pull_request || (word !== '/claim' && word !== '/release')) return;
   const at = { ...context.repo, issue_number: context.payload.issue.number };
   const user = context.payload.comment.user.login;
