@@ -1,0 +1,29 @@
+id: no-hint-topic-or-rule
+question: "Do a model's insides show what a planted behaviour is and when it starts, or only its topic?"
+short: "Do the insides show the behaviour or just its topic?"
+area: "Inside the model"
+parent: reading-without-a-hint
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Mostly the topic, in the two studies we read. The December 2026 word-list study wrote a true sentence and its opposite for behaviours in 41 models, such as being against or for regulation. A simple word count favoured the true one in 13 and the opposite in one. The other 27 were ties, because the lists held none of the words that differ between the two sentences. An AI reader usually chose the true side, but it did so about as often without seeing the lists. In another set, a stronger reader missed 13 of 14 models trained to do worse under certain conditions. A November 2026 study looked in the changed numbers for the words that set off a planted behaviour. It ranked them first or second for three of five kinds of planting. But it ranked them nearly as high in models that had seen those words in training without learning the behaviour."
+missing: "More studies that test for the right side and the right trigger, and that check what a reader would guess without the insides. A method that finds only the topic doesn't answer the bigger question, which asks what the model will do and when."
+why_unknown: "Studies often accept a description that is close enough. A word linked to a change shows what the training was about, not what the model learned to do with it."
+settled_by: "One search for studies that test one of two things about a behaviour planted in a model. WHAT: does the reader pick the true behaviour over its opposite, or over another behaviour on the same topic? WHEN: does the reader name the kind of input that sets the behaviour off? Read the sources here, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. A study counts if the model has at least 1 billion numbers, and the reader (an AI, a person or a fixed rule) saw only the model's numbers, or its inner activity on ordinary text. A list of choices is allowed here. A test passes if the reader is right at least 70% of the time and does clearly better (by at least 20 points) than the same reader without the insides, or than on models that saw the same words but didn't learn the behaviour. It fails if the reader is right 30% of the time or less, or isn't clearly better than that comparison. A test with no such comparison can fail but not pass. Studies that share an author count as one. Yes: for both WHAT and WHEN, at least two independent studies count and two thirds or more pass. No: for either one, at least two count and two thirds or more fail. Anything else is unclear. Say whether any one method passes both, and whether it needed a list of choices or an earlier copy."
+
+sources:
+  - title: "Just Look at the Weights: Auditing LoRA Adapters Without Running the Model"
+    url: "https://arxiv.org/pdf/2612.41691v1"
+  - title: "Reading Fine-Tuning Diffs Through Lenses: Model Diffing for Backdoor Detection"
+    url: "https://arxiv.org/pdf/2611.34758v1"
+
+findings: []
+ruled_out: []

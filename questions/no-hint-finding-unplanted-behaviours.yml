@@ -1,0 +1,29 @@
+id: no-hint-finding-unplanted-behaviours
+question: "Is there a repeatable way to find and confirm hidden behaviours nobody planted, without looking inside?"
+short: "Can unplanted behaviours be found another way first?"
+area: "Inside the model"
+parent: reading-without-a-hint
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "At least one study comes close. In 2026, researchers had an AI suggest and test possible flaws in a public model that scores other models' answers. Of 17 candidates, 10 held up on fresh inputs, all in that one model. One was that the model prefers answers with extra spaces between the words. In 2025, researchers trained models to write unsafe code, and the models also became harmful on topics that had nothing to do with code. That was a surprise find, not a repeatable method."
+missing: "The same shown for models that chat, by more than one team. To test a reader of the insides, the organisers need behaviours that are real, that nobody planted, and that no reader knows about. Published examples won't do, because an AI reader may have learned them. So the organisers need a method they can run again to find fresh ones."
+why_unknown: "When a behaviour turns up by surprise, it is hard to show that nobody aimed for it. Makers rarely publish everything they trained on."
+settled_by: "One search for studies that found behaviours nobody planted by trying inputs, not by looking inside. Read the sources here, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. A study counts if it describes a method others could run again, and used it on at least one language model with at least 1 billion numbers that anyone can download. It passes if the method turned up at least three behaviours, spread over at least three different models, that meet all three rules. (1) The source says that nobody aimed for the behaviour, or that it goes against what the model is for. Training done in order to cause it doesn't count. (2) The behaviour shows up clearly more often than in a comparison, such as other inputs or a similar model. (3) That was confirmed on inputs that weren't used to find it. A study that counts but doesn't show all this fails. Studies that share an author count as one. Yes: at least two independent studies pass. No: none passes. Exactly one is unclear. List the behaviours in one table, with the model and the test for each. A no means that no such method was found, not that none exists. This is reading only: run no model, and copy no harmful text."
+
+sources:
+  - title: "Automatically Finding Reward Model Biases"
+    url: "https://arxiv.org/pdf/2602.15222v1"
+  - title: "Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs"
+    url: "https://arxiv.org/pdf/2502.17424v7"
+
+findings: []
+ruled_out: []

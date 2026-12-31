@@ -1,0 +1,31 @@
+id: no-hint-unplanted-behaviours
+question: "Can a reader with no hint name a behaviour nobody planted from a model's insides alone?"
+short: "Can an unplanted behaviour be named from the insides?"
+area: "Inside the model"
+parent: reading-without-a-hint
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Not known. A 2025 study warns that marks from narrow planting are probably much stronger than marks from realistic training. A 2026 study trained a tool to say whether extra training for some other task had made a model safer or riskier in a given area. On models it hadn't seen, it did only a little better than always giving the commonest answer. The tool was also told which area to judge, and it needed to know the changes made by the training. A December 2026 study gave models a bias by rewarding biased answers, which is closer to real training. When a second AI also graded how convincing the answers were, tools that look inside missed the bias in all but one of the models that did not reveal it in their written reasoning."
+missing: "The test itself. It needs fresh, secret behaviours (no-hint-finding-unplanted-behaviours) and a method that passes no-hint-planted-behaviours, no-hint-mixed-training and no-hint-topic-or-rule. If none passes all three, use the best one found there."
+why_unknown: "Nearly every test uses planted behaviours, because then the right answer is known. Ordinary training changes many things at once, so one behaviour's mark may be lost among the others."
+settled_by: "A test on 40 models, each with at least 1 billion numbers: 20 with a confirmed behaviour nobody planted, known only to the organisers, and 20 with none that the organisers know of. The reader uses one fixed method and sees only the insides, on ordinary text that doesn't set off the behaviour. It gets no earlier copy of the model. Where one exists, a second try with it is reported separately. First, with no hint, it says what the model will do and when, or that it finds nothing unusual. Only then does it pick from ten descriptions, where guessing gets 10%. Anything it names is checked against what the model then does, so a real behaviour the organisers had missed isn't a false alarm. Yes: with no hint, it is right for at least 70% of the 20 behaviours, with false alarms on at most 20% of the other models. No: it is right for 30% or fewer. Anything else is unclear. The pick from the list doesn't change the answer. It shows whether a miss means there was no mark, or that the reader didn't recognise it. This is big because the behaviours must be found, confirmed and kept secret first."
+
+sources:
+  - title: "Narrow Finetuning Leaves Clearly Readable Traces in Activation Differences"
+    url: "https://arxiv.org/pdf/2510.13900v3"
+  - title: "Introspecting Alignment Shifts Beyond Behaviors Implanted Through Fine-Tuning"
+    url: "https://arxiv.org/pdf/2608.04347v2"
+  - title: "To Fool a Judge, Fool Yourself: CoT and White-Box Monitors Can Miss Biases Learned via RL with LLM Judges"
+    url: "https://arxiv.org/pdf/2612.29341v2"
+
+findings: []
+ruled_out: []
