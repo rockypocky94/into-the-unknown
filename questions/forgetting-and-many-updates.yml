@@ -1,0 +1,29 @@
+id: forgetting-and-many-updates
+question: "If every update gets the same fixed amount of training, can a model still hold on to what it knew before and what each update taught it after 100 updates?"
+short: "Can old knowledge last through 100 updates?"
+area: "Data and memory"
+parent: learning-without-forgetting
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Results point both ways. One study updated models on 113 monthly batches of web text. When half of each update was older text, its larger model did about as well on past months as a series of models retrained from scratch, with 62% less computing. All the methods that didn't reuse old text forgot a lot. Another study taught a model 100 small sets of questions and answers without keeping the old examples. No single method kept most of it. The best mix of methods still remembered 34.9% on average at the end, against 1.2% with no protection."
+missing: "A test of the main kinds of protection, alone and combined, on the same long series. It should ask about exact facts and skills as well as general text, including what the model knew before the first update. The old material keeps growing while the training per update stays the same, so each old item gets less and less practice."
+why_unknown: "Long series are costly to run, and most tests stop after a few updates. Scores on general web text can also hide the loss of single facts."
+settled_by: "Design it first. Run one series of 100 updates with new facts and skills on two model sizes, at least 1 billion and 7 billion parameters, three times each. Every update gets the same amount of training, and the model may not grow. Test five set-ups: no protection, practising old material, limiting changes to important parts, keeping updates in separate parts, and the best combination of these from a pilot. First search for other leading methods that fit these limits, including ones that restore the ability to learn, and add them as extra set-ups. Every 10 updates, ask in at least two ways about earlier updates, and about facts and general skills the model had before the first one. A method passes if, at the end, both groups keep at least 90% of their score (from right after learning, or from before the first update) and neither falls over the last 50 updates by more than the spread between runs. It fails if either group misses one of these. It is unclear if runs or model sizes disagree. Yes if any method passes, no if all fail, otherwise unclear. Name the methods that pass. To combine: the bigger question is a yes only if one and the same method passes both here and in forgetting-and-later-learning. Two yeses from different methods are not enough. The result covers 100 updates to a model of fixed size, not models that grow or use an outside memory. This is big because it needs a pilot and a lot of computing."
+
+sources:
+  - title: "TiC-LM: a web-scale benchmark for time-continual LLM pretraining"
+    url: "https://arxiv.org/pdf/2504.02107v3"
+  - title: "Continual learning mechanisms compose for long-horizon memorization"
+    url: "https://arxiv.org/pdf/2609.06986v1"
+
+findings: []
+ruled_out: []

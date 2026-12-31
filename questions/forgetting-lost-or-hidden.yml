@@ -1,0 +1,31 @@
+id: forgetting-lost-or-hidden
+question: "When a model stops giving an old answer after an update, is the knowledge usually still inside it?"
+short: "Is forgotten knowledge lost or just hidden?"
+area: "Data and memory"
+parent: learning-without-forgetting
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Often some of it is. One study got back abilities that had seemed lost by asking in another language. Another taught a small model new facts and saw its recall of old facts collapse. Taking one shared direction of change out of each update brought the old facts back, without teaching them again. That study also describes a second, slower wearing away of single facts, which it calls the lasting kind. A third found that a new answer format can make a skill look lost when it isn't."
+missing: "How much of a typical loss can be brought back, counted the same way across studies. This piece doesn't decide yes or no by itself. It shows whether a loss needs a cheap repair or has to be prevented."
+why_unknown: "Most studies report only the score on old questions, which looks the same whether knowledge is lost or hidden."
+settled_by: "One search for studies of language models that measured old knowledge before an update, after it, and again after trying to bring it back. The attempt may change how the question is asked, how the answer is scored, or the model's insides, but may not teach or hint at the old material again. Any retraining on examples of the old task rules an attempt out, even if the test questions are different. So does supplying part of the answer or of its reasoning. For each study, work out the share of the lost score that came back, using its main result. At least four independent studies are needed. Yes, usually hidden: at least half came back in three quarters of them. No, usually lost: less than half came back in three quarters of them. Anything else, or too few studies, is unclear. A failed attempt doesn't prove that knowledge is gone, so report 'no' as 'not recoverable by the ways tried'."
+
+sources:
+  - title: "Understanding catastrophic forgetting in language models via implicit inference"
+    url: "https://arxiv.org/abs/2309.10105v2"
+  - title: "When forgetting is not catastrophic: on the mechanics of spurious forgetting"
+    url: "https://arxiv.org/pdf/2610.08718v1"
+  - title: "CoLES: a continual learning evaluation suite for forgetting and plasticity in LLM post-training"
+    url: "https://arxiv.org/pdf/2612.40958v1"
+
+findings: []
+ruled_out: []
