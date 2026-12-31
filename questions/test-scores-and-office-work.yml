@@ -6,7 +6,7 @@ parent: test-scores-and-real-work
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,9 +14,9 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: low
 
-known: "Two studies from 2025 had people compare AI work with a professional's on whole jobs. One covered many office jobs and seven models, judged by experts from the same field. The other covered freelance projects such as design and data analysis, with six AI agents, and none managed more than 2.5% of the projects well enough. So the original papers each cover fewer than the eight models we ask for."
-missing: "How newer human judgements of eight or more models line up with test scores. The freelance study has an online ranking that may now cover enough, but we couldn't open it to check."
-why_unknown: "Judging one office job took experts over an hour on average, so few models get checked. An automatic judge is cheaper, but in that study it agreed with experts less often (66%) than experts agreed with each other (71%)."
+known: "It's still unclear. In a November 2026 study, professional designers compared app designs made by 11 AI models without knowing which model made which. For the nine models with a score we could find, the order partly matched a well-known general test, but with so few models the true match could be anything from none to very strong. A larger survey had experienced workers rate 41 models on written work tasks. There the match was unclear on the same test and stronger on an older one, but that survey mixes office work with other jobs. Two 2025 studies of whole office and freelance jobs covered only seven models and six agents."
+missing: "How well a popular test of office work, such as GDPval-AA, matches people's judgements: we found its scores for only five of the 11 models the designers judged. Two of the 11 also have no score on the general test that we could find. The freelance study's online ranking may cover more models, but we couldn't open it. Results for legal, finance and other office jobs with eight or more models judged by people are also missing."
+why_unknown: "Judging whole jobs takes skilled people a long time, so many of the newer studies we opened use an AI as the main judge and have people check only a sample. With around nine models, even a fairly close match can be luck."
 settled_by: "One search for published results where skilled people judged at least eight models on whole jobs outside coding, medicine and translation, such as office, legal, finance or design work. Start with later results from the two studies below, including the freelance study's online ranking. Leave out rankings where an AI was the judge. Before comparing, name two popular tests to use: one general and one for this kind of work. For each, report how closely the two rankings agree (a rank correlation) and a 95% range for it. A range that includes both no agreement and strong agreement means unclear. If no source covers eight models, say where you looked and give the largest one found. If a ranking lists AI agents, match each to its underlying model, count each model once using its best result, and leave out agents whose model isn't named. Say that the tools around a model can change its rank. Don't add up models from different studies to reach eight."
 
 sources:
@@ -24,6 +24,50 @@ sources:
     url: "https://arxiv.org/pdf/2510.04374v1"
   - title: "Remote Labor Index: Measuring AI Automation of Remote Work"
     url: "https://arxiv.org/pdf/2510.26787v1"
+  - title: "FigmaEval: A Benchmark for Evaluating AI Agents in Professional UI Design"
+    url: "https://arxiv.org/pdf/2611.32321v1"
+  - title: "Crashing Waves vs. Rising Tides: Findings on AI Automation from Thousands of Worker Evaluations of Labor Market Tasks"
+    url: "https://arxiv.org/pdf/2604.01363v3"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear. We found one study that fits: professional designers compared app designs from 11 AI models without seeing the model names. For the nine models with a published score on a general test, Humanity's Last Exam, the two rankings agree at 0.69 (1 is a perfect match, 0 is none), with a 95% range of -0.05 to 0.94. For the office-work test we chose, GDPval-AA, we found comparable scores for only five of the 11 models, too few to compare."
+    notes: "Tests: we named both tests before looking up scores for the designers' models, but after seeing the designers' ranking. Design study: it covers one kind of work, 84 app design briefs averaging 9.3 screens each. All 11 models used the same tools, but the tools around a model can still change its rank. The scores on the general test come from three papers with different settings: six models from one, two from another, and DeepSeek V4 Flash from its maker's report. We found none for SenseNova 6.8 Flash or Gemini 3.5 Flash. Gemini came last with the designers, so leaving it out could change the result. Leaving out one model at a time gives 0.55 to 0.98; without Fable 5.1 it is 0.98. Second study, which only partly fits: a survey had workers with at least six months in the job rate 41 models on written tasks (typically 2.75 hours of human work). It mixes office work with other jobs, including computing and healthcare, so it can't settle this question. It gives no table of scores by model, so we read each model's fitted line by eye from pictures (Figure A.5) and worked out its share of good-enough answers for a 2.75-hour task. Nine models had a score on the same general test: 0.47, range -0.32 to 0.87, so unclear. Because that was so few, we then added an older test, MMLU-Pro. We chose it late, after a rough look at the first result, so treat it as a hint: 12 models, 0.80, range 0.34 to 0.95. We found no GDPval-AA scores for the survey's models, but didn't search for them separately. Where we looked: web and arXiv searches on 2026-12-31 for office, legal, finance, consulting, slide and design work judged by people, including the last six months. Left out: SpreadsheetArena (16 models, but the votes mix invited experts with site users whose skills aren't given), and studies where an AI was the main judge or people judged fewer than eight models. Couldn't open: the freelance study's online ranking, the GDPval ranking, and the Artificial Analysis pages that publish GDPval-AA. All were blocked on this computer, and we didn't try another way in. Search result headlines suggest the freelance ranking now has newer models, so it should be checked next. The paper on designers doesn't say how many designers or votes there were. The sources for every score, including the ones not quoted below, are in scores.csv."
+    results: results/test-scores-and-office-work/52
+    rerun: "python3 results/test-scores-and-office-work/52/correlate.py"
+    sources:
+      - title: "FigmaEval: A Benchmark for Evaluating AI Agents in Professional UI Design (Table 2 gives the designers' ranking)"
+        url: "https://arxiv.org/pdf/2611.32321v1"
+        quote: "blinded pairwise comparisons from professional designers"
+      - title: "FigmaEval (the first row of Table 2: win rate, then the Elo rating we used)"
+        url: "https://arxiv.org/pdf/2611.32321v1"
+        quote: "Claude Opus 5.5 78.01 1219.59 86.70"
+      - title: "Measuring AI Agents as Teammates with Collaborative Intelligence (Table 7: Humanity's Last Exam scores for six of the models)"
+        url: "https://arxiv.org/pdf/2611.02633v2"
+        quote: "Claude Opus 5.5 71.0 57.6 61.4 1509"
+      - title: "Toward Collective Model Intelligence (Table 3: Humanity's Last Exam scores for Qwen 3.8 Max and GLM 5.3 Flash)"
+        url: "https://arxiv.org/pdf/2610.24739v1"
+        quote: "Qwen 3.8 Max 92.60 0.44 43.60 1.31 39.33 0.23"
+      - title: "DeepSeek-V4 (Table 7: Humanity's Last Exam score for DeepSeek V4 Flash, third number)"
+        url: "https://arxiv.org/pdf/2606.19348v1"
+        quote: "HLE(Pass@1) 8.1 29.4 34.8 7.7 34.5 37.7"
+      - title: "See2Work (Figure 3 shows GDPval-AA scores for nine models, five of them in the designers' study)"
+        url: "https://arxiv.org/pdf/2612.39200v1"
+        quote: "r= 0.83and Spearmanρ= 0.77for GDPval-AA (n= 9)"
+      - title: "Crashing Waves vs. Rising Tides (the survey of workers)"
+        url: "https://arxiv.org/pdf/2604.01363v3"
+        quote: "Outputs are scored by human evaluators with relevant on-the-job experience."
+      - title: "Gemini 2.5 report (Table 4: Humanity's Last Exam scores for some of the survey's models)"
+        url: "https://arxiv.org/pdf/2507.06261v6"
+        quote: "no 21.6% 20.3% 18.1% 7.8% 10.7% - 14.0%"
+      - title: "The Llama 3 Herd of Models (Table 2: MMLU-Pro scores for six of the survey's models)"
+        url: "https://arxiv.org/pdf/2407.21783v3"
+        quote: "MMLU-Pro(5-shot, CoT) 48.3 – 36.9 66.4 56.3 49.2 73.3 62.7 64.8 74.0 77.0"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all eight cited PDFs plus the four extra score papers named in scores.csv, checked every designer Elo, test score and Figure A.5 coefficient against them, and re-ran the script: all inputs match and it reproduces 0.69 (-0.05 to 0.94), 0.55 to 0.98 leaving one out, 0.47 and 0.80. The \"unclear\" reading follows, but only just: my exact permutation test on the nine designer models gives a two-sided p of about 0.047, and the result swings on Fable 5.1; the papers' test scores also differ (Kimi K3 is 46.9 in one and 43.5 in another, which would swap it with Qwen 3.8 Max). It does not fully meet \"What would settle it\", because there is no correlation for the work test (GDPval-AA, five models) and the freelance study's online ranking was never opened; the finding says both openly and answers only \"unclear\". Weakest point is the missing scores: a search turned up a public Google model card for Gemini 3.5 Flash (the designers' last-placed model) and other pages listing GDPval-AA, but all the ones I tried were blocked here, so I could not tell whether they hold the missing numbers, and \"we found none\" should not be read as \"none published\"."
 ruled_out: []

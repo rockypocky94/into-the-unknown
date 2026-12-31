@@ -1,0 +1,28 @@
+designers vs HLE: n=9 rho=0.69 95% range -0.05 to 0.94; leaving out one model at a time: 0.55 to 0.98
+workers vs HLE: n=9 rho=0.47 95% range -0.32 to 0.87; leaving out one model at a time: 0.24 to 0.69
+  at 0.5 hours: rho=0.42
+  at 25 hours: rho=0.17
+  Gemini-2.5-Pro: 72.1% good enough, HLE 21.6
+  Gemini-2.5-Flash: 70.6% good enough, HLE 11.0
+  Claude-Sonnet-4: 69.7% good enough, HLE 7.8
+  o3: 67.8% good enough, HLE 20.3
+  GPT-OSS-120B: 65.3% good enough, HLE 14.9
+  o4-mini: 63.0% good enough, HLE 18.1
+  GPT-OSS-20B: 60.4% good enough, HLE 10.9
+  DeepSeek-R1: 58.7% good enough, HLE 14.0
+  Gemini-1.5-Pro: 57.8% good enough, HLE 4.6
+workers vs MMLU-Pro: n=12 rho=0.80 95% range 0.34 to 0.95; leaving out one model at a time: 0.75 to 0.84
+  at 0.5 hours: rho=0.83
+  at 25 hours: rho=0.76
+  Gemini-2.5-Pro: 72.1% good enough, MMLU-Pro 86.2
+  o3: 67.8% good enough, MMLU-Pro 85.3
+  GPT-4o: 67.0% good enough, MMLU-Pro 74.0
+  Llama-3.1-405B: 61.9% good enough, MMLU-Pro 73.3
+  DeepSeek-V3: 59.5% good enough, MMLU-Pro 75.9
+  DeepSeek-R1: 58.7% good enough, MMLU-Pro 84.0
+  Llama-3.1-70B: 57.1% good enough, MMLU-Pro 66.4
+  Llama-3.1-8B: 53.5% good enough, MMLU-Pro 48.3
+  Qwen-2-7B: 52.4% good enough, MMLU-Pro 44.1
+  GPT-3.5-Turbo: 50.4% good enough, MMLU-Pro 49.2
+  Qwen-2-72B: 50.0% good enough, MMLU-Pro 64.4
+  GPT-4: 49.1% good enough, MMLU-Pro 64.8

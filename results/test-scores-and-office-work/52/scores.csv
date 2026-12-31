@@ -1,0 +1,33 @@
+study,model,human_a,human_b,test,test_score,test_source
+designers,Claude Opus 5.5,1219.59,,HLE,61.4,arXiv 2611.02633 Table 7
+designers,GPT-6 Astra,1137.98,,HLE,54.7,arXiv 2611.02633 Table 7
+designers,Claude Sonnet 5.5,1077.07,,HLE,55.0,arXiv 2611.02633 Table 7
+designers,GPT-6.1 Sol,1075.38,,HLE,52.9,arXiv 2611.02633 Table 7
+designers,Fable 5.1,980.77,,HLE,59.1,arXiv 2611.02633 Table 7
+designers,Kimi K3,1000.65,,HLE,46.9,arXiv 2611.02633 Table 7
+designers,GLM-5.3 Flash,980.77,,HLE,36.75,arXiv 2610.24739 Table 3
+designers,Qwen 3.8 Max,995.69,,HLE,43.60,arXiv 2610.24739 Table 3
+designers,DeepSeek V4 Flash,830.87,,HLE,34.8,arXiv 2606.19348 Table 7 (Max effort)
+designers,SenseNova 6.8 Flash,990.14,,HLE,,not found
+designers,Gemini 3.5 Flash,701.23,,HLE,,not found
+workers,Gemini-2.5-Pro,1.88,-0.42,HLE,21.6,arXiv 2507.06261 Table 4
+workers,Gemini-2.5-Flash,1.63,-0.34,HLE,11.0,arXiv 2507.06261 Table 3
+workers,Gemini-1.5-Pro,1.51,-0.54,HLE,4.6,arXiv 2507.06261 Table 3
+workers,o3,1.21,-0.21,HLE,20.3,arXiv 2507.06261 Table 4 (high)
+workers,o4-mini,1.44,-0.41,HLE,18.1,arXiv 2507.06261 Table 4 (high)
+workers,Claude-Sonnet-4,1.43,-0.27,HLE,7.8,arXiv 2507.06261 Table 4 (extended thinking)
+workers,DeepSeek-R1,0.95,-0.27,HLE,14.0,arXiv 2507.06261 Table 4 (0528 version; text-only)
+workers,GPT-OSS-120B,1.03,-0.18,HLE,14.9,arXiv 2508.10925 Table 3 (high)
+workers,GPT-OSS-20B,0.69,-0.12,HLE,10.9,arXiv 2508.10925 Table 3 (high)
+workers,GPT-3.5-Turbo,0.57,-0.25,MMLU-Pro,49.2,arXiv 2407.21783 Table 2
+workers,GPT-4,0.74,-0.35,MMLU-Pro,64.8,arXiv 2407.21783 Table 2 (0125)
+workers,GPT-4o,1.55,-0.38,MMLU-Pro,74.0,arXiv 2407.21783 Table 2
+workers,Llama-3.1-8B,0.56,-0.19,MMLU-Pro,48.3,arXiv 2407.21783 Table 2
+workers,Llama-3.1-70B,0.64,-0.16,MMLU-Pro,66.4,arXiv 2407.21783 Table 2
+workers,Llama-3.1-405B,0.84,-0.16,MMLU-Pro,73.3,arXiv 2407.21783 Table 2
+workers,Qwen-2-72B,0.60,-0.27,MMLU-Pro,64.4,arXiv 2407.10671 Table 6
+workers,Qwen-2-7B,0.54,-0.20,MMLU-Pro,44.1,arXiv 2407.10671 Table 8
+workers,DeepSeek-V3,1.14,-0.34,MMLU-Pro,75.9,arXiv 2501.12948 Table 8
+workers,DeepSeek-R1,0.95,-0.27,MMLU-Pro,84.0,arXiv 2501.12948 Table 8
+workers,o3,1.21,-0.21,MMLU-Pro,85.3,arXiv 2508.06471 Table 4
+workers,Gemini-2.5-Pro,1.88,-0.42,MMLU-Pro,86.2,arXiv 2508.06471 Table 4
