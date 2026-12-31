@@ -19,7 +19,7 @@ const el = (tag, props = {}, ...kids) => {
 };
 const link = (text, url) => (/^https:\/\//.test(url) ? el('a', { href: url }, text) : text);
 
-let data, byId, kids, nodes = {}, status = {}, tasks = {}, current, step, timer;
+let data, byId, kids, nodes = {}, lines = {}, spot = {}, moving, status = {}, tasks = {}, current, step, timer;
 
 function dot(id, state) {
   const below = kids[id];
@@ -30,49 +30,81 @@ function dot(id, state) {
   return el('span', { className: `dot ${state}` }, LOOK[state][0]);
 }
 const leaves = id => (kids[id]?.length ? kids[id].flatMap(leaves) : [id]);
-const depth = id => (byId[id].parent ? 1 + depth(byId[id].parent) : 0);
+const above = id => (byId[id].parent ? [byId[id].parent, ...above(byId[id].parent)] : []);
 
 function draw() {
-  const root = data.questions.find(q => q.parent === null).id;
-  const total = leaves(root).length, deepest = Math.max(...data.questions.map(q => depth(q.id)));
-  // Rings grow with the number of questions, so labels keep their space.
-  const ring = Math.max(150, (total * 150) / (2 * Math.PI * Math.max(1, deepest)));
-  const half = ring * deepest + 80, spot = {};
-  const place = (id, from, to, d) => {
-    const a = (from + to) / 2;
-    spot[id] = [half + Math.sin(a) * ring * d, half - Math.cos(a) * ring * d];
-    let at = from;
-    for (const k of kids[id] || []) {
-      const span = ((to - from) * leaves(k).length) / leaves(id).length;
-      place(k, at, at + span, d + 1);
-      at += span;
-    }
-  };
-  place(root, 0, 2 * Math.PI, 0);
-  const board = $('board');
-  board.style.width = `${half * 2}px`;
-  board.style.height = `${half * 2 + 30}px`;
-  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+  const board = $('board'), ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
   svg.setAttribute('width', '100%');
   svg.setAttribute('height', '100%');
-  for (const q of data.questions.filter(q => q.parent)) {
-    const l = document.createElementNS(ns, 'line');
-    const [[x1, y1], [x2, y2]] = [spot[q.parent], spot[q.id]];
-    Object.entries({ x1, y1, x2, y2 }).forEach(([k, v]) => l.setAttribute(k, v));
-    l.dataset.id = q.id;
-    svg.append(l);
-  }
+  for (const q of data.questions.filter(q => q.parent)) svg.append(lines[q.id] = document.createElementNS(ns, 'line'));
   board.append(svg);
   for (const q of data.questions) {
-    const b = el('button', { className: 'node', type: 'button' });
-    b.style.left = `${spot[q.id][0]}px`;
-    b.style.top = `${spot[q.id][1]}px`;
+    const b = el('button', { className: 'node', type: 'button', title: q.question });
     b.addEventListener('click', () => { location.hash = q.id; });
     nodes[q.id] = b;
     board.append(b);
   }
-  const s = $('scroll');
-  s.scrollLeft = (s.scrollWidth - s.clientWidth) / 2;
+}
+
+// Fits the whole map in the space there is, and opens up the branch being read.
+function arrange() {
+  const root = data.questions.find(q => q.parent === null).id, wide = $('scroll').clientWidth;
+  const size = Math.max(300, innerWidth > 1000 ? Math.min(wide, innerHeight * 0.8) : wide);
+  const deepest = Math.max(...data.questions.map(q => above(q.id).length), 1);
+  const ring = (size / 2 - (size < 600 ? 34 : 66)) / deepest, open = kids[current] ? current : byId[current].parent;
+  const share = {}, goal = {};
+  const weigh = id => (share[id] = kids[id] ? kids[id].reduce((n, k) => n + weigh(k), 3) : byId[id].parent === open && open !== root ? 3 : 1);
+  const place = (id, from, to, d) => {
+    const a = (from + to) / 2;
+    goal[id] = [size / 2 + Math.sin(a) * ring * d, size / 2 - Math.cos(a) * ring * d];
+    let at = from;
+    const all = (kids[id] || []).reduce((n, k) => n + share[k], 0);
+    for (const k of kids[id] || []) place(k, at, at += ((to - from) * share[k]) / all, d + 1);
+  };
+  weigh(root);
+  place(root, 0, 2 * Math.PI, 0);
+  const board = $('board');
+  board.classList.toggle('small', size < 600);
+  board.style.width = `${size}px`;
+  board.style.height = `${size + 24}px`; // room for the labels under the lowest dots
+  const start = { ...spot }, t0 = performance.now();
+  const still = !spot[root] || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cancelAnimationFrame(moving);
+  const move = now => {
+    const t = still ? 1 : Math.min(1, Math.max(0, (now - t0) / 350)), e = t * (2 - t);
+    for (const id in goal) spot[id] = start[id] ? goal[id].map((v, i) => start[id][i] + (v - start[id][i]) * e) : goal[id];
+    for (const id in goal) {
+      nodes[id].style.left = `${spot[id][0]}px`;
+      nodes[id].style.top = `${spot[id][1]}px`;
+      if (!lines[id]) continue;
+      const [[x1, y1], [x2, y2]] = [spot[byId[id].parent], spot[id]];
+      Object.entries({ x1, y1, x2, y2 }).forEach(([k, v]) => lines[id].setAttribute(k, v));
+    }
+    if (t < 1) moving = requestAnimationFrame(move);
+    else label();
+  };
+  move(t0);
+}
+
+// Shows as many labels as fit without touching each other, the most useful ones first.
+function label() {
+  const open = kids[current] ? current : byId[current].parent, words = $('find').value.trim();
+  const rank = q => (q.id === current ? 0 : words && !nodes[q.id].classList.contains('off') ? 1
+    : q.parent === open ? 2 : above(current).includes(q.id) ? 3 : kids[q.id] ? 3 + above(q.id).length : 9);
+  const seen = data.questions.filter(q => q.id in status).sort((a, b) => rank(a) - rank(b));
+  const box = e => e.getBoundingClientRect(), edge = box($('board'));
+  const dots = seen.map(q => [q.id, box(nodes[q.id].firstChild)]), used = [];
+  const hits = (a, b) => a.left < b.right + 3 && b.left < a.right + 3 && a.top < b.bottom + 2 && b.top < a.bottom + 2;
+  for (const q of seen) {
+    const text = nodes[q.id].lastChild;
+    text.style.transform = '';
+    let r = box(text);
+    const shift = Math.max(0, edge.left - r.left) - Math.max(0, r.right - edge.right);
+    if (shift) { text.style.transform = `translateX(${shift}px)`; r = box(text); }
+    const free = q.id === current || !(used.some(u => hits(r, u)) || dots.some(([id, d]) => id !== q.id && hits(r, d)));
+    text.style.visibility = free ? '' : 'hidden';
+    if (free) used.push(r);
+  }
 }
 
 function paint() {
@@ -88,7 +120,7 @@ function paint() {
     n.classList.toggle('later', !(q.id in status));
     n.classList.toggle('off', !!words && !`${q.question} ${q.area} ${q.known}`.toLowerCase().includes(words));
     n.setAttribute('aria-pressed', q.id === current);
-    const l = document.querySelector(`line[data-id="${q.id}"]`);
+    const l = lines[q.id];
     if (l) l.style.visibility = q.id in status ? '' : 'hidden';
   }
   const all = data.questions.filter(q => !kids[q.id] && q.id in status);
@@ -96,6 +128,7 @@ function paint() {
   $('count').textContent = `${done} of ${all.length} questions settled${now ? weekly() : ''}`;
   $('when').textContent = now ? 'Now' : new Date(data.history[step - 1].date).toLocaleDateString(undefined, { dateStyle: 'medium' });
   $('time').value = step;
+  label();
 }
 
 function weekly() {
@@ -159,6 +192,7 @@ function route() {
   const id = location.hash.slice(1);
   show(Object.hasOwn(byId, id) ? id : data.questions.find(q => q.parent === null).id);
   paint();
+  arrange();
   if (Object.hasOwn(byId, id) && innerWidth <= 1000) $('panel').scrollIntoView();
 }
 
@@ -182,6 +216,8 @@ async function start() {
   draw();
   route();
   addEventListener('hashchange', route);
+  addEventListener('resize', arrange);
+  document.fonts?.ready.then(label);
   $('find').addEventListener('input', paint);
   $('time').addEventListener('input', () => { stop(); step = +$('time').value; paint(); });
   $('play').addEventListener('click', () => {
