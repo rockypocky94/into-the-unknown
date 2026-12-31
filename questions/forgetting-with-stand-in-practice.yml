@@ -6,7 +6,7 @@ parent: forgetting-and-many-updates
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: low
 
-known: "The text a model first learned from is often secret or unavailable, so its earlier knowledge has to be practised with a stand-in. Early results are good but cover few rounds. One study found that a model's own writing worked as well as its real training text, in one round of new training. A second, with 5 or 10 tasks in a row, had models write their own practice examples from a few samples. They forgot no more than models practising on 1% or 10% of the real examples. A third found that one fixed set of ordinary web text helped models keep both general ability and earlier tasks."
-missing: "Whether it lasts over many rounds. When a model that has already changed writes the next practice text, small mistakes could pile up, and rare facts may never come up."
+known: "The text a model first learned from is often secret or unavailable, so its earlier knowledge has to be practised with a stand-in. A search found six studies that fairly compare stand-in text with the same amount of real old text. In three, the model's own writing kept at least 90% of the score kept with real text. In the other three it didn't. The best result came from the longest series, 10 tasks in a row with 7-billion-parameter models, where the stand-in did slightly better than real text. The weak results came from sorting texts after seeing only a few examples, from translation, and from remembering invented facts about people. So the answer is still unclear. All six used text written by the model itself. We found no fair comparison for text taken from public sources."
+missing: "A fair comparison over more than 10 updates. The longest series we found, with 37 tasks, went badly for stand-in text, but it doesn't say how much of that text was used. Nobody we found measured facts the model rarely saw, or compared public text with the same amount of the real old text. It is also open whether small mistakes pile up when a model that has already changed writes the next practice text."
 why_unknown: "Real training text is rarely public for the models people use, so a fair comparison is often impossible."
 settled_by: "One search for studies of language models that compare, in the same set-up, practice on stand-in text with practice on the same amount of real earlier material, and test earlier knowledge or skills. For each study, divide the score kept with the stand-in by the score kept with the real material. At least three independent studies are needed, one with a model of at least 1 billion parameters and one with at least 10 updates in a row. Yes: the result is at least 90% in at least three quarters of them, including the one with the most updates. No: it is below 90% in at least three quarters, including the one with the most updates. Anything else, or too few studies, is unclear. Report results for facts the model rarely saw separately, if any study gives them."
 
@@ -26,6 +26,157 @@ sources:
     url: "https://arxiv.org/pdf/2403.01244v2"
   - title: "GeRe: towards efficient anti-forgetting in continual learning of LLM via general samples replay"
     url: "https://arxiv.org/pdf/2508.04676v1"
+  - title: "Context-free synthetic data mitigates forgetting"
+    url: "https://arxiv.org/pdf/2505.13811v2"
+  - title: "LAMOL: language modeling for lifelong language learning"
+    url: "https://arxiv.org/pdf/1909.03329v2"
+  - title: "LFPT5: a unified framework for lifelong few-shot language learning"
+    url: "https://arxiv.org/pdf/2110.07298v3"
+  - title: "Self-generated replay memories for continual neural machine translation"
+    url: "https://arxiv.org/pdf/2403.13130"
+  - title: "Towards understanding continual factual knowledge acquisition of language models"
+    url: "https://arxiv.org/html/2605.10640v1"
+  - title: "Continual learning in task-oriented dialogue systems"
+    url: "https://arxiv.org/pdf/2012.15504v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear. Six studies compare a model's own stand-in text with the same amount of real old text. In three of them the stand-in kept at least 90% of the score kept with real text, including the study with the most updates (10 tasks in a row). In the other three it kept less. The rule needs three quarters of the studies to point the same way."
+    notes: >-
+      HOW WE COUNTED. A study counts if (a) a language model practised on stand-in text in one run and on real old
+      text in another, with the same set-up; (b) the paper states the amounts, and they are equal; (c) the stand-in
+      is new text, not an old example, or a stored code of one, with a new answer; and (d) scores are printed. We
+      divided the stand-in score by the real-text score for every equal-amount setting in the main result tables, then
+      averaged within each kind of test, and then across kinds. The score is the one after the last update. If a paper prints scores
+      task by task, we left out the last task, because it has had no time to be forgotten. Otherwise we used the
+      printed average, which includes it.
+
+
+      AT LEAST 90%. (1) Self-synthesized rehearsal, three 7-billion-parameter models, practice equal to 10% of each
+      old task: 102% to 108% over 10 tasks, 103% to 104% over 5. The model writes its examples after seeing 1% of the real ones, and the
+      stand-in examples are picked for variety while the real ones are random. Against real examples that were also picked,
+      the result for Llama-2-7b over 10 tasks is 104%. (2) Context-free synthetic data, a
+      1-billion-parameter model, one round, equal numbers of examples: 111% (27.38 against 24.73). But practice on real text barely helped
+      there: with no practice at all the score was 23.55. (3) LAMOL, the smallest GPT-2, 3 or 5 tasks: 95% on average.
+      The 12 settings range from 83% to 99%, and real text won in all of them.
+
+
+      BELOW 90%. (4) LFPT5, a T5-Large model learning from a few examples: 87% on average. Sorting texts, four sets in a row:
+      66% on the older sets. Finding names: 98%. Summaries: 98%. The last two are printed averages that include the
+      newest task. (5) Self-generated replay for translation, a 54-million-parameter model trained from scratch, four rounds, with practice
+      stores of 10% each: 73% on the older language pairs. (6) A study of learning facts (arXiv 2605.10640, Table 8), a
+      500-million-parameter model, one round: 65%, averaged over three ways of scoring and three amounts of practice. The model
+      had learned invented facts about 100,000 people. This uses the authors' own stand-in method. Against real text covering only half of the people, it is 79%.
+
+
+      HOW FIRM THIS IS. One change to our rules doesn't alter the answer, but two together would. Using printed averages everywhere, LFPT5 rises to 91%
+      and translation to 79%, which makes four of six. Rule (c) leaves out three studies whose results are at
+      least 90%: HMI-LAMOL (97% on average), which stores a short code for each old example, and two that keep the real
+      old questions and let the model write new answers (On-Policy Replay, and a dialogue study by Mi and others). Adding
+      them makes six of nine. Doing both makes seven of nine, which would count as a yes. On the other side, the
+      longest series we found went badly: over 37 dialogue tasks, LAMOL scored 7.49 on naming the user's aim, against
+      81.08 with 50 real examples per task. We searched its full text, and it doesn't say how much text LAMOL wrote, so
+      we can't call it a fair comparison. Its authors say LAMOL did as well as real practice for the first 12 tasks. If it
+      counted, the study with the most updates would be below 90%, and a yes would be ruled out.
+
+
+      OTHER LIMITS. Only one counted study reached 10 updates, and none went further. In it, the original model wrote the questions, and the latest model wrote
+      the answers, so it only partly tests whether mistakes pile up. The other counted studies had 5 updates or fewer.
+      In translation, stand-in text also stayed below 90% on the main score in two more
+      series, even with twice as much of it. A second automatic score puts translation at 95%, also with twice as much.
+
+
+      RARE FACTS. No counted study reports them. We searched the full text of all six for "rare", "long-tail",
+      "infrequent" and "low-frequency" and found no such result. The study of learning facts gives a hint: when real practice text
+      covered only half of the people, one score on the old facts was 82.6% to 82.8%, against 94.2% to 95.1% when it covered all of them. So facts that
+      practice text leaves out may fade.
+
+
+      PUBLIC TEXT. No study we found compares it with the same amount of the model's real old text. GeRe (15 tasks),
+      Improved Supervised Fine-Tuning, Talking to Yourself and Approximate Regularized Replay use public text, but have no run with the real old text.
+
+
+      ALSO NOT COUNTED. Forgetting in Language Models: the two kinds of practice look alike, but the results are only in a chart, as a
+      measure of how well the model predicts text rather than a test score. PCLL and DCL: generated text equal to 20% of the new task, against 1% real.
+      PCGR (12 tasks): beat a method using real examples, but the methods differ and it doesn't state how much real
+      text was used. AQF-RQ: its real-text scores match LAMOL's exactly, so it isn't independent. Continual Learning via Self-Probe
+      Gradients: 512 generated examples against 4 to 128 real ones. A study of learning new concepts (arXiv 2402.08526, 10
+      tasks): seven methods without real old text scored below practice on 2,000 real examples, but the generated text was set at 20% of
+      each new task, a different amount. InstructReplay: its real answers come from a public collection, not the
+      model's own old training text.
+
+
+      WHERE WE LOOKED. About 30 web searches, covering practice on generated, self-written, public and real text, long
+      series, rare facts, and papers from the last six months. We opened about 50 papers and searched the full text of those that looked
+      relevant. Couldn't open: Self-Evolving Pseudo-Rehearsal (NeurIPS 2025), which looks relevant, because this
+      computer's network settings block its site, and one OpenReview paper whose title we couldn't see. Another
+      study could change the result, because the count is close.
+    sources:
+      - title: "Self-synthesized rehearsal (Table 2: Llama-2-7b, 10 tasks, stand-in text)"
+        url: "https://arxiv.org/pdf/2403.01244v2"
+        quote: "SSR 63.23 16.43 -1.56"
+      - title: "Self-synthesized rehearsal (Table 2: the same with real text)"
+        url: "https://arxiv.org/pdf/2403.01244v2"
+        quote: "RandSel(10%) 61.49 13.54 -4.03"
+      - title: "Self-synthesized rehearsal (amount of stand-in text)"
+        url: "https://arxiv.org/pdf/2403.01244v2"
+        quote: "default, we retain synthetic instances at an SSR ratio of ˆr = 10%."
+      - title: "Context-free synthetic data (Table 2: real text; the average is the second-last number)"
+        url: "https://arxiv.org/pdf/2505.13811v2"
+        quote: "P 46.67 23.01 10.69 18.56 24.73 15.09"
+      - title: "Context-free synthetic data (Table 3: the same number of stand-in examples)"
+        url: "https://arxiv.org/pdf/2505.13811v2"
+        quote: "T= 1.0 27.40 26.00 100% 27.38 26.00"
+      - title: "LAMOL (Table 4: five tasks; the four stand-in scores follow the first two, then two real-text scores)"
+        url: "https://arxiv.org/pdf/1909.03329v2"
+        quote: "51.5 49.5 69.6 73.1 71.5 74.3 74.5 76.0 76.6"
+      - title: "LAMOL (Table 6: the same tasks in reverse order)"
+        url: "https://arxiv.org/pdf/1909.03329v2"
+        quote: "45.4 44.7 63.2 73.0 75.3 76.9 75.9 78.2 76.6"
+      - title: "LFPT5 (equal amounts)"
+        url: "https://arxiv.org/pdf/2110.07298v3"
+        quote: "selects the same number of randomly selected"
+      - title: "LFPT5 (Table 6: real text, three orders)"
+        url: "https://arxiv.org/pdf/2110.07298v3"
+        quote: "Prompt tuning-Real 85.79, 31.20, 43.14, 82.00 (67.67) 82.57, 37.40, 67.29, 64.43 (68.64) 43.71, 24.20, 58.71, 94.29 (65.39) 67.23±1.36"
+      - title: "LFPT5 (Table 6: stand-in text, three orders)"
+        url: "https://arxiv.org/pdf/2110.07298v3"
+        quote: "LFPT5 48.57, 23.20, 32.43, 78.43 (47.64) 54.93, 12.20, 61.86, 67.43 (52.58) 10.57, 09.20, 59.86, 98.00 (57.91) 52.71±4.19"
+      - title: "Translation study (Table 2: real text, 10% store; the last two pairs are the newest)"
+        url: "https://arxiv.org/pdf/2403.13130"
+        quote: "36.06 33.92 19.94 19.45 29.79 31.59 24.27 23.34 27.30 1.94"
+      - title: "Translation study (Table 2: stand-in text, 10% store)"
+        url: "https://arxiv.org/pdf/2403.13130"
+        quote: "24.70 20.84 16.74 13.18 26.48 23.00 24.44 23.51 21.61 7.62"
+      - title: "Study of learning facts (Table 8: real text covering all the people)"
+        url: "https://arxiv.org/html/2605.10640v1"
+        quote: "95.07 93.42 76.45 94.93 92.67 78.56 94.15 90.84 78.13"
+      - title: "Study of learning facts (Table 8: stand-in text, the authors' method)"
+        url: "https://arxiv.org/html/2605.10640v1"
+        quote: "68.54 62.07 47.27 68.25 61.18 47.28 64.72 58.96 44.82"
+      - title: "Study of learning facts (equal amounts)"
+        url: "https://arxiv.org/html/2605.10640v1"
+        quote: "we maintain the same token count in the filtered replay data across all methods"
+      - title: "Not counted: 37 dialogue tasks (Table 2: stand-in text)"
+        url: "https://arxiv.org/pdf/2012.15504v1"
+        quote: "LAMOL - ∅ 7.49 ±6.35 4.55 ±3.48 66.11 ±6.97 3.0 ±0.9"
+      - title: "Not counted: 37 dialogue tasks (Table 2: real text)"
+        url: "https://arxiv.org/pdf/2012.15504v1"
+        quote: "81.08 ±1.37 30.33±1.24 17.72 ±0.85 17.4 ±0.68"
+      - title: "Not counted: 37 dialogue tasks (the first 12)"
+        url: "https://arxiv.org/pdf/2012.15504v1"
+        quote: "LAMOL performs as well as replay in the ﬁrst 12 tasks."
+      - title: "Not counted: HMI-LAMOL (gap to real text)"
+        url: "https://aclanthology.org/2023.eacl-main.65.pdf"
+        quote: "there is also a performance gap from replacing generated samples with real samples"
+      - title: "Not counted: On-Policy Replay (keeps the old questions)"
+        url: "https://arxiv.org/html/2605.29495v1"
+        quote: "rolls out the most recent checkpoint on a small budget of historical prompts"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all nine linked papers and recomputed the ratios from their printed tables: self-synthesized rehearsal 102-108% over 10 tasks and 103-104% over 5, context-free synthetic data 111% (both sides 400K samples), LAMOL 95% (range 83-99%), LFPT5 87% (66%, 98%, 98%), translation 73%, learning facts 65% (79% against half coverage); all match, as do the 91% and 79% alternatives and HMI-LAMOL's 97%. Three of six at or above 90%, including the only 10-update study, meets neither the yes nor the no rule, so \"unclear\" follows, and the finding does not claim to settle the question. I did not recompute On-Policy Replay's ratio or open the unlinked papers (the Mi dialogue study, the public-text studies, PCLL and the others listed as not counted), so those exclusions and the \"six of nine\" and \"seven of nine\" counts are only partly checked. The weakest point is that the split depends on the finding's own averaging and counting rules: LFPT5 at 87% crosses 90% if printed averages are used, some printed averages include the newest task, and in the context-free study real practice barely helped (24.73 against 23.55 with none), though the finding says all of this openly."
 ruled_out: []
