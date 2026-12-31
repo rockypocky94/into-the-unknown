@@ -1,0 +1,31 @@
+id: reward-training-and-mistrals-lead
+question: "Is at least half of the reward-trained 24-billion Mistral model's lead after many tries due to how the models were tested?"
+short: "Is Mistral's lasting lead mostly a testing problem?"
+area: "Reasoning"
+parent: reward-training-and-many-tries
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: none
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Nobody has checked, as far as we found. On two math contests, the reward-trained Mistral-Small-24B was still at least 13 points ahead of its original after 128 tries. In most other math pairs tested, the original caught up or came close. The same study says its originals often failed to stop writing early in training and could be cut off at the length limit. A later study shows how much that matters: a small Qwen original failed to finish 78% of its tries, and its reward-trained version stayed ahead at every number of tries up to 128."
+missing: "How many of the Mistral original's misses are wrong answers, and how many are answers that were cut off or written in the wrong form."
+why_unknown: "The study shows the Mistral lead as a chart and doesn't say why the original's tries failed."
+settled_by: "Give Mistral-Small-24B-Base-2501 and its SimpleRL-Zoo reward-trained version 1,024 tries each at the 70 problems of AIME 2024 and AMC 2023, with the study's instructions, grading and 16,000-token limit. Measure the lead at 128 and 1,024 tries as the average of the two contests. Then change one thing at a time for both models: a longer limit, clearer instructions with worked examples, and grading the first final answer in any form. Compare each model at its own best setup, chosen on other problems, so that no change can hurt either one. Work out the 95% range of the share of the lead removed at 128 tries, by redrawing the problems at random. The answer is yes if the whole range is at least half, and no if the whole range is below half. The result is unclear if the range includes both, or if the first lead at 128 tries is under 10 points. If 70 problems are too few, add newer contests of the same kind."
+
+sources:
+  - title: "SimpleRL-Zoo: Investigating and Taming Zero Reinforcement Learning for Open Base Models in the Wild"
+    url: "https://arxiv.org/html/2503.18892v3"
+  - title: "When Pass@k Crossovers Are Real—and Why: Paired Inference and the Markov Kernel of RLVR"
+    url: "https://arxiv.org/html/2609.22547v3"
+  - title: "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?"
+    url: "https://arxiv.org/html/2504.13837v5"
+
+findings: []
+ruled_out: []

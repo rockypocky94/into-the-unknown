@@ -1,0 +1,35 @@
+id: reward-training-and-other-families
+question: "On math, do original models outside the Qwen family catch up within 1,024 tries?"
+short: "On math, do originals outside the Qwen family catch up?"
+area: "Reasoning"
+parent: reward-training-and-many-tries
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Often, but the evidence is thin. An 8-billion Llama original passed its reward-trained version, but a later study found that gap too small to rule out chance after 128 tries. A 14-billion Phi-4 pair was nearly level after 4,096 tries. A 24-billion Mistral pair was at least 13 points apart after 128. In another study, a 12-billion Gemma original solved 20 of the 30 AIME 2025 problems after 1,024 tries and its reward-trained version solved 18, while a Qwen pair went the other way, 23 to 25. Gaps of two problems may be chance."
+missing: "The same test on several families, with enough problems to rule out chance. Whether the Mistral lead is real is its own question, reward-training-and-mistrals-lead. A right final answer can also be a lucky guess, which reward-training-and-lucky-guesses covers. Catching up by 1,024 tries doesn't show what happens after more."
+why_unknown: "Most open reward-trained models start from Qwen. Some of the others are hard to test fairly: one Mistral 7B version almost never stops writing."
+settled_by: "Use at least one pair of 7 to 32 billion parameters from each of four families outside Qwen, where only reward training separates the two models. Include the Mistral-Small-24B pair, tested the way reward-training-and-mistrals-lead finds fairest, or with that study's own setup if the answer there is unclear. The others could be Llama, Phi and Gemma. A model distilled from another counts as the family it was built on. Give each model 1,024 tries at the same 1,000 or more math problems that aren't in the training data. Give both models the same instructions and enough room that at most 5% of tries are cut off. If a model answers but never stops writing, grade its first final answer. A pair counts only if its reward-trained model has a clear lead after one try, with the whole 95% range of the lead above 5 points. Report pairs with a smaller first lead separately, because they can't show an original catching up. The lead is the share of problems the reward-trained model solves minus the original's share. Work out its 95% range by redrawing the problems at random. The original has caught up if the whole range is below 3 points, it is still behind if the whole range is at 3 or above, and anything else is unclear. A pair is also unclear if a second full run gives a different result. Report the lead at 1, 2, 4 and so on up to 1,024 tries. A family has caught up if all its clear pairs have, and is still behind if all of them are. The answer is yes if at least three families are clear and all have caught up, no if at least three are clear and all are still behind, and 'it depends on the family' if one has caught up and another is still behind, or pairs in one family differ. Anything else is unclear."
+
+sources:
+  - title: "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?"
+    url: "https://arxiv.org/html/2504.13837v5"
+  - title: "When Pass@k Crossovers Are Real—and Why: Paired Inference and the Markov Kernel of RLVR"
+    url: "https://arxiv.org/html/2609.22547v3"
+  - title: "The Invisible Leash? Why RLVR May or May Not Escape Its Origin"
+    url: "https://arxiv.org/html/2507.14843v4"
+  - title: "SimpleRL-Zoo: Investigating and Taming Zero Reinforcement Learning for Open Base Models in the Wild"
+    url: "https://arxiv.org/html/2503.18892v3"
+  - title: "How RL Reshapes LLM Reasoning: Transferability, Coverage, and Scaling Laws"
+    url: "https://arxiv.org/html/2610.04158v1"
+
+findings: []
+ruled_out: []

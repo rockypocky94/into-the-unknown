@@ -1,0 +1,33 @@
+id: reward-training-and-bigger-models
+question: "On math, do original models above 32 billion parameters catch up within 1,024 tries?"
+short: "On math, do originals above 32 billion catch up?"
+area: "Reasoning"
+parent: reward-training-and-many-tries
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: none
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "We found no test on an open pair this big. The closest is Magistral-Medium, whose size is secret: its lead over its original kept narrowing with more tries. The same study tried DeepSeek-R1-Zero but found it too slow to test. Smaller models give no clear trend. In one family of Qwen pairs, the original passed the reward-trained model after about 25 tries at 7 billion parameters and 34 at both 14 and 32 billion, but chance could explain the two larger results."
+missing: "Any result on an open pair above 32 billion parameters. DeepSeek-V3-Base with DeepSeek-R1-Zero looks usable. Tülu 3 70B, before and after its reward training, probably isn't: its paper shows the same score on one math test, 93.5, and only 62.3 against 63.0 on another. Tülu 3 405B is a better bet, at 59.9 before and 67.3 after on that second test, but it is huge. So a second usable pair still has to be confirmed. Coding on models this big isn't covered by any question yet. A right final answer can also be a lucky guess, which reward-training-and-lucky-guesses covers. Catching up by 1,024 tries doesn't show what happens after more."
+why_unknown: "A model this big needs several powerful chips, and a fair test needs about a million answers from each model. Many companies don't release the original, or mix reward training with other training."
+settled_by: "First list the open pairs above 32 billion parameters where only reward training separates the two models, and check each one's lead after one try. If fewer than two pass the check below, stop: the answer is unclear until more pairs are released. Otherwise test at least two from different makers. Give each model 1,024 tries at the same 1,000 or more math problems that aren't in the training data. Give both models the same instructions and enough room that at most 5% of tries are cut off. If a model answers but never stops writing, grade its first final answer. A pair counts only if its reward-trained model has a clear lead after one try, with the whole 95% range of the lead above 5 points. Report pairs with a smaller first lead separately, because they can't show an original catching up. The lead is the share of problems the reward-trained model solves minus the original's share. Work out its 95% range by redrawing the problems at random. The original has caught up if the whole range is below 3 points, it is still behind if the whole range is at 3 or above, and anything else is unclear. A pair is also unclear if a second full run gives a different result. Report the lead at 1, 2, 4 and so on up to 1,024 tries. The answer is yes if at least two pairs are clear and all clear pairs have caught up, no if at least two are clear and all are still behind, and 'it depends on the pair' if clear pairs differ. Anything else, including too few pairs, is unclear."
+
+sources:
+  - title: "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?"
+    url: "https://arxiv.org/html/2504.13837v5"
+  - title: "When Pass@k Crossovers Are Real—and Why: Paired Inference and the Markov Kernel of RLVR"
+    url: "https://arxiv.org/html/2609.22547v3"
+  - title: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning"
+    url: "https://arxiv.org/html/2501.12948v1"
+  - title: "Tulu 3: Pushing Frontiers in Open Language Model Post-Training"
+    url: "https://arxiv.org/html/2411.15124v5"
+
+findings: []
+ruled_out: []
