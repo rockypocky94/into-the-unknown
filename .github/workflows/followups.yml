@@ -1,0 +1,28 @@
+name: Follow-up tasks
+# After a merge, opens a challenge task for each new answer and a task for each new small question.
+# It runs only on accepted files, never on a pull request.
+on:
+  push:
+    branches: [main]
+    paths: ["questions/**", "scripts/followups.py", ".github/workflows/followups.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: followups # one at a time, so that two quick merges can't open the same task twice
+jobs:
+  open:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install pyyaml==6.0.3
+      - run: python scripts/followups.py --open
+        env:
+          GH_TOKEN: ${{ github.token }}
