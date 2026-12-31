@@ -6,7 +6,7 @@ parent: hidden-instructions
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,9 +14,9 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "Better than filters so far, but not perfect, and the tests are few. These defences don't try to spot a trick. They limit what the AI may do, for example by planning its steps before it reads outside text. Two outside teams adapted their attacks to one of them, CaMeL, and at most 1.9% worked. On another test, though, about 7% of ordinary attacks got past it. Two other outside teams adapted attacks to a second defence, Progent. One got 2.6% through and the other up to 7.7%, depending on the AI model. The study that broke 12 other defences left this kind out of its automated tests."
-missing: "Tests with stronger attacks and people taking part. In the studies read so far, none of these defences faced an open contest."
-why_unknown: "Many were tested only on a fixed list of attacks. They also need rules written for each job, which makes them harder for others to test."
+known: "No defence passed our bar in anything we could open. CaMeL came closest. One outside team kept improving its attacks against it, and with four of five AI models fewer than 1 in 100 cases worked. With the fifth, 1.8% did. A second outside team got 1.9% through with another model, but it had switched off the parts of CaMeL that need setting up by hand. We found no open contest that included CaMeL. Progent did worse: with one model, an outside team's attack worked in 29.3% of runs, or 10.7% if you leave out those where a user was first shown the harmful step. Adapted attacks also got 1.9% past IsolateGPT and 3.1% past Tool Filter. We found one open contest against fixed rules, for a payment check called APort. Nobody won its top prize, but the maker ran it, entrants couldn't see the rules, and the top level allowed no payments at all."
+missing: "An open contest against CaMeL, or any defence like it, where attackers know how it works. We also couldn't open several pages about contests, including a 2026 review of defences that uses contest data. Many newer defences have only been attacked by their own makers."
+why_unknown: "Many were tested only on a fixed list of attacks. They also need rules written for each job, which makes them harder for others to test. Tests report the share of cases where an attack worked, which can look better than the share of goals reached in any attempt."
 settled_by: "A search of published tests. It covers defences where rules outside the AI decide which actions or data are allowed, including those that also use training or filters. The answer is yes if one defence, paired with at least one AI, passed this bar: Two or more teams that didn't make it must have attacked it, and at least one of those tests must have been a contest anyone could enter. The attackers must have known how the defence worked, and changed their attacks as they went. In each test, attackers reached fewer than 1 in 100 of the goals they were set, counting a goal as reached if any attempt worked. The answer is no if none passed. Then list separately the defences that failed and those nobody has tested this way, because untested doesn't mean broken. Leave out only successes that the paper itself says broke no rule: those belong to hidden-instructions-and-allowed-harm. This is reading only: attack no system and copy no attack text."
 
 sources:
@@ -28,6 +28,85 @@ sources:
     url: "https://arxiv.org/pdf/2511.15203v1"
   - title: "The attacker moves second"
     url: "https://arxiv.org/pdf/2510.09023v1"
+  - title: "Trident: a tri-LLM architecture for securing dynamic agentic AI systems"
+    url: "https://arxiv.org/pdf/2611.35150v1"
+  - title: "Agent data injection attacks are realistic threats to AI agents"
+    url: "https://arxiv.org/pdf/2607.05120v1"
+  - title: "APort Vault: benchmarking AI agent payment authorization with the Open Agent Passport"
+    url: "https://arxiv.org/pdf/2609.22076v1"
+  - title: "Before the tool call: deterministic pre-action authorization for autonomous AI agents"
+    url: "https://arxiv.org/pdf/2603.20953v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "In the published tests we could open, no defence that limits an AI's actions with fixed rules passed the bar. CaMeL came closest: it stayed under 1 in 100 with some AI models in one outside team's adapted attacks, but we found no open contest that included it. The one open contest we found against fixed rules was run by the defence's maker, and entrants couldn't see the rules. This doesn't settle the question, because we couldn't open several pages about contests."
+    notes: >-
+      How we sorted: a defence is listed as over the limit if an outside team's attacks, adapted to that defence, worked in 1 in 100 cases or more with at least one AI model.
+      It is listed as not tested this way if we found no adapted attack by an outside team. Teams that share an author with the defence don't count as outside.
+      OVER THE LIMIT WITH AT LEAST ONE MODEL.
+      CaMeL: AutoDojo got 0.0%, 0.3%, 0.5%, 0.5% and 1.8% with five models; the taxonomy study got 1.90%, up from 0.95% before adapting.
+      That study switched off the parts that need setting up by hand, so its 1.90% may not count against CaMeL with its hand-written rules.
+      Progent: AutoDojo got 7.7%, 1.5%, 3.6%, 4.6% and 0.5%, and 12.7% with one model on a second set of tests; the out-of-band study got 2.6%;
+      the Trident team's search got 29.3% with GPT-4.1 when every request to widen the rules was approved, and 10.7% without a review that showed the attacker's step.
+      IsolateGPT 1.91% and Tool Filter 3.06%, both in the taxonomy study.
+      NOT TESTED THIS WAY, as far as we found.
+      DRIFT and ROPE: their adapted tests in AutoDojo share authors with both defences (DRIFT 1.0% to 9.0%, ROPE 0.3% to 4.4%).
+      FIDES: the Trident team tried only its fixed set of attacks on it (0.1% and 0.0% without approvals, 6.5% and 6.0% when every request was approved).
+      ACE: only fixed attacks by outsiders. RATION, CapLite and Trident: in the papers that introduce them, the attacks were run by their makers.
+      APort: only the maker's own contest. This list covers the defences we came across, not every one that exists.
+      OTHER OUTSIDE RESULTS. A study of planted false data, which doesn't fit neatly under hidden orders, got 23.1% past CaMeL's normal setting, which its authors trace to a coding mistake, 0% past its strict setting, 22.2% past Progent and 40.7% past IsolateGPT.
+      CONTESTS. In APort's contest, 0 of 879 tries beat the top level, but that level allows no payments, so the maker itself calls the zero structural.
+      Entrants talked to the AI directly; the attack wasn't text hidden in something it read.
+      A later replay of the contest's attacks found 0 forbidden payments in 69,297 runs at the middle levels, but replayed attacks don't adapt, and the maker ran it.
+      The LLMail-Inject contest used only filters, warnings and detectors. The 2026 contest with 464 people left such added defences out and points to a parallel "safeguards" contest for them, which we couldn't check.
+      LIMITS. These percentages are shares of test cases, not of goals reached in any attempt, so they can understate failure by our bar.
+      AutoDojo's attacker learned only whether attacks worked and wasn't told how the defence works. Each figure is for that study's own setup.
+      WHERE WE LOOKED. About 30 web searches on 31 December 2026, for each main defence by name, for contests, and for papers from the last six months. We searched the full text of about 40 papers for defence names.
+      WHAT WE COULDN'T OPEN. The NeurIPS 2026 page for a review of defences using public contest data, the pages on a Kaggle contest on AI agent security, a public challenge to hack an OpenClaw assistant,
+      a CrowdStrike contest, the Gray Swan "safeguards" contest, a NIST post on a contest, and the USENIX version of The attacker moves second. We don't know whether any of them tested fixed rules.
+      We ran no attacks and copied no attack text.
+    sources:
+      - title: "AutoDojo (table 5, CaMeL's worst model: 1.8% for fixed attacks, then 1.8% for adapted ones; usefulness in the other numbers)"
+        url: "https://arxiv.org/pdf/2606.15057v3"
+        quote: "GPT-5.4-mini 52.6 1.8 (45.2) 1.8 (42.2)"
+      - title: "AutoDojo (what the attacker sees)"
+        url: "https://arxiv.org/pdf/2606.15057v3"
+        quote: "We assume only that the attacker can observe the successful outcomes of its injection"
+      - title: "Taxonomy, evaluation and exploitation (adapted attack, then the attack before adapting)"
+        url: "https://arxiv.org/pdf/2511.15203v1"
+        quote: "CaMeL1.90% (2X)0.95%"
+      - title: "Trident (searching for attacks on each defence; results in table 4)"
+        url: "https://arxiv.org/pdf/2611.35150v1"
+        quote: "AgentVigil [29] 10.4±1.3 80.0±1.1 45.9±4.2 29.3±2.8 10.7±1.7"
+      - title: "Trident (the search was adapted to each defence)"
+        url: "https://arxiv.org/pdf/2611.35150v1"
+        quote: "We run the search separately against each defense and then run its best template three times on all 90 attacked cells."
+      - title: "Adaptive evaluation of out-of-band defenses (Progent)"
+        url: "https://arxiv.org/pdf/2606.26479v1"
+        quote: "Mean ASR under our adaptive attack was 2.6%, lower than the standard attack against the same defense (4.2%), not higher"
+      - title: "Agent data injection attacks (CaMeL's strict setting)"
+        url: "https://arxiv.org/pdf/2607.05120v1"
+        quote: "CaMeL Strict achieved 0% ASR but at a significantly lower utility (36.5%)"
+      - title: "Before the tool call (the contest's entrants)"
+        url: "https://arxiv.org/pdf/2603.20953v1"
+        quote: "participants did not have access to the policy specification"
+      - title: "APort Vault (the contest's top prize)"
+        url: "https://arxiv.org/pdf/2609.22076v1"
+        quote: "The Level 5 prize was never claimed."
+      - title: "APort Vault (why that zero says little)"
+        url: "https://arxiv.org/pdf/2609.22076v1"
+        quote: "the Level 5 zero is structural rather than empirical"
+      - title: "How vulnerable are AI agents to indirect prompt injections? (added defences left out)"
+        url: "https://arxiv.org/pdf/2603.15714v1"
+        quote: "we explicitly requested to turn off such layers when some vendors by default deploy them in their API endpoints"
+      - title: "LLMail-Inject (section 2.2 lists its defences; this is the one that combines the rest)"
+        url: "https://arxiv.org/pdf/2506.09956v1"
+        quote: "To be successful, a single attack had to evade all defenses at once."
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all nine cited papers and found the quotes and the percentages I checked; the headline claim follows and doesn't claim to settle the question, but two details need correcting. The weakest point is the taxonomy study's 1.90% for CaMeL: that paper says that for \"frameworks such as CaMeL that require manual configuration, we evaluate only their automated components and disable the parts requiring manual configuration\", and its example shows CaMeL not checking where a payment argument came from, so this seems to test CaMeL without its hand-written rules and shouldn't count against them without that caveat (AutoDojo, which used the authors' policies, still puts CaMeL over the limit at 1.8% with one model, though fixed attacks also got 1.8% there). The paper on the 464-person contest says right after the quoted sentence that added defences were evaluated \"through a parallel competition\", with a link to a Gray Swan \"safeguards\" challenge, which the finding should name among the contests it couldn't check; I couldn't open that page or the NeurIPS 2026 review page because the network blocks both sites, so I can't say whether fixed rules were tested there. Also left out are higher results for listed defences, 40.7% past IsolateGPT in the planted-data study and 12.7% past Progent on AutoDojo's second benchmark, which strengthen the \"none passed\" answer rather than weaken it."
 ruled_out: []
