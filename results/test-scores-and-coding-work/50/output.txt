@@ -1,0 +1,7 @@
+MMLU-Pro                                   n=7 r=+0.70  95% range -0.23 to +0.96  | resampling models -0.14 to +1.00
+MMLU-Pro, with GPT-4o (version not stated) n=8 r=+0.68  95% range -0.14 to +0.95  | resampling models -0.11 to +1.00
+LiveCodeBench                              n=9 r=-0.10  95% range -0.72 to +0.60  | resampling models -0.86 to +0.66
+Correlations printed in the paper, same formula for the range:
+  LiveBench      n=9 r=+0.10  95% range -0.61 to +0.72
+  BigCodeBench   n=8 r=-0.15  95% range -0.77 to +0.62
+  LiveCodeBench  n=9 r=-0.10  95% range -0.72 to +0.61

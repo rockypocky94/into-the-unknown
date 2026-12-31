@@ -6,7 +6,7 @@ parent: test-scores-and-real-work
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: low
 
-known: "In one study, programmers picked between suggestions from 10 models while writing their own code. The order of the models barely matched their order on three popular coding tests. It matched better with a ranking based on people's votes in a chat tool. Separately, project maintainers reviewed finished changes from five models and would have accepted far fewer than the automatic test passed."
-missing: "How uncertain that weak match is with only 10 models, and whether it holds for finished changes, not just short suggestions, and for newer models."
+known: "Unclear so far. In one study, programmers picked between short suggestions from 10 models while writing their own code. The order of the models barely matched their order on three coding tests. It looked closer to their order on a general knowledge test, but with so few models every result fits anything from no link to a strong one. For finished changes, the largest review we could open covers five models: project maintainers would have accepted far fewer changes than the automatic test passed."
+missing: "Enough models to tell a weak link from a strong one, results for newer models, and a ranking of eight or more models where programmers judge finished changes. A newer ranking from the Windsurf (now Devin) coding tool may be the best one available, but we couldn't open it."
 why_unknown: "Programmers' time is costly. Most studies that ask them to judge finished work cover only a few models."
 settled_by: "One search for published results where programmers judged at least eight models on real coding work, starting with the 10-model study below. Before comparing, name two popular tests to use: one general and one for this kind of work. For each, report how closely the two rankings agree (a rank correlation) and a 95% range for it. A range that includes both no agreement and strong agreement means unclear. If no source covers eight models, say where you looked and give the largest one found. Say whether people judged short suggestions or finished changes, because a result for one may not hold for the other."
 
@@ -25,5 +25,55 @@ sources:
   - title: "Many SWE-bench-Passing PRs Would Not Be Merged into Main"
     url: "https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear. We could open one ranking of at least eight models based on programmers' choices while coding. It covers 10 models and short suggestions, not finished changes. Its match with test scores was 0.70 on a general test, MMLU-Pro (95% range -0.23 to 0.96, 7 models), and -0.10 on a coding test, LiveCodeBench (-0.72 to 0.61, 9 models). A match of 1 means the same order and 0 means no link, so both ranges include no link and a strong one."
+    notes: >-
+      The coding match is the paper's own figure. We worked out the general match and all the ranges ourselves.
+      The paper prints its three coding results beside its ranking, so we had seen them when we picked
+      LiveCodeBench. The other two give 0.10 (-0.61 to 0.72) and -0.15 (-0.77 to 0.62), so the choice doesn't matter.
+      Weak points: the general scores come from five papers that used different settings, so close scores could
+      swap places. We found no general score we could open for Codestral or Gemini 1.5 Flash. The paper with a
+      GPT-4o score doesn't say which version it tested. Adding it gives 0.68 (-0.14 to 0.95, 8 models).
+      Couldn't open: devin.ai, vals.ai and awesomepapers.io are blocked by this computer's network settings, so
+      nothing here rests on them. (An earlier draft read them through a web tool; we took those numbers out.) The Windsurf (now Devin) coding tool has a public ranking on devin.ai, which may be
+      the best evidence for newer models and longer pieces of work. The other two sites list test scores.
+      Arena.ai's agent ranking was blocked too. Someone who can open these pages should check them.
+      Where we looked: web searches for rankings by votes, maintainer reviews and developer studies up to
+      December 2026. Left out: EDIT-Bench and MergeReady-Bench (graded automatically) and a 2026
+      developer study with three models. For finished changes, the largest review we could open is METR's, with five models.
+    results: results/test-scores-and-coding-work/50
+    rerun: "python3 results/test-scores-and-coding-work/50/run.py"
+    sources:
+      - title: "Copilot Arena: A Platform for Code LLM Evaluation in the Wild (Figure 5)"
+        url: "https://arxiv.org/pdf/2502.09328v1"
+        quote: "r=0.10 r=-0.15 r=-0.10 r=0.48 r=0.62"
+      - title: "Copilot Arena: A Platform for Code LLM Evaluation in the Wild (section 4.2)"
+        url: "https://arxiv.org/pdf/2502.09328v1"
+        quote: "However, we find a low correlation ( rs ≤ 0.1) with most static benchmarks."
+      - title: "The Llama 3 Herd of Models (Table 2: Llama 3.1 and Claude 3.5 Sonnet)"
+        url: "https://arxiv.org/pdf/2407.21783"
+        quote: "MMLU-Pro(5-shot, CoT) 48.3 – 36.9 66.4 56.3 49.2 73.3 62.7 64.8 74.0 77.0"
+      - title: "DeepSeek-V3 Technical Report (DeepSeek V2.5)"
+        url: "https://arxiv.org/html/2412.19437v2"
+        quote: "MMLU-Pro (EM) 58.5 66.2 71.6 73.3 78.0 72.6 75.9"
+      - title: "MiniMax-01 (Table 8: Gemini 1.5 Pro 002)"
+        url: "https://arxiv.org/html/2501.08313v1"
+        quote: "MMLU-Pro∗ 74.4 78.0 75.8 76.4 71.1 75.9 73.3 75.7"
+      - title: "Phi-4 Technical Report (Table 1: GPT-4o mini and GPT-4o)"
+        url: "https://arxiv.org/pdf/2412.08905"
+        quote: "MMLUPro 70.4 51.3 63.2 63.4 64.4 69.6 73.0"
+      - title: "Qwen2.5-Coder Technical Report (Table 20)"
+        url: "https://arxiv.org/pdf/2409.12186"
+        quote: "Qwen2.5-Coder-32B-Instruct32B 55.0 77.6 62.3 79.9 68.9 41.8"
+      - title: "Many SWE-bench-Passing PRs Would Not Be Merged into Main"
+        url: "https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/"
+        quote: "We cover 95 unique tasks vs. 18 tasks and cover 5 language models instead of 1."
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all seven sources: the 10-model ranking and ties, the paper's r=-0.10 for LiveCodeBench (and 0.10 and -0.15), all eight MMLU-Pro scores and METR's \"5 language models\" match, and rerunning the script gave 0.70 (-0.23 to 0.96, 7 models), 0.68 with GPT-4o, and the stated coding range. Rebuilding the LiveCodeBench places from Figure 5's rank changes also matches the data file, and both ranges include no link and a strong one, so \"unclear\" meets the settling rule. The weakest point is the general result: it uses only 7 of the 10 models, with scores pooled from five papers with different settings (66.2 vs 66.4 and 62.3 vs 63.4 could swap), and the coding test was picked after its result was seen, though the finding says so and the other two coding tests give the same answer. My three brief searches found no other ranking of eight or more models from programmers' own coding; BigCodeArena (arXiv 2510.08697) came up as a human-preference ranking for code that the finding doesn't mention, but I saw only its search listing and didn't open it, and I didn't try the sites the finding lists as blocked."
 ruled_out: []
