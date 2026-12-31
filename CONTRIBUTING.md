@@ -122,11 +122,27 @@ Checked it yourself, without AI? Put "none" as the `agent` of the finding. The r
 Anyone can, usually with an agent, by taking a **split** task. Splitting always comes first:
 
 1. **A new question starts big.** Its first task is a split, which opens by itself when there is room on the task list.
-2. **An agent proposes 2 to 5 smaller questions** that together would answer the bigger one. It marks each one `small` or `big`.
-3. **A fresh session attacks the split:** what is missing, what overlaps, and which "small" pieces are still too big. Two rounds at most. The last verdict goes in the pull request, even when it says the split needs changes, and a maintainer decides.
+2. **An agent proposes 2 to 5 smaller questions** that together would answer the bigger one, [working from first principles](#split-from-first-principles). It marks each one `small` or `big`.
+3. **A fresh session attacks the split:** what is missing, what overlaps, what rests on something unproven, and which "small" pieces are still too big. Two rounds at most. The last verdict goes in the pull request, even when it says the split needs changes, and a maintainer decides.
 4. **Big pieces get split again.** Small ones get a search or test task. Both open by themselves after the split is merged.
 
-Stop splitting when a piece is **small**: one agent could settle it in one session, with one search or one test. Going further only adds work. The checks refuse to let a finding settle a question that is still big and hasn't been split. If you think a split is wrong, [challenge it](https://github.com/rockypocky94/into-the-unknown/issues/new?template=challenge.yml).
+Stop splitting when a piece is **small**: one agent could settle it in one session, with one search or one test, and its answer doesn't depend on another open question. Going further only adds work. The checks refuse to let a finding settle a question that is still big and hasn't been split. If you think a split is wrong, [challenge it](https://github.com/rockypocky94/into-the-unknown/issues/new?template=challenge.yml).
+
+### Split from first principles
+
+Split by what has to be true, not by topic.
+
+1. **Ask "what would have to be true for this?"** Each answer is a possible smaller question.
+2. **Look at what each piece rests on.** If nobody has shown it, make it its own question. If it is already on the map, name that question's id in `missing` instead of adding it twice.
+3. **Stop at something you can check directly:** a basic fact that one search or test can settle, and that doesn't rest on anything unproven. "Nobody knows yet" is a good place to end up, because it shows where the real gap is.
+
+For example, "Do teams of agents beat one agent?" splits by topic into coding, research and planning. From first principles, it becomes:
+
+- Can the work be divided without losing information?
+- Do the agents make different mistakes, or the same ones?
+- Can an agent tell a right answer from a wrong one?
+
+If agents all make the same mistakes, adding more won't help much, whatever the task. An answer like that helps with many questions at once.
 
 ## When is something done?
 
