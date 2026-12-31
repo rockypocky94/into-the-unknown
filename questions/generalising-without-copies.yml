@@ -6,7 +6,7 @@ parent: why-models-generalise
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "The evidence is mixed. When the makers of GPT-3 kept only test questions with no run of 13 words in common with its training text, most scores hardly changed. But a 2026 study searched the training text of an open model for reworded copies, which word matching misses, and found them for 78% of the problems in one coding test. Training on reworded copies raised scores."
-missing: "A count across studies that looks for reworded copies as well as exact ones. Questions with copies may also simply be easier, so a drop doesn't prove memorising. The neighbouring question test-scores-and-new-questions asks how far popular test scores fall on new questions. This one asks whether there is any skill left to explain once copies are gone."
+known: "It depends on how copies were looked for. In seven studies that matched exact runs of words or letters, models kept 90% or more of their points on questions with no copy found. In four that also looked for reworded or lightly changed copies, none did: models kept roughly 20% to 80%. Part of that gap is because questions with copies tend to be easier. In one study, models that never saw the copies also did better on those questions."
+missing: "A study that looks for reworded copies in all of a large, recent model's training text, gives scores with and without them on many kinds of test, and runs a similar model that never saw the copies. The four studies that looked for rewordings cover only coding and short trivia questions, and use models from 2020 to 2023. The neighbouring question test-scores-and-new-questions asks how far popular test scores fall on new questions."
 why_unknown: "Few models have training text that outsiders can search, and simple word matching misses rewordings."
 settled_by: "One search for studies that check a test against the training text of a language model with at least 1 billion parameters, and give the score on questions with no copy found. Compare it with the score on questions that have copies or, if that isn't given, on the whole test, but only if at least a quarter of the questions had copies. Count points above guessing, and take the middle result across a study's tests. Questions with copies may be easier, so if the study also gives scores for a model that never saw the copies, take off the drop which that model shows too. At least four independent studies are needed, two of which looked for reworded copies. Yes: the model keeps at least 90% of its points in at least three quarters of the studies, and in at least half of those that looked for rewordings. No: it keeps less than half of its points in at least three quarters of the studies, and at least two of those have such a comparison model. Anything else, or too few studies, is unclear."
 
@@ -26,6 +26,96 @@ sources:
     url: "https://arxiv.org/pdf/2602.12413v1"
   - title: "Generalization vs. memorization: tracing language models' capabilities back to pretraining data"
     url: "https://arxiv.org/pdf/2407.14985v4"
+  - title: "Quantifying contamination in evaluating code generation capabilities of language models"
+    url: "https://arxiv.org/pdf/2403.04811v1"
+  - title: "Textbooks are all you need (phi-1)"
+    url: "https://arxiv.org/pdf/2306.11644v2"
+  - title: "Question and answer test-train overlap in open-domain question answering datasets"
+    url: "https://arxiv.org/pdf/2008.02637v1"
+  - title: "LessLeak-Bench: data leakage in LLMs across 83 software engineering benchmarks"
+    url: "https://arxiv.org/pdf/2502.06215v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear. We found 11 studies that checked a test against a model's training text and gave scores for questions with no copy found. In 7, the model kept at least 90% of its points above guessing. A yes needs three quarters, and 7 of 11 is 64%. The result follows how copies were looked for: all 7 matched only exact runs of words or letters, while none of the 4 that also looked for reworded or lightly changed copies reached 90%."
+    notes: >-
+      How we counted: each study counts once, using its largest model (both of the largest code models in the
+      Riddell study). We compared questions with no copy found with questions that had copies, leaving out tests with
+      fewer than 10 questions on either side. If a study gave only the whole-test score, we used tests where at
+      least a quarter of the questions had copies. We took off the score that guessing would give (25% with four
+      choices, 50% with two), then took the middle test. We left out tests where the model scored below guessing.
+      The percentages are our own sums from the printed tables.
+
+      Exact matching only: GPT-3 99% (36 tests), FLAN 101% (11), PaLM 540B 101% (10), Med-PaLM 2 93% (8), GPT-4 98%
+      (16), Qwen2-72B 101% (4), and Llemma 34B 100% (one maths test, comparing questions of the same difficulty).
+
+      Looked for reworded or lightly changed copies: (1) Riddell, code: 36% before any correction. It checked for
+      copies of the model answers, not the questions. Each model's training text can serve as a check on the other.
+      On the one test where they shared few copies, correcting for that gives 47% and 66%. (2) phi-1, code: 48%
+      before correction, and 81% after taking off the drop shown by the same model retrained without the similar
+      exercises (73% using StarCoder instead). (3) Lewis, trivia: about 30%, worked out from the totals. The copies
+      were in the extra training on question-and-answer pairs, not the main training text. A second paper on the
+      same model (2109.01156) agrees, so we didn't count it again. (4) LessLeak-Bench, code: 20%, from 4.4% to 0.9%
+      of problems solved. That is only a few solved problems with copies, and there is no comparison model.
+
+      It isn't a no either: at most 4 of 11 kept less than half, even before any correction. The answer stays unclear if we leave out Lewis, use
+      the uncorrected scores, drop reading tests where only the passage was found, or add Llama 2.
+
+      Be careful with the split. The exact-match studies cover many kinds of test and could miss rewordings, and
+      several say many of their matches were harmless. The others cover only code and trivia. So we can't tell
+      whether the way of searching or the kind of test makes the difference. Several studies come from the same
+      companies (three from Google, two from OpenAI).
+
+      Left out: Llama 2 printed scores only for tests that seemed affected (it kept 65% to 89% there). Llama 3 and
+      Singh et al. (2411.03923) picked the cut-off that showed the biggest effect, and we found no scores for the clean
+      questions in their text. Those three lean towards copies mattering. The 2026 study of Olmo 3 (2602.12413)
+      counted reworded copies but gave seen and unseen scores only for copies it added itself. Li et al. (2310.17589)
+      searched the web, not a model's training text. GLaM and Olmo 3 gave no scores for questions with and without
+      copies.
+
+      Where we looked: web searches on 2026-12-31, including for papers from the last six months, and we
+      searched the full text of the papers we counted or left out for words such as overlap, clean and contaminated. The newest study we could count is from 2025. We couldn't open one 2026 study that looks
+      relevant, on a medical model (Scientific Reports, s41598-026-77367-y), a thesis on maths tests from TU Wien, or an
+      ICLR 2026 paper whose title we didn't see, because this computer's network blocks those sites.
+    sources:
+      - title: "Language models are few-shot learners (GPT-3), Table C.1"
+        url: "https://arxiv.org/pdf/2005.14165v4"
+        quote: "in most cases performance changes only negligibly, and we see no evidence that contamination level and performance difference are correlated"
+      - title: "Finetuned language models are zero-shot learners (FLAN), Table 5"
+        url: "https://arxiv.org/pdf/2109.01652v5"
+        quote: "across all datasets, we do not see a correlation that evaluating on clean data does worse than evaluating on the total dataset"
+      - title: "PaLM: scaling language modeling with Pathways, Tables 18 and 19"
+        url: "https://arxiv.org/pdf/2204.02311v5"
+        quote: "We can see that an equal number of sets have a positive vs. negative accuracy delta on the clean subset"
+      - title: "Towards expert-level medical question answering (Med-PaLM 2), Table 6"
+        url: "https://arxiv.org/pdf/2305.09617v1"
+        quote: "overlap percentages ranged from 0.9% for MedQA to 48.0% on MMLU Medical Genetics"
+      - title: "GPT-4 technical report, Tables 10 and 11"
+        url: "https://arxiv.org/pdf/2303.08774v6"
+        quote: "contamination overall has very little effect on the reported results"
+      - title: "Qwen2 technical report, Table 15"
+        url: "https://arxiv.org/pdf/2407.10671v4"
+        quote: "the performance of the Qwen2 models remains consistent between the original and non-contaminated test data"
+      - title: "Llemma: an open language model for mathematics, Table 7"
+        url: "https://arxiv.org/pdf/2310.10631v3"
+        quote: "we observe no clear relationship between 30-gram hits and accuracy across difficulty levels"
+      - title: "Quantifying contamination in evaluating code generation capabilities of language models, Table 3"
+        url: "https://arxiv.org/pdf/2403.04811v1"
+        quote: "StarCoderBase-15.5B 71.2 33.8 55.6 41.1 64.5 22.6 80.0 23.6"
+      - title: "Textbooks are all you need (phi-1), Table 3"
+        url: "https://arxiv.org/pdf/2306.11644v2"
+        quote: "similar 71 81.7% 74.6% 57.7% non-similar 93 26.9% 32.3% 29.0%"
+      - title: "Question and answer test-train overlap in open-domain question answering datasets, Table 4"
+        url: "https://arxiv.org/pdf/2008.02637v1"
+        quote: "36.6 77.2 22.2 9.4 - - - - 44.7 82.1 44.5 22.0"
+      - title: "LessLeak-Bench: data leakage in LLMs across 83 software engineering benchmarks, Table 7"
+        url: "https://arxiv.org/pdf/2502.06215v1"
+        quote: "StarCoder-7b 4.4% 8.9% 13.3% 0.9% 1.6% 2.2%"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all 11 sources, compared the script's inputs with their printed tables, and reran it: the inputs and stated percentages match, and 7 of 11 reach 90% while 0 of the 4 that looked for rewordings do, so both yes conditions fail, and at most 4 of 11 fall below half, so no fails too. \"Unclear\" also survives dropping both Lewis and phi-1 (7 of 9 would then pass the three-quarters test, but 0 of 2 rewording studies reach 90%). The weakest point is what counts as a check of training text: phi-1 compared HumanEval only with its synthetic fine-tuning exercises, and \"similar\" there is looser than a copy, which the details say plainly for Lewis but not for phi-1; also, Riddell's \"unseen\" group still includes near-matches scoring just under 100, and PaLM's rule (70% of 8-word runs seen) can catch lightly edited copies, so the exact-versus-reworded split is less clean than stated. I confirmed the Llama 2 range (65% to 89%), but could not open Singh et al. (file over the script's size limit) and did not repeat the literature search or fully check the other left-out papers."
 ruled_out: []
