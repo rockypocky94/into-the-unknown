@@ -66,7 +66,7 @@ Question: `{id}`
 Type: split
 
 **What to do**
-Break the question into 2 to 5 smaller ones that together would answer it. Go down until a piece can be tested, and no further.
+Work from first principles. Ask "what would have to be true for this?", and break the question into 2 to 5 smaller ones that together would answer it. If a piece rests on something nobody has shown, make that its own question. Stop when a piece can be tested directly and its answer doesn't depend on another open question. The steps are under "Who splits a question?" in the guide below.
 
 **Done when**
 Each smaller question has its own file, with this one as its parent, at least one source, and a `size`. A fresh session has tried to break the split.

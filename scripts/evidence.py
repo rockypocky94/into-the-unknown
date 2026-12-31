@@ -192,6 +192,8 @@ Open the sources where you need them. Then answer:
 3. Take each one marked "small". Could one agent settle it in one session, with one search or one test, as its
    "what would settle it" says? Name any that couldn't. Name any marked "big" that already could.
 4. Is any of them already settled, or impossible to settle?
+5. Does the split go by what would have to be true for an answer, or only by topic? Does any piece rest on something
+   unproven that isn't a question of its own?
 
 Don't change any files. Reply with exactly this, and nothing else:
 verdict: good, needs-changes or unclear
