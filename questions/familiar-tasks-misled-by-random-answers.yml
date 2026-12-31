@@ -6,7 +6,7 @@ parent: learning-from-examples-familiar-tasks
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "Probably yes, but nobody has checked it as a finding here. In one 2023 study’s charts, the score for sorting film reviews starts at about 84% for Llama 2 70B with no examples, and falls to about 60% after more than 100 examples with random answers. For LLaMA 65B it falls from about 86% to about 50%. With only a few examples it doesn't fall. These are our readings off the charts, and they seem to meet the rule below. In a 2022 study of a 6-billion model, 16 such examples took the same task from 75% to 54%."
-missing: "A count for models of at least 65 billion parameters, and how many examples it takes. If random answers can do harm of their own, a low score with them can't show that the right pairs are needed. If no such harm is found, that isn't proof there is none, because a useful reminder could be hiding it. Either way, familiar-tasks-hidden-answers is the fairer test, because it shows nothing false."
+known: "Yes, in two of the three large models we could count. In LLaMA 65B, random answers pushed the score for sorting film reviews from 86% with no examples to 49% after 65 examples, and for sorting news from 69% to 46% after 20. In Llama 2 70B, film reviews fell from 84% to 59% after 139 examples. With right answers, the film review scores stayed above 90%. A handful of random answers did little harm on film reviews. GPT-3 was tested only with 16 examples and wasn’t misled. The two Llama scores are our readings from the charts of one 2023 study."
+missing: "A repeat by another team, and tests on newer models and on models trained to follow instructions. Both misled models come from one maker and one study. GPT-3 has not been tested with more than 16 random answers in anything we found. Because random answers can do harm of their own, a low score with them can’t show that the right pairs are needed. familiar-tasks-hidden-answers is the fairer test, because it shows nothing false."
 why_unknown: "A lower score with random answers than with right ones can mean two things: the model lost useful pairs, or it believed false ones. Falling below the score with no examples can't be explained by lost pairs alone."
 settled_by: "One search. Read the sources here, the studies they cite for this, and the first 20 results of three searches, and list the search words. Count a model if it is known to have at least 65 billion parameters and a study gives its scores on well-known sorting tasks with no examples and with random answers. Reading scores off a chart is fine if you say so. Keep tasks where the score with no examples is at least 15 percentage points above guessing, so there is something to lose. A model is misled if, on at least one kept task, random answers push the score at least 10 points below the score with no examples, at any number of examples the study tried. Yes, if at least two models are misled. No, if none is, with at least two models and at least two kept tasks in each. Unclear for anything else. For each model, say on how many kept tasks it happened, and from how many examples."
 
@@ -24,6 +24,72 @@ sources:
     url: "https://arxiv.org/pdf/2307.12375v4"
   - title: "Ground-Truth Labels Matter: A Deeper Look into Input-Label Demonstrations"
     url: "https://arxiv.org/pdf/2205.12685v2"
+  - title: "Z-ICL: Zero-Shot In-Context Learning with Pseudo-Demonstrations"
+    url: "https://arxiv.org/pdf/2212.09865v2"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Yes. Of three models of at least 65 billion parameters that we could count, random answers misled two: LLaMA 65B and Llama 2 70B. On film reviews, LLaMA 65B fell from 86% with no examples to 49% with 65 random answers, and Llama 2 70B from 84% to 59% with 139. It took about 15 examples in the first and 36 in the second for the fall to reach 10 points. GPT-3, tested only with 16 examples, was not misled."
+    notes: |
+      A kept task is one where the score with no examples is at least 15 points above guessing. A model is misled if random answers push a kept task at least 10 points below the score with no examples.
+
+      LLaMA 65B: misled on 2 of 2 kept tasks.
+      - Film reviews (SST-2, guessing 56%): 86.2% with no examples. With random answers it is 10 or more points lower at every count from 15 examples up: 74.4% at 16, 49.2% at 65. With right answers it is 94.4% at 65.
+      - News topics (AG News, guessing 25%): 68.8% with no examples. With random answers it is 45.4% after 1 example, but right answers also cost 12 points there, so that first dip isn't only about random answers. It is 10 or more points lower again at 4 and 5 examples, and at every count from 7 up: 48.2% at 16, 46.0% at 20. With right answers it is 89.6% at 20.
+
+      Llama 2 70B: misled on 1 of 2 kept tasks, or 2 if a single dip counts.
+      - Film reviews: 83.6% with no examples. It first falls 10 points below that at 36 examples, and stays there from 57 up: 58.8% at 139. With right answers it is 93.4% at 139.
+      - News topics: 72.0% with no examples. It drops to 57.4% after 1 example, then recovers to about 66 to 76%, and is 70.4% at 44. The rule accepts a fall at any number of examples, but we don't lean on one point.
+
+      GPT-3 (175 billion): not misled, on 4 kept tasks, with 16 examples. This is from a table in a different study. It asks the model in two ways. The kept tasks are sorting reviews in CR, Amazon, Yelp and SST-2. The largest fall with random answers was 2.7 points, in both ways of asking. On film reviews the score rose, from 73.2% to 93.9% in one way and from 80.8% to 84.8% in the other. No larger number of examples was tried.
+
+      "Guessing" is each study's own guessing score. Using 50% for the two-way tasks keeps the same tasks.
+
+      How we read the charts. For the two Llama models the study gives charts, not tables (figures F.5 and F.8). The charts are stored as lines with exact positions, so we measured the positions with a small script instead of judging by eye. The values land on steps of 0.2 points, which fits the 500 draws behind each point. They are still our readings, not numbers the study prints. Each point can be off by a few points by chance.
+      Studies left out, and why.
+      - The 2022 study by Min and others tested GPT-3, but gives only averages over groups of three tasks. An average doesn't show which tasks would be kept.
+      - Yoo and others also tested GPT-3. The first version of their paper (2205.12685v1) gives only averages over two and four tasks, and works out the random score from other scores instead of measuring it. The later version (v2) gives task-by-task tables only for models of 6 and 20 billion.
+      - Lin and Lee (2402.18819) tested Llama 2 70B and GPT-4, but show only an average over five tasks. GPT-4's size isn't public.
+      - Pan and others (2305.09731) tested LLaMA 65B, OPT 66B and GPT-3, but give no scores with no examples.
+      - Wei and others (2303.03846) and Shi and others (2405.19592) flip a share of the answers in models of 70 billion or more. We found no scores with no examples in either.
+      - Zero-to-Strong (2409.12425) tests a 70-billion model with wrong examples, but only on maths problems.
+      - When Correct Demonstrations Hurt (2605.26350) tests models of 70 and 72 billion, but its examples are altered and still correct, not random.
+
+      Evidence that points the other way. In Lin and Lee's average over five tasks, GPT-4 with up to 64 random answers never did clearly worse than with no examples. The error was about 35% with none and about 33% with 64. Llama 2 70B had over 80% errors with no examples there, so it had nothing to lose. Neither result can be counted here.
+
+      The limits. Both misled models are from one maker, are not chat versions, and were tested by one team with one way of asking. In that study the random answers were drawn in the same mix as the real ones.
+
+      Where we looked, on 2026-12-31. We read the sources listed in this question and the studies they cite for this. The three searches, on arXiv's own search page, first 20 results each, newest first: "randomized labels in-context learning large language models" (33 results), "noisy labels in-context learning classification" (52) and "demonstrations labels in-context learning large language models sensitivity" (24). Most hits were off the subject, so we ran 24 more there and 9 on the web, with words such as random labels, flipped labels, label noise, wrong labels, input-label mapping, misleading demonstrations, and zero-shot. Several brought up papers from July to December 2026. We read titles, then downloaded about 50 papers and searched their full text for model sizes, random or wrong labels, and scores with no examples.
+
+      What we couldn't check. One workshop paper on OpenReview (pV_oqkv2CH) was refused, and one paper (2509.21012) couldn't be turned into text. arXiv's search covers titles and summaries, not full papers, so a table deep inside another paper could have been missed. The GPT-3 table is an example: its paper's title and summary don't mention random answers. We didn't check every paper that cites these.
+    settles: "The rule says yes if at least two models are misled on at least one kept task, at any number of examples. LLaMA 65B and Llama 2 70B both are, on film reviews, and this doesn't rest on a single dip. The third model, GPT-3, was not misled, which doesn't change a yes."
+    sources:
+      - title: "In-Context Learning Learns Label Relationships but Is Not Conventional Learning, section 5"
+        url: "https://arxiv.org/pdf/2307.12375v4"
+        quote: "For LLaMa(-2) models, accuracy decreases more frequently and can approach guessing level, cf. Figs. F.3 to F.8."
+      - title: "The same paper, how the random answers were made"
+        url: "https://arxiv.org/pdf/2307.12375v4"
+        quote: "replacing all labels of in-context examples with labels drawn randomly from the training set of the task"
+      - title: "The same paper, figure F.8 (LLaMA 65B chart)"
+        url: "https://arxiv.org/pdf/2307.12375v4"
+        quote: "Figure F.8: Few-shot ICL with randomized labels for LLaMa-65B"
+      - title: "The same paper, figure F.5 (Llama 2 70B chart)"
+        url: "https://arxiv.org/pdf/2307.12375v4"
+        quote: "Figure F.5: Few-shot ICL with randomized labels for LLaMa-2-70B"
+      - title: "Z-ICL, what the random row in its table means"
+        url: "https://arxiv.org/pdf/2212.09865v2"
+        quote: "pairs each input with a random label sampled from Y uniformly at random"
+      - title: "Z-ICL, table 5, GPT-3 with random answers (each score is followed by its spread)"
+        url: "https://arxiv.org/pdf/2212.09865v2"
+        quote: "ICL-random (Oracle) 81.06.8 95.40.6 93.72.1"
+      - title: "Dual Operating Modes of In-Context Learning, section 6.3 (not counted)"
+        url: "https://arxiv.org/pdf/2402.18819v2"
+        quote: "the error rate of ICL with random labels increases at a much smaller k value"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I downloaded 2307.12375v4 and 2212.09865v2 myself, reran the supplied measuring script on fresh copies of figures F.5 and F.8, and compared the results with the charts by eye: film reviews go 86.2 to 74.4 (16 examples) to 49.2 (65) for LLaMA 65B and 83.6 to 58.8 (139) for Llama 2 70B, the fall first reaches 10 points at 15 and 36 examples, and right answers cause no such fall. Only film reviews and news topics pass the 15-point test for the two Llama models, and the GPT-3 table gives four kept tasks with a largest fall of 2.7 points in both ways of asking, so two misled models meets the rule for yes. I did not rerun the searches or check most of the left-out studies; I did confirm that Lin and Lee show only a five-task average. The weakest point is that both misled models come from one maker and one study, on chart readings, and only film reviews shows a lasting fall in both (the Llama 2 70B news dip is a single point), which the finding says."
 ruled_out: []
