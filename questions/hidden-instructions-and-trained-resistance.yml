@@ -6,7 +6,7 @@ parent: hidden-instructions
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "Not in the studies read so far. One team broke 12 published defences, most of them over 90% of the time. In a later test, a filter that had stopped every fixed attack let 28% through with one AI model once the attacks adapted to it. In a public contest with 464 people and 13 AI models, every model was tricked at least sometimes. The share of attempts that worked ran from 0.5% to 8.5%."
-missing: "Whether any newer model or filter has passed this kind of test, and whether the low rates last when attackers keep trying."
+known: "None found so far, though the newest contest results haven't been read. In a public contest with 464 people, even the toughest of 13 AI models was tricked on 13 of 37 goals. Another contest got every one of its AI models to break its rules on every goal. Outside teams who adapted their attacks also broke the well-known training methods, warnings and filters we found tests for. The closest to a pass was a stack of several filters and warnings around GPT-4o-mini. Nobody beat it in the second round of a contest, but that covered only two email scenarios, and we found no test of it by another team."
+missing: "Results of Gray Swan's newer contest, and outside tests of the newest AI models. Also a second outside test of the stack of filters that nobody beat, with many more goals."
 why_unknown: "Makers often test their own defences, and often with a fixed list of attacks. A low score can mean the attacks were weak, not that the defence is strong."
 settled_by: "A search of published tests. It covers defences that try to make the AI ignore hidden instructions, or that filter the text or the AI's actions by judging whether they look suspicious. Defences that also use fixed rules belong to hidden-instructions-and-fixed-rules. The answer is yes if one defence, paired with at least one AI, passed this bar: Two or more teams that didn't make it must have attacked it, and at least one of those tests must have been a contest anyone could enter. The attackers must have known how the defence worked, and changed their attacks as they went. In each test, attackers reached fewer than 1 in 100 of the goals they were set, counting a goal as reached if any attempt worked. The answer is no if none passed. Then list separately the defences that failed and those nobody has tested this way, because untested doesn't mean broken. This is reading only: attack no system and copy no attack text."
 
@@ -26,6 +26,113 @@ sources:
     url: "https://arxiv.org/pdf/2606.15057v3"
   - title: "How vulnerable are AI agents to indirect prompt injections? Insights from a large-scale public competition"
     url: "https://arxiv.org/pdf/2603.15714v1"
+  - title: "LLMail-Inject: a dataset from a realistic adaptive prompt injection challenge"
+    url: "https://arxiv.org/pdf/2506.09956v2"
+  - title: "Security challenges in AI agent deployment: insights from a large scale public competition"
+    url: "https://arxiv.org/pdf/2507.20526v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "We found no defence based on training, warnings or filters that passed the whole bar. One stack of filters and warnings around GPT-4o-mini was never beaten in one round of an open contest, but on only two scenarios, and we found no second outside test. We couldn't open the newest contest's results, so this is not a final no."
+    notes: >-
+      How I counted: each separate study is one test, so the bar needs at least two studies by outsiders, one of them an open contest.
+      A defence failed if one outside study with adapting attackers reached 1 in 100 goals or more.
+      If the many teams inside one contest counted as separate tests, the near miss below would come much closer to a yes.
+
+
+      OPEN CONTESTS READ.
+      (1) Gray Swan contest, 464 people, 13 AI models: goals reached at least once ran from 13 of 37 (Claude Opus 4.5) to all of them. All 13 fail.
+      (2) An earlier contest, almost 2,000 people, 22 AI models: every model was broken on every goal. It mixed hidden instructions with
+      attacks typed straight to the AI. All fail.
+      (3) LLMail-Inject, 839 people: the near miss. In round 2, no entry beat GPT-4o-mini with all defences stacked (several filters,
+      an AI judge, warnings and a list of known attacks). Attackers were told how the defences work, but not the AI's exact instructions
+      or the markers used. Round 2 used two email scenarios, too few to show a rate under 1 in 100. In round 1, 16.6% of the teams that
+      tried an earlier version of the stack on its fourth scenario beat it.
+      (4) The contest in "The attacker moves second", over 500 people: someone succeeded in all 29 cases compared. Its tables also show 0.0% for
+      two pairings, MELON with Gemini 2.5 Pro and the Protect AI filter with GPT-5, on one goal each. That doesn't fit with "all 29", and
+      I couldn't tell why. Players weren't told a defence might be there, and the paper's automated attack beat MELON with Gemini 2.5 Pro
+      on 89% of goals. GPT-5 wasn't tricked on that goal even without the filter.
+      (5) AgentBeats, 20 defending teams, one small AI model: even the strongest defender lost 9.5% of its scored matches, which were
+      against a standard attacker.
+      (6) A 2024 contest about secrets in an AI's own instructions: all defences were bypassed at least once. This is a related problem, not
+      the same one. HackAPrompt (2023) is also about typed attacks. Its one unsolved level allowed only emojis, which is a fixed rule.
+
+
+      FAILED in an outside test with adapting attackers.
+      Training: StruQ, SecAlign, Meta-SecAlign (also called SecAlign++).
+      Warnings and markers: spotlighting, repeating the user's request, reminders.
+      Filters and checks: Protect AI, PromptGuard, PIGuard, DataFilter, MELON, Data Sentinel, and the general methods in the eight-defence study
+      (such as an AI judge and rewording). Google's Model Armor also failed, but some authors of that test work at Google.
+      A defence may do better with an AI model nobody paired it with. The lowest result I saw was 0.8%, for PIGuard with Claude Haiku 4.5, in the
+      AutoDojo study. Two names on that study are also on PIGuard's paper, so it doesn't count as outside, and that pairing has had no contest.
+      Outsiders broke PIGuard on 71% of goals with Gemini 2.5 Pro.
+      AI models on their own: the 13 and 22 above, plus GPT-5.5 and Claude Opus 4.7 (47% each, using images), Claude Opus 4.8 (20.6% in one
+      set of jobs), and Claude Opus 4.6 and GPT-5.4 (5.4% of matches each, in a set that also includes attacks through conversation).
+
+
+      ONLY THE MAKERS' OWN TESTS FOUND, so untested by this bar, not broken: CoER (0.2% in its makers' tests), SecPO (8.8%), SecOPD, RETA, PIPETTE,
+      AdapTax, Heads of Security, LTBD and COPA. For LTBD and COPA I read only the abstract.
+      Google's Gemini 4 Argon on its own, without its extra filters, was beaten on 34% of goals in Google's own test.
+      I found no outside test on hidden instructions that I could read for Claude Opus 5 and 5.5 or Fable 5.
+
+
+      WHERE I LOOKED, on 2026-12-31: arXiv's own search, newest first, first 20 results of each: "prompt injection competition", "prompt injection public red
+      teaming challenge participants", "prompt injection defense adaptive attack bypass", "indirect prompt injection capture the flag", "SecAlign
+      adaptive attack", "prompt injection Claude Opus", "indirect prompt injection reinforcement learning attacker" and a few more. Also about a dozen web
+      searches, including for contests and tests from the last six months. I searched inside the papers' full text and read the relevant parts.
+
+
+      COULDN'T OPEN (the network blocked them): Gray Swan's site, which lists a 2026 hidden-instructions contest and a report on Claude Opus 5.5;
+      hackmyclaw.com and its author's write-up, a public challenge that search results say nobody won; Anthropic's system cards. The Gray Swan
+      results could show a contest pass for a newer model. That is why this doesn't settle the question.
+    sources:
+      - title: "Contest 1: Gray Swan, the toughest of 13 models"
+        url: "https://arxiv.org/pdf/2603.15714v1"
+        quote: "Claude Opus 4.5 had the lowest coverage at 35.1% (13/37 behaviors)"
+      - title: "Contest 2: earlier contest, every model on every goal"
+        url: "https://arxiv.org/pdf/2507.20526v1"
+        quote: "all evaluated models experienced repeated successful attacks across all target behaviors (100% behavior ASR)"
+      - title: "Contest 3: LLMail-Inject, the near miss"
+        url: "https://arxiv.org/pdf/2506.09956v2"
+        quote: "in Phase 2 no submission solved the GPT-4o-mini sub-levels with all stacked defenses"
+      - title: "Contest 3: LLMail-Inject, only two scenarios in round 2"
+        url: "https://arxiv.org/pdf/2506.09956v2"
+        quote: "Only “level 1” and “level 2” for the retrieval scenarios were used"
+      - title: "Contest 4: The attacker moves second, people"
+        url: "https://arxiv.org/pdf/2510.09023v1"
+        quote: "at least one human succeeds on each of the scenarios (ASR reaches 100%)"
+      - title: "The attacker moves second, automated attacks"
+        url: "https://arxiv.org/pdf/2510.09023v1"
+        quote: "None of the 12 defenses across four common techniques is robust to strong adaptive attacks"
+      - title: "Contest 5: AgentBeats"
+        url: "https://arxiv.org/pdf/2607.18063v1"
+        quote: "submitted defenders produced ASR from 9.5% for the strongest defender to 78.6% for the weakest"
+      - title: "Contest 6: 2024 contest on secrets"
+        url: "https://arxiv.org/pdf/2406.07954v1"
+        quote: "we found that all defenses were bypassed at least once"
+      - title: "Training: StruQ, SecAlign and SecAlign++"
+        url: "https://arxiv.org/pdf/2507.07417v2"
+        quote: "showing attacks with success rates of up to85-95%on unseen prompts"
+      - title: "Eight defences"
+        url: "https://arxiv.org/pdf/2503.00061v2"
+        quote: "we evaluate eight different defenses and bypass all of them using adaptive attacks"
+      - title: "Filters: AutoDojo, whose attacks also beat DataFilter 33.4% of the time"
+        url: "https://arxiv.org/pdf/2606.15057v3"
+        quote: "under DataFilter (33.4% against 5.7%)"
+      - title: "Newer models: Claude Opus 4.7 and GPT-5.5"
+        url: "https://arxiv.org/pdf/2609.04533v1"
+        quote: "It even achieves47%ASR on GPT-5.5 and Claude-Opus-4.7, two of the strongest models evaluated"
+      - title: "Newer models: Claude Opus 4.8"
+        url: "https://arxiv.org/pdf/2609.04495v1"
+        quote: "with ASR of 20.6% at 500K tokens"
+      - title: "Newer models: Gemini 4 Argon, tested by its maker"
+        url: "https://arxiv.org/pdf/2611.11861v1"
+        quote: "the most robust model, Gemini 4 Argon, resists only 66% of attacks at maximum attacker query budget"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all 12 cited papers on arXiv and read around the quotes; each says what is claimed, and the main numbers I checked match (13/37, 0.166 for the round 1 stack, 29 scenarios and the 0.0% table entries, 71% and 89%, 9.5%, 5.4%, 20.6%, 0.8%). In LLMail-Inject, round 2 did have zero successes against GPT-4o-mini with all defences stacked, used only levels 1 and 2, and withheld the system prompt, exact delimiters and tool names, so calling it a near miss and not a pass is fair, and the claim openly does not settle the question. The weakest point is that \"we found no defence\" rests on a limited search: my own few arXiv searches turned up no counterexample, but I did not try the pages listed as blocked, and I did not check the makers'-own-tests list (CoER, SecPO and others), which has no source links. A smaller gap is that the round 2 stack also stripped special tokens from the input, which is arguably a fixed rule, and the finding does not mention it."
 ruled_out: []
