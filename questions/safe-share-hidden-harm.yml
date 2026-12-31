@@ -6,7 +6,7 @@ parent: safe-share-of-ai-data
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "Most experiments call a mix safe if loss on held-out human-written text stays the same. Other measures can point another way. In a 2026 study of 800 small models, AI web text raised loss on human text, yet raised benchmark (CORE) scores about as much as fresh human text did, though the authors say the models are too small for meaningful scores. One study says collapse starts with the tails (rare events) of the original data disappearing, and a theory paper describes AI data cutting off or narrowing those tails. So a share judged safe by loss alone may not be, or may be judged unsafe when it isn't."
-missing: "Runs that report loss on human text together with test scores, rare items or variety, for the same mixes, and whether they agree."
+known: "A search in December 2026 found only 4 studies that fit the rule: 3 with a mix where loss on human text and another measure point different ways, and 1 where they agree. In two, loss calls the mix worse while test scores call it better (a 2026 study of 800 small models) or the same (one mix in a GPT-2 study, a borderline case). One study of repeated training also shows the other way: loss on human text stayed within 1% while the variety of the model's outputs fell about 7%. All are small models. Most experiments call a mix safe if loss on held-out human-written text stays the same. Other measures can point another way. In a 2026 study of 800 small models, AI web text raised loss on human text, yet raised benchmark (CORE) scores about as much as fresh human text did, though the authors say the models are too small for meaningful scores. One study says collapse starts with the tails (rare events) of the original data disappearing, and a theory paper describes AI data cutting off or narrowing those tails. So a share judged safe by loss alone may not be, or may be judged unsafe when it isn't."
+missing: "Larger models, where test scores mean more; runs that measure loss on rare words or facts directly (none was found); and spreads across seeds for the other measures, which most studies don't give."
 why_unknown: "Rare items make up little of the average, test scores need larger models to mean much, and most studies report only one measure."
 settled_by: "One search for published experiments that mix AI-written text into training and report, for the same runs, loss on held-out human-written text and at least one other measure: test scores, loss on rare words or facts, or the variety of the model's outputs. For each, mark whether the other measure calls the mix worse, better or the same as real data only, beyond its spread, and the same for loss (spread, or 1% if none is given). Yes if at least 2 studies have a mix where the two measures disagree. No if at least 2 such studies find they always agree, and none finds otherwise. Unclear otherwise. Say where you looked."
 
@@ -26,6 +26,87 @@ sources:
     url: "https://arxiv.org/pdf/2305.17493v3"
   - title: "A tale of tails: model collapse as a change of scaling laws"
     url: "https://arxiv.org/pdf/2402.07043"
+  - title: "Machine-generated text detection prevents language model collapse"
+    url: "https://arxiv.org/pdf/2502.15654"
+  - title: "How to synthesize text data without model collapse?"
+    url: "https://arxiv.org/pdf/2412.14689"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Yes, by the question's rule, but on thin evidence. Only 4 studies fit the rule. Three have at least one mix where loss on held-out human text and another measure disagree, and one found they agree. Only two cases are clear: in one, loss calls the mix worse while test scores call it better; in a study of repeated training, loss stayed within 1% while the variety of the model's outputs fell about 7%. The third counts only through a 1% cut-off we chose. All models are 1.7 billion parameters or smaller."
+    notes: >-
+      HOW WE COUNTED. A study counts if it trains a language model on a mix of real and AI-written text, has a model
+      trained on real data only as the comparison, and reports for the same runs loss (or perplexity) on held-out
+      human-written text and at least one of: test scores, loss on rare words or facts, or variety of outputs. Perplexity
+      was turned into loss (log of perplexity) before applying the 1% rule. The rule asks for the other measure's spread;
+      when none was given we used the same 1% rule on it. That fallback is our choice. A study counts as disagreeing if,
+      for any mix, the two measures get different marks (worse, same, better).
+      DISAGREE. (1) How much is an AI token worth (2609.40295), small models up to 268M: with at least as many AI tokens as human tokens,
+      test scores (CORE) rise 1.6 points, but loss on C4 rises 2.3% (worse). The authors say the models are too small for
+      the scores to mean much. No spread is given for CORE. (2) Drayson et al. (2502.15654), repeated training with
+      human data kept in each round, Table S2, comparing round 9 with round 0 (the model trained on human data only).
+      SmolLM2-360M, top-k, standard mix (1,1,0): perplexity on WikiText-2 13.96 to 14.10 (loss +0.4%, same), output
+      diversity 82.51 to 76.90 (-6.8%, worse). GPT-2, pure sampling (0.5,1,0): perplexity 29.25 to 32.27 (loss +2.9%,
+      worse), diversity 94.86 to 97.77 and Self-BLEU 24.09 to 14.52 (more varied, better by the paper's own arrows). The
+      authors read this higher variety as a sign of worse text, since MAUVE and readability fell. Variety is measured on
+      the text each round produces, which is a slight mismatch with the round's loss. (3) ToEdit
+      (2412.14689), GPT-2 124M, 50% synthetic (Cosmopedia): Pile perplexity averages 20.99 to 23.48 and 22.59 to 25.09
+      (loss +3.7% and +3.4%, worse); the average of seven task scores goes 41.69 to 41.62 (-0.2%, same). This counts only
+      because of the 1% fallback; at 25% and 75% both measures are worse, and the authors read the two as agreeing. Its
+      OLMo-237M loss numbers are only in a figure. The paper presents the GPT-2 perplexity and task tables as results of
+      the same pretraining runs on Dolma (human) and Cosmopedia (synthetic).
+      AGREE. WRAP (2401.16380): real C4 plus rephrased text improves Pile perplexity by more than 10% and zero-shot
+      accuracy by more than 2% against C4 alone. The paper notes a cost of less than 1 perplexity on C4 itself, which may
+      disagree with the scores, but its size against the 1% rule can't be checked.
+      LOOKED AT, NOT COUNTED. MAGA, ByteDance (2502.04235): its baseline is not real data only (Table 5 gives it 11.65%
+      cosmopedia-v2, which is synthetic), and its benchmark gains at 13B come from different runs than its loss curves.
+      Demystifying synthetic data (2510.01631): loss only; the authors say benchmarks were lacking.
+      Gerstgrasser et al. (2404.01413), Kazdan et al. (2410.16713), Seddik et al. (2404.05090): loss only. Curse of
+      recursion (2305.17493v3): its second measure is the perplexity of generated text, not one of the three kinds.
+      Curious decline of linguistic diversity (2311.09807): perplexity of generated text, no held-out human loss.
+      Knowledge collapse (2509.04796): no model trained on real data only to compare with. Du et al. (2510.05133): no loss
+      on human text. Briesch et al. (2311.16822): an artificial language, not human text. Metta (2612.31826): compares
+      methods, no real-only control. Tale of tails (2402.07043): loss only, for its
+      Llama2-7B runs on real and AI text; its other tests are not on human text. No study measured loss on rare
+      words or facts for mixes against a real-only control.
+      WHERE WE LOOKED. Web searches (Dec 2026) on model collapse, synthetic or rephrased pretraining data, mixing ratio,
+      held-out loss, benchmarks, diversity and long-tail facts, including searches for 2026 papers; then full-text search of
+      each paper, appendices included. HuggingFace pages were blocked in this environment. Most loss numbers in figures
+      could not be read.
+    settles: "Settled_by asks for Yes if at least 2 studies have a mix where the two measures disagree. Two studies meet it with numbers given in the text (2609.40295 and 2502.15654). A third (2412.14689) counts only through our 1% fallback. One study (2401.16380) found agreement."
+    sources:
+      - title: "How much is an AI token worth? Scaling laws for wild AI-generated web text"
+        url: "https://arxiv.org/pdf/2609.40295"
+        quote: "raises CORE by 1.6 points with AI text and by 1.9 points with fresh human text (23 and 6 runs), yet C4 loss moves in opposite directions: up 2.3% with AI text and down 3.0% with fresh human text."
+      - title: "How much is an AI token worth? (limits)"
+        url: "https://arxiv.org/pdf/2609.40295"
+        quote: "at our sizes AI text raises CORE scores (Li et al., 2024) about as much as fresh human text does (§G), although all models are too small to have meaningful performance"
+      - title: "Machine-generated text detection prevents language model collapse (round 0 is human data only)"
+        url: "https://arxiv.org/pdf/2502.15654"
+        quote: "The human data,DH, is used to train the first model iteration, p0"
+      - title: "Machine-generated text detection prevents language model collapse (Table S2, SmolLM2 baseline, top-k, 1,1,0)"
+        url: "https://arxiv.org/pdf/2502.15654"
+        quote: "1,1,0 13.96 14.10 47.57 47.57 82.51 76.90 52.47 54.17 91.32 81.11 55.57 57.24"
+      - title: "Machine-generated text detection prevents language model collapse (Table S2, GPT-2 baseline, pure sampling, .5,1,0)"
+        url: "https://arxiv.org/pdf/2502.15654"
+        quote: "pure sampling .5,1,0 29.25 32.27 38.78 38.01 94.86 97.77 24.09 14.52 91.08 46.87 40.64 23.69"
+      - title: "How to synthesize text data without model collapse? (Table 1, Pile perplexity, human data)"
+        url: "https://arxiv.org/pdf/2412.14689"
+        quote: "Human data 22.26 25.39 22.87 10.84 23.50 30.73 12.04 4.15 16.88 32.54 23.53 20.99"
+      - title: "How to synthesize text data without model collapse? (Table 1, Pile perplexity, 50% synthetic)"
+        url: "https://arxiv.org/pdf/2412.14689"
+        quote: "50% Synthetic Data22.50 28.01 25.75 10.84 26.56 41.99 14.02 4.67 19.70 36.12 24.61 23.48"
+      - title: "How to synthesize text data without model collapse? (Table 9, task scores)"
+        url: "https://arxiv.org/pdf/2412.14689"
+        quote: "Human Data 32.68 23.03 51.3 64.42 44.4 60.98 15 41.69 25% Synthetic Data 27.91 21.37 50.12 63.93 43.94 62.29 15.4 40.71 50% Synthetic Data 30.84 22.58 52.41 63.33 44.02 62.14 16 41.62"
+      - title: "Rephrasing the web: a recipe for compute and data-efficient language modeling"
+        url: "https://arxiv.org/pdf/2401.16380"
+        quote: "At the same pre-training compute budget, it improves perplexity by more than 10% on average across different subsets of the Pile, and improves zero-shot question answer accuracy across 13 tasks by more than 2%."
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened the four counted papers and recomputed the marks: 2609.40295 §G does report C4 loss up 2.3% while CORE rises 1.6 points against human-only controls, and Drayson Table S2 (SmolLM2-360M, top-k, 1,1,0) gives loss +0.4% against diversity -6.8%, a pattern its 135M and 1.7B baselines roughly repeat (about +0.7% and +0.4% loss, -10% and -5% diversity), so the \"at least 2 studies\" bar for Yes is met without the ToEdit case, which is correctly flagged as resting on the 1% fallback. WRAP's agreement on Pile perplexity and zero-shot scores also checks out, as does its unquantified C4 perplexity cost. Two details need fixing, though neither changes the count: Tale of Tails (2402.07043) is not only \"arithmetic, not human text\", since it also fine-tunes Llama2-7B on real/AI mixes and reports WikiText-103 test perplexity (I found no second measure for those runs, so the reason should be \"loss only\"), and the 2609.40295 figure is for \"at least as many\" AI tokens as human, not \"as much\". The weakest point is how thin the two clear cases are: the CORE gain has no spread and comes from models the authors call too small for meaningful performance, Drayson is fine-tuning of already pretrained models with no spread given in the table, and I did not repeat the search or check most of the uncounted papers, so \"only 4 studies fit\" is unconfirmed."
 ruled_out: []
