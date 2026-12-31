@@ -6,7 +6,7 @@ parent: learning-without-forgetting
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: low
 
-known: "Often some of it is. One study got back abilities that had seemed lost by asking in another language. Another taught a small model new facts and saw its recall of old facts collapse. Taking one shared direction of change out of each update brought the old facts back, without teaching them again. That study also describes a second, slower wearing away of single facts, which it calls the lasting kind. A third found that a new answer format can make a skill look lost when it isn't."
-missing: "How much of a typical loss can be brought back, counted the same way across studies. This piece doesn't decide yes or no by itself. It shows whether a loss needs a cheap repair or has to be prevented."
+known: "Often much of the lost score can be brought back without teaching the old material again. In five of the seven studies we could compare, at least half came back, and often far more. That is just short of the three quarters this question asks for, and the count changes with small choices about how to count. Four of those five undid part of the update with help from a saved copy of the old model, so they show that the loss can be reversed more than that the updated model still holds the knowledge. The fifth changed only how the questions were asked. One study also describes a second, slower wearing away of single facts, which it calls the lasting kind. Another found that a new answer format can make a skill look lost when it isn't."
+missing: "More studies that use only the updated model, with no saved copy of the old one, and that also try the same fix on the old model for a fair comparison. This piece doesn't decide yes or no by itself. It shows whether a loss needs a cheap repair or has to be prevented."
 why_unknown: "Most studies report only the score on old questions, which looks the same whether knowledge is lost or hidden."
 settled_by: "One search for studies of language models that measured old knowledge before an update, after it, and again after trying to bring it back. The attempt may change how the question is asked, how the answer is scored, or the model's insides, but may not teach or hint at the old material again. Any retraining on examples of the old task rules an attempt out, even if the test questions are different. So does supplying part of the answer or of its reasoning. For each study, work out the share of the lost score that came back, using its main result. At least four independent studies are needed. Yes, usually hidden: at least half came back in three quarters of them. No, usually lost: less than half came back in three quarters of them. Anything else, or too few studies, is unclear. A failed attempt doesn't prove that knowledge is gone, so report 'no' as 'not recoverable by the ways tried'."
 
@@ -26,6 +26,57 @@ sources:
     url: "https://arxiv.org/pdf/2610.08718v1"
   - title: "CoLES: a continual learning evaluation suite for forgetting and plasticity in LLM post-training"
     url: "https://arxiv.org/pdf/2612.40958v1"
+  - title: "Spectral unforgetting: post-hoc recovery of damaged capabilities without retraining"
+    url: "https://arxiv.org/pdf/2605.20296v1"
+  - title: "From weight-space surgery to contrastive filtering: post-hoc repair of LoRA fine-tuning drift"
+    url: "https://arxiv.org/pdf/2612.31817v2"
+  - title: "Where the policy moves matters: capability preservation via cumulative Fisher protection in post-training"
+    url: "https://arxiv.org/pdf/2612.44069v1"
+  - title: "Explain first, abstain less: how reasoning RL bypasses format-bound abstention"
+    url: "https://arxiv.org/pdf/2612.13306v1"
+  - title: "Mapping post-training forgetting in language models at scale"
+    url: "https://arxiv.org/pdf/2510.17776v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear, leaning towards hidden. We found seven studies that measured an old skill or old facts before an update, after it, and after a fix that didn't teach the old material again. At least half of the lost score came back in five of the seven (71%). A yes needs three quarters (75%)."
+    notes: "Rule for counting a study: a text model had an ordinary update, not one meant to erase or replace an answer. Its score on the same old test is given in numbers before, after, and after the fix. The fix didn't train on old material or give away answers. Share back = (score after the fix - score after the update) / (score before - score after the update). We took the setting the authors present as their method. Where they present several, we averaged them. AT LEAST HALF. (1) Palit: 65% to all of the lost old facts, across four settings. (2) Abro: 80.9% on average, over the 30 tests that had dropped by 3 points or more. (3) Contrastive filtering: 42% to 87% on four general tests, 67% on average, in its main general-skills table. (4) Fisher protection: 96% in maths and 93% in following instructions, in one trained model. It measures which parts matter using the old model's own replies to sample prompts, some of the same kind as the test. Simple blending in the same study, without that step, gave 79% and 33%. (5) Explain first: 71% to 109%, by making the model decide in its old answer format. What it had lost was mostly the habit of saying 'I don't know'. LESS THAN HALF. (6) Kotha: asking in other languages or spellings brought back 29% to 55% in three models, 42% on average. After training on code, the average was about nothing. (7) Harmon: blending the old and new models made scores worse in most pairings, though one pair recovered 43% and 120% at two settings. We worked these out from the bracketed numbers in its tables, which we read as scores. THE COUNT IS FRAGILE. Taking Kotha's best language instead of the average (77% for the three models, 36% after code training) makes it six of seven, a yes. So does leaving out Harmon (five of six). Adding MoRFI, where 21% to 39% came back, makes it five of eight. We left MoRFI out because its 'before' score comes from a sister model trained on known facts, not from the model before the update. Adding a study of deliberate erasing, where storing the model less precisely took what was kept from 21% to 83%, makes it six of eight, exactly three quarters. WHAT IT DOESN'T SHOW. Studies 1 to 4 fix the model by removing part of the change from its old version, so they need that old version. Only studies 5 and 6 use the updated model alone, and they disagree. Abro's average covers only tests that fell, so some of the gain may be chance. ALSO LEFT OUT. arXiv 2608.20794: 90% came back, but only on 300 questions picked because the updated model got them wrong. 2612.30544: puts back signals recorded from the old model on the old task. 2406.12227: its fix is built from solved examples of the old task and also lifts the untouched model. 2610.41147: trains an add-on on general material. 2501.13453: retrains on old examples. 2601.18699: gives shares (47% for its first fix) but not the scores behind them. 2610.42000: at most 36% back, but it measures how well web text is predicted, not answers. 2612.38888: gives the updated model more tries than the old one. Studies of edited facts (2611.10450, 2605.28839) train the fix on other old facts. HOW WE LOOKED. 18 web searches on 31 December 2026, including recent months, then the full text of the papers above. Studies that only mention blending old and new models in passing may be missing. We didn't rerun anything."
+    sources:
+      - title: "When forgetting is not catastrophic: on the mechanics of spurious forgetting"
+        url: "https://arxiv.org/pdf/2610.08718v1"
+        quote: "With real entities, the edit restores most of the old facts that training never brought back"
+      - title: "When forgetting is not catastrophic: on the mechanics of spurious forgetting (accuracy after the update, then after the fix; it was 0.87 before)"
+        url: "https://arxiv.org/pdf/2610.08718v1"
+        quote: "Real entities 80 0.73 0.88 0.73 0.46 0.25 400 0.55 0.79 0.55 1.00 0.66"
+      - title: "Spectral unforgetting: post-hoc recovery of damaged capabilities without retraining"
+        url: "https://arxiv.org/pdf/2605.20296v1"
+        quote: "DG-Hard80.9 ±5.0 85.4±2.0 73.1±2.5 97.3±0.2 83.1±2.8 83.5±1.6 83.3"
+      - title: "From weight-space surgery to contrastive filtering: post-hoc repair of LoRA fine-tuning drift"
+        url: "https://arxiv.org/pdf/2612.31817v2"
+        quote: "and restores most general retention across MATH-500, GSM8K, MMLU-Pro, and IFEval"
+      - title: "Where the policy moves matters: capability preservation via cumulative Fisher protection in post-training"
+        url: "https://arxiv.org/pdf/2612.44069v1"
+        quote: "A single correction halves the distance from initialization, restores MATH and IFEval accuracy to 71.7% and 43.3%, respectively"
+      - title: "Explain first, abstain less: how reasoning RL bypasses format-bound abstention"
+        url: "https://arxiv.org/pdf/2612.13306v1"
+        quote: "This recovered 71–109% of each endpoint’s lost net score, at least 80% in five of six cells, with the weights, and therefore the Countdown gain, unchanged."
+      - title: "Understanding catastrophic forgetting in language models via implicit inference"
+        url: "https://arxiv.org/pdf/2309.10105v2"
+        quote: "For example, with Alpaca, Leetspeak results in a drop of only 1.0%, French results in a drop of 29.00%, while English results in a drop of 56.75%."
+      - title: "Mapping post-training forgetting in language models at scale"
+        url: "https://arxiv.org/pdf/2510.17776v1"
+        quote: "Model merging does not yet reliably mitigate forgetting in post-training pipelines."
+      - title: "MoRFI: monotonic sparse autoencoder feature identification (left out of the main count)"
+        url: "https://arxiv.org/pdf/2604.26866v2"
+        quote: "Llama 3.1 8B(Baselines:MD100=0.178,MD0 =0.333)"
+      - title: "Catastrophic failure of LLM unlearning via quantization (left out: the forgetting was on purpose)"
+        url: "https://arxiv.org/pdf/2410.16454v3"
+        quote: "an average of 21% of the intended forgotten knowledge in full precision, which significantly increases to 83% after 4-bit quantization"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all nine cited PDFs and recomputed the shares from their tables: Palit 65–107%, Abro 80.9% over 30 damaged tests, contrastive filtering 42–87% (mean 67%), Fisher 96%/93%, Explain first 71–109% (as the paper states it), Kotha 29/42/55% (mean 42%) and about zero after code training, Harmon 43%/120% for one pair with the other two pairs worse on average; all match, so five of seven (71%) falls short of three quarters and \"unclear, leaning towards hidden\" follows from the stated rule. The weakest point is Fisher protection: its correction is computed from 317 old-model replies to prompts from pools that include IFEval and MATH train, the same tasks it is scored on, yet 2406.12227 is excluded partly because its fix is built from solved examples of the old task; dropping Fisher gives four of six, still unclear, but dropping Harmon as well gives four of five, a yes. Smaller gaps: contrastive filtering also uses old-model replies (to general prompts), which the finding does not say; Harmon's Coder pair also improved slightly at one setting; and measuring Kotha's loss within each language, as that paper does, gives about 49%, just under the line. Of the left-out papers I read only the abstracts of eight and searched the text of one (2612.30544), did not open the two edited-fact studies, and could not extract the full text of 2608.20794, so those exclusions are mostly unchecked."
 ruled_out: []
