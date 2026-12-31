@@ -1,0 +1,29 @@
+id: test-scores-and-people-using-ai
+question: "When people do a job with an AI's help, do those given a higher-scoring model work better or faster?"
+short: "Do higher scores mean more help for people?"
+area: "Measuring and using AI"
+parent: test-scores-and-real-work
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Two trials gave people one of 13 models, or none. In the first, 300 translators worked faster and got better grades with models trained on more computing power. In the second, consultants, data analysts and managers got faster with newer models. Bigger models did better work alone, but the quality of what people made with their help stayed about the same."
+missing: "How the results line up with test scores. Both trials compare models by computing power, and the second also by release date, but not by test scores. The text of the papers doesn't list the 13 models or give a result for each."
+why_unknown: "It takes a trial with many paid workers for each model, and models change faster than trials finish."
+settled_by: "For at least eight models with known test scores, workers are given one at random and do real tasks. Experts who don't know which model was used grade the results, and time is recorded. Then compare quality and speed for each model with its test scores. This is big because it needs either each model's results from the authors of past trials or a new trial with many paid workers."
+
+sources:
+  - title: "Scaling Laws for Economic Productivity: Experimental Evidence in LLM-Assisted Consulting, Data Analyst, and Management Tasks"
+    url: "https://arxiv.org/pdf/2512.21316v1"
+  - title: "Scaling Laws for Economic Productivity: Experimental Evidence in LLM-Assisted Translation"
+    url: "https://arxiv.org/pdf/2409.02391v2"
+
+findings: []
+ruled_out: []
