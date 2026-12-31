@@ -1,0 +1,35 @@
+id: reward-training-and-lucky-draws
+question: "When a reward-trained model solves problems its original missed, does its lead on them hold up with fresh tries, or was it the luck of the draw?"
+short: "Do the newly solved problems hold up on a retry?"
+area: "Reasoning"
+parent: reward-training-and-newly-solved-problems
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Many may be luck. In one study, a reward-trained model solved 70 of 265 math problems that its original had missed in 256 tries, but 43 of the 70 were solved only once. By the authors' own sums, if a problem's chance hadn't changed at all, a single success would still land on the reward-trained model's side half the time. Only 3 of the 70 were solved five times or more, which luck alone would rarely explain. A different study, on picking hard problems, shows the same trap: problems kept because a model failed them once were solved 15% to 24% of the time on fresh tries. On coding, a reward-trained model, AceReason-Nemotron-7B, stayed about 10% ahead of its original at every number of tries up to 1,024, and solved 30 and 23 problems on two versions of a coding test that the original had missed in 64 tries. In a study of problems picked to be very hard, a reward-trained 7-billion model solved about 21% of the 99 math problems its original had missed in 1,024 tries. We found no retry of either list."
+missing: "Fresh tries at a list of newly solved problems, for both models, on math and on coding. This piece shows only whether a lead is real. A real lead can still come from a rare old skill."
+why_unknown: "The problems were picked because the reward-trained model happened to do well on them and the original badly, so some of the lead should vanish on a retry. Studies usually report the first count only."
+settled_by: "Use one math pair and one coding pair where only reward training separates the two models, such as Qwen2.5-Math-7B with its SimpleRL-Zoo version, and DeepSeek-R1-Distill-Qwen-7B with AceReason-Nemotron-7B. Give both models 256 tries at the same problems, none of them used in training, and list the ones only the reward-trained model solved. Also run the original a second time, to see how many problems luck alone would put on such a list. Then give both models 2,000 fresh tries at each listed problem, with the same setup as before, so that only luck can change. A lead holds if the reward-trained model gets at least 5 right and clearly more than its original (a one-sided exact test at the 5% level). For each pair, the answer is yes if the lead holds on at least three quarters of the problems, no if it holds on a quarter or fewer, and 'some do' in between. A pair with fewer than 20 listed problems is unclear, so add problems or another pair. Publish both models' counts for every problem."
+
+sources:
+  - title: "Understanding Diversity Collapse in RLVR via the Lens of Overtraining"
+    url: "https://arxiv.org/html/2606.15455v1"
+  - title: "AceReason-Nemotron: Advancing Math and Code Reasoning through Reinforcement Learning"
+    url: "https://arxiv.org/html/2505.16400v3"
+  - title: "MATH-Beyond: A Benchmark for RL to Expand Beyond the Base Model"
+    url: "https://arxiv.org/html/2510.11653v1"
+  - title: "How Many Failures Make a Problem Hard? Sampling-Aware Filter-by-Failure Benchmark Construction"
+    url: "https://arxiv.org/pdf/2612.14233v1"
+  - title: "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?"
+    url: "https://arxiv.org/html/2504.13837v5"
+
+findings: []
+ruled_out: []

@@ -1,0 +1,33 @@
+id: reward-training-and-tiny-chances
+question: "Has anyone shown a way to measure a model's chance of solving a problem when that chance is below 1 in 1,000, without simply trying thousands of times?"
+short: "Can we measure very small chances of solving a problem?"
+area: "Reasoning"
+parent: reward-training-and-newly-solved-problems
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Partly, going by the papers we opened. One 2026 method uses an altered copy of a model that gives the rare answer more often, then corrects for the difference. For harmful replies, it estimated chances of about 1 in 10,000 from 500 tries. Another reached far smaller chances, but for outputs of at most 50 tokens (pieces of words) in its main test. For solving problems, one method predicts how a whole set of problems will go after many more tries. A study that made such predictions for math from 256 tries found them too vague at 4,096 to tell its models apart."
+missing: "A check on long math or coding answers, one problem at a time. A reward-trained model could serve as the altered copy, but we haven't found anyone who tried it. Without such a method, 'never in 2,000 tries' can only mean 'rarer than about 1 in 700'."
+why_unknown: "A long answer is made of thousands of small choices, so small errors in the correction multiply. Checking a method also needs the true chance, which takes tens of thousands of tries."
+settled_by: "One search. Look on arXiv and Google Scholar for ways to estimate rare outputs, rare successes and results after many tries, and check the papers that cite the sources below. The answer is yes if at least one study estimates the chance for single math or coding problems, with true chances below 1 in 1,000 and answers of 500 tokens or more, using at most a tenth of the tries that plain counting took, and is typically within 3 times of a plain count that had at least 10 successes. It is 'partly' if a study passes the same check only for other kinds of output, for shorter answers, or for whole sets of problems. If neither turns up, the answer is 'not shown, as far as we found', with a list of where the search looked. If a study looks as if it might pass but leaves out a number the rule needs, the answer is unclear."
+
+sources:
+  - title: "Estimating Tail Risks in Language Model Output Distributions"
+    url: "https://arxiv.org/pdf/2604.22167v3"
+  - title: "Rare Event Estimation via Iterative Unalignment"
+    url: "https://arxiv.org/pdf/2609.24969v2"
+  - title: "Efficient Prediction of pass@k Scaling in Large Language Models"
+    url: "https://arxiv.org/pdf/2510.05197v2"
+  - title: "When Pass@k Crossovers Are Real—and Why: Paired Inference and the Markov Kernel of RLVR"
+    url: "https://arxiv.org/html/2609.22547v3"
+
+findings: []
+ruled_out: []
