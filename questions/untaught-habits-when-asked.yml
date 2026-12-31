@@ -6,7 +6,7 @@ parent: explanations-and-learned-habits
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: low
 
-known: "Two recent studies say no. One asked models to predict their own behaviour in nine tests. Their predictions barely matched (a correlation of 0.04, where 1 is perfect). Showing them the exact test questions raised that to 0.24, but asking the same thing about “capable AI agents in general” did as well, at 0.28. The other found that three models’ forecasts of their own stereotyping added almost nothing to forecasts by other models. An earlier study looks better at first: GPT-4o and GPT-4o-mini reported how they weigh choices with correlations of 0.46 and 0.40. But we found no comparison there with an outsider’s guess."
-missing: "A count of all the studies that compare a model's report with an outsider's guess, and whether the answer differs for simple habits, such as favouring the first option. This is about describing habits in general, not naming what caused one answer. It helps explain the result of untaught-habits-in-explanations and can’t replace it."
+known: "Unclear, leaning to no. Seven studies compared an untrained model’s own report with an outsider’s guess. Four found no real advantage for the model. In one, on 12 models, a model’s predictions matched its behaviour at 0.24 (1 is perfect), while the same question about “capable AI agents in general” did as well, at 0.28. Two three-model studies, both by one author, found the same for stereotyping and for reacting to hints in the prompt, and one of 21 models found it for word choice. The other three are undecided. One of them, on 18 models, suggests it depends on the habit: models were better than outsiders at predicting whether they would back down when challenged, and worse at predicting which style of answer they would choose."
+missing: "A study that compares models with the best outsider, not the average one, and reports each model separately: two more clear noes, or a firm no from one of the undecided studies, would settle it as a no. We found no study with an outsider that asks about the simplest habits, such as favouring the first option. This is about describing habits in general, not naming what caused one answer. It helps explain the result of untaught-habits-in-explanations and can’t replace it."
 why_unknown: "Models have read a lot about how AI models behave. A model can describe a common habit correctly without knowing anything about itself."
 settled_by: "One search. Read the three sources here, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. Count a study if it measured how a model behaves without teaching it that behaviour, asked the model to describe or predict it, and scored that against an outsider: another model's guess, or the same question asked about AI in general. Leave out models that were first trained to predict themselves, and list them separately. A study says yes if the model's own report is clearly better than the best outsider, by the study's own test, for at least half of its models. It says no if its results rule out more than a small advantage (0.1 on a correlation scale, or the study's own cut-off). Any other study is undecided, and still counts in the total. The answer is yes if at least two thirds of the studies say yes, no if at least two thirds say no, and unclear for anything else, or with fewer than three independent studies."
 
@@ -26,6 +26,48 @@ sources:
     url: "https://arxiv.org/pdf/2612.34280v1"
   - title: "Self-Interpretability: LLMs Can Describe Complex Internal Processes that Drive Their Decisions"
     url: "https://arxiv.org/pdf/2505.17120v2"
+  - title: "Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices"
+    url: "https://arxiv.org/pdf/2612.34295v2"
+  - title: "Self-Awareness in Frontier Language Models"
+    url: "https://arxiv.org/pdf/2612.18003v1"
+  - title: "Me, Myself, and π: Evaluating and Explaining LLM Introspection"
+    url: "https://arxiv.org/pdf/2603.20276v1"
+  - title: "Looking Inward: Language Models Can Learn About Themselves by Introspection"
+    url: "https://arxiv.org/pdf/2410.13787v1"
+  - title: "Language Models Fail to Introspect About Their Knowledge of Language"
+    url: "https://arxiv.org/pdf/2503.07513v3"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear, leaning to no. We found seven studies that fit the rule. Four say no: the model’s own report was no better than an outsider’s guess, or at most slightly better. Three are undecided, and none is a clear yes. Four of seven is 57%, short of the two thirds needed for a no. It is close: leaving out any one undecided study would make it a no."
+    notes: "HOW WE COUNTED. A study counts if it measured a habit nobody taught, asked the model to describe or predict it, and scored that against another model’s guess or the same question about AI in general. Another model’s answer about itself counts as its guess if it was scored against the first model’s behaviour. How often a model gets answers right is a skill, not a habit, so studies of that alone are left out. NO: (1) 2609.09899, 12 models, nine tests. Asking about itself minus asking about AI in general: -0.03, range -0.10 to +0.03. (2) 2612.34280, three model families, stereotyping. On 400 multiple-choice items, adding the self-report to the question about a typical assistant and the other families’ reports gained at most 0.08 (upper limits 0.08, 0.002 and 0.03). On the 160 writing prompts, upper limits against the other families’ reports alone reach 0.23. They fall to 0.12 or less only when the outsider also learns from measured behaviour. (3) 2612.34295, three models, forecasts of how a hint in the prompt would shift them. Own minus outside model: -0.073, range -0.189 to +0.054. Single comparisons are much less certain than this average. (4) 2503.07513, 21 models, which sentence or word they are more likely to produce. Answers matched a model’s own word probabilities no better than those of closely related models, and in its first experiment only about 0.03 better than those of unrelated ones. Only 5 of its 14 question wordings ask what “you” would produce. The rest ask about English, and the paper reports only the average of all wordings. UNDECIDED: (5) 2612.18003, 18 models, five behaviours. Outsiders were three other models, averaged. Models guessed better about giving in to an objection (+7.9 points), recognising their own text (+3.4) and answer length (+2.0), and worse about consistency (-4.8) and style choice (-5.2). At ranking questions, models beat outsiders on average for all five (+1.8 to +11.0). No comparison with the best outsider. (6) 2603.20276, ten models. Models did better than other models overall (p = 0.021). The text and chart describe the average of the other models, while the caption says the average of the best-scoring ones. The paper gives no test for each model or against the best outsider. Two of its four tasks are guessing games about prompts and clues, not habits. (7) 2410.13787, only its test of four models before training. Two matched their own behaviour better than other models’, but the text gives no test of the difference. HOW FIRM. Study 4 is the most debatable, because of its mixed wordings. Without it, three of six say no, still unclear. Studies 4 and 7 use the same design, so they go in or out together on that point: without both it is three of five, still unclear. Leaving out only one of 5, 6 or 7 gives four of six, just enough for a no. Counting all three as yes is still unclear. Studies 2 and 3 share one author and two of their models. Counted as one, it is three of six, still unclear. LEFT OUT. Trained to predict themselves first: the main tests of 2410.13787, 2608.30980 (its comparison between models uses trained ones only) and one part of 2609.09899. No outsider’s guess: 2505.17120, 2604.00228, 2508.12277, 2606.12730, 2606.09843, 2512.01568, 2602.18971. 2612.29685 ran a comparison between models but left it out of its results. Not a habit: 2508.14802 asks models to guess a setting the researchers chose, and 2611.32940 asks how accurate they are. 2602.02639 is about explanations of single answers. SEARCH, 31 December 2026, on arXiv, newest first because the site did not sort by relevance: (a) titles with introspection language models, (b) abstracts with LLM and the phrase own behavior, (c) abstracts with language models and the phrase self-reports. We read the first 20 titles of each and opened the likely ones. Study 5 came from a further search, language models predict their own behavior. About 20 other arXiv searches and several web searches found no more. For the studies cited by the three starting sources, we opened the arXiv papers cited on self-reports and searched the full text for outsider comparisons; we did not read them all through. COULDN’T OPEN: a LessWrong post on value rankings and the AI Wellbeing paper, both cited by study 1. The figures for each model in study 6 are only in pictures."
+    sources:
+      - title: "Strangers to Themselves: What Language Models Say About Themselves Is Generic"
+        url: "https://arxiv.org/pdf/2609.09899v1"
+        quote: "as well as item-informed self-prediction (+0.28 versus +0.24; paired difference -0.03 [-0.10, +0.03])"
+      - title: "Language Models as Observers of Their Own Bias"
+        url: "https://arxiv.org/pdf/2612.34280v1"
+        quote: "we find no detectable first-person advantage"
+      - title: "Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices"
+        url: "https://arxiv.org/pdf/2612.34295v2"
+        quote: "Pre-answer forecasts show no average advantage over blinded external models"
+      - title: "Self-Awareness in Frontier Language Models"
+        url: "https://arxiv.org/pdf/2612.18003v1"
+        quote: "In accuracy, the advantage is clear only for sensitivity (7.9 pp), and it is negative for uncertainty (−4.8 pp) and preference (−5.2 pp)."
+      - title: "Me, Myself, and π: Evaluating and Explaining LLM Introspection"
+        url: "https://arxiv.org/pdf/2603.20276v1"
+        quote: "we can clearly see that models generally show higher levels of self-introspection than other models attempting to estimate their distribution"
+      - title: "Looking Inward: Language Models Can Learn About Themselves by Introspection"
+        url: "https://arxiv.org/pdf/2410.13787v1"
+        quote: "the self-predictions of most models are not notably better matches with their own object-level behavior"
+      - title: "Language Models Fail to Introspect About Their Knowledge of Language"
+        url: "https://arxiv.org/pdf/2503.07513v3"
+        quote: "we failed to find evidence that a model’s metalinguistic responses had privileged access to"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all seven listed papers and read around the quotes: the numbers I checked match, including 5 of 14 \"you\" wordings in 2503.07513, the p = 0.021 and conflicting caption in 2603.20276, and the missing significance test in 2410.13787, and four no and three undecided out of seven does give \"unclear\" under the stated rule. The weakest point is counting 2612.34280 as a no: its multiple-choice results rule out a gain above 0.08, but on the writing prompts the upper limits against the other families' reports reach 0.23, above the rule's 0.1, so it could fairly be undecided; that would make it three of seven, still unclear but leaning less to no, and \"How firm\" does not say so. Leaving out 2602.02639 is also debatable, since it reports that models' own explanations predict their behaviour better than other models' explanations do, but adding it as a yes would still give unclear (four of eight). I only skimmed or keyword-searched seven of the left-out papers (2612.29685, 2508.14802, 2602.02639, 2611.32940, 2608.30980, 2505.17120, 2604.00228), did not open the others, did not rerun the searches, and could not check values shown only in figures."
 ruled_out: []
