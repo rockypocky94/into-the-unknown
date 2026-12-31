@@ -1,0 +1,33 @@
+id: forgetting-protection-and-new-learning
+question: "In published series of updates to language models, does any single protection against forgetting learn each new update at least 97.5% as well as no protection, at the same point in the series and with the same training?"
+short: "Does protection slow learning of the next update?"
+area: "Data and memory"
+parent: forgetting-and-later-learning
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Protection holds the model back, gives part of the training to old material, or keeps updates in separate parts, so it may cost some learning. Early numbers differ by method. In one study on Llama3-8B with four tasks, the score on each task right after learning it averaged 60.60 with no protection, 56.57 with a limit on changing important parts (93%), 57.30 with a method that blocks harmful changes using stored old examples (95%), 53.35 with separate parts kept at right angles (88%), and 61.16 with the paper's own method (101%). In a study with 100 small sets of questions, a limit on changing important parts learned 86.0%, 89.2% and 99.0% of each set right after training on it, on three data sets, against 97.4%, 96.0% and 97.9% with no protection. The first of these varied a lot between runs (spread 15.1). Practice on examples the model wrote itself (99.8%, 99.4% and 100.0%) and separate parts (99.9%, 99.8% and 99.9%) did better than no protection. But no protection was already near the top score there, which hides any cost. In another study, a strong limit on changes held back learning of later tasks, while a mild one did not. In a study with 113 monthly updates of web text, sharing training equally over all past months made the newest month clearly worse learned than giving it half the training."
+missing: "This piece uses each series' own updates as the new material, and mostly short series, so it can't show what protection does to learning of unrelated material after 100 updates. That is forgetting-protection-after-many-updates, which this piece helps with at larger model sizes. How the pieces of forgetting-and-later-learning combine: the bigger question's ratio (protected model after 100 updates against the fresh model) is exactly the ratio in forgetting-long-training-and-learning (plain model after 100 updates against the fresh model) times the ratio in forgetting-protection-after-many-updates (protected against plain, both after 100 updates). If both are at least 97.5% for one method, that method passes at 95.06% or more for the small model tested. A no on one ratio alone doesn't settle it, because the second can be above 100%. Then use the direct comparison with the starting copy in forgetting-protection-after-many-updates: at least 95% leans yes, below 90% for every method leans no, and anything else is unclear. forgetting-wear-and-model-size says whether the first ratio may carry over to larger models. Nothing here tests the second one at those sizes after 100 updates. If this piece finds that every method costs a lot early on, the second ratio leans below 95% too, unless the cost shrinks later. Only the bigger question's own run, at 1 billion and 7 billion parameters, can give a firm yes."
+why_unknown: "Most studies report the final average over all tasks, which mixes how well each task was learned with how much was forgotten. The score right after learning each task is often only in an appendix, or not given."
+settled_by: "One search for studies of language models with at least 4 updates in a row that report the score on each update right after learning it, for no protection and for at least one named protection method, with the same training per update. For each study and method, divide the average score right after learning by that of no protection, using the gain from before learning where the study gives the score before. Leave out comparisons where no protection already scores above 95% of the highest possible score, since a ceiling hides any cost. A method counts if it appears in at least three independent studies left after that. It costs little if the result is at least 97.5% in at least three quarters of its studies, and a lot if it is below 95% in at least three quarters. Yes: at least one method costs little. No: every method that counts costs a lot. Anything else, or no method with three studies, is unclear. Name the methods that cost little, and the largest model in their studies."
+
+sources:
+  - title: "SLoRA: balancing plasticity and forgetting in large language models for continual learning (table 6)"
+    url: "https://aclanthology.org/2026.acl-long.247.pdf"
+  - title: "Continual learning mechanisms compose for long-horizon memorization (tables 8 to 10)"
+    url: "https://arxiv.org/pdf/2609.06986v1"
+  - title: "CoLES: a continual learning evaluation suite for forgetting and plasticity in LLM post-training"
+    url: "https://arxiv.org/pdf/2612.40958v1"
+  - title: "TiC-LM: a web-scale benchmark for time-continual LLM pretraining"
+    url: "https://arxiv.org/pdf/2504.02107v3"
+
+findings: []
+ruled_out: []

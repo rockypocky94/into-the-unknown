@@ -1,0 +1,29 @@
+id: forgetting-wear-and-model-size
+question: "When long training makes a language model worse at learning new material, does the loss start later, or stay smaller, in larger models?"
+short: "Do bigger models keep their ability to learn longer?"
+area: "Data and memory"
+parent: forgetting-and-later-learning
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "One study trained models of 5 million to 314 million parameters on a cycle of languages and found that learning a new language was best after about 6 language turns in the two smallest models and 118 in the largest, and got worse from there. Eight turns make a full cycle. Another found that a 1-billion model first trained on 3 trillion chunks of text did over 2% worse after fine-tuning than one trained on 2.3 trillion, but did not see this in 7-billion models in that range."
+missing: "Whether the same holds for series of small fine-tuning updates, not only for long training on raw text. This decides whether the small-model test in forgetting-long-training-and-learning says anything about models of 1 billion and 7 billion parameters."
+why_unknown: "Few studies measure lost learning ability at more than one model size, and large runs are costly."
+settled_by: "One search for studies that measured how well language models of at least two sizes learn new material after different amounts of earlier training, with the same set-up at each size. In each study, compare the largest model with the smallest. The largest holds up if its loss in learning starts later, or is smaller after the same amount of training. If no loss was seen in the largest, count it as holding up, for the amounts tested. Leave out studies that saw no loss at any size. At least two independent studies are needed, one with a model of at least 1 billion parameters. Yes: the largest holds up in at least three quarters of them. No: it holds up in at most a quarter. Anything else, or too few studies, is unclear. Report separately whether any study used a series of fine-tuning updates."
+
+sources:
+  - title: "Can scale save us from plasticity loss in large language models?"
+    url: "https://arxiv.org/pdf/2606.24752v1"
+  - title: "Overtrained language models are harder to fine-tune"
+    url: "https://arxiv.org/pdf/2503.19206v2"
+
+findings: []
+ruled_out: []

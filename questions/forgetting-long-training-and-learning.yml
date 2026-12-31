@@ -1,0 +1,31 @@
+id: forgetting-long-training-and-learning
+question: "After 100 updates with no protection, does a small language model still learn something new and unrelated at least 97.5% as well as it did at the start?"
+short: "Do many plain updates dull later learning?"
+area: "Data and memory"
+parent: forgetting-and-later-learning
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Long training can dull later learning, but the studies use much more training than a series of small updates. One study trained models of 5 million to 314 million parameters on a cycle of languages, 5 billion chunks of text at a time, and measured how fast each copy learned Vietnamese. Learning speed was best after about 6 language turns in the smallest model and 118 in the largest (eight turns make a full cycle), and got worse from there. The authors fit a rule where bigger models last longer. Another found that a 1-billion model first trained on 3 trillion chunks did over 2% worse after fine-tuning than one trained on 2.3 trillion, but saw no such effect in 7-billion models. A third trained models of about 0.5 to 1.5 billion parameters on about 100 million chunks of medical text: later copies learned maths, code and questions more slowly, but not more medical text. When it trained a half-billion model on three tasks in a row, the loss of learning stayed small."
+missing: "A test with many small updates instead of a few very long ones. Whether the result carries over to larger models is forgetting-wear-and-model-size. Whether the test material is related to the series matters too: the medical-text study found no loss on material like the training text, so the probe here is unrelated. What protection adds to or takes away from this loss is forgetting-protection-after-many-updates."
+why_unknown: "Studies of lost learning ability mostly use very long training on text or vision tasks, not series of fine-tuning updates."
+settled_by: "One small test on a single ordinary graphics card. Take an open model of 100 to 200 million parameters. Give it 100 updates, each a full fine-tune on 1,000 short examples of a new set of invented facts. Of three learning rates, use the one at which the first update gets 90% of its set right in the fewest steps. Give every update twice that many steps, and never more. If later updates end below 90%, carry on and report it, since that is a sign of the loss being tested. Save copies after 0, 25, 50 and 100 updates. Give each copy the same short training on one fixed probe task unrelated to the facts: 2,000 English sentences written in a letter-swapping code, translated back to English. Measure the drop in loss on 2,000 held-out probe sentences. Run everything five times with different seeds. The test counts only if the starting copy's probe loss drops by at least half, and its drop varies by no more than 1% between the five seeds, so that 95% and 97.5% can be told apart. Yes: in all five runs, the copy after 100 updates gets at least 97.5% of the starting copy's drop. No: in all five runs, it gets less than 95%. Anything else is unclear. Report the 25 and 50 copies as well. The answer covers this model size and this kind of series only."
+
+sources:
+  - title: "Can scale save us from plasticity loss in large language models?"
+    url: "https://arxiv.org/pdf/2606.24752v1"
+  - title: "Overtrained language models are harder to fine-tune"
+    url: "https://arxiv.org/pdf/2503.19206v2"
+  - title: "Learning dynamics of continual learning: a unified view of data attribution, forgetting, and plasticity loss"
+    url: "https://arxiv.org/pdf/2609.33620"
+
+findings: []
+ruled_out: []
