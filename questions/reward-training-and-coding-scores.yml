@@ -1,0 +1,31 @@
+id: reward-training-and-coding-scores
+question: "Why do studies of the same coding pair give the reward-trained model such different scores?"
+short: "Why do coding studies of the same pair disagree?"
+area: "Reasoning"
+parent: reward-training-and-many-tries
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Possibly. Three studies tested AceReason-Nemotron-7B and its original on LiveCodeBench v6, a set of coding problems. For the original, their scores are fairly close: about 63% and 69% solved after 1,024 tries in two of them (read off charts), and 64.1% after 2,048 in the third. For the reward-trained model they are far apart. The first two show about 74% and 75% after 1,024 tries, and one shows about 68% after only 64. The third, which saw no lead, has 63.4% after 2,048. More tries can't lower a score, so the studies must differ in problems, instructions or grading."
+missing: "Which score for the reward-trained model repeats, and whether the problems, the instructions or the grading explain the gap. The study that saw no lead lists 131 problems but doesn't give its coding instructions or grading steps, and we couldn't confirm that the others used the same 131."
+why_unknown: "Each study ran its own test, and we found nobody who has compared them."
+settled_by: "First find out which problems, instructions and grading each study used, from its paper, its code or its authors. Then give AceReason-Nemotron-7B and its original, DeepSeek-R1-Distill-Qwen-7B, 1,024 tries each with the AceReason paper's setup, and change one thing at a time to match the study that saw no lead: the problems, the instructions, then the grading. A difference explains the gap if it moves the reward-trained model's score at least half of the way from one study's result to the other's. If no single change does, try them together. The result is unclear if that fails too, if neither study's score can be repeated to within 3 points, if a second run gives a different answer, or if a study's setup can't be found."
+
+sources:
+  - title: "AceReason-Nemotron: Advancing Math and Code Reasoning through Reinforcement Learning"
+    url: "https://arxiv.org/html/2505.16400v3"
+  - title: "The Invisible Leash? Why RLVR May or May Not Escape Its Origin"
+    url: "https://arxiv.org/html/2507.14843v4"
+  - title: "Reinforcement Learning with Verifiable Rewards Implicitly Incentivizes Correct Reasoning in Base LLMs"
+    url: "https://arxiv.org/html/2506.14245v2"
+
+findings: []
+ruled_out: []

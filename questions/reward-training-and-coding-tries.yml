@@ -1,0 +1,37 @@
+id: reward-training-and-coding-tries
+question: "On coding, do original models catch up within 1,024 tries when both are tested the same way?"
+short: "On coding, do originals catch up?"
+area: "Reasoning"
+parent: reward-training-and-many-tries
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Studies disagree. One found that originals catch up on coding much as they do on math, using CodeR1-Zero 7B and DeepCoder-14B. Two others found that AceReason-Nemotron-7B keeps a lead after 1,024 tries, and one of them says the same of Skywork-OR1-7B. Another found both of those level with their shared original, or slightly behind it, after 2,048. In a fifth, a 14-billion Qwen original solved 238 of 377 coding problems after 1,024 tries, and its version trained on math and code solved 228. How the test is run can flip the result: on two sets of short coding problems, two small reward-trained models fell behind their original only when the length limit was cut from 8,000 to 2,000 tokens."
+missing: "One test of all these pairs with the same problems and grading. Why studies of the same pair disagree is its own question, reward-training-and-coding-scores. The four pairs named here all start from Qwen models, or models built on them, so other families are untested. Catching up by 1,024 tries doesn't show what happens after more."
+why_unknown: "Hard coding problems need long answers, so 1,024 tries at each is costly. Each study chose its own models, problems and length limits."
+settled_by: "Test at least four pairs with at least three different originals, one of them outside the Qwen family, where only reward training separates the two models. Include AceReason-Nemotron-7B and DeepCoder-14B. Give each model 1,024 tries at the same 400 or more coding problems that aren't in the training data, using the benchmark's own grading code. Give both models the same instructions and enough room that at most 5% of tries are cut off. If a model answers but never stops writing, grade its first complete program. A pair counts only if its reward-trained model has a clear lead after one try, with the whole 95% range of the lead above 5 points. Report pairs with a smaller first lead separately, because they can't show an original catching up. The lead is the share of problems the reward-trained model solves minus the original's share. Work out its 95% range by redrawing the problems at random. The original has caught up if the whole range is below 3 points, it is still behind if the whole range is at 3 or above, and anything else is unclear. A pair is also unclear if a second full run gives a different result. Report the lead at 1, 2, 4 and so on up to 1,024 tries. The answer is yes if at least three pairs with different originals are clear and all clear pairs have caught up, no if at least three are clear and all are still behind, and 'it depends on the pair' if clear pairs differ. Anything else is unclear."
+
+sources:
+  - title: "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?"
+    url: "https://arxiv.org/html/2504.13837v5"
+  - title: "AceReason-Nemotron: Advancing Math and Code Reasoning through Reinforcement Learning"
+    url: "https://arxiv.org/html/2505.16400v3"
+  - title: "Reinforcement Learning with Verifiable Rewards Implicitly Incentivizes Correct Reasoning in Base LLMs"
+    url: "https://arxiv.org/html/2506.14245v2"
+  - title: "The Invisible Leash? Why RLVR May or May Not Escape Its Origin"
+    url: "https://arxiv.org/html/2507.14843v4"
+  - title: "When Pass@k Crossovers Are Real—and Why: Paired Inference and the Markov Kernel of RLVR"
+    url: "https://arxiv.org/html/2609.22547v3"
+  - title: "How RL Reshapes LLM Reasoning: Transferability, Coverage, and Scaling Laws"
+    url: "https://arxiv.org/html/2610.04158v1"
+
+findings: []
+ruled_out: []
