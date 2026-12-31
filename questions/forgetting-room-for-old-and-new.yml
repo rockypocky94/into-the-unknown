@@ -6,7 +6,7 @@ parent: forgetting-and-many-updates
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,16 +14,135 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: low
 
-known: "The question forgetting-and-room found that models could hold a large amount of new material taught at once, up to 10,000 separate facts. It didn't settle what that does to earlier knowledge. One study suggests there can be room. Plain teaching of 1,000 facts together worked for 99.7% of them, but the model's general ability score fell. When only one part of the model was allowed to change, 3,000 facts were taught together with 98.97% success, and general ability barely moved (57.04, against 57.26 before). It reports much the same up to 100,000 facts. But success was lower when the questions were reworded: 75.83% with 3,000 facts. Another study used very small models. Those trained on far more text than usual could not learn something new without losing old knowledge, even with protection. Models with room to spare could."
-missing: "A count of studies that protected old knowledge and tested both sides. Every method needs this to be true. If there isn't room for both, no way of spacing out the updates can help."
-why_unknown: "Studies of teaching many facts mostly score the new facts. Studies of protecting old knowledge often teach only a little that is new."
+known: "Very close to a yes, but not firm enough to call settled. In 12 of the 15 studies we counted, a protected model kept at least 90% of its earlier scores and learned the new material at least 90% as well as an unprotected one, in most of the cases tested. But in one of those studies, and some cases in others, plain teaching added little. If only cases with clear learning count, it is 10 of 14, just under the three quarters the rule asks for. In the largest test, up to 100,000 facts were taught together with near-perfect success, and general ability stayed close to where it started. That was only with the wording used in training: with new wording, success was about half. In three studies protection wasn't enough, even with 2,000 to about 4,300 facts. Small models did worse in one of them."
+missing: "A fair test of room itself. Most of these studies were written to show that a new protection works, so they may flatter it. And when a model falls short, it could be the method or the lack of room. The next step is one set-up that raises the number of new facts until something gives, on two model sizes, with old facts and reworded questions scored at each step. The largest test, with 100,000 facts, had no unprotected model to compare with. Nobody we found tested 100 or more different tasks taught at once with both sides scored."
+why_unknown: "Each study picks its own tests of earlier ability, and the answer can change with that choice. Few report how a protected model does as the amount of new material grows."
 settled_by: "One search for studies where a language model of fixed size was taught a body of new facts or skills all at once, with practice on old material or another protection. Each must test the new material and the model's earlier knowledge or skills. Room was there if the model kept at least 90% of its earlier score, and scored at least 90% as well on the new material as the same model taught it with no protection. If a study tests several protections, use its best one. At least three independent studies are needed, one with a model of at least 1 billion parameters and one with at least 10,000 facts or 100 tasks. Yes: room was there in at least three quarters. No: room was missing in at least three quarters. Anything else, or too few studies, is unclear. Report scores on reworded questions separately, where given. The answer covers only amounts up to the largest one found."
 
 sources:
   - title: "Forgetting in language models: capacity, optimization, and self-generated replay"
     url: "https://arxiv.org/pdf/2605.26097v1"
-  - title: "Fine-tuning done right in model editing"
+  - title: "Fine-tuning done right in model editing (100,000 facts)"
     url: "https://arxiv.org/pdf/2509.22072v2"
+  - title: "Why fine-tuning encourages hallucinations and how to fix it (8,000 and 10,000 facts)"
+    url: "https://arxiv.org/pdf/2604.15574v3"
+  - title: "InstructReplay: replaying assistant turns to preserve general behavior during factual fine-tuning"
+    url: "https://arxiv.org/pdf/2611.32918v1"
+  - title: "MixSD: mixed contextual self-distillation for knowledge injection (points the other way)"
+    url: "https://arxiv.org/pdf/2605.16865v3"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Very close to a yes, but not firm enough to call settled. In 12 of 15 studies (80%, where the rule asks for 75%), a protected model taught new material all at once usually kept at least 90% of its earlier scores and learned at least 90% as well as an unprotected one. If one of those 12 changed sides, it would be 73%. Counting only cases where plain teaching clearly taught something, it is 10 of 14 (71%), and one of the four others misses by less than 0.2 points. The largest amount was 100,000 facts, tested with the wording used in training."
+    notes: |
+      How we counted. A study counts if a language model was taught a body of new facts or skills in one go, with at least one protection, and we could compare both sides: earlier ability before and after, and the new material with and without protection. Earlier ability is the average, over all the study's tests of earlier knowledge or skill, of the score after divided by the score before. We left out safety scores and popularity ratings. Where a study has several cases (models or materials), we judged each one and used the majority. Where it varied the amount, we used the largest. Papers from one team on one method count once. The question's rule doesn't say how to treat several cases or several tests, so these are our choices.
+
+      Room was there in most cases (new material against the unprotected model, then earlier ability kept):
+      1. Fine-Tuning Done Right, 3,000 facts, 9 of 9 cases: at least 98.87% success, which is at least 98% of any possible score; 93% to 102%. The chart for up to 100,000 facts shows near-perfect success and about 95% or more kept, on two models. There was no unprotected run at these sizes, so we compared with 100%. Protection: only one part of the model may change.
+      2. Why Fine-Tuning Encourages Hallucinations, 8,000 facts: 99%; 91%, counting every known fact as 100% right before. The text says two models of 7 and 8 billion parameters kept about 95%. In a chart with 10,000 made-up facts that resemble real ones, new facts reach nearly 100%, and known facts end near 0.89, against 0.87 before training.
+      3. InstructReplay, 9,600 questions and answers, 5 of 6 cases: 89% to 107%; 93% to 104%.
+      4. DiSC, up to 5,000 passages, 8 of 8: 95% to 128%; 96% to 106%.
+      5. SDFT (2026), three skills, 3 of 3: 106% to 113%; 99% to 100%.
+      6. SA-SFT, five tasks with 10,000 examples, 9 of 10: 94% to 118%; 90% to 101%.
+      7. CPL, about 2,000 questions the model had got wrong: 101%; 100%. The old questions it was scored on were the ones used to protect it. With old questions held back, in smaller tests, it kept 88% to 98%.
+      8. LoKI, two skills, 2 of 2: 101%; about 99%. For one skill, using tools, the paper gives no score for the untrained model.
+      9. Context-free synthetic data, two skills, 2 of 2: 99% and 109%; 97% and 103%.
+      10. Forgetting in Language Models, one skill, 1 billion parameters: about 100%; about 98%, read from a chart.
+      11. Approximate regularized replay, five skills taught separately, four sizes: about 99%; about 100%. But the new score only rose from about 81 to 83.
+      12. SDFT (2024), 4 of 6 cases: 97% to 108%; 80% to 102%. One failed case, a coding set, kept 89.9%, just short of 90%. It lost over half its score on using tools, but almost nothing on five general tests.
+
+      Room was missing in most cases:
+      13. MixSD, 5 of 12 cases passed. With 4,326 real questions none did: the protected models learned 54% to 84% as much. The smallest model, 1.7 billion parameters, failed all four times.
+      14. REMIX, 2,000 old facts, then 2,000 new examples. Two kinds of old knowledge were tested: the facts just taught, and facts the model knew from the start. All 16 cases with both scores failed. Taught facts did better: with the best protection for each case, Llama 3 kept at least 90% in 16 of 27 cases. When the new material was also facts, the best mix kept 53% of random facts, 86% of one other set and 91% of another, on average. On Mistral it was 44%, 91% and 81%. But facts Llama 3 knew from the start fell to 66% or less in every case. The paper gives no scores for the new material with most of these protections. The authors trained to the point of most forgetting on purpose.
+      15. LoRA adapter study, 3,000 facts mixed with known ones: 94%; 78% on average. It kept 92% on general knowledge (MMLU) but only 67% and 76% on two truthfulness scores.
+
+      How close it is. As written, the rule gives 12 of 15, or 80%, which would be a yes. If one of the 12 changed sides, it would be 73%. These other ways of counting give:
+      - Only cases where plain teaching raised the new score by at least 5 points: study 11 drops out, study 12 becomes a tie (2 of 4), and study 8 rests on its other skill. That gives 10 of 14, or 71%, which is unclear.
+      - The same, but with the coding case in study 12 passing (it missed by less than 0.2 points): 11 of 14, or 79%. Leaving the tie out instead gives 10 of 13, or 77%.
+      - Study 15 without its truthfulness scores: it passes, and both main counts end above three quarters.
+      - Study 14 left out, because most scores for its new material are missing: 12 of 14, or 86%, and 10 of 13 with the 5-point check.
+      - Every case must pass: only nine of the 15 studies do.
+      We chose the 5-point check ourselves while counting. It isn't in the question's rule.
+
+      Reworded questions. Study 1 scored 75.83%, 49.57% and 74.37% on one set of 3,000 facts. At 100,000 facts the chart shows about 0.57 and 0.47. In study 3 all the questions were reworded, and the protected model did about as well as the unprotected one. In study 5, on a separate test of about 200,000 tokens of news articles, indirect questions scored 98 with protection and 80 without, but earlier ability isn't reported for that test. In study 7, with new wording, the protected model still forgot 98 old questions on one set, against 263 without protection.
+
+      Other weak points. An average can hide a big loss on one test. Most authors were testing their own method. A pass shows there was room for that amount. A fail doesn't prove there was none, because another method might have worked.
+
+      Looked at but not counted. In study 10, very small models trained on far more text than usual had to give up old knowledge to learn, even with protection, but that is scored on predicting text, not on right answers. A study of QLoRA on Qwen3-4B (EMNLP 2026) found full training alone kept 97% of general ability while learning 1,938 examples. Its smallest adapter kept about as much, and larger ones forgot far more. "Provable Benefits of In-Tool Learning" found general ability falling as pretrained models memorised up to 50,000 facts, with no protection. Sparse Memory Finetuning, SSR and GeRe teach in steps, not all at once. A re-test of sparse memory, NeuralDB and MeG add parts to the model. A medical training study (arXiv 2610.02593) was left out because its plain run barely learned (+0.5). MoL, Llama-3-SynE and a 70-billion-parameter study (arXiv 2506.09428) have no unprotected run or no score for the new material. Another (arXiv 2501.13669) scores old ability only by how well it predicts text.
+
+      Where we looked: 16 web searches on 2026-12-31, some aimed at the last six months, and the full text of the papers above, including appendices. We searched the text for new and old scores and read three charts by eye. There are many more papers on protection methods, so this is a sample, not a full list.
+    sources:
+      - title: "Fine-tuning done right in model editing, table 3, 3,000 facts (success, success with new wording, general ability)"
+        url: "https://arxiv.org/pdf/2509.22072v2"
+        quote: "LocFT-BF 98.97 75.8357.04 0.27 98.93 49.5742.73 0.31 98.87 74.3759.07 0.49"
+      - title: "Fine-tuning done right in model editing, 100,000 facts"
+        url: "https://arxiv.org/pdf/2509.22072v2"
+        quote: "Even at 100K edits, it main- tains near-perfect success rates while preserving the general capabilities of edited models."
+      - title: "Why fine-tuning encourages hallucinations, table 5 (known facts kept, then new facts learned), no protection"
+        url: "https://arxiv.org/pdf/2604.15574v3"
+        quote: "Standard SFT 0.780 0.946"
+      - title: "Why fine-tuning encourages hallucinations, table 5, with protection"
+        url: "https://arxiv.org/pdf/2604.15574v3"
+        quote: "Self-distillation (ours)0.9080.934"
+      - title: "InstructReplay, summary of results"
+        url: "https://arxiv.org/pdf/2611.32918v1"
+        quote: "InstructReplay reduces the average decline on five general benchmarks from 28.1 to 2.4 points"
+      - title: "InstructReplay, table 15, one of the six cases (first number is the new material, the next five are earlier abilities)"
+        url: "https://arxiv.org/pdf/2611.32918v1"
+        quote: "InstructReplay 37.30 80.00 72.63 70.00 74.07 62.50 18.75 0.17 0.83 18.58"
+      - title: "Updating parametric knowledge with context distillation (DiSC), table 3, before training"
+        url: "https://arxiv.org/pdf/2602.16093v1"
+        quote: "Mpost 53.69 30.29 42.89 39.81 80.70 49.85 78.66 15.46 53.69 30.29 42.89 39.81 80.70 49.85 78.66 70.19"
+      - title: "DiSC, table 3, with protection (seven earlier abilities, then the new material, for two topics)"
+        url: "https://arxiv.org/pdf/2602.16093v1"
+        quote: "54.07 28.27 41.27 40.48 77.70 44.34 76.22 44.18 53.81 28.86 42.10 41.27 80.82 46.75 76.83 81.73"
+      - title: "Self-distillation enables continual learning, table 5, science questions (new task first, average of earlier tasks last)"
+        url: "https://arxiv.org/pdf/2601.19897v2"
+        quote: "SDFT (Ours) 70.2 60.968.966.8 70.7 46.5 73.1 64.5"
+      - title: "Talking to yourself (SA-SFT), table 1, Qwen2.5-7B with protection"
+        url: "https://arxiv.org/pdf/2602.20162v1"
+        quote: "SA-SFT52.949.882.5 82.1 74.474.268.5 73.6 26.8 27.0 72.0 68.2"
+      - title: "Collaborative parameter learning, table 10"
+        url: "https://arxiv.org/pdf/2601.21577v2"
+        quote: "On the larger-scale MMAC dataset, FT causes severe forgetting (91.7%), whereas CPL maintains 0.0% forgetting."
+      - title: "LoKI, table 4 (last number is the average loss of earlier ability)"
+        url: "https://arxiv.org/pdf/2505.22120v3"
+        quote: "LoKI(q=30) 31.3M 20.10 37.60 38.39 43.96 26.83 32.25 0.46%"
+      - title: "Context-free synthetic data mitigates forgetting, table 2 (fifth number is earlier ability, sixth is the new task)"
+        url: "https://arxiv.org/pdf/2505.13811v2"
+        quote: "CFS 46.96 23.29 23.19 19.52 28.24 29.34"
+      - title: "Forgetting in language models, section 5 (scores are in figure 9)"
+        url: "https://arxiv.org/pdf/2605.26097v1"
+        quote: "Standard finetuning improves downstream performance at the cost of forgetting, while KL regularization almost entirely eliminates forgetting."
+      - title: "The effectiveness of approximate regularized replay, conclusion"
+        url: "https://arxiv.org/pdf/2512.22337v1"
+        quote: "Approximate replay withβ= 0.01 provides virtually no forgetting while experiencing only a mild loss in term of plasticity in comparison to standard fine-tuning."
+      - title: "Self-distillation bridges distribution gap, table 1, a case that fell short (new skill is the third number)"
+        url: "https://arxiv.org/pdf/2402.13669v2"
+        quote: "MagiCoder 8.0 ↑ 5.4 24.9 ↑ 1.7 18.3 ↓ 0.6 17.1 ↑ 1.9"
+      - title: "MixSD, table 4, SimpleQA, Qwen3-4B, no protection (points the other way)"
+        url: "https://arxiv.org/pdf/2605.16865v3"
+        quote: "SFT18.80.2 19.2 15.0 50.0 48.8 26.6"
+      - title: "MixSD, table 4, the same with protection: far fewer new facts learned"
+        url: "https://arxiv.org/pdf/2605.16865v3"
+        quote: "MIXSD (λ=0.3) 10.5 55.4 92.6 90.1 89.0 53.9 76.2"
+      - title: "Continual memorization of factoids (REMIX), table 2, best protection on random facts (points the other way)"
+        url: "https://arxiv.org/pdf/2411.07175v3"
+        quote: "Random / K-Pile10.6 62.4 69.5 70.2 53.2"
+      - title: "How much knowledge can you pack into a LoRA adapter, table 7, 3,000 facts with practice on known ones (points the other way)"
+        url: "https://arxiv.org/pdf/2502.14502v3"
+        quote: "+ 1 HK 0.623 0.004 5.561 19.906 7.422 18.280 0.257 0.420"
+      - title: "How much knowledge can you pack into a LoRA adapter, table 2 (new facts learned)"
+        url: "https://arxiv.org/pdf/2502.14502v3"
+        quote: "3,000 0.98 0.92 0.48 0.98 0.97 0.99"
+      - title: "Forgetting in language models (not counted, very small models)"
+        url: "https://arxiv.org/pdf/2605.26097v1"
+        quote: "models pretrained close to saturation cannot absorb new in- formation without overwriting prior knowledge"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all 15 counted papers and recomputed ratios from their main tables (for study 3 one full table and most of the other; for study 5 one skill of three; studies 1 and 10 partly from charts; study 2's made-up-facts chart and the \"looked at but not counted\" papers were not checked), and the sides, 12 of 15, 11 of 15 = 73%, and 10 of 14 = 71% all hold. Study 12 checks out: 4 of 6 cases pass, the coding case keeps 89.85% (tool use 41%, maths 85%, five general tests about 101%), the other failure keeps 80%, and with the 5-point check it is 2 of 4. REMIX also lands on \"missing\" (I also get 16 of 27, and 53/86/91 for the best mix), but its table 6 gives new scores with and without protection for 18 cases, not 16 (all 18 fail), and the MixSD count of 5 of 12 leaves out, without saying so, its MQuAKE and Llama-1B tests, where my recount of MQuAKE gives 2 of 3 passing and MixSD still short of a majority. The weakest point is that the total depends on the authors' own averaging and majority choices and on soft passes (study 1 has no unprotected run, study 7 is scored on the same old questions used to protect it, study 11 barely learned anything), but the finding says this and does not claim to settle the question."
 ruled_out: []
