@@ -1,0 +1,31 @@
+id: safe-share-chosen-ai-text
+question: "Does filtering or choosing which AI-written text to keep make it less harmful to train on than unfiltered AI text at the same share?"
+short: "Is filtered AI text less harmful?"
+area: "Data and memory"
+parent: safe-share-of-ai-data
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Online, people and platforms choose which AI text gets posted, and builders can filter it again. In one study, a checker that picked which AI outputs to keep prevented the decline, even when the checker was imperfect. A theory paper found that when a scoring model chooses which outputs survive, retraining moves towards what it prefers, but in small image tests this also strengthened the scoring model's biases. Text from many models is not enough on its own: a 2026 study found that wild AI web text, from many models, still raised loss on human text once a model had about 20 human tokens per parameter, and that common quality filters keep AI documents more often than human ones."
+missing: "Side-by-side tests at the same share, measured on human-written text, of filtered against unfiltered AI text."
+why_unknown: "Choosing is hard to copy in a lab the way it happens online, and most filtering studies measure the task they filtered for, not loss on human text."
+settled_by: "One search for published experiments that compare filtered or chosen AI-written text against unfiltered AI text, at the same share and the same total size, and report loss or error on held-out human-written data next to a real-only run. Call a comparison less harmful if the filtered text's gap to real-only is at most half that of the unfiltered text, more harmful if larger, and the same otherwise. Yes if at least 2 independent studies find less harm and none finds more. No if at least 2 find the same or more harm and none finds less. Unclear otherwise. Also note any other harm, such as stronger bias. Say where you looked."
+
+sources:
+  - title: "How much is an AI token worth? Scaling laws for wild AI-generated web text"
+    url: "https://arxiv.org/pdf/2609.40295"
+  - title: "Beyond model collapse: scaling up with synthesized data requires verification"
+    url: "https://arxiv.org/abs/2406.07515"
+  - title: "Self-consuming generative models with curated data provably optimize human preferences"
+    url: "https://arxiv.org/abs/2407.09499"
+
+findings: []
+ruled_out: []

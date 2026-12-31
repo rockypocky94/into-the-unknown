@@ -1,0 +1,33 @@
+id: safe-share-one-rule
+question: "Does the 2026 scaling law for AI-written web text still predict loss on human text for kinds of training it wasn't fitted on: models above 1 billion parameters, AI text from a single model, or repeated rounds of training on a model's own output?"
+short: "Does the AI-text scaling law hold beyond its data?"
+area: "Data and memory"
+parent: safe-share-of-ai-data
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "A 2026 study proposed a scaling law for AI-written web text with separate benefit and harm terms. Fitted on models up to 268 million parameters, it predicted the effect of AI text on loss for models up to 973 million with lower error than earlier laws. It covers only wild web text from many models, trained once. Other work points elsewhere: a theory paper says even 1% of AI data can stop a model gaining from more data, in a simplified setting, and that larger models can make this worse; its language test of model size used AI text only. A study of about 1,000 models found the best share of rewritten web text near 30%, often better than web text alone, but larger models less tolerant of high shares. In repeated rounds, where each model trains on the last one's output, models got steadily worse when the real data was replaced."
+missing: "A test of the law, or a successor, on models above 1 billion parameters, on single-model or rewritten AI text, and over repeated rounds."
+why_unknown: "Each new condition needs many training runs, and the law was published only in 2026."
+settled_by: "Write down the law's predictions before training. Then train new models in at least 5 settings outside its fitted range, covering more than one of: above 1 billion parameters, AI text from a single model, and 3 or more rounds. Yes if it predicts the change in loss on human text against a human-only control within its own reported error in at least 4 of 5 settings. No if it misses in 3 or more. Big: it needs many costly training runs."
+
+sources:
+  - title: "Is model collapse inevitable? Breaking the curse of recursion by accumulating real and synthetic data"
+    url: "https://arxiv.org/pdf/2404.01413v2"
+  - title: "How much is an AI token worth? Scaling laws for wild AI-generated web text"
+    url: "https://arxiv.org/pdf/2609.40295"
+  - title: "Strong model collapse"
+    url: "https://arxiv.org/pdf/2410.04840"
+  - title: "Demystifying synthetic data in LLM pre-training: a systematic study of scaling laws, benefits, and pitfalls"
+    url: "https://arxiv.org/pdf/2510.01631"
+
+findings: []
+ruled_out: []

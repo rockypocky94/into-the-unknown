@@ -1,0 +1,31 @@
+id: safe-share-hidden-harm
+question: "Do other measures, such as test scores, rare facts or variety, disagree with loss on held-out human-written text about whether a mix with AI-written text is safe?"
+short: "Is loss on human text the right test of safe?"
+area: "Data and memory"
+parent: safe-share-of-ai-data
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Most experiments call a mix safe if loss on held-out human-written text stays the same. Other measures can point another way. In a 2026 study of 800 small models, AI web text raised loss on human text, yet raised benchmark (CORE) scores about as much as fresh human text did, though the authors say the models are too small for meaningful scores. One study says collapse starts with the tails (rare events) of the original data disappearing, and a theory paper describes AI data cutting off or narrowing those tails. So a share judged safe by loss alone may not be, or may be judged unsafe when it isn't."
+missing: "Runs that report loss on human text together with test scores, rare items or variety, for the same mixes, and whether they agree."
+why_unknown: "Rare items make up little of the average, test scores need larger models to mean much, and most studies report only one measure."
+settled_by: "One search for published experiments that mix AI-written text into training and report, for the same runs, loss on held-out human-written text and at least one other measure: test scores, loss on rare words or facts, or the variety of the model's outputs. For each, mark whether the other measure calls the mix worse, better or the same as real data only, beyond its spread, and the same for loss (spread, or 1% if none is given). Yes if at least 2 studies have a mix where the two measures disagree. No if at least 2 such studies find they always agree, and none finds otherwise. Unclear otherwise. Say where you looked."
+
+sources:
+  - title: "How much is an AI token worth? Scaling laws for wild AI-generated web text"
+    url: "https://arxiv.org/pdf/2609.40295"
+  - title: "The curse of recursion: training on generated data makes models forget"
+    url: "https://arxiv.org/pdf/2305.17493v3"
+  - title: "A tale of tails: model collapse as a change of scaling laws"
+    url: "https://arxiv.org/pdf/2402.07043"
+
+findings: []
+ruled_out: []

@@ -1,0 +1,35 @@
+id: safe-share-measuring-the-web
+question: "Does a method that uses no AI detector confirm the 2026 detector estimates that over a quarter of filtered web training text is AI-written?"
+short: "Is the 2026 AI share of web text confirmed?"
+area: "Data and memory"
+parent: safe-share-of-ai-data
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Two methods already agree for 2025. Using the Pangram detector, one study found that 16.1% of tokens passing FineWeb's quality filters were AI-generated in June 2025, 27.5% in June 2026 and 31.1% in August 2026. A method that uses no detector, measuring how a model trained on a crawl shifts towards ChatGPT text, estimated 12.4% of FineWeb text for 2025, in line with the Binoculars detector. Another study, counting pages rather than tokens, estimated that about 24% of crawlable pages in August 2026 (95% interval 22.9-24.4) contained fully AI-generated or AI-edited text. Detectors can be fooled by rewording."
+missing: "A detector-free estimate for 2026 crawls, which are the ones new models will train on, and how much AI-edited text these figures include."
+why_unknown: "The detector-free method has only been applied up to 2025, and detectors may miss newer models' text or edited text."
+settled_by: "One search for an estimate of the share of AI-written tokens in FineWeb-filtered Common Crawl from 2026 that uses no AI detector, or a detector corrected for its errors and different from Pangram. Yes if it is within a factor of 1.5 of the Pangram figure for the same months. No if it differs by more than a factor of 2. Unclear otherwise, or if none exists. Say whether AI-edited text is counted. Say where you looked."
+
+sources:
+  - title: "How much is an AI token worth? Scaling laws for wild AI-generated web text"
+    url: "https://arxiv.org/pdf/2609.40295"
+  - title: "Measuring AI text in training data without a detector: the deja vu method"
+    url: "https://arxiv.org/pdf/2612.28223"
+  - title: "The uneven rise of AI-generated web content"
+    url: "https://arxiv.org/pdf/2610.36631"
+  - title: "The rise of AI-generated content in Wikipedia"
+    url: "https://arxiv.org/abs/2410.08044"
+  - title: "Can AI-generated text be reliably detected?"
+    url: "https://arxiv.org/abs/2303.11156"
+
+findings: []
+ruled_out: []
