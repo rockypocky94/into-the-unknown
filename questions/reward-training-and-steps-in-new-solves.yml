@@ -1,0 +1,29 @@
+id: reward-training-and-steps-in-new-solves
+question: "In problems that only the reward-trained model can solve, how often is there a step its original can't do?"
+short: "Do newly solved problems contain a missing step?"
+area: "Reasoning"
+parent: reward-training-and-combined-skills
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Nobody has counted, as far as we found. One study comes close. It chose 354 math problems where the original could do every step it was tested on alone, but had missed the whole problem in 8 tries. When both models got 8 fresh tries with more room to write, the original solved 76 and a reward-trained version solved 106. So some gains may need no missing step. But the final step, joining the results, wasn't tested, 8 tries can't show that a gain lasts, and problems with a step the original couldn't do had been left out from the start."
+missing: "The count itself, for math and for coding, on gains that last. Which gains last comes from reward-training-and-newly-solved-problems. Whether the step test can be trusted comes from reward-training-and-testing-single-steps. Any cut-off for 'can do' is a choice: a step that goes from 2% to 90% counts here as an old step made steadier, so the count has to be repeated with a stricter one. Asking for a step also tells the original which step to do, so this count can't see a new choice of steps. That is covered by reward-training-and-small-slips. The answers fit together like this. If missing steps are usual, the gain is mostly new reasoning. If they are unusual, it is old skills, and reward-training-and-small-slips shows whether they became steadier or were newly combined."
+why_unknown: "Lasting gains are rare, and each one has to be broken into steps and tested. In one study, the original missed 265 hard problems in 256 tries each, and the reward-trained model solved only 27 of them more than once."
+settled_by: "Use at least one math pair and one coding pair where only reward training separates the two models. For each pair, find at least 20 problems where the original has no sound answer in 2,000 tries and the reward-trained model has at least five. Then run both again, and keep only the problems where this repeats. Two AIs separately break up up to three of its sound solutions that take different routes, using the rules that reward-training-and-testing-single-steps found to work. Give both models 1,000 tries at each step, with the right results of earlier steps supplied. The original can't do a step if the whole 95% range of its success rate is below 1 in 100 while the reward-trained model's is above 1 in 10. It can do a step if its own range is wholly above 1 in 100. A problem has a missing step if, in both AIs' lists, every route contains a step the original can't do. It has none if, in both, the original can do every step of at least one route. Any other problem is unclear. Then repeat the count with stricter cut-offs, 1 in 10 for the original and 1 in 2 for the reward-trained model. Report the share with a missing step for math and coding separately, counting unclear problems first as all missing and then as none missing. Missing steps are usual if the 95% range is wholly above half both ways, and unusual if it is wholly below half both ways. Anything else is unclear, including too few problems, no step test that works, or a different answer with the stricter cut-offs."
+
+sources:
+  - title: "Solving Every Step Is Not Enough: Milestone Oracles Reveal a Composition Gap in LLM Math Reasoning"
+    url: "https://arxiv.org/html/2609.32235v1"
+  - title: "Understanding Diversity Collapse in RLVR via the Lens of Overtraining"
+    url: "https://arxiv.org/html/2606.15455v1"
+
+findings: []
+ruled_out: []

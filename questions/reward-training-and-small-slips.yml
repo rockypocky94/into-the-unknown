@@ -1,0 +1,31 @@
+id: reward-training-and-small-slips
+question: "When the original can do every step of a newly solved problem, does making fewer small slips explain the gain?"
+short: "Do fewer small slips explain the gain?"
+area: "Reasoning"
+parent: reward-training-and-combined-skills
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Sometimes. If a model gets each of five steps right 30% of the time, it gets all five right only about once in 400 tries. In one study, models were rewarded only for single steps of made-up algebra. They then solved 22.6% of the longer problems that the originals had never solved in testing. But slips aren't always the reason. In another study, three small models did both steps of a puzzle almost perfectly, yet never solved a whole one in 64 tries at each of 150 puzzles. Reward training on whole puzzles then took one of the three to about 48%, and left the other two at 0. On high-school math, a third study found that small models usually choose a sound plan, and that reward training mostly helps them carry it out."
+missing: "The same check on ordinary math and coding, on gains that last. If slips are the reason, reward training made old steps steadier. If they aren't, the model was missing how to choose the steps or how to join them. The bigger question counts all of these as old skills, because the original could do every step. Whether learning to combine them is a general skill is its own question, reward-training-and-new-combinations. The original might also solve a problem by a route nobody listed, so the expected rate below may be too low. Which problems to use comes from reward-training-and-steps-in-new-solves."
+why_unknown: "From the outside, a model that slips and a model that doesn't know which step comes next look the same: both get the wrong answer. The two can also mix, and a model may catch its own slips."
+settled_by: "Use the problems from reward-training-and-steps-in-new-solves where the original can do every step, and keep looking for more in the same way until there are at least 20 in math and 20 in coding. Multiply the original's success rates on the steps, measured with the right results of earlier steps supplied, to get the success rate that slips alone would allow. Do this for up to three different sound solutions, and add up the rates. First check the method on 40 other problems that the original solves in 3 to 20 of 2,000 tries, close to the rates that matter here. It must land within three times the real rate on at least 30 of them, or the result is unclear. With no sound answer in 2,000 tries, the original's real rate is probably below 3 in 2,000. Work out the reward-trained model's expected rate in the same way. Fewer slips explain the gain if the 95% range of the expected rate is wholly below 3 in 2,000 for the original and wholly above it for the reward-trained model. They don't if the original's is wholly above it. Otherwise the problem is unclear. Where slips don't explain it, list the steps for the original without their answers and give it 2,000 more tries. If it finds at least five sound answers, it was missing the choice of steps. If it finds none, it couldn't join them. Anything between is unclear. For math and coding separately, the answer is yes if fewer slips explain the gain on more than half of the problems, with the whole 95% range above half, and no if the whole range is below half. Count unclear problems both ways, and call the answer unclear if that changes it, or if 20 problems can't be found."
+
+sources:
+  - title: "New Skills or Sharper Primitives? A Probabilistic Perspective on the Emergence of Reasoning in RLVR"
+    url: "https://arxiv.org/html/2602.08281v1"
+  - title: "Primitives and Paths: Predicting What Post-Training Can Do from What the Base Model Already Has"
+    url: "https://arxiv.org/html/2611.11260v1"
+  - title: "Decomposing Elements of Problem Solving: What \"Math\" Does RL Teach?"
+    url: "https://arxiv.org/html/2505.22756v1"
+
+findings: []
+ruled_out: []

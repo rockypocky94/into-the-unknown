@@ -1,0 +1,29 @@
+id: reward-training-and-new-combinations
+question: "On made-up puzzles, does learning to combine some steps help a model combine other steps it never practised combining?"
+short: "Does learning to combine steps carry over?"
+area: "Reasoning"
+parent: reward-training-and-combined-skills
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Studies point both ways. In one, a model was rewarded for combining steps in text puzzles. It then solved 35% of harder number puzzles it had never been rewarded on, against about 17% without reward training and about 20% when rewarded only for single steps. It already knew the basic steps of the number puzzles. In another, a step left out of reward training could be combined well only after the model practised combinations that used it."
+missing: "Whether the gain repeats across teams and puzzles. If it does, reward training taught a general skill of combining. If it doesn't, the model learned only the combinations it practised. The bigger question counts both as old skills combined, because every step was already there, but only the first would help on new kinds of problems. Puzzles show only what is possible, not what happens on ordinary math and coding."
+why_unknown: "Many studies test longer versions of the puzzles used in training, not different steps. A gain there could come from practice with the same steps."
+settled_by: "One search for studies that reward a language model for combining known steps, then test it on puzzles that combine other known steps. A study counts if the model could already do those other steps, was never trained to combine them during or after reward training, and is compared with the same model before reward training or rewarded only for single steps. Learning carried over if the trained model solves at least 10 percentage points more of the new puzzles than every such comparison the study reports. The answer is yes if it carried over in studies by at least two different teams and in more than half of all studies that count. It is no if at least two teams tested it and it carried over in none. Anything else is unclear. List every study found, including those that don't count, and say why."
+
+sources:
+  - title: "From f(x) and g(x) to f(g(x)): LLMs Learn New Skills in RL by Composing Old Ones"
+    url: "https://arxiv.org/html/2509.25123v3"
+  - title: "From Reasoning Traces to Reusable Modules: Understanding Compositional Generalization in Language Model Reasoning"
+    url: "https://arxiv.org/html/2606.18089v2"
+
+findings: []
+ruled_out: []
