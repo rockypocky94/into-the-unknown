@@ -1,0 +1,31 @@
+id: teams-and-a-rule-for-choosing
+question: "On new kinds of jobs, does a rule written beforehand choose between one agent and different teams better than always making the same choice, counting quality, cost and time?"
+short: "Can a rule pick the right team for new jobs?"
+area: "Measuring and using AI"
+parent: teams-and-worth-the-cost
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Not shown yet. A formula from a study of 260 setups picked the best setup in 87% of cases it hadn't seen, but they came from the same six tests. When the authors tried it on three newer models, on one of those tests, it named the wrong kind of team as best for all three. Another system learned to choose between one agent and a team for each question. It did better than two other choosing systems on two sets of questions it wasn't trained on, but these were short maths and coding questions, like its training. A team's win can also come from more computing or a poorly set up single agent. In a December 2026 study, one well-tuned agent matched or beat every team with the two newest models tested, usually at lower cost. Whether to mix models is also unsettled: in the 260-setup study, one table shows a team of Claude models with a weaker lead and stronger helpers scoring just below an all-strong team (42% against 43%), while a chart in the same paper shows it well ahead (42% against 32%)."
+missing: "A test on long jobs of a new kind, including jobs too long for one agent's working memory, step-by-step work beyond games, and teams whose helpers have special tools. It should count cost and time as well as quality."
+why_unknown: "The signs that a team will help are still being worked out one at a time, and they may point in different directions for the same job. Testing a full rule means running every choice on every job."
+settled_by: "Write the rule down first, using only the job's description and one agent's usual score, plus what the other questions here have found. The rule must also guess a team's extra cost and time. Fix beforehand how much quality, cost and time each count. Then run new jobs of at least three kinds the rule wasn't built from, including step-by-step work beyond games and jobs too long for one agent's working memory. The choices are one agent, one well-tuned agent with the same budget as a team, and teams of different sizes and kinds, including mixed models and special tools. It works if its choices beat both always using one agent and always using the same team. This is big because every job must be run with every choice, more than once."
+
+sources:
+  - title: "Towards a science of scaling agent systems"
+    url: "https://arxiv.org/pdf/2512.08296v3"
+  - title: "BiCSRouter: bi-level cross-system routing for utility-aware LLM inference"
+    url: "https://aclanthology.org/2026.findings-acl.947.pdf"
+  - title: "What do additional agents buy? A controlled comparison of single- & multi-agent systems"
+    url: "https://arxiv.org/pdf/2612.28759v1"
+
+findings: []
+ruled_out: []

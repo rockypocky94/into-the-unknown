@@ -1,0 +1,33 @@
+id: teams-and-finishing-sooner
+question: "When a team's work is as good as one agent's, does the team usually finish sooner, and what does the saved time cost?"
+short: "Do teams finish sooner, and at what cost?"
+area: "Measuring and using AI"
+parent: teams-and-worth-the-cost
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Studies disagree. In a coding study, teams took longer and cost more than one agent with all three models on both tests, partly because joining the pieces had to be done one at a time. Another study built a team system that splits work only when it expects to save time. On nine writing, coding and planning jobs, it took about 8 minutes on average against about 21 for one agent, with similar quality. In a security study, one agent found its first confirmed problem in 53 seconds (the median, or middle, time), while the most accurate team took 112 seconds and cost more per problem found. In a fourth study, on web research with two new models and the same limit on calls to the model, neither was always faster on a typical job, but teams whose helpers ran at the same time took less time on the slowest jobs."
+missing: "A count across studies of how often teams save time without losing quality, and the extra money paid for each hour saved. We didn't find the money cost in the study where the team was faster."
+why_unknown: "Many studies report quality and the amount of text used, but not time on the clock. Time also depends on how busy the AI service is and how many agents can run at once."
+settled_by: "One search for studies that report clock time and quality for one agent and a team, using the same model on the same multi-step jobs. If a study has several teams, use the one with the best quality. Leave the study out if that team's quality is more than 2 points below the single agent's. Count a team as sooner if it takes at least 20% less time, using the median (middle) time if given and the average if not. Note times for the slowest jobs separately. The answer is yes if at least five studies by different groups are left and teams finish sooner in most of them, no if five are left and they don't, and unclear if there are fewer. Where cost is given too, work out the extra cost per hour saved. If fewer than three studies give it, say that the cost part is still open. Whether that price is worth paying is for each user to decide."
+
+sources:
+  - title: "Effective strategies for asynchronous software engineering agents"
+    url: "https://arxiv.org/pdf/2603.21489v2"
+  - title: "SquidAgent: parallelize wisely, coordinate efficiently"
+    url: "https://arxiv.org/pdf/2610.08647v1"
+  - title: "Towards optimal agentic architectures for offensive security tasks"
+    url: "https://arxiv.org/pdf/2604.18718v1"
+  - title: "What do additional agents buy? A controlled comparison of single- & multi-agent systems"
+    url: "https://arxiv.org/pdf/2612.28759v1"
+
+findings: []
+ruled_out: []
