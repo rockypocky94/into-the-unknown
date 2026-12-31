@@ -6,7 +6,7 @@ parent: teams-and-worth-the-cost
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "Studies disagree. In a coding study, teams took longer and cost more than one agent with all three models on both tests, partly because joining the pieces had to be done one at a time. Another study built a team system that splits work only when it expects to save time. On nine writing, coding and planning jobs, it took about 8 minutes on average against about 21 for one agent, with similar quality. In a security study, one agent found its first confirmed problem in 53 seconds (the median, or middle, time), while the most accurate team took 112 seconds and cost more per problem found. In a fourth study, on web research with two new models and the same limit on calls to the model, neither was always faster on a typical job, but teams whose helpers ran at the same time took less time on the slowest jobs."
-missing: "A count across studies of how often teams save time without losing quality, and the extra money paid for each hour saved. We didn't find the money cost in the study where the team was faster."
+known: "Unclear: the studies split almost evenly. We counted 13 that timed one agent and a team on the same jobs with the same model, where the team's work was about as good or better. Teams finished at least 20% sooner in most comparisons in 5, and in only a few or none in 6. The other 2 were split about half and half, so the answer depends on how those two are counted. All five faster teams were the authors' own systems. Five studies let us work out a price for the time saved: from nothing (the team was cheaper too) to about $70 per hour. In two others, the best team always cost more and took longer. In the one study that times the slowest jobs, teams were at least 20% quicker on them in 11 of 26 comparisons, against 5 of 26 on the typical job."
+missing: "A counting rule, fixed beforehand, for studies that make several comparisons and come out split. More studies would help too: tests of the fast systems by people who didn't build them, and jobs outside coding and web research, which make up most of the count."
 why_unknown: "Many studies report quality and the amount of text used, but not time on the clock. Time also depends on how busy the AI service is and how many agents can run at once."
 settled_by: "One search for studies that report clock time and quality for one agent and a team, using the same model on the same multi-step jobs. If a study has several teams, use the one with the best quality. Leave the study out if that team's quality is more than 2 points below the single agent's. Count a team as sooner if it takes at least 20% less time, using the median (middle) time if given and the average if not. Note times for the slowest jobs separately. The answer is yes if at least five studies by different groups are left and teams finish sooner in most of them, no if five are left and they don't, and unclear if there are fewer. Where cost is given too, work out the extra cost per hour saved. If fewer than three studies give it, say that the cost part is still open. Whether that price is worth paying is for each user to decide."
 
@@ -28,6 +28,142 @@ sources:
     url: "https://arxiv.org/pdf/2604.18718v1"
   - title: "What do additional agents buy? A controlled comparison of single- & multi-agent systems"
     url: "https://arxiv.org/pdf/2612.28759v1"
+  - title: "When parallelism pays off: cohesion-aware task partitioning for multi-agent coding"
+    url: "https://arxiv.org/pdf/2606.00953v1"
+  - title: "Breaking the dependency wall: scaling agent swarms via speculative execution"
+    url: "https://arxiv.org/pdf/2612.30721v1"
+  - title: "When sub-agents work in parallel: the promises and pitfalls of dynamic concurrency in long-horizon coding tasks"
+    url: "https://arxiv.org/pdf/2610.10263v1"
+  - title: "When are parallel subagents effective for coding? An empirical study on repository construction"
+    url: "https://arxiv.org/pdf/2611.33893v1"
+  - title: "Scaling inference-time compute with teams of coding agents"
+    url: "https://arxiv.org/pdf/2610.17471v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear, because the count is too close and one choice flips it. In 13 studies by different author teams where the team's work was about as good as one agent's or better, teams were at least 20% sooner in most comparisons in 5, in a fifth or fewer in 6, and in about half in 2. Count a half-and-half study as sooner and the answer is yes (7 of 13); don't, and it is no (5 of 13). In the five studies that show both time saved and cost, an hour saved cost from nothing to about $70."
+    notes: >-
+      The counting rule. A study counts if it measured clock time and quality for one agent and a team, with the same model on the same multi-step jobs.
+      Each pairing of a model and a set of jobs is one comparison. In each we took the team with the best quality (the quicker one if tied),
+      and dropped the comparison if that team was more than 2 points worse.
+      We then sorted studies by how many of their remaining comparisons had the team at least 20% sooner. The question's rule doesn't say how to
+      handle several comparisons in one study, so this step is ours.
+
+
+      Sooner in most comparisons (5 studies). SquidAgent: 2 of 2, 483 against 1,232 seconds on its main jobs and 260 against 386 on three extra ones.
+      Cohesion-aware coding (University of Texas at Austin): 2 of 2 comparisons, 45% and 52% less time.
+      Two papers by one Stanford group, counted once: 8 of 10, with 20% to 60% less time in those 8; the other two just missed 20%.
+      Kimi K2.5: 3 to 4.5 times quicker to reach the same score, given only as a ratio, by the company that makes the model.
+      Small agents (Qwen3-8B): about 8.5 against 21.8 seconds. The 8.5 is our sum of 7.9 and the 0.6 that the paper adds for its best setup,
+      and the time for one agent that also thinks step by step is only in a chart.
+
+
+      Sooner in few or none (6 studies). Asynchronous coding agents: 0 of 6, always slower. What do additional agents buy: 5 of 26 on the typical (median) job.
+      The 26 come from its Tables 14, 16, 17 and 22, and leave out repeats of the same model and jobs. Several separate tries with a pick at the end count as a team, as the paper itself does.
+      Sub-agents in parallel (three coding agents, five tests): 0, and slower in 14 of 15 before dropping any.
+      Parallel subagents for coding: 1 of 7, counting its random jobs (4) and its hard jobs (3).
+      Teams of coding agents: 0 of the 5 models with times in a table, always slower.
+      Web development teams: 0 of 1.
+      Not counted: the parallel-subagents study's extended runs, because the time limits were set by the researchers and differed. On three jobs with GPT-5.6 Sol, the team averaged
+      71.7 points in about 5.5 hours and one agent 72.9 in about 15.5. On two jobs with Claude Opus 5.5, the team scored higher in 4 hours than one agent in 8.
+      Counting both sets would make it 3 of 9.
+
+
+      About half and half (2 studies). Computer use: exactly 2 of 4, using the rows where manager and helpers are the same model.
+      Solo or Spawn: bug fixing gives 9 of 18 with a split of the work fixed by the researchers, or 10 of 18 if we take the quicker of that and the agent's own choice.
+      Its Table 7 has six more comparisons, 4 of them sooner, but shows only selected tasks, so we left them out.
+      Those times are replayed from logs, not read off the clock. By the clock it is 3 of 7: 2 of 5 on bug fixing when an agent that otherwise worked alone was asked to use helpers,
+      and 1 of 2 on sorting 40 crash reports (48% less time for Claude Opus 5.5, no clear saving for Claude Haiku 5.5).
+      For crash sorting we used only tasks where the agent used helpers in most runs and quality was within 2 points.
+
+
+      How firm it is. Counting only Solo or Spawn as sooner gives 6 of 13, still under half; counting both split studies gives 7. Both readings are fair, so we call it unclear.
+      Dropping the two weaker "sooner" studies (Kimi and small agents) gives 3 to 5 of 11.
+      All five "sooner" studies test a system their own authors built. Most of the jobs are coding or web research.
+
+
+      Cost per hour saved (our arithmetic: extra dollars divided by hours saved, per job). Only comparisons at least 20% sooner.
+      Austin: the team was cheaper both times. Stanford: cheaper in 2 of 8, otherwise about $9 to $63. Parallel subagents: about $70 in its one quicker comparison.
+      Solo or Spawn (replayed time, only the tasks its Table 7 shows): of 6 quicker comparisons, the team was cheaper in 4 and cost about $1 and $2 in the others.
+      Additional agents: cheaper in 3 of its 5 quicker comparisons, and about $0.40 and $3 in the others.
+      In the asynchronous coding and teams-of-coding-agents studies, the best team always took longer and cost more.
+      We found no dollar cost for both sides in the other studies.
+
+
+      Slowest jobs (the time that 90% of jobs beat). Only the "additional agents" study gives this.
+      For the same 26 comparisons, teams took at least 20% less time on them in 11.
+
+
+      Left out, with the direction they point. Security study already listed: slower, but it times the first confirmed problem, not finishing.
+      Open Floor pipeline and AdaptOrch: slower, but against a single call to a model, not an agent.
+      Hydra: quicker, but its time is modelled, not measured. Minecraft teams: quicker, but no quality score.
+      InfoSeeker: quicker with more helpers, but no single agent. Language model teams as distributed systems: mixed, and it gives no quality for each team size.
+      CodeCRDT: 13% slower, but it doesn't say the one-at-a-time version is a single agent.
+
+
+      Where we looked: about 25 web searches on 31 December 2026, several aimed at the last six months, mostly finding arXiv papers. We pulled the full text of about 50 papers and
+      searched each for words about time, then read the tables of those that gave times. Numbers shown only in charts were not read.
+      We couldn't open vals.ai, which has a 2026 test of agent teams building web apps, an ECER 2026 paper, a clinical study on PubMed Central or a LogRocket test.
+    sources:
+      - title: "SquidAgent (sooner)"
+        url: "https://arxiv.org/pdf/2610.08647v1"
+        quote: "Claude Code is also strong (97.1±3.1 %) but substantially slower."
+      - title: "Cohesion-aware task partitioning (sooner, and cheaper)"
+        url: "https://arxiv.org/pdf/2606.00953v1"
+        quote: "reduces latency by 52% (1315 s vs. 2756 s) and cost by 35% ($0.67 vs. $1.03) relative to the sequential"
+      - title: "Scaling agent swarms via speculative execution (sooner)"
+        url: "https://arxiv.org/pdf/2612.30721v1"
+        quote: "reaches 1.75× on Terminal-Bench Science at slightly lower cost per task ($22.74 vs. $23.57)"
+      - title: "Decentralized multi-agent systems with shared context (same group; sooner)"
+        url: "https://arxiv.org/pdf/2606.10662v3"
+        quote: "while cutting latency from 130.75 to 64.77 minutes (2.02×) at a lower Cost/Task ($17.91 vs. $20.31)"
+      - title: "Kimi K2.5 (sooner, company's own report)"
+        url: "https://arxiv.org/pdf/2602.02276v3"
+        quote: "it reduces the execution time required to reach target performance by 3× ∼4.5×compared to a single-agent baseline"
+      - title: "Can small agents collaborate to beat a single large language model? (sooner)"
+        url: "https://arxiv.org/pdf/2601.11327v2"
+        quote: "(7.9 s) is2.8×faster than 8B direct (21.8 s)"
+      - title: "Effective strategies for asynchronous software engineering agents (not sooner)"
+        url: "https://arxiv.org/pdf/2603.21489v2"
+        quote: "multi-agent execution consistently incurs higher API cost than single-agent baselines, and wall-clock runtime is not substantially reduced despite parallel execution"
+      - title: "What do additional agents buy? (typical job, only the teams picked by automatic search)"
+        url: "https://arxiv.org/pdf/2612.28759v1"
+        quote: "they run slower at the median than the selected SAS in all but one comparison"
+      - title: "What do additional agents buy? (Table 16, sooner and cheaper with Claude Sonnet 4.6)"
+        url: "https://arxiv.org/pdf/2612.28759v1"
+        quote: "Two attempts with selection (2×)67.0+0.7[−1.3,+3.2]2.02108.0 527 / 1,495"
+      - title: "What do additional agents buy? (Table 16, the single agent it beat)"
+        url: "https://arxiv.org/pdf/2612.28759v1"
+        quote: "Continuation agent (2×) 66.3 – 2.69 96.4 995 / 2,147"
+      - title: "What do additional agents buy? (slowest jobs)"
+        url: "https://arxiv.org/pdf/2612.28759v1"
+        quote: "the hand-designed BrowseComp-Plus MAS lowers 90th-percentile latency to 0.65–0.76×the SAS"
+      - title: "When sub-agents work in parallel (not sooner)"
+        url: "https://arxiv.org/pdf/2610.10263v1"
+        quote: "Mean runtime increases for all three agents overall and in 14 of the 15 agent-benchmark combinations in Table 2."
+      - title: "When are parallel subagents effective for coding? (sooner in 1 of 7)"
+        url: "https://arxiv.org/pdf/2611.33893v1"
+        quote: "It costs 2.6 to 3.2 times as much as Single (Table 4; 3.8 on NL2Repo in Table 3) and, except with GPT-6 Sol, does not run longer."
+      - title: "Scaling inference-time compute with teams of coding agents (not sooner)"
+        url: "https://arxiv.org/pdf/2610.17471v1"
+        quote: "Teams outperform solo agents, but incur higher inference and wall-clock costs."
+      - title: "When the mythical man-month meets agentic web systems (not sooner)"
+        url: "https://arxiv.org/pdf/2611.19140v1"
+        quote: "STM requires more execution time on average, with 214.5 seconds compared with 159.7 seconds for Claude Code"
+      - title: "Multi-agent computer use (half and half)"
+        url: "https://arxiv.org/pdf/2606.01533v1"
+        quote: "We observed that wall-clock time on Online-Mind2Web tasks actually increase, as the tasks are largely serial"
+      - title: "Solo or spawn (crash sorting, by the clock)"
+        url: "https://arxiv.org/pdf/2612.41716v1"
+        quote: "Claude Opus 5.5 takes 48% less elapsed time inFREEthan inSOLOwith similar diagnosis rates (83% versus 84%)"
+      - title: "Solo or spawn (bug fixing)"
+        url: "https://arxiv.org/pdf/2612.41716v1"
+        quote: "more delegation does not reliably shorten the wait"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all 14 cited papers and rechecked the tables behind each study's count, and the sorting holds: 5 mostly sooner, 6 rarely or never, 2 about half (for example 5 of 26 on the median and 11 of 26 on the slowest jobs in \"additional agents\", 8 of 10 for the two Stanford papers, 1 of 7 for parallel subagents, 2 of 4 for computer use), as do the costs per hour I recomputed (Stanford about $9 to $63, parallel subagents about $70). It does not claim to settle the question, but the weakest point is that \"unclear\" is its own reading: the settling rule keeps \"unclear\" for fewer than five studies, and a strict reading (half is not \"most\") would give \"no\" at 5 of 13, which the finding does disclose. The flip to \"yes\" needs both split studies counted as sooner, and Solo or Spawn is shaky there: its 9 of 18 uses replayed time and a researcher-set split with four cores per worker, while by the clock it is 3 of 7. Kimi's saving is only a company-reported ratio at matched scores, and I did not repeat the literature search or check the studies left out."
 ruled_out: []
