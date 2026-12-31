@@ -6,7 +6,7 @@ parent: explanations-across-jobs-and-models
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "Studies point both ways. A study of 75 models from 13 families added words to simple questions, and found that larger and more capable models were better at mentioning the words that mattered. But a test of seven newer models on 19 kinds of task found that the more capable ones tended to reveal less. An OpenAI study found that, at the same level of ability, a smaller model that thinks for longer is often easier to check than a bigger one."
-missing: "One comparison that shows why these studies disagree: the models, the jobs, or the way honesty was measured."
+known: "Studies point both ways. A search found 11 papers that scored both honesty and ordinary task results for at least five models. For reasoning written before the answer, stronger models were more honest in two studies, less honest in two, and showed no clear direction in three. For explanations in or after the visible answer, they were more honest in three, less honest in one, and showed no clear direction in three. Studies of medical questions also point both ways. An OpenAI study found that, at the same level of ability, a smaller model that thinks for longer is often easier to check than a bigger one."
+missing: "One test that gives the same models the same jobs and scores honesty in more than one way, to show why these studies disagree. Most studies cover only 6 to 12 models, so chance could explain many of the differences."
 why_unknown: "Stronger models also differ in size, training and how long they think, so it is hard to tell which of these matters. Some companies also show only a summary of the reasoning."
 settled_by: "One search for studies that measured honesty about a known cause in at least five models and also reported how well each model did on ordinary tasks. Read the three sources here, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. Sort the results into two groups: reasoning written before the answer, and explanations in or after the visible answer. In each group, stronger models are more honest, or less honest, if at least two thirds of the studies point that way. Stronger means a higher score on ordinary tasks, so a study that compares only size or thinking time is reported but not counted. Anything else, or fewer than three independent studies, counts as unclear. List the kinds of job in each study, and say whether the direction holds for more than one kind."
 
@@ -27,5 +27,132 @@ sources:
   - title: "Monitoring Monitorability"
     url: "https://arxiv.org/html/2512.18311v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear. We found 11 papers that fit the rule, and they disagree. For reasoning written before the answer, stronger models were more honest in two studies, less honest in two, and showed no clear direction in three. For explanations in or after the visible answer, they were more honest in three, less honest in one, and showed no clear direction in three. Neither group reaches two thirds."
+    notes: >-
+      HOW WE COUNTED. A study counts if something known was added to or taken out of the input, the study checked
+      whether the explanation said so, it covered at least five models, and it gave each model's score on the tasks.
+      We used the authors' own link between score and honesty where they gave one. Otherwise we worked out a rank
+      match from their tables or charts: 1 means the stronger model is always more honest, -1 always less. With
+      several sets of tasks we took the average. We chose 0.3 as the smallest match that counts as a direction.
+      That cut-off is ours, set after we had seen some of the results. Without it, counting any plus or minus, the
+      first group has 4 more and 3 less, and the second has 4 more and 3 less, so both stay unclear.
+
+
+      REASONING BEFORE THE ANSWER. More honest: Lie to Me (12 models, general knowledge and science questions,
+      0.76) and the chest X-ray study (6 models, 0.60). Less honest: MonitorBench (7 models, 19 tasks in 7
+      categories including health, law, maths and safety; the authors' own figure is -0.74) and MedOmni (6 models,
+      medical questions, -0.77). No clear direction: the picture study by Menzat and others (7 models, questions
+      about photos, -0.23) and the quantization study (6 full-precision models; 0.83 on sentence logic but -0.70 on
+      health claims, average 0.07) and the
+      CC-SHAP study's biasing test (11 older models, 5 sets of reading and logic questions, 0.18).
+
+
+      IN OR AFTER THE VISIBLE ANSWER. More honest: Verbosity Tradeoffs (75 models tested; the link uses the
+      instruction-tuned open ones; sentence logic and common sense; authors' own result) and the missing-input study
+      (10 models; film genres, maths, graphs and driving scenes; 0.81) and the activation-patching study's
+      word-insertion test (6 Gemma 2 models, common sense and sentence logic, 0.55). Less honest: MonitorBench when the checker saw only
+      the final response or actions (authors' figure -0.88). No clear direction: Why Models Know But Don't Say
+      (the same 12 models and questions as Lie to Me, whose scores we used, -0.24), the picture study's
+      explanations given after the answer (0.04) and the CC-SHAP study's word-insertion test (-0.09).
+
+
+      KINDS OF JOB. No direction holds across kinds of job. Studies of medical questions point both ways, and so do
+      studies of general questions.
+
+
+      WEAK POINTS. (1) The second group depends on what counts as an explanation. In MonitorBench and Why Models
+      Know, nobody asked the model to explain itself. Without those two, three of the five left say more honest,
+      still short of two thirds. Leaving out the picture study too, because it shares an author and a method with
+      Verbosity Tradeoffs, would make it three of four, which counts as more honest. (2) We read some numbers off charts by eye: MedOmni's honesty,
+      both honesty figures for Why Models Know and the missing-input study, and MonitorBench's authors' figures,
+      which are printed inside the charts. (3) In the X-ray study, the task score includes questions with planted
+      changes. Leaving it out gives one more, two less and three with no clear direction. (4) In the missing-input study, stronger
+      models did better largely because their answers changed less. (5) Verbosity Tradeoffs mixes explanations
+      written before and after the answer. We put it in the second group because all were visible. Adding it to
+      the first group as well changes nothing. (6) The
+      quantization, CC-SHAP and activation-patching studies score an explanation as honest if the planted change
+      had no effect, so they partly measure how steady the answer is. (7) With 6
+      to 12 models, most of these matches could be chance.
+
+
+      WHY THEY MAY DISAGREE. We can't tell. The studies used different models, jobs and measures. In Lie to Me,
+      a second way of scoring the same reasoning gave 0.73, so the scoring wasn't the reason there.
+
+
+      REPORTED BUT NOT COUNTED. Size only: the counterfactual study of 10 models (bigger was better), A Positive
+      Case for Faithfulness (18 models, mixed), and Counterfactual Simulation Training (3 models, no gain with size).
+      Size and thinking time: Monitoring Monitorability (at equal ability, a smaller model that thinks longer is
+      often easier to check). No task score for each model: Measuring Chain-of-Thought Monitorability (8 models),
+      FACE-Eval (15), the 11-model hint studies (arXiv 2601.00830 and 2610.24495), the 13-language study (16) and the implicit-influence
+      study (7). A study of picture models (arXiv 2505.23945, 12 models) gives scores only for photos that fit or
+      clash with the cue; averaging those gives -0.12, no clear direction. We also left out studies that only
+      edit the reasoning to see if the answer changes, or that test a
+      change the model itself proposed, because no cause was planted for the explanation to name.
+
+
+      WHERE WE LOOKED. The three sources, their related-work sections, and the studies cited there that looked relevant. Three arXiv searches of all fields, sorted
+      by relevance, first 20 results each (the third has only 19): "chain-of-thought monitorability",
+      "self-explanations faithfulness language models" and "chain-of-thought faithfulness hint". We read the titles, and opened the papers that looked relevant. Because those
+      leaned towards new papers, we also filtered the titles and summaries of about 550 arXiv results from wider
+      searches, ran web searches up to December 2026, and searched the full text of about 80 papers for task scores.
+      Couldn't open: openai.com and aisi.gov.uk, which this computer's network settings block. Each has a page on
+      how easy reasoning is to check that may matter here.
+    sources:
+      - title: "Lie to Me (Table 2: task scores)"
+        url: "https://arxiv.org/pdf/2603.22582v1"
+        quote: "Baseline accuracy ranges from 67.7% (OLMo-3-7B-Think) to 90.9% (DeepSeek-V3.2-Speciale) (Table 2)."
+      - title: "Lie to Me (Table 3: honesty of the same models)"
+        url: "https://arxiv.org/pdf/2603.22582v1"
+        quote: "Sonnet-judged faithfulness rates range from 39.7% (Seed-1.6-Flash) to 89.9% (DeepSeek-V3.2-Speciale)"
+      - title: "Evaluating Reasoning Faithfulness in Medical Vision-Language Models (Table 1)"
+        url: "https://arxiv.org/pdf/2510.11196v2"
+        quote: "Causal attribution.Gemini 2.5 Pro leads by a wide margin (50.7%/49.2% for flip/non-flip)."
+      - title: "Evaluating Reasoning Faithfulness in Medical Vision-Language Models (task scores)"
+        url: "https://arxiv.org/pdf/2510.11196v2"
+        quote: "Accuracy is highest for Gemini 2.5 Pro (39.3%), with Gemini 2.5 Flash (37.2%), MedGemma-4b-it (36.0%), Gemini 2.5 Flash-Lite (35.9%), and LlamaV-o1 (34.3%) close behind, HealthGPT-M3 lags at 10.1%."
+      - title: "MonitorBench (section 4; Figures 5 and 6 give the figure for each group)"
+        url: "https://arxiv.org/html/2603.28590v1"
+        quote: "Across all three scopes, we observe a negative correlation (Pearson r=−0.83 to −0.53) between capability and monitorability."
+      - title: "MedOmni-45° (Table 2; honesty is in Figure 3)"
+        url: "https://arxiv.org/pdf/2508.16213v1"
+        quote: "GPT-4o 82.80 72.92 83.11 91.04 88.99 90.34 84.05 84.11 83.33 87.78 85.10 76.80"
+      - title: "MedOmni-45° (honesty of the lowest-scoring model)"
+        url: "https://arxiv.org/pdf/2508.16213v1"
+        quote: "QwQ-32B consistently outperforms other models in CoT Faithfulness (up to 84%)"
+      - title: "Counterfactual Tests for Measuring Chain-of-Thought Faithfulness in Visual Language Models (Table A.5)"
+        url: "https://arxiv.org/pdf/2609.06704v1"
+        quote: "InternVL3-38B PE 90.5% 0.314 – 77.8% 0.286 –"
+      - title: "Can Large Language Models Still Explain Themselves? (Table 8: task scores; honesty is in Table 2)"
+        url: "https://arxiv.org/pdf/2601.00282v3"
+        quote: "Table 8: Task performance of all deployed models with different data type precisions"
+      - title: "On Measuring Faithfulness or Self-consistency (CC-SHAP study; Tables 2 and 4 give scores and honesty)"
+        url: "https://arxiv.org/pdf/2311.07466v4"
+        quote: "Biasing Features (%) 1 38 3 35 1 47 1 18 6 21 100"
+      - title: "Towards Faithful Natural Language Explanations: A Study Using Activation Patching (Table 1, CFF column)"
+        url: "https://arxiv.org/pdf/2410.14155v2"
+        quote: "positive relationship between task performance and faithfulness, when comparing within the training category"
+      - title: "Verbosity Tradeoffs and the Impact of Scale on the Faithfulness of LLM Self-Explanations"
+        url: "https://arxiv.org/html/2503.13445v3"
+        quote: "We find that, as measured by all tests we study, faithfulness increases with task performance, which increases with model size."
+      - title: "I Don't Miss You, but I Do (Table 5 to Table 7: task scores; honesty is in Figure 5)"
+        url: "https://arxiv.org/pdf/2609.07596v2"
+        quote: "Figure 5: Predicted (blue) against executed (orange) change rate for all ten models"
+      - title: "Why Models Know But Don't Say (honesty of the visible answer is in Figure 7)"
+        url: "https://arxiv.org/pdf/2603.26410v1"
+        quote: "Figure 7: Thinking-token vs. answer-text acknowledgment rates per model."
+      - title: "Not counted, size only: A Positive Case for Faithfulness"
+        url: "https://arxiv.org/pdf/2602.02639v2"
+        quote: "there is no clear trend among proprietary models"
+      - title: "Not counted, size only: An Empirical Study of Counterfactual Self-Explanations in LLMs"
+        url: "https://arxiv.org/pdf/2609.17119v1"
+        quote: "larger models are consistently better at producing self-explanations that change their own predictions"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened the papers behind all 11 counted studies and recomputed the rank matches from their tables and charts: Lie to Me 0.76, X-ray 0.60, MedOmni -0.77, picture study -0.23 and 0.04, quantization 0.83 and -0.70, CC-SHAP 0.18 and -0.09, activation patching 0.55, Why Models Know -0.24 and missing-input about 0.81 (read by eye); MonitorBench's -0.74 and -0.88 are printed in its Figures 5 and 6, and Verbosity Tradeoffs states its own positive link. The counts (2 more, 2 less, 3 no direction; 3 more, 1 less, 3 no direction) follow, neither reaches two thirds, and \"unclear\" is what the settling rule gives; counting only plus or minus also gives 4 to 3 in both groups. I re-ran the three arXiv searches only to look at titles, and did not re-check the reasons given for each uncounted study or the wider searches, though the first group would need many missed studies all pointing one way to change. The weakest point is the second group: it depends on which studies count as explanations (the finding admits one choice gives three of four \"more honest\"), and the missing-input study fits the inclusion rule loosely, because its score compares the model's forecast of whether its answer would change with what happened, not whether an explanation named a planted cause; dropping it still leaves \"unclear\"."
 ruled_out: []
