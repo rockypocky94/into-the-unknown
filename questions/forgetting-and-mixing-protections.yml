@@ -6,7 +6,7 @@ parent: forgetting-and-many-updates
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,14 +14,73 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: low
 
-known: "Mixing can help with what the updates taught. In a study with 100 small sets of questions and answers, the best single method, practice on examples the model wrote itself, kept 8.1% on average, and the best mix kept 34.9%. Two of the methods helped each other more than their separate gains would suggest. But some pairs got in each other's way, and what the model knew before suffered badly. Its average on four general tests fell from 69.4% to below 30% in every mix tested that way."
-missing: "Whether other studies agree, and whether a mix can help both kinds of knowledge at once. The study above didn't give general scores for each method alone, and it tested with the same questions it trained on, so it shows memorising more than usable knowledge. Even a yes here doesn't mean a mix keeps 90%."
+known: "It is unclear. We found only three studies that come close to a fair test, and they disagree. Each gave a model at least five updates and tested both kinds of knowledge. In one, no mix beat every single method on both on two of its three models, and a third model showed only a tiny gain. In another, a mix helped with older web text, but the scores on general tests didn't improve. In the third, a mix won on both, but it isn't certain that one of its two parts counts as a protection. Mixing can clearly help with what the updates taught. In a separate study with 100 small sets of questions and answers, the best single method kept 8.1% on average, and the best mix kept 34.9%. But general scores fell from 69.4% to below 30% in every mix tested that way, and that study gave no general scores for each method alone."
+missing: "More studies that test each protection alone and mixed, with the same training settings, and that score both kinds of knowledge and show the spread between runs. None of the three studies does all of this. It also needs an agreed list of what counts as a protection, because two of the three studies depend on that. Even a yes here wouldn't mean a mix keeps 90%."
 why_unknown: "Most studies compare whole methods and don't test each part alone. Many also score only the new material or only the old."
 settled_by: "One search for studies that gave a language model at least five updates in a row, and tested a mix of two or more kinds of protection against each kind alone. Each study must test both what the updates taught and what the model knew before the first one. Mixing helps if one and the same mix beats every single method in that study on both, by more than the spread between runs where that is given. At least three independent studies are needed. Yes: mixing helps in at least three quarters of them. No: it doesn't in at least three quarters. Anything else, or too few studies, is unclear."
 
 sources:
   - title: "Continual learning mechanisms compose for long-horizon memorization"
     url: "https://arxiv.org/pdf/2609.06986v1"
+  - title: "Unlocking the power of function vectors for characterizing and mitigating catastrophic forgetting in continual instruction tuning"
+    url: "https://arxiv.org/pdf/2502.11019v2"
+  - title: "TiC-LM: a web-scale benchmark for time-continual LLM pretraining"
+    url: "https://arxiv.org/pdf/2504.02107v3"
+  - title: "GeRe: towards efficient anti-forgetting in continual learning of LLM via general samples replay"
+    url: "https://arxiv.org/pdf/2508.04676v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear: we found too few fair tests, and they disagree. Only three studies gave a language model at least five updates, tested a mix of two kinds of protection against each kind alone, and scored both new and earlier knowledge. By the question's rule, mixing helped in one and didn't in two. In two of the three, including the one where it helped, it is debatable whether one part of the mix is a protection at all. Without those two, only one study is left, and mixing didn't help there."
+    notes: "HOW WE COUNTED. A protection is anything the study itself reports as reducing forgetting. We sorted them into four kinds: practising old or general material, holding the model close to its earlier behaviour, limiting how much or which parts change, and keeping updates apart or merging them. A mix needs two different kinds, and each must also be tested without the other. When a study had several series of updates, we averaged them.
+
+      STUDY 1, DIDN'T HELP (function vectors, 5 or 6 updates, three 7 to 8 billion parameter models). The mix with practice added a method that holds the model close to its earlier behaviour. We added the paper's printed gains to its base scores and averaged its four series. General score, then score on the taught tasks: on Llama 2 the mix got 50.3 and 55.9, holding close alone 50.9 and 54.7, practice alone 46.5 and 55.7. On Mistral the mix got 48.0 and 56.2, holding close alone 48.9 and 54.5. On Llama 3 the mix was ahead on both, but by only 0.05 points on the general score (54.10 against 54.05). Averaged over the three models, the mix got 50.8 and 55.0, and holding close alone 51.3 and 53.0, so the mix wins on taught tasks but not on general ones. Two other mixes, tested on Llama 2 only, also failed on average. Taking each series separately, a mix beat every single method on both scores in 1 of 12 cases. The paper gives no spread between runs in these tables.
+
+      STUDY 2, DIDN'T HELP (TiC-LM, 113 monthly sets of web text, 3 billion parameters). The mix was practice plus a learning rate that shrinks over the updates. With half of each update used for practice, the mix did better on past months (-0.002 against 0.007, lower is better) but worse on the average of 22 general tests (49.3 against 50.1, with a spread of 0.3). With practice shared equally over all months, it was -0.003 against 0.001, and 49.3 against 49.4. A shrinking learning rate is a training setting, so some would not call it a protection. The past-months score also covers web text in general, not single facts.
+
+      STUDY 3, HELPED (GeRe, 15 updates, averages of 3 runs, no spread given). The mix was practice on general text plus LoRA, which trains a small add-on and leaves the rest of the model alone. It got 58.7 on a general test and 75.5 on the taught tasks. LoRA alone got 55.8 and 73.4, a stricter form of LoRA 55.9 and 73.7, and practice alone at most 55.6 and 44.0. But the runs with and without LoRA used different learning rates and training lengths, and another study we opened (CoLES) found that LoRA forgets more than ordinary training. The paper's own method adds a third part, which it never tests alone.
+
+      WITH OTHER RULES. Counting all three gives one yes and two noes, which is short of the three quarters needed either way. Leaving out both debatable studies gives one no. Leaving out one gives two studies. All of these are unclear.
+
+      NEAR MISSES. The study of 100 question sets (2609.06986) gives general scores only for mixes. SEEKR (2411.06171) mixes practice with copying the older model over 8 updates and beats practice alone on both, but it gives no general scores for copying alone. SuRe (2511.22367), a five-domain study (2611.02746) and CoLES (2612.40958) test parts or mixes but have no separate test of earlier general knowledge. In ELLA (2601.02232), practice is only tested together with LoRA. Studies that found gains from mixing after a single update (2512.22337) don't count here.
+
+      WHERE WE LOOKED. Web searches and arXiv title and abstract searches on 31 December 2026, including papers from July to December 2026. We opened more than 100 papers. We read the results tables of the closest ones, and searched the full text of the rest for general tests, protection names and mixes, so a mix described in unusual words could have been missed. We found no other study that fits, which doesn't mean there is none. We couldn't open a bioRxiv paper on episodic memory in language models (2026.08.24.746712), a GitHub project that teaches a model new facts in steps (continual-knowledge-lora), or the text of MyGO (2508.21296). We didn't rerun any study."
+    sources:
+      - title: "Unlocking the power of function vectors for characterizing and mitigating catastrophic forgetting in continual instruction tuning, Table 2 (Llama 2, holding close alone: base scores)"
+        url: "https://arxiv.org/pdf/2502.11019v2"
+        quote: "LoraInc 47.16 30.94 19.35 45.83 27.71 83.80 47.55 37.23 54.33 46.17 38.08 41.20"
+      - title: "The same paper, Table 2 (Llama 2, holding close alone: gains to add)"
+        url: "https://arxiv.org/pdf/2502.11019v2"
+        quote: "+FVG +3.34 +25.25 +2.84 +3.98 +25.53 +1.70 +2.65 +15.78 +3.52 +6.92 +16.17 +12.13"
+      - title: "The same paper, Table 2 (Llama 2, practice alone, then the gains when mixed)"
+        url: "https://arxiv.org/pdf/2502.11019v2"
+        quote: "InsCL 45.80 41.79 27.14 44.03 35.69 81.67 49.76 43.09 60.83 46.46 41.63 52.95 +FVG +2.65 +8.30 +0.91 +5.00 +16.11 +1.23 +0.98 +8.32 -2.22 +6.70 +11.04 +0.92"
+      - title: "TiC-LM, Table 3 (general tests in the last column, practice alone)"
+        url: "https://arxiv.org/pdf/2504.02107v3"
+        quote: "Replay (α= 1/2) 440B 0.000 -0.008 -0.011 0.0290.038 0.044 50.1"
+      - title: "TiC-LM, Table 3 (general tests in the last column, the mix)"
+        url: "https://arxiv.org/pdf/2504.02107v3"
+        quote: "Replay (α= 1/2) + AR 440B -0.015 -0.019 -0.017 0.036 0.0390.043 49.3"
+      - title: "TiC-LM, Table 2 (past months in the first score column, practice alone)"
+        url: "https://arxiv.org/pdf/2504.02107v3"
+        quote: "Replay (α= 1/2) 440B 3B 0.007 0.007 0.151 0.010 0.013 0.059 0.005 -0.000 0.099"
+      - title: "TiC-LM, Table 2 (past months in the first score column, the mix)"
+        url: "https://arxiv.org/pdf/2504.02107v3"
+        quote: "Replay (α= 1/2) + AR 440B 3B -0.002 0.016 0.154 -0.001 0.009 0.057 -0.009 -0.002 0.098"
+      - title: "GeRe, Table 3 (LoRA alone, then LoRA with practice: general test, taught tasks, combined)"
+        url: "https://arxiv.org/pdf/2508.04676v1"
+        quote: "Baseline 55.7620 73.3944 63.3746 BaselineR 58.6515 75.5310 66.0296"
+      - title: "GeRe, Table 2 (no protection, then practice alone in its two forms)"
+        url: "https://arxiv.org/pdf/2508.04676v1"
+        quote: "Baseline 38.3213 37.4720 37.8919 BaselineR 50.5332 39.2741 44.1979 w/ BI 55.5556 43.9903 49.1011"
+      - title: "CoLES: a continual learning evaluation suite for forgetting and plasticity in LLM post-training"
+        url: "https://arxiv.org/pdf/2612.40958v1"
+        quote: "shared LoRA learns less and forgets more than full fine-tuning"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened the function-vector, TiC-LM, GeRe and CoLES papers plus SEEKR, ELLA, SuRe, 2609.06986 and 2611.02746; the quotes are in context, and recomputing the function-vector averages gave the stated numbers, including the 1 of 12 count. GeRe does credit LoRA with \"strong anti-forgetting ability\", so counting it as one yes against two noes follows the stated rule, and every way of dropping the debatable studies still leaves fewer than three, so \"unclear\" follows. Weakest point: the classification of LoRA and of the learning-rate schedule as protections decides how many studies count, and GeRe's with/without LoRA runs differ in learning rate and epochs, though the finding says all this; it also leaves out TiC-LM's smaller-budget runs, where the half-practice mix scores slightly higher on general tests (49.2 against 49.0 at 3B, 45.9 against at most 45.7 at 1B) but loses slightly on past months, so that study is still a \"didn't help\". I also checked TRACE, SSR, AIMMerging and three other papers from my own short search and found no missed study that clearly qualifies, but I did not repeat the full search or try the three sources listed as unopened."
 ruled_out: []
