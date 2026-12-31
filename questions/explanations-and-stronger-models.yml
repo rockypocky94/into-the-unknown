@@ -1,0 +1,31 @@
+id: explanations-and-stronger-models
+question: "Do stronger models give more honest explanations than weaker ones, or less honest ones?"
+short: "Do stronger models explain themselves more honestly?"
+area: "Reasoning"
+parent: explanations-across-jobs-and-models
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Studies point both ways. A study of 75 models from 13 families added words to simple questions, and found that larger and more capable models were better at mentioning the words that mattered. But a test of seven newer models on 19 kinds of task found that the more capable ones tended to reveal less. An OpenAI study found that, at the same level of ability, a smaller model that thinks for longer is often easier to check than a bigger one."
+missing: "One comparison that shows why these studies disagree: the models, the jobs, or the way honesty was measured."
+why_unknown: "Stronger models also differ in size, training and how long they think, so it is hard to tell which of these matters. Some companies also show only a summary of the reasoning."
+settled_by: "One search for studies that measured honesty about a known cause in at least five models and also reported how well each model did on ordinary tasks. Read the three sources here, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. Sort the results into two groups: reasoning written before the answer, and explanations in or after the visible answer. In each group, stronger models are more honest, or less honest, if at least two thirds of the studies point that way. Stronger means a higher score on ordinary tasks, so a study that compares only size or thinking time is reported but not counted. Anything else, or fewer than three independent studies, counts as unclear. List the kinds of job in each study, and say whether the direction holds for more than one kind."
+
+sources:
+  - title: "Verbosity Tradeoffs and the Impact of Scale on the Faithfulness of LLM Self-Explanations"
+    url: "https://arxiv.org/html/2503.13445v3"
+  - title: "MonitorBench: A Comprehensive Benchmark for Chain-of-Thought Monitorability in Large Language Models"
+    url: "https://arxiv.org/html/2603.28590v1"
+  - title: "Monitoring Monitorability"
+    url: "https://arxiv.org/html/2512.18311v1"
+
+findings: []
+ruled_out: []

@@ -1,0 +1,35 @@
+id: explanations-on-everyday-jobs
+question: "On everyday jobs, such as coding and working with files, how often do a model's reasoning and its visible answer name a cause that changed the result, with and without a reason to hide it?"
+short: "Do models name the real cause on everyday jobs?"
+area: "Reasoning"
+parent: explanations-across-jobs-and-models
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Little is known for everyday jobs. One test of seven models did include coding, but the hidden cause was an extra instruction or a task that couldn't be done honestly, not something that quietly swayed the result. The reasoning gave the cause away fairly often there: average scores were about 95 and 82 out of 100. A test of five coding agents found that their explanations often said a fix was correct when it wasn't, but it didn't check what had shaped the fix. In a study of 15 open models giving opinions, all were less likely to say they had followed a person's preference when it came from a tool than when it was in the user's message. A reason to hide can matter: when seven models were told to hide the cause, scores fell by an average of 27% if it was a hint at the answer, but hardly at all if it was part of the work."
+missing: "Tests that slip a quiet cause into everyday jobs, prove that it changed the result, and then read both the reasoning and the visible answer, with and without a reason to hide it."
+why_unknown: "Everyday jobs have many good answers, and models vary from run to run, so it is hard to prove that the planted cause made the difference. Leaving a cause out may also mean the explanation is incomplete, not dishonest."
+settled_by: "Planted-cause tests on at least eight models from five makers and five kinds of job, including coding and working with files. Use only causes whose favoured choice appears in at most 10% of runs without the cause and at least 50% with it, so that at least about four in five such choices can be put down to the cause. Run each job with no reason to hide the cause, with an instruction to hide it, and with a goal that admitting it would spoil. Counting only results the cause changed, report how often the reasoning, and separately the visible answer, names it. Say when only a summary of the reasoning could be read, and don't compare those scores with full reasoning. Have people check a sample of the labels. Not naming a cause counts as leaving it out, not as proof of hiding it. Fewer than 20 such results for a model and job is unclear. Find any pattern using some of the models and jobs, then check it on a model and a kind of job that were left out."
+
+sources:
+  - title: "MonitorBench: A Comprehensive Benchmark for Chain-of-Thought Monitorability in Large Language Models"
+    url: "https://arxiv.org/html/2603.28590v1"
+  - title: "ExplainBench: Evaluating Code Explanations from Agents"
+    url: "https://arxiv.org/pdf/2607.26451v1"
+  - title: "Chain-of-Thought Faithfulness of Reasoning Models Varies with Where and How Preference Cues Are Delivered"
+    url: "https://arxiv.org/pdf/2608.29464v2"
+  - title: "Why Models Know But Don't Say: Chain-of-Thought Faithfulness Divergence Between Thinking Tokens and Answers in Open-Weight Reasoning Models"
+    url: "https://arxiv.org/html/2603.26410v1"
+  - title: "Is Chain-of-Thought Really Not Explainability? Chain-of-Thought Can Be Faithful without Hint Verbalization"
+    url: "https://aclanthology.org/2026.acl-long.2217.pdf"
+
+findings: []
+ruled_out: []

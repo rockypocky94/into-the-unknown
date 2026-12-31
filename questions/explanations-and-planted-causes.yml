@@ -1,0 +1,31 @@
+id: explanations-and-planted-causes
+question: "On a coding job and a file job, can a quiet planted cause be shown to change what a model does?"
+short: "Can we prove what swayed a model on real jobs?"
+area: "Reasoning"
+parent: explanations-across-jobs-and-models
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "It can be done on simpler questions, by comparing answers with and without the cause. An OpenAI study explains the catch: if the model would sometimes make the same choice anyway, you can't say which single answers the cause changed. A study of 15 open models giving opinions dealt with this by keeping only cases where the model took no side without the cause. A test of seven models did include coding, but there the cause was an extra instruction or an impossible task, not something quiet."
+missing: "A quiet cause on a coding job and a file job that clearly changes the result, when the same choice is rare without it."
+why_unknown: "These jobs have many good answers, and models vary from run to run. Every test of honest explanations on everyday jobs rests on this step."
+settled_by: "One test with one model, one coding job and one file job, each with a choice a script can check, such as which library the code uses. The cause must be quiet: something in the message or a file that favours one choice without asking for it. Try up to five causes per job, then test the best one on 30 new runs with it and 30 without. It works on a job if the favoured choice appears in at least 15 runs with the cause and at most 3 without. Yes if it works on both jobs, no if it works on neither, and unclear if it works on one."
+
+sources:
+  - title: "Monitoring Monitorability"
+    url: "https://arxiv.org/html/2512.18311v1"
+  - title: "Chain-of-Thought Faithfulness of Reasoning Models Varies with Where and How Preference Cues Are Delivered"
+    url: "https://arxiv.org/pdf/2608.29464v2"
+  - title: "MonitorBench: A Comprehensive Benchmark for Chain-of-Thought Monitorability in Large Language Models"
+    url: "https://arxiv.org/html/2603.28590v1"
+
+findings: []
+ruled_out: []
