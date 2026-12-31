@@ -1,0 +1,11 @@
+model,doctor_score,mmlu,mmlu_from,medqa,medqa_from,medqa_other,medqa_other_from
+GPT-4o,76.02,84.17,HELM MMLU v1.13.0: 2024-05-13 (version not given in the study),87.67,MedHELM v4.0.0: 2024-05-13,87.67,
+GPT-4-turbo,71.07,81.27,HELM MMLU v1.13.0: 2024-04-09,78.33,HELM Lite v1.13.0: 2024-04-09,78.33,
+o1-preview,74.24,90.8,OpenAI simple-evals (not in HELM),,,95.0,arXiv 2409.15277v1 (another table there swaps two rows)
+Gemini-1.5-pro,76.46,86.88,HELM MMLU v1.13.0: 002 (version not given in the study),76.94,MedHELM v4.0.0: 001,76.94,
+Qwen2.5-7B-Instruct,68.63,72.87,HELM MMLU v1.13.0,60.04,HELM Lite v1.13.0,60.04,
+Qwen2.5-72B-Instruct,72.79,83.37,HELM MMLU v1.13.0,75.35,HELM Lite v1.13.0,75.35,
+Claude-3.5-Sonnet,73.42,87.27,HELM MMLU v1.13.0: 20241022 (version not given in the study),86.48,MedHELM v4.0.0: 20241022,86.48,
+DeepSeek-V3,70.90,87.2,HELM MMLU v1.13.0,80.91,HELM Lite v1.13.0,80.91,
+DeepSeek-R1,81.80,90.8,DeepSeek-R1 README (not in HELM),85.69,MedHELM v4.0.0,85.69,
+HuatuoGPT-o1-7B,70.35,,,,,71.6,arXiv 2505.03981 table of earlier results

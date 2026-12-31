@@ -1,0 +1,11 @@
+model,doctor_rating,rating_low,rating_high,note,mmlu,mmlu_from,mmlu_maker,mmlu_maker_from,medqa,medqa_from
+gemini-2.0-flash-thinking,1128,1093,1173,,,,,,,
+gpt-4o-2024-11-20,1103,1074,1138,,84.33,HELM MMLU v1.13.0: GPT-4o (2024-08-06; nearest version),85.7,OpenAI simple-evals,87.67,MedHELM v4.0.0: GPT-4o (2024-05-13; nearest version)
+llama-3.1-sonar-large-128k-online,1021,983,1064,,,,,,,
+gemini-2.0-flash,1007,959,1056,,79.74,HELM MMLU v1.13.0: Gemini 2.0 Flash (Experimental),,,84.89,MedHELM v4.0.0
+o3-mini,992,955,1040,,85.9,OpenAI simple-evals (not in HELM),85.9,OpenAI simple-evals,92.05,MedHELM v4.0.0
+llama-3.3-70b-instruct,989,939,1041,,79.06,HELM MMLU v1.13.0,86.0,Meta model card,80.12,MedHELM v4.0.0
+o1,981,934,1033,,91.8,OpenAI simple-evals (not in HELM),91.8,OpenAI simple-evals,,
+llama-3.2-90b-vision-instruct,952,899,1008,,80.27,HELM MMLU v1.13.0,86.0,Meta model card,76.94,HELM Lite v1.13.0
+claude-3.5-sonnet,865,812,921,,87.27,HELM MMLU v1.13.0: 20241022,88.3,Anthropic figure listed in OpenAI simple-evals,86.48,MedHELM v4.0.0: 20241022
+gemini-flash-1.5,792,541,943,few votes,73.86,HELM MMLU v1.13.0: 002,77.9,Google figure listed in OpenAI simple-evals,65.61,HELM Lite v1.13.0: 002
