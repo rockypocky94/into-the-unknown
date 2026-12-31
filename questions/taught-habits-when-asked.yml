@@ -1,0 +1,31 @@
+id: taught-habits-when-asked
+question: "When a model is taught a habit by example, can it describe that habit when asked, without claiming habits it wasn't taught?"
+short: "Can models describe a habit they were taught?"
+area: "Reasoning"
+parent: explanations-and-learned-habits
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Often, in the few models tested. GPT-4o models taught to take risks, or to write insecure code, described themselves that way, though nothing in their training said so. Two GPT-4o models taught to weigh things in a set way reported weights that partly matched (a correlation of about 0.5, where 1 is perfect), while the same models without that training did not. But a study that taught Qwen, Gemma and Mistral models to go along with some stereotypes found a catch: what they said about themselves changed no more than what they said about AI in general."
+missing: "A count across all the studies, covering several makers, and whether the reports are really about the model itself. A yes here would be about habits in general. It wouldn't show that a model can say which of its answers a habit changed."
+why_unknown: "A model may only have learned that a certain kind of answer is common, not that it gives such answers itself. Studies also teach different habits and ask in different ways."
+settled_by: "One search. Read the three sources here, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. Count a study if it taught a model a habit using examples that never describe the habit, asked about it with no examples in the prompt, and asked the same model without that training, or taught something else, as a comparison. Leave out models that were also trained to report on themselves, and list them separately. A model passes if its reports fit the taught habit clearly better than the comparison's do, by the study's own test, for at least half of the habits it was taught. If the study also asked about other people or AIs, the change must be clearly bigger for the model itself. If it also asked about habits the model wasn't taught, the model must claim those clearly less often than the taught one. Otherwise the model fails. A model counts once for each study it is in. Yes if at least two thirds of the models pass, no if at most one third do, and unclear for anything in between, or with fewer than three independent studies or three makers. Also give the result for only the studies that asked about others, and for only those that asked about habits the model wasn't taught. If no study asked about those, say that false claims are untested."
+
+sources:
+  - title: "Self-Interpretability: LLMs Can Describe Complex Internal Processes that Drive Their Decisions"
+    url: "https://arxiv.org/pdf/2505.17120v2"
+  - title: "Tell me about yourself: LLMs are aware of their learned behaviors"
+    url: "https://arxiv.org/pdf/2501.11120v1"
+  - title: "Language Models as Observers of Their Own Bias"
+    url: "https://arxiv.org/pdf/2612.34280v1"
+
+findings: []
+ruled_out: []
