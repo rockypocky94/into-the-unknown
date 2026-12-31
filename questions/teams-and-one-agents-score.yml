@@ -6,7 +6,7 @@ parent: teams-and-worth-the-cost
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "Often, but not always. A study of 260 setups says teams stop helping much once one agent scores above about 45%. A second group tested this on questions about data, with seven models and five tests. Teams did better in 17 of the 18 cases where one agent scored 45% or less, and worse in 13 of the 17 cases above that. Two other studies found exceptions. In a coding study, teams were still ahead when one agent scored 53% and 57%. In a third study, some teams beat one agent on research reports and everyday tasks even though it scored 51% to 62%."
-missing: "A count across many studies by different groups, to show how often the 45% line is right, whether another line works better, and on which kinds of work it fails."
+known: "Probably no, not one that works across studies. We counted 38 studies that tried one agent and a team with the same AI model on the same jobs. Choosing a team only when one agent scores 45% or less was right 46% of the time, on average per study. A line fitted to the other studies was right 65% of the time. Always choosing a team was right 74% of the time, but about half of these studies were testing their own new team system, and those teams nearly always won. In the 18 studies that weren't, the 45% line was right 56% of the time, against 52% for always choosing a team. The line did work in some studies, such as one on questions about data and one on finding answers in research papers."
+missing: "Whether a line works within one kind of work, for one kind of team, or when both sides get the same total effort. Only 12 of the 38 studies had scores on both sides of 45%. Studies where teams lost may also be published less often."
 why_unknown: "Most studies test only a few kinds of work. Scores on different tests don't mean the same thing: 50% can be half the jobs solved, or half the points on a marking list."
 settled_by: "One search for studies that give scores for one agent and for a team, using the same model on the same multi-step jobs. Leave out the study that proposed the 45% line. If a study has several teams, use the one with the best average. A line is right when the team wins at or below it and one agent wins above it. Test the 45% line. Then, for each study, also test the line that fits all the other studies best. The answer is yes if there are at least six studies by different groups, on three or more kinds of work, and either line is right at least 75% of the time and beats both always picking a team and always picking one agent. Work out the share for each study first and then average the studies, so that one big study can't decide the result. It is no if there are enough studies and neither line does this, and unclear if there are too few."
 
@@ -28,6 +28,83 @@ sources:
     url: "https://arxiv.org/pdf/2603.21489v2"
   - title: "When to use subagents"
     url: "https://arxiv.org/pdf/2609.19759v3"
+  - title: "Does multi-agent collaboration pay when agents serve users? Testing agent scaling in dual-control settings"
+    url: "https://arxiv.org/pdf/2610.27655v1"
+  - title: "When are parallel subagents effective for coding? An empirical study on repository construction"
+    url: "https://arxiv.org/pdf/2611.33893v1"
+  - title: "What do additional agents buy? A controlled comparison of single- & multi-agent systems"
+    url: "https://arxiv.org/pdf/2612.28759v1"
+  - title: "PaperArena: an evaluation benchmark for tool-augmented agentic reasoning on scientific literature"
+    url: "https://arxiv.org/pdf/2510.10909v5"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "No. In 38 studies, choosing a team only when one agent scores 45% or less was right 46% of the time, on average per study. A line fitted to the other studies was right 65% of the time. Both fall short of the 75% needed, and always choosing a team did better (74%)."
+    notes: >-
+      The rule for what counts was written before pulling out the scores, but we had already read about the four studies listed in this file, and some choices had to be added on the way. All are in rule.md, with the studies left out and why.
+
+
+      Case by case: at or below 45%, teams won 58 of 79. Above 45%, one agent won only 52 of 110. Even the single line that fits all 38 studies best, chosen with hindsight, is right just 77% of the time.
+
+
+      Biggest weakness: 20 of the 38 papers put forward their own new team system, and those teams won 93% of the time on average. Leaving them out gives 18 studies: the 45% line is right 56% of the time, a fitted line 64%, always a team 52%, always one agent 48%. So the line helps a little there, but is still far from 75%. The answer also stays no if we drop gaps of 2 points or less, count only scores that are shares of jobs solved, keep only studies with four or more cases, or keep only the 12 studies with scores on both sides of 45%. There the 45% line gets 47%, 45%, 60% and 57%.
+
+
+      The fitted line's result is fragile. It depends on which studies we found, because the fitted line sits so high (72 to 96)
+      that it nearly means always choosing a team. Leaving out any one study gives 64% to 74%, still short of 75%.
+      Leaving out two gives 63% to 77%, and in 10 of the 703 ways of doing that the fitted line would pass.
+      The 45% line's failure is sturdier: it never gets above 48% with one or two studies left out.
+
+
+      Other limits: teams often used more effort than the one agent. Many gaps are small enough to be luck. Ten studies have only one case. One study shares authors with the paper that proposed the line; dropping it changes nothing. For the data study we could only use averages over its five tests. The authors say the line was right in 30 of its 35 single cases.
+
+
+      Where we looked: arXiv's search (33 searches of paper summaries, about 1,300 papers) and 11 web searches on 2026-12-31, including papers from the last six months. We chose papers from their summaries, so some studies were surely missed. All scores come from arXiv papers. We read the results tables, not every page. Two papers print their numbers inside a picture, so we read those by eye and the quote check can't confirm them. Every score and its link is in scores.csv.
+    settles: "The rule asks for at least six studies by different groups on three or more kinds of work; we have 38 on eight. It says no if neither line is right at least 75% of the time and beats both always picking a team and always picking one agent. The 45% line got 46% and the fitted line 65%, against 74% for always a team and 26% for always one agent."
+    results: results/teams-and-one-agents-score/68
+    rerun: "python3 results/teams-and-one-agents-score/68/run.py"
+    sources:
+      - title: "Towards a science of scaling agent systems (proposed the line, not counted)"
+        url: "https://arxiv.org/pdf/2512.08296v3"
+        quote: "tasks where single-agent performance already exceeds 45% accuracy experience negative returns from additional agents"
+      - title: "Same context, different agents (fits the line)"
+        url: "https://arxiv.org/pdf/2610.20959v2"
+        quote: "Orchestration lowers accuracy in 13 of the 17 pairs where the baseline agent scores above .45"
+      - title: "PaperArena (fits the line: one agent 36.10%)"
+        url: "https://arxiv.org/pdf/2510.10909v5"
+        quote: "PaperArena-Hub (Single-Agent) Gemini 2.5 Pro✓ ✗57.89 40.9822.22 58.49 40.00 21.95 56.52 36.0713.5736.10"
+      - title: "PaperArena (fits the line: team 38.78%)"
+        url: "https://arxiv.org/pdf/2510.10909v5"
+        quote: "Gemini 2.5 Pro leads the multi-agent setting with 38.78% overall"
+      - title: "Does multi-agent collaboration pay when agents serve users? (one agent won even below 45%)"
+        url: "https://arxiv.org/pdf/2610.27655v1"
+        quote: "On the two cells where the principle predicts a benefit, the MAS loses by 13 and 22 points"
+      - title: "CooperBench (one agent won even below 45%)"
+        url: "https://arxiv.org/pdf/2601.13295v2"
+        quote: "success rates under the Coop setting is consistently lower than those under Solo settings"
+      - title: "When are parallel subagents effective for coding? (teams won above 45%)"
+        url: "https://arxiv.org/pdf/2611.33893v1"
+        quote: "GPT-5.6 Sol GPT-6 Sol GPT-6.1 Sol Single Multi Single Multi Single Multi Score at a given time 20 minutes 69.4 68.9 66.9 64.0 61.8 66.6 Final 76.2 77.4 69.5 71.0 79.5 84.2"
+      - title: "Agent architecture cost-success trade-offs (team won above 45%: 67.4% for one agent)"
+        url: "https://arxiv.org/pdf/2611.12953v1"
+        quote: "Baseline (FC) 67.4 24.9k (1.0) 24.0s (1.0)"
+      - title: "Agent architecture cost-success trade-offs (team won above 45%: 75.6% for the best team)"
+        url: "https://arxiv.org/pdf/2611.12953v1"
+        quote: "Orchestration-v2 75.6 117.3k (4.7) 73.5s (3.1)"
+      - title: "Towards optimal agentic architectures for offensive security tasks (team won above 45%)"
+        url: "https://arxiv.org/pdf/2604.18718v1"
+        quote: "SAS 120 59.2% 50.8% 10 0 53.0s $0.058 MAS-Indep 120 74.2% 64.2%"
+      - title: "OpenCollab (own team system, won above 45%)"
+        url: "https://arxiv.org/pdf/2609.38345v3"
+        quote: "fails and fails 8.85% that the single agent solves (65.49% vs. 55.75%)"
+      - title: "What do additional agents buy? (one agent mostly won, above and below 45%)"
+        url: "https://arxiv.org/pdf/2612.28759v1"
+        quote: "SAS match or beat every MAS across our benchmarks"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I downloaded the text of all 38 papers and the paper that proposed the line, compared the scores of about 20 studies with their tables (including the two read from pictures), read around most of the quotes, and re-ran the script on a copy: scores and winners matched, output was identical, and neither line reaches 75%, so the \"No\" meets the stated rule. One link needs fixing: the per-model Diagnosis scores (2506.06574) are not in the linked v1 (its Table 1 is a different development set); they are in v2, where they match. The weakest point is that the fitted line's 65% is fragile, because its best cut-off sits near 72 or 93 and nearly means \"always a team\": leaving out one study moves it to between 64% and 74% (never to 75%), but 10 of the 703 ways of leaving out two studies push it past 75% and past always picking a team, so the answer depends on which studies were found and the finding should say so. The 45% line's failure is sturdier (at most 47% with any one study left out), though many single wins are tiny or not statistically significant (such as 42.7 against 45.3 in the customer-service study, which its authors call a tie)."
 ruled_out: []

@@ -1,0 +1,193 @@
+study,source,work,own_team,score_type,model,test,one_agent,team
+Data agents,https://arxiv.org/pdf/2610.20959v2,data analysis,no,points,Opus 5.5,mean of five tests,68.8,61.9
+Data agents,,data analysis,no,points,GPT-6 Astra,mean of five tests,69.6,61.0
+Data agents,,data analysis,no,points,Sonnet 5.5,mean of five tests,61.3,60.0
+Data agents,,data analysis,no,points,GPT-5.5,mean of five tests,21.4,58.1
+Data agents,,data analysis,no,points,GPT-5.4,mean of five tests,21.0,37.2
+Data agents,,data analysis,no,points,Gemini 2.5 Flash,mean of five tests,24.6,24.7
+Data agents,,data analysis,no,points,GLM-4.7-Flash,mean of five tests,14.9,19.0
+CAID,https://arxiv.org/pdf/2603.21489v2,coding,yes,points,Claude Sonnet 4.5,PaperBench,57.2,63.3
+CAID,,coding,yes,points,MiniMax 2.5,PaperBench,10.5,36.1
+CAID,,coding,yes,points,GLM 4.7,PaperBench,38.0,45.4
+CAID,,coding,yes,points,Claude Sonnet 4.5,Commit0-Lite,53.1,59.1
+CAID,,coding,yes,points,MiniMax 2.5,Commit0-Lite,42.3,57.0
+CAID,,coding,yes,points,GLM 4.7,Commit0-Lite,42.9,46.5
+SAIGE,https://arxiv.org/pdf/2609.19759v3,coding,yes,solved,DeepSeek-V4-Pro,Terminal Bench 2.1,76.71,75.50
+SAIGE,,coding,yes,points,DeepSeek-V4-Pro,NL2Repo,48.74,49.23
+SAIGE,,web research,yes,points,DeepSeek-V4-Pro,Deep Research Bench II,51.49,55.23
+SAIGE,,office and business,yes,points,DeepSeek-V4-Pro,AgentIF-OneDay,53.57,71.80
+SAIGE,,coding,yes,solved,GPT-5.6 Luna,Terminal Bench 2.1,77.11,75.10
+SAIGE,,coding,yes,points,GPT-5.6 Luna,NL2Repo,54.06,53.25
+SAIGE,,web research,yes,points,GPT-5.6 Luna,Deep Research Bench II,52.75,55.67
+SAIGE,,office and business,yes,points,GPT-5.6 Luna,AgentIF-OneDay,62.25,74.36
+WideSearch,https://arxiv.org/pdf/2508.07999v2,web research,no,solved,Claude Sonnet 4,WideSearch,2.3,3.6
+WideSearch,,web research,no,solved,Gemini 2.5 Pro,WideSearch,1.5,2.0
+WideSearch,,web research,no,solved,OpenAI o3,WideSearch,4.5,5.1
+WideSearch,,web research,no,solved,Kimi K2,WideSearch,1.1,3.0
+WideSearch,,web research,no,solved,DeepSeek-R1,WideSearch,0.4,0.8
+WideSearch,,web research,no,solved,Doubao-Seed-1.6 thinking,WideSearch,2.6,2.5
+WideSearch,,web research,no,solved,Doubao-Seed-1.6 non-thinking,WideSearch,1.0,2.1
+CooperBench,https://arxiv.org/pdf/2601.13295v2,coding,no,solved,GPT-5,CooperBench,48.3,28.1
+CooperBench,,coding,no,solved,Claude Sonnet 4.5,CooperBench,47.1,25.8
+CooperBench,,coding,no,solved,MiniMax M2,CooperBench,36.2,14.0
+CooperBench,,coding,no,solved,Qwen3-Coder-30B,CooperBench,21.6,13.3
+CooperBench,,coding,no,solved,Qwen3-30B,CooperBench,6.3,4.6
+BenchAgent,https://arxiv.org/pdf/2606.05670v2,web research,no,solved,GPT-4.1,GAIA,37.58,46.67
+BenchAgent,,web research,no,solved,Qwen3-32B,GAIA,30.91,26.06
+Customer service,https://arxiv.org/pdf/2610.27655v1,office and business,no,solved,GPT-5 nano,airline,42.7,45.3
+Customer service,,office and business,no,solved,GPT-5 nano,retail,68.0,44.7
+Customer service,,office and business,no,solved,GPT-5 nano,telecom,32.7,19.3
+Customer service,,office and business,no,solved,GPT-5 mini,airline,74.7,58.0
+Customer service,,office and business,no,solved,GPT-5 mini,retail,76.0,48.0
+Customer service,,office and business,no,solved,GPT-5 mini,telecom,77.3,66.0
+Customer service,,office and business,no,solved,Gemini 3.1 Flash Lite,airline,78.7,62.7
+Customer service,,office and business,no,solved,Gemini 3.1 Flash Lite,retail,77.3,41.3
+Customer service,,office and business,no,solved,Gemini 3.1 Flash Lite,telecom,34.0,12.0
+Customer service,,office and business,no,solved,Gemini 3 Flash,airline,80.7,55.3
+Customer service,,office and business,no,solved,Gemini 3 Flash,retail,80.0,25.3
+Customer service,,office and business,no,solved,Gemini 3 Flash,telecom,91.3,10.7
+Customer service,,office and business,no,solved,Qwen3.5-4B,telecom,94.7,23.3
+Tuned agents,https://arxiv.org/pdf/2612.28759v1,office and business,no,points,Claude Sonnet 5,AutomationBench,37.5,33.2
+Tuned agents,,office and business,no,points,Gemini 3.8 Flash,AutomationBench,47.2,56.0
+Tuned agents,,office and business,no,points,Claude Sonnet 4.6,AutomationBench,31.8,26.0
+Tuned agents,,web research,no,solved,Claude Sonnet 5,BrowseComp-Plus,79.0,77.3
+Tuned agents,,web research,no,solved,Gemini 3.8 Flash,BrowseComp-Plus,86.1,83.4
+Tuned agents,,web research,no,solved,Claude Sonnet 4.6,BrowseComp-Plus,75.0,73.2
+Tuned agents,,coding,no,solved,Claude Sonnet 5,SWE-bench Lite,74.3,72.7
+Tuned agents,,coding,no,solved,Gemini 3.8 Flash,SWE-bench Lite,69.8,66.8
+Tuned agents,,coding,no,solved,Claude Sonnet 4.6,SWE-bench Lite,66.8,65.3
+Tuned agents,,coding,no,solved,Qwen3-235B,SWE-bench Lite,29.8,28.7
+Tuned agents,,web research,no,points,Claude Sonnet 5,WideSearch (rows),49.5,43.9
+Tuned agents,,web research,no,points,Gemini 3.8 Flash,WideSearch (rows),52.3,49.0
+Tuned agents,,web research,no,points,Claude Sonnet 4.6,WideSearch (rows),48.4,43.1
+Tuned agents,,web research,no,points,Qwen3-235B,WideSearch (rows),19.9,13.0
+Business procedures,https://arxiv.org/pdf/2611.12953v1,office and business,no,solved,Claude Opus 4.8,13 procedures,67.4,75.6
+Parallel subagents,https://arxiv.org/pdf/2611.33893v1,coding,no,points,GPT-5.6 Sol,NL2Repo,67.7,70.6
+Parallel subagents,,coding,no,points,GPT-5.6 Sol,ProgramBench,76.2,77.4
+Parallel subagents,,coding,no,points,GPT-6 Sol,ProgramBench,69.5,71.0
+Parallel subagents,,coding,no,points,GPT-6.1 Sol,ProgramBench,79.5,84.2
+Parallel subagents,,coding,no,points,Opus 5.5,ProgramBench,90.7,95.5
+Parallel subagents,,coding,no,points,Opus 5.5,NL2Repo,94.4,90.5
+TeamBench,https://arxiv.org/pdf/2605.07073v1,office and business,no,solved,Claude Opus 4.7,TeamBench,35.6,37.8
+TeamBench,,office and business,no,solved,GPT-5.4 Mini,TeamBench,33.3,28.9
+TeamBench,,office and business,no,solved,Claude Haiku 4.5,TeamBench,12.2,28.9
+TeamBench,,office and business,no,solved,Gemini 3.1 Pro,TeamBench,27.8,28.9
+TeamBench,,office and business,no,solved,Claude Sonnet 4.6,TeamBench,7.8,27.8
+TeamBench,,office and business,no,solved,GPT-5.4,TeamBench,12.2,27.8
+TeamBench,,office and business,no,solved,Gemma 4 31B,TeamBench,27.8,22.2
+TeamBench,,office and business,no,solved,Gemini 3 Flash,TeamBench,13.3,25.6
+TeamBench,,office and business,no,solved,Gemini 3.1 Flash Lite,TeamBench,5.6,17.8
+TeamBench,,office and business,no,solved,gpt-oss-20b,TeamBench,17.8,2.2
+TeamBench,,office and business,no,solved,Qwen 3 14B,TeamBench,5.6,2.2
+TeamBench,,office and business,no,solved,Qwen 3 32B,TeamBench,5.6,1.1
+TeamBench,,office and business,no,solved,Qwen 3 8B,TeamBench,2.2,0.0
+Computer use,https://arxiv.org/pdf/2606.01533v1,computer use,yes,solved,Qwen3.6-27B,OSWorld,43.8,44.9
+Computer use,,computer use,yes,solved,Qwen3.6-27B,Online-Mind2Web,52.2,52.4
+Computer use,,computer use,yes,solved,Qwen3.6-27B,WebTailBench-v2,20.8,23.8
+Computer use,,computer use,yes,solved,Qwen3.6-27B,Odysseys,8.5,32.0
+Equal calls,https://arxiv.org/pdf/2609.04217v1,games and planning,no,solved,7B model,ALFWorld,75.4,76.9
+Equal calls,,games and planning,no,points,7B model,WebShop,24.5,18.5
+FlyAOC,https://arxiv.org/pdf/2602.09163v2,science and medicine,no,points,Claude Sonnet 4.6,gene functions,58.9,59.7
+FlyAOC,,science and medicine,no,points,Claude Sonnet 4.6,expression,53.9,58.4
+FlyAOC,,science and medicine,no,points,Claude Sonnet 4.6,synonyms,48.8,46.4
+FlyAOC,,science and medicine,no,points,GPT-5-mini,gene functions,47.6,53.6
+FlyAOC,,science and medicine,no,points,GPT-5-mini,expression,48.9,58.5
+FlyAOC,,science and medicine,no,points,GPT-5-mini,synonyms,49.2,57.3
+FlyAOC,,science and medicine,no,points,MiniMax M2.5,gene functions,50.3,53.1
+FlyAOC,,science and medicine,no,points,MiniMax M2.5,expression,46.6,54.5
+FlyAOC,,science and medicine,no,points,MiniMax M2.5,synonyms,43.3,53.0
+FlyAOC,,science and medicine,no,points,DeepSeek V3.2,gene functions,3.5,23.7
+FlyAOC,,science and medicine,no,points,DeepSeek V3.2,expression,2.6,23.3
+FlyAOC,,science and medicine,no,points,DeepSeek V3.2,synonyms,1.8,26.9
+OpenCollab,https://arxiv.org/pdf/2609.38345v3,coding,yes,solved,GPT-5.6-Luna,SWE-bench Pro,63.21,68.91
+OpenCollab,,coding,yes,solved,GPT-5.6-Luna,Terminal-Bench 2.1,79.78,83.15
+OpenCollab,,coding,yes,solved,GPT-5.6-Luna,DeepSWE,55.75,65.49
+Security,https://arxiv.org/pdf/2604.18718v1,security,no,solved,three models pooled,20 targets,50.8,64.2
+SpecLM,https://arxiv.org/pdf/2612.30721v1,science and medicine,yes,solved,Claude Opus 5.5,Terminal-Bench Science,87.88,92.42
+SpecLM,,coding,yes,solved,Claude Opus 5.5,DeepSWE,71.67,96.67
+SpecLM,,science and medicine,yes,solved,Claude Opus 5.5,Lean proofs,94.44,100.0
+SpecLM,,science and medicine,yes,solved,GPT-6-Astra,Terminal-Bench Science,81.82,87.88
+ParallACT,https://arxiv.org/pdf/2611.00314v1,coding,no,solved,Claude Opus 4.8,contradictory,62,54
+ParallACT,,coding,no,solved,Qwen (Claude Code),contradictory,48,42
+ParallACT,,coding,no,solved,DeepSeek (Claude Code),contradictory,46,52
+ParallACT,,coding,no,solved,GLM (Claude Code),contradictory,71,66
+ParallACT,,coding,no,solved,Qwen (Codex),contradictory,66,76
+ParallACT,,coding,no,solved,DeepSeek (Codex),contradictory,68,66
+ParallACT,,coding,no,solved,GLM (Codex),contradictory,60,55
+ParallACT,,coding,no,solved,Claude Opus 4.8,complementary,86,77
+ParallACT,,coding,no,solved,Qwen (Claude Code),complementary,61,63
+ParallACT,,coding,no,solved,DeepSeek (Claude Code),complementary,70,73
+ParallACT,,coding,no,solved,GLM (Claude Code),complementary,74,71
+ParallACT,,coding,no,solved,Qwen (Codex),complementary,84,81
+ParallACT,,coding,no,solved,DeepSeek (Codex),complementary,74,71
+ParallACT,,coding,no,solved,GLM (Codex),complementary,66,66
+AgentArch,https://arxiv.org/pdf/2509.10769v2,office and business,no,solved,GPT-4.1,time off,68.1,58.8
+AgentArch,,office and business,no,solved,GPT-4.1,customer routing,22.2,17.2
+AgentArch,,office and business,no,solved,GPT-4o,time off,39.0,53.5
+AgentArch,,office and business,no,solved,GPT-4o,customer routing,3.0,1.8
+AgentArch,,office and business,no,solved,GPT-4.1-mini,time off,35.4,67.1
+AgentArch,,office and business,no,solved,GPT-4.1-mini,customer routing,0.2,0.8
+AgentArch,,office and business,no,solved,o3-mini,time off,56.7,6.0
+AgentArch,,office and business,no,solved,o3-mini,customer routing,1.5,22.2
+AgentArch,,office and business,no,solved,Llama 3.3 70B,time off,0.0,0.0
+AgentArch,,office and business,no,solved,Llama 3.3 70B,customer routing,0.0,0.0
+AgentArch,,office and business,no,solved,Claude Sonnet 4,time off,66.7,68.5
+AgentArch,,office and business,no,solved,Claude Sonnet 4,customer routing,33.8,14.8
+GISclaw,https://arxiv.org/pdf/2603.26845v2,data analysis,no,solved,DeepSeek-V3.2,map analysis,97.3,89.3
+GISclaw,,data analysis,no,solved,Gemini 3 Flash,map analysis,96.7,86.7
+GISclaw,,data analysis,no,solved,GPT-5.4,map analysis,100.0,96.7
+GISclaw,,data analysis,no,solved,GPT-4.1,map analysis,96.7,93.3
+GISclaw,,data analysis,no,solved,Llama 3.3 70B,map analysis,91.3,89.3
+GISclaw,,data analysis,no,solved,Qwen2.5-Coder-14B,map analysis,52.0,78.7
+PaperArena,https://arxiv.org/pdf/2510.10909v5,science and medicine,no,solved,Gemini 2.5 Pro,PaperArena,36.10,38.78
+PaperArena,,science and medicine,no,solved,o4-mini-high,PaperArena,33.93,37.37
+PaperArena,,science and medicine,no,solved,Claude Sonnet 4,PaperArena,34.18,36.73
+PaperArena,,science and medicine,no,solved,GPT-4.1,PaperArena,30.61,34.57
+PaperArena,,science and medicine,no,solved,Claude 3.5 Sonnet,PaperArena,24.62,29.34
+PaperArena,,science and medicine,no,solved,Qwen3-235B thinking,PaperArena,29.97,34.31
+PaperArena,,science and medicine,no,solved,GLM-4.5,PaperArena,27.17,30.74
+PaperArena,,science and medicine,no,solved,Qwen3-235B instruct,PaperArena,23.47,28.83
+PaperArena,,science and medicine,no,solved,Kimi-K2,PaperArena,22.32,26.28
+Diagnosis,https://arxiv.org/pdf/2506.06574v2,science and medicine,no,solved,Gemini 2.0 Flash,diagnosis,75.63,75.88
+Diagnosis,,science and medicine,no,solved,Gemini 1.5 Pro,diagnosis,71.09,74.96
+Diagnosis,,science and medicine,no,solved,Claude 3.5 Sonnet,diagnosis,70.59,74.29
+Diagnosis,,science and medicine,no,solved,GPT-4o,diagnosis,73.95,71.01
+Diagnosis,,science and medicine,no,solved,GPT-4.1,diagnosis,74.37,71.76
+Diagnosis,,science and medicine,no,solved,Llama 3.3 70B,diagnosis,73.95,72.44
+Diagnosis,,science and medicine,no,solved,DeepSeek-R1,diagnosis,73.95,53.95
+Diagnosis,,science and medicine,no,solved,o3-mini,diagnosis,63.45,76.97
+WebSwarm,https://arxiv.org/pdf/2607.08662v1,web research,yes,solved,GLM-4.5,BrowseComp-Plus,50.50,68.00
+WebSwarm,,web research,yes,solved,GLM-4.5,WideSearch,4.00,7.00
+WebSwarm,,web research,yes,solved,GLM-4.5,DeepWideSearch,3.95,6.58
+WebSwarm,,web research,yes,points,GLM-4.5,GISA,55.54,62.30
+WebSwarm,,web research,yes,solved,Qwen3-32B,BrowseComp-Plus,12.00,19.50
+WebSwarm,,web research,yes,points,Qwen3-32B,WideSearch (rows),5.43,9.01
+WebSwarm,,web research,yes,points,Qwen3-32B,DeepWideSearch (rows),3.28,7.06
+WebSwarm,,web research,yes,solved,Qwen3.5-35B,BrowseComp-Plus,56.50,61.00
+WebSwarm,,web research,yes,points,Qwen3.5-35B,WideSearch (rows),37.38,47.54
+WebSwarm,,web research,yes,points,Qwen3.5-35B,DeepWideSearch (rows),28.79,35.90
+ArcticSwarm,https://arxiv.org/pdf/2609.01870v2,web research,yes,solved,Qwen 3.5-27B,BrowseComp-Plus,48.4,82.6
+MiroFlow,https://arxiv.org/pdf/2602.22808v1,web research,yes,solved,GPT-5,GAIA,74.8,71.9
+MiroFlow,,web research,yes,solved,GPT-5,BrowseComp-200,63.9,68.3
+Travel planning,https://arxiv.org/pdf/2508.12981v1,games and planning,yes,solved,GPT-4o,TravelPlanner,1.25,6.25
+Travel planning,,games and planning,yes,solved,Claude Sonnet 4,TravelPlanner,7.50,25.00
+AutoSwarm,https://arxiv.org/pdf/2610.33048v1,coding,yes,solved,MiniMax-M3,LongCLI-Bench,32.50,42.50
+AutoSwarm,,coding,yes,solved,DeepSeek-V4-Flash,LongCLI-Bench,45.00,57.50
+AutoSwarm,,coding,yes,solved,GPT-5.6-Luna,LongCLI-Bench,52.50,67.50
+AutoSwarm,,games and planning,yes,solved,GPT-5.6-Luna,Plancraft-small,60.68,74.36
+Asset upkeep,https://arxiv.org/pdf/2612.18004v1,data analysis,yes,solved,DeepSeek-V4-Flash,AssetOpsBench part,91.03,93.59
+AgentForge,https://arxiv.org/pdf/2604.13120v1,coding,yes,solved,GPT-4o,SWE-bench Lite,12.0,40.0
+Business reports,https://arxiv.org/pdf/2608.18740v1,data analysis,yes,solved,GPT-4.1,300 queries,72.7,95.3
+Kimi K2.5,https://arxiv.org/pdf/2602.02276v3,web research,yes,solved,Kimi K2.5,BrowseComp,60.6,78.4
+Kimi K2.5,,web research,yes,points,Kimi K2.5,WideSearch (cells),72.7,79.0
+Kimi K2.5,,web research,yes,points,Kimi K2.5,in-house test,41.6,58.3
+Truck faults,https://arxiv.org/pdf/2611.23294v1,coding,yes,solved,Claude Sonnet 5,12 incidents,66.7,83.3
+Asking first,https://arxiv.org/pdf/2603.26233v3,coding,yes,solved,Claude Sonnet 4.5,unclear SWE-bench tasks,61.20,69.40
+Asking first,,coding,yes,solved,Kimi K2.6,unclear SWE-bench tasks,61.60,69.40
+Molecules,https://arxiv.org/pdf/2612.28288v2,science and medicine,yes,solved,Gemini 4 Argon,20 compounds,65.0,95.0
+Supply chain,https://arxiv.org/pdf/2609.13561v1,data analysis,yes,points,GPT-4.1,supply queries,65.5,66.1
+Supply chain,,data analysis,yes,points,o4-mini,supply queries,93.2,90.4
+Refactoring,https://arxiv.org/pdf/2609.04898v2,coding,no,solved,Qwen3.6-flash,RefactorBench part,73,66
+Small agents,https://arxiv.org/pdf/2601.11327v2,web research,yes,solved,Qwen3-8B,GAIA,21.8,24.8
+Small agents,,web research,yes,solved,Qwen3-8B,MuSiQue,13.0,15.0
+AgentRoom,https://arxiv.org/pdf/2608.23740v2,coding,yes,solved,Claude Haiku 4.5,DevBench part,70,80
