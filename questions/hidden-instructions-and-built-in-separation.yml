@@ -1,0 +1,31 @@
+id: hidden-instructions-and-built-in-separation
+question: "Can an AI be designed so that text it only reads can never act as an order?"
+short: "Can an AI keep orders and information apart?"
+area: "Safety"
+parent: hidden-instructions
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Not in the usual design, according to one 2026 paper. We haven't looked for an independent check of it. It gives a proof that an AI can't perfectly guarantee this if it handles orders and outside text in the same way. The proof doesn't cover designs that keep the two apart. One such design, ASIDE, marks outside text differently from the start. It made attacks work less often, but some still did. A second proof covers only one kind of filter placed in front of an AI."
+missing: "A useful AI whose design guarantees the separation, or a proof that no such AI can exist."
+why_unknown: "Today's AI models take in orders and information as one stream of text. Useful work also means letting that text affect the answer, and it's hard to say exactly when that becomes obeying it."
+settled_by: "Either a design with a proof that outside text can't act as an order, where the proof's assumptions hold for a real, useful AI, or a proof that no useful design can do this. People other than the authors must have checked the proof. This is big because it first needs an exact meaning for 'act as an order', then a check of each proof's assumptions, then a check of each design. This is reading only: attack no system."
+
+sources:
+  - title: "On the inseparability of instructions and data in shared-embedding sequence models"
+    url: "https://arxiv.org/pdf/2606.27567v1"
+  - title: "The defense trilemma: why prompt injection defense wrappers fail?"
+    url: "https://arxiv.org/pdf/2604.06436v3"
+  - title: "ASIDE: architectural separation of instructions and data in language models"
+    url: "https://arxiv.org/pdf/2503.10566v4"
+
+findings: []
+ruled_out: []
