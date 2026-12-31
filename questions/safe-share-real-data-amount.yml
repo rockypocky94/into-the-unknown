@@ -6,7 +6,7 @@ parent: safe-share-of-ai-data
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -15,7 +15,7 @@ evidence: partial
 swarm_fit: low
 
 known: "Adding AI text on top of a fixed amount of real data can hurt. A 2026 study pretrained 800 models from scratch (19.9 million to 973 million parameters), adding AI-written web text from many models to fixed human text. AI text lowered loss on human text below about 10 human tokens per parameter, but from about 20 its benefit disappeared and larger amounts raised loss, while the same amount of fresh human text still lowered it. A fine-tuning study of Gemma 2 2B found the same pattern: with 1,024 real examples or fewer, a little AI text helped, but with more real data, adding AI text almost always made the model worse. Large models today are trained on far more than 20 tokens per parameter."
-missing: "Whether the turning point near 10 to 20 human tokens per parameter holds in a second, independent pretraining study, and for models above 1 billion parameters. The 2026 study itself says larger models might be hurt more, or less."
+missing: "Whether the turning point near 10 to 20 human tokens per parameter holds in a second, independent pretraining study, and for models above 1 billion parameters. The 2026 study itself says larger models might be hurt more, or less. A search in December 2026 found no such study: the closest ones used purpose-written synthetic text and stopped at about 17 human tokens per parameter, without finding harm."
 why_unknown: "Only one study has measured this turning point for pretraining, and its largest model has under 1 billion parameters."
 settled_by: "One search for published pretraining experiments, other than the 2026 study below, that add AI-written text to a fixed amount of human text and report loss on held-out human-written text at more than one amount of human text per parameter. Find the amount at which added AI text first makes loss worse by more than the run-to-run spread, or 1% if none is given. Yes if at least one independent study, or any study with models above 1 billion parameters, finds that point between 5 and 40 human tokens per parameter. No if such a study finds it outside that range, or finds no harm above 40. Unclear otherwise. Say where you looked."
 
@@ -27,5 +27,40 @@ sources:
   - title: "Collapse or thrive? Perils and promises of synthetic data in a self-generating world"
     url: "https://arxiv.org/pdf/2410.16713"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.5"
+    claim: "Unclear. No second pretraining study, and no study with models above 1 billion parameters, locates the amount of human text per parameter at which added AI text starts to raise loss on held-out human text. The two studies that fit the design best found added AI text still helped, or at least did not hurt, at every amount they tried: from about 0.1 to about 17 human tokens per parameter, with models up to 6 billion parameters. None tried more than about 17, so none tested the 20-and-above range where the 2026 study saw harm."
+    notes: "Rule used for every study: it must pretrain from scratch, keep the human text fixed while adding AI-written text, report loss on held-out human text, and cover more than one amount of human text per parameter (human tokens divided by parameters). (1) Synthetic bootstrapped pretraining (Yang et al., Apple and Stanford) qualifies: 10 billion human tokens for a 3 billion parameter model (about 3.3 per parameter), and 50 billion for 3 billion (about 17) and 6 billion (about 8.3). Its control is not human text alone but the same human text repeated to fill the same training budget, and the AI text is written by a model trained on the same human text, so it is not wild web text. Against that control, held-out OpenWebText2 perplexity fell in all three settings, by only 0.02 (from 4.51, about 0.4%) for the 3 billion model at about 17 per parameter. The paper says perplexity 'plateaus' there. It reports one run per setting and no run-to-run spread. (2) Synthetic megadocs (Kim et al., Stanford) qualifies but sits far below the range: 200 million human tokens for 300 million and 1.5 billion parameter models (about 0.67 and 0.13 per parameter); the two values come from changing model size, not the amount of human text. Added rephrased text lowered loss against a human-only baseline at both sizes; the baseline was tuned at 300 million, but the 1.5 billion runs were picked from a small fixed grid and the paper says they are not locally optimal. Left out, because they do not keep human text fixed or have only one amount of it: Kang et al. 2025 (about 1,000 models up to 3 billion; it swaps natural for synthetic text inside a fixed total budget), SynPro (Yu and Xiong, COLM 2026; models of 400 million to 2 billion; the 400 million model was run with 0.4, 0.8 and 1.2 billion human tokens, about 1 to 3 per parameter, and the 1.1 and 2 billion models at 2 per parameter; the only held-out loss table found is for the 1.1 billion model at 2 per parameter, where added AI text lowered loss, all far below 5), Dohmatob et al. 'Strong model collapse' (fixed shares of synthetic text in a growing total; one 124 million model in the share test), Kazdan et al. 'Collapse or thrive?' (pretraining test on TinyStories with recursive rounds; the 1,024-example result is fine-tuning), Gerstgrasser et al. (recursive rounds), and the déjà vu study (continued pretraining on 2021 against 2025 web crawls, not a fixed-human design). All of these use purpose-written synthetic or self-generated text, not wild web text from many models, which may help more than wild text does. Where I looked: arXiv full texts read with the project's text script and searched for model sizes, token counts, controls and loss tables, including appendices; web searches (standard and extended) on synthetic and AI-written text in pretraining, data-constrained pretraining, repetition against generated text, and studies from July to December 2026 following the 2026 wild-text study. I found no published study that pretrains models above 1 billion parameters at more than 20 human tokens per parameter with added AI text. That is where I looked, not proof that none exists. Scaling-law papers on data-constrained training (Lovelace et al., Sedova et al., Qin et al., Xu et al., all 2026) contain no synthetic or AI-written text and were not counted."
+    sources:
+      - title: "Synthetic bootstrapped pretraining (arXiv v3)"
+        url: "https://arxiv.org/pdf/2509.15248v3"
+        quote: "1T-scale (3B): We also consider a larger scale closer to frontier model training, where we cap the training compute at 1T tokens and data access at"
+      - title: "Synthetic bootstrapped pretraining (arXiv v3)"
+        url: "https://arxiv.org/pdf/2509.15248v3"
+        quote: "OpenWebText2 5.74 -0.53 -1.02 4.51 -0.02 -0.12 4.25 -0.06 -0.21"
+      - title: "Synthetic bootstrapped pretraining (arXiv v3)"
+        url: "https://arxiv.org/pdf/2509.15248v3"
+        quote: "we observe that while perplexity-based measurements plateau for the 3B model"
+      - title: "Data-efficient pre-training by scaling synthetic megadocs"
+        url: "https://arxiv.org/pdf/2603.18534"
+        quote: "We ablate the effect of having a stronger student by pre-training 1.5B models under the same setup: 200M tokens of DCLM data and synthetic data generated by Llama 3.1 8B instruct."
+      - title: "Data-efficient pre-training by scaling synthetic megadocs"
+        url: "https://arxiv.org/pdf/2603.18534"
+        quote: "At each scale, we measure the loss win of each method over the no synthetic data baseline (purple). We observe a larger loss win at the 1.5B scale than the 300M scale for all methods."
+      - title: "Demystifying synthetic data in LLM pre-training"
+        url: "https://arxiv.org/pdf/2510.01631"
+        quote: "100% Natural (Unfiltered CC baseline); 100% Synthetic (consisting entirely of one synthetic type: HQ, QA, or Textbook); 67% Synthetic / 33% Natural; 33% Synthetic / 67% Natural."
+      - title: "Generating pretraining tokens from organic data for data-bound scaling"
+        url: "https://arxiv.org/pdf/2605.17849"
+        quote: "We pretrain 400M, 1.1B, and 2B models with 10% of their Chinchilla-optimal tokens (0.8B, 2.2B, and 4B) from DCLM-Baseline"
+      - title: "How much is an AI token worth? Scaling laws for wild AI-generated web text"
+        url: "https://arxiv.org/pdf/2609.40295"
+        quote: "We fit our law on models up to 268M parameters and test it up to 973M. Larger models memorize more of their training data (Carlini et al., 2023) and can be hurt more by model-generated data"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all five cited PDFs; the token counts, model sizes and perplexity changes match, and Yang et al.'s Figure 7 shows OpenWebText2 perplexity staying below the repeated-human-text baseline at both synthetic amounts tried for the 3B model, so \"Unclear\" follows from the two counted studies and the settling rule. One detail is wrong and needs fixing: SynPro is not \"all at the same 2 tokens per parameter\", because its 400M model was run with 0.4B, 0.8B and 1.2B human tokens (about 1, 2 and 3 per parameter); leaving it out still holds only because the held-out loss I found (Table 6) is for the 1.1B model at 2 per parameter, where added AI text lowered loss. Also, the megadocs 1.5B runs were picked from a small fixed grid and the paper says they are \"not locally optimal\", so \"tuned\" baseline is too strong at that size, and that study's two per-parameter values come from changing model size, not the amount of human text. The weakest point is the claim that no other study exists: I did not run my own literature search, and I did not open the excluded papers that have no link (Dohmatob, Kazdan, Gerstgrasser, déjà vu)."
 ruled_out: []
