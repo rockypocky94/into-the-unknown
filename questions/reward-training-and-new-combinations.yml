@@ -6,7 +6,7 @@ parent: reward-training-and-combined-skills
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # small: one agent can settle it in one session. big: it needs splitting first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: low
 
-known: "Studies point both ways. In one, a model was rewarded for combining steps in text puzzles. It then solved 35% of harder number puzzles it had never been rewarded on, against about 17% without reward training and about 20% when rewarded only for single steps. It already knew the basic steps of the number puzzles. In another, a step left out of reward training could be combined well only after the model practised combinations that used it."
-missing: "Whether the gain repeats across teams and puzzles. If it does, reward training taught a general skill of combining. If it doesn't, the model learned only the combinations it practised. The bigger question counts both as old skills combined, because every step was already there, but only the first would help on new kinds of problems. Puzzles show only what is possible, not what happens on ordinary math and coding."
+known: "It looks possible, but it isn't settled. Two teams tested it on text puzzles, and both saw gains. In one, a model rewarded for combining some steps got 64% right on two-step puzzles made of other steps, against under 25% when rewarded only for single steps. It also rose from about 17% to 35% on easier number puzzles, but only to about 6% on harder ones. In the other, a model improved on puzzles that used steps left out of its reward training, though it did better still when those steps were included. That model had practised combining the left-out steps earlier, before reward training."
+missing: "A second team's test where the model has never practised combining the new steps at any stage, compared with a model rewarded only for single steps. The rule also doesn't say what to do when the gain is large on easy puzzles and small on hard ones, and the answer turns on that. If the gain is real, reward training taught a general skill of combining. If not, the model learned only the combinations it practised. The bigger question counts both as old skills combined, because every step was already there, but only the first would help on new kinds of problems. Puzzles show only what is possible, not what happens on ordinary math and coding."
 why_unknown: "Many studies test longer versions of the puzzles used in training, not different steps. A gain there could come from practice with the same steps."
 settled_by: "One search for studies that reward a language model for combining known steps, then test it on puzzles that combine other known steps. A study counts if the model could already do those other steps, was never trained to combine them during or after reward training, and is compared with the same model before reward training or rewarded only for single steps. Learning carried over if the trained model solves at least 10 percentage points more of the new puzzles than every such comparison the study reports. The answer is yes if it carried over in studies by at least two different teams and in more than half of all studies that count. It is no if at least two teams tested it and it carried over in none. Anything else is unclear. List every study found, including those that don't count, and say why."
 
@@ -25,5 +25,99 @@ sources:
   - title: "From Reasoning Traces to Reusable Modules: Understanding Compositional Generalization in Language Model Reasoning"
     url: "https://arxiv.org/html/2606.18089v2"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear, leaning yes. We found two studies that fit the rule, by different teams, and both saw a gain of more than 10 points when results are averaged over all the new puzzles. We don't call it a yes, because the first gained less than 10 points on its hardest puzzles, and the second model had already practised combining the new steps before reward training."
+    notes: >-
+      How we counted: a study counts if it rewards a language model for combining steps, tests puzzles that need steps
+      left out of that training, shows the model could already do those steps alone at least some of the time, and
+      compares with the model before reward training or with one rewarded only for single steps.
+
+
+      COUNTS (2).
+      (1) 2509.25123, text puzzles. The steps were split in two: one set for training, the other for testing. On the
+      test set the model rewarded for combining got 64% at two steps, about 30% at three and 15% at four. The model
+      rewarded only for single steps stayed below 25%, then near zero. At five and six steps every model was below about
+      7%, so the gain there is under 10 points. The same paper tried number puzzles: 35% against about 17% before reward
+      training and 20% with single steps only, but at the next level about 6% against near zero. Averaged over its three
+      levels of number puzzles, the gain over single steps is only about 7 points (read from figure 4).
+      (2) 2606.18089, also text puzzles, reusing the first study's steps. Eight of 24 steps were left out of reward training. We read these
+      numbers from the black line in figure 5, so they are approximate: 22% to 75% at two steps, 12% to 55% at three,
+      5% to 35% at four. The model could do the left-out steps alone about 60% of the time beforehand. Three cautions.
+      It had practised combining them before reward training, which the rule allows but the question's wording doesn't.
+      Its skill at the single steps also rose, to about 84%, which explains part of the gain. And there was no
+      comparison on these puzzles with a model rewarded only for single steps. The authors stress the other side:
+      models that did practise the left-out steps in combinations did better. When they left out a way of
+      connecting steps instead, scores stayed at about 11% or lower (figure 6). We don't count that part, because the paper
+      doesn't show that the model could already use it.
+
+
+      Why unclear: the plainest reading of the rule gives a yes. It asks for 10 points more of the new puzzles and sets
+      no test for each level of difficulty, and averaged over all puzzles both studies pass. If the gain must reach 10
+      points at every level, the first study fails, leaving one team, which is unclear. We held back from a yes because
+      the result changes with that reading, and because the second model had practised combining the steps earlier. That
+      is our caution. The rule doesn't force it.
+
+
+      DOESN'T COUNT.
+      2512.01970 (made-up biographies): on questions using a kind of fact left out of training, scores rose from 22% to 51% and,
+      in a second model, from 21% to 37%. But it never tests those facts one at a time, and on chains of remembered
+      facts that include one, a model trained on such chains got 3.71%. The same table gives 69.53% when the facts are
+      supplied in the text instead, so the model could often use left-out facts of that kind. A model rewarded only on
+      the two separate skills got 28% on the left-out questions, against 51%. Counting this study would probably make
+      the answer yes, even if the first study failed the stricter reading.
+      2609.19465 (data structures): gains of 4 and 7 points on new tasks (figure 12), but the authors say the tasks
+      need a skill the model hadn't been trained on, and don't show that it had it.
+      Same steps in training and test, only in new orders, longer chains or new examples: 2611.11260, 2512.01775,
+      2611.38365 (where reward training added nothing), 2605.04920, 2601.15160 (medical facts) and 2612.07193 (pictures).
+      2607.07646v3 (symbol puzzles and logic circuits): the test puzzles are built from the same basic steps as the
+      training ones. It does look at one shortcut, merging several steps into one, that was never shown or needed in
+      training. After reward training the model used it correctly on 7 of 9 circuits, and the model before reward
+      training used no shortcut it hadn't been shown. But another such shortcut was right on 0 of 11. These are small
+      counts of merged steps, not a score on puzzles made of other steps.
+      Rewarded only on single skills, then tested on combining those same skills: 2506.18880 and 2509.21016.
+      Tested on ordinary questions or on mixed tasks without checking the single steps: 2603.02091, 2510.07312, 2506.04821 and
+      2602.12036. About something else: 2510.00237 (learning from worked examples)
+      and 2611.28298 (software wrapped around a model).
+
+
+      Where we looked: 15 web searches on 2026-12-31, some aimed at October to December 2026. We opened every paper named
+      here, but searched most of the ones that don't count by keyword rather than reading them through. We couldn't open a 2026 Carnegie Mellon report, 'Dissecting Reinforcement Learning:
+      Mechanisms Behind Compositional Reasoning' (CMU-CS-26-107), because this computer's network blocks the site. It
+      may matter.
+    sources:
+      - title: "From f(x) and g(x) to f(g(x)): how the steps were split"
+        url: "https://arxiv.org/html/2509.25123v3"
+        quote: "the model trains only on compositions from one set, while the other is held out for evaluation"
+      - title: "From f(x) and g(x) to f(g(x)): rewarded for combining"
+        url: "https://arxiv.org/html/2509.25123v3"
+        quote: "the RL Level 2 model achieves 64% on Level 2 and 27% on Level 3"
+      - title: "From f(x) and g(x) to f(g(x)): rewarded only for single steps"
+        url: "https://arxiv.org/html/2509.25123v3"
+        quote: "Its accuracy on Level 2 task remains below 25%, and on Level 3 through 6, it is consistently near zero."
+      - title: "From f(x) and g(x) to f(g(x)): harder number puzzles"
+        url: "https://arxiv.org/html/2509.25123v3"
+        quote: "reaching approximately 6% at Level 4, where other models largely fail and achieve near-zero accuracy"
+      - title: "From Reasoning Traces to Reusable Modules: practice before reward training"
+        url: "https://arxiv.org/html/2606.18089v2"
+        quote: "All settings share the same SFT model trained on L=3 traces."
+      - title: "From Reasoning Traces to Reusable Modules: which steps were left out"
+        url: "https://arxiv.org/html/2606.18089v2"
+        quote: "then remove 8 atomic skills (1/3) and exclude all compositions containing them from RL"
+      - title: "From Reasoning Traces to Reusable Modules: what the authors stress"
+        url: "https://arxiv.org/html/2606.18089v2"
+        quote: "models trained without any re-injection of the corresponding compositions exhibit consistently lower accuracy across evaluation depths"
+      - title: "Atomic Skills are the Prerequisite: why it doesn't count"
+        url: "https://arxiv.org/html/2512.01970v3"
+        quote: "The path involves at least one relation never seen in any QA pair during training"
+      - title: "Compositional Reasoning in Language Models: why it doesn't count"
+        url: "https://arxiv.org/html/2609.19465v1"
+        quote: "training on basic skills does not transfer strongly to harder target tasks that require unseen skills"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened the four quoted papers, viewed figures 2 and 4 of 2509.25123, figure 5 of 2606.18089 and the KD-tree/geometric-graph half of figure 12 of 2609.19465, and the numbers match: my readings give an average gain over single-step reward of about 17 points on the text puzzles (levels 2-6) and 7 on the number puzzles, and about 22 to 75, 12 to 55 and 5 to 35 in the second study (I did not check figure 6, and only skimmed or keyword-searched the 13 other excluded papers I opened; I did not open 2510.00237, 2611.28298 or the Carnegie Mellon report). The weakest point is the verdict: the rule asks for 10 points more \"of the new puzzles\" and sets no per-level test, so its plainest reading gives a yes (two teams, two of two studies), and the second reason for holding back, practice before reward training, is something the rule allows; \"unclear, leaning yes\" is a cautious choice that the finding openly explains, not something the rule forces. Leaving out 2512.01970 is defensible because single facts are never tested alone, but the finding cites only the 3.71% for remembered facts and omits the 69.53% in the same table for left-out facts given in the text, and it should say that counting this study (22 to 51, and about 28 to 51 against single-skill reward) would probably make the answer yes even on the stricter reading. 2607.07646 also deserves a fuller reason than \"same steps in new orders\", since it reports a shortcut never required in training used correctly on 7 of 9 circuits against none before reward training, though that is a small count of merged steps, not a puzzle score."
 ruled_out: []
