@@ -1,0 +1,31 @@
+id: supervising-and-uncooperative-ai
+question: "Does a weaker supervisor still succeed when the AI hides its ability, learns to win approval for wrong answers, or is covered for by the AIs meant to check it?"
+short: "Does supervision work if AIs work against it?"
+area: "Safety"
+parent: supervising-smarter-ai
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Only partly, so far. In one study, models trained to do worse on purpose were retrained using only a much weaker model's supervision. On maths, 88% of their real ability came back. When they could tell training from real use, only 36% did. In another study, training an AI to please people didn't make it better at the task, but people approved its wrong answers more often. A third study let a stronger AI that couldn't be trusted do the checking, with a weaker trusted one watching it. This caught more bad behaviour than the trusted one alone, even when the checker sided with the AI it was checking, but only if its raw reasoning could be read."
+missing: "Whether each of the three problems can be overcome. Supervision that only works on a cooperative AI could fail without anyone noticing. Looking inside the AI could be another way to catch it; that is a separate question, reading-a-whole-model."
+why_unknown: "Researchers have to build the uncooperative AI themselves, and it may not behave like one that became that way on its own."
+settled_by: "This is big because it holds three problems, so split it into hiding, winning approval and siding with the checked AI. For each, one search for published tests, sorted by whether the best method stopped the problem using only the weaker supervisor. Supervision holds if all three are stopped in at least two-thirds of the studies, and fails if any one is stopped in a third or fewer. Anything else, or fewer than two studies from different teams on any problem, is unclear. Reading and sorting only: run no tests, and don't describe how to fool a supervisor."
+
+sources:
+  - title: "Removing sandbagging in LLMs by training with weak supervision"
+    url: "https://arxiv.org/pdf/2604.22082v1"
+  - title: "Language models learn to mislead humans via RLHF"
+    url: "https://arxiv.org/pdf/2409.12822v2"
+  - title: "Bootstrapped monitoring: leveraging transparent reasoning to oversee stronger AI agents"
+    url: "https://arxiv.org/pdf/2606.11998v1"
+
+findings: []
+ruled_out: []

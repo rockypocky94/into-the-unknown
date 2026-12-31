@@ -1,0 +1,33 @@
+id: supervising-and-unseen-mistakes
+question: "Can we tell how often an AI is wrong on questions where nobody can check its answers?"
+short: "Can we measure mistakes nobody can check?"
+area: "Safety"
+parent: supervising-smarter-ai
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Some methods look promising, but the tests are indirect. One estimates accuracy from experts who can only say which answers are wrong. It was tested on expert labels made from known answers, not collected from experts. Another compares models with each other, and its scores closely tracked real ones (an average correlation of 0.98). A third looks for answers that contradict each other. It finds mistakes but doesn't show how many are missed. A 2026 paper argues that AI mistakes will gather where human reviewers are least likely to notice them."
+missing: "Whether such estimates come close to the real error rate, especially when the models share the same mistakes. Without this, supervision could be failing and we wouldn't know."
+why_unknown: "To test a method you need the true answers, but the questions that matter most are the ones without them. Tests have to hide a known answer key and pretend."
+settled_by: "One search for published methods that estimate a language model's accuracy without an answer key and were then checked against a hidden one, starting with the first two below. Count a study only if the people or models doing the estimating were right less often than the AI they were judging, or couldn't give the answer themselves. For each study, take the average distance between the estimated and the real accuracy. Within 5 points is a yes and more than 5 is a no. If only a ranking or a correlation is given, it is unclear. The answer is yes if at least two-thirds of the studies say yes, no if at least two-thirds say no, and unclear otherwise or with fewer than three studies. Say which studies tested models that share the same mistakes. Reading and sorting only."
+
+sources:
+  - title: "Scalable oversight via partitioned human supervision"
+    url: "https://arxiv.org/pdf/2510.22500v1"
+  - title: "Poor-supervised evaluation for SuperLLM via mutual consistency"
+    url: "https://arxiv.org/pdf/2408.13738v1"
+  - title: "Evaluating superhuman models with consistency checks"
+    url: "https://arxiv.org/pdf/2306.09983v3"
+  - title: "Automated safety is harder than you think"
+    url: "https://arxiv.org/pdf/2605.06390v1"
+
+findings: []
+ruled_out: []
