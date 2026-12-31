@@ -6,7 +6,7 @@ parent: forgetting-and-later-learning
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,16 +14,80 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: low
 
-known: "One study trained models of 5 million to 314 million parameters on a cycle of languages and found that learning a new language was best after about 6 language turns in the two smallest models and 118 in the largest, and got worse from there. Eight turns make a full cycle. Another found that a 1-billion model first trained on 3 trillion chunks of text did over 2% worse after fine-tuning than one trained on 2.3 trillion, but did not see this in 7-billion models in that range."
-missing: "Whether the same holds for series of small fine-tuning updates, not only for long training on raw text. This decides whether the small-model test in forgetting-long-training-and-learning says anything about models of 1 billion and 7 billion parameters."
+known: "Yes, by the counting rule, after long training on raw text. In all four studies that fit, the largest model held up better than the smallest. In one, learning a new language got worse after about 6 language turns in the smallest models (5 million parameters, the numbers training adjusts) and 118 in the largest (314 million). In another, after 99 million chunks of medical text, a half-billion model kept about 68% of its learning ability and a 1.5-billion model about 86%. In a third, models of 1 billion and 7 billion both got worse at taking in new facts, and the gap between them was small. Larger models still wear, only later or less."
+missing: "Whether the same holds for a long series of small fine-tuning updates. No study we found measured that at two sizes. One gave models of 1 to 4 billion parameters six tasks in a row, and by our sums they lost little or nothing, so it can't show which size wears faster. Also open: how much is size and how much is the kind of model, since a 1-billion model of another family wore more than the half-billion one, and what happens above 7 billion parameters."
 why_unknown: "Few studies measure lost learning ability at more than one model size, and large runs are costly."
 settled_by: "One search for studies that measured how well language models of at least two sizes learn new material after different amounts of earlier training, with the same set-up at each size. In each study, compare the largest model with the smallest. The largest holds up if its loss in learning starts later, or is smaller after the same amount of training. If no loss was seen in the largest, count it as holding up, for the amounts tested. Leave out studies that saw no loss at any size. At least two independent studies are needed, one with a model of at least 1 billion parameters. Yes: the largest holds up in at least three quarters of them. No: it holds up in at most a quarter. Anything else, or too few studies, is unclear. Report separately whether any study used a series of fine-tuning updates."
 
 sources:
   - title: "Can scale save us from plasticity loss in large language models?"
     url: "https://arxiv.org/pdf/2606.24752v1"
+  - title: "The kinetics of training (a driven-nucleation rate law)"
+    url: "https://arxiv.org/pdf/2607.27281v1"
+  - title: "Learning dynamics of continual learning: a unified view of data attribution, forgetting, and plasticity loss"
+    url: "https://arxiv.org/pdf/2609.33620v1"
+  - title: "Knowledge entropy decay during language model pretraining hinders new knowledge acquisition"
+    url: "https://arxiv.org/pdf/2410.01380v3"
   - title: "Overtrained language models are harder to fine-tune"
     url: "https://arxiv.org/pdf/2503.19206v2"
+  - title: "CoLES: a continual learning evaluation suite for forgetting and plasticity in LLM post-training"
+    url: "https://arxiv.org/pdf/2612.40958v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Yes, by the counting rule, for long training on raw text: in all four studies that fit, the largest model's loss of learning ability started later or was smaller than the smallest model's. Two of the four include models of 1 billion parameters or more. Larger models still lose some ability, and in the study that goes up to 7 billion the gap is small. No study we found settles it for a long series of fine-tuning updates."
+    notes: |
+      How we counted. A study counts if it gave language models of at least two sizes different amounts of earlier training, then measured how well each learned new material. The earlier training data and the later task had to be the same at each size. Learning rates set per size were allowed. Studies with no loss at any size were left out, as the rule says.
+
+      Counted, largest against smallest:
+      1. Can scale save us (5 million and 314 million parameters): holds up. Models learned languages in turn, and each copy was then tested on learning Vietnamese. The smallest got worse right after the first cycle of eight languages. The largest improved first and turned later. The turning points, about 6 and 118 language turns, are the ones already in this file, read from the paper's figure 3.
+      2. Kinetics of training (70 million and 410 million): holds up. Models trained on plain text for longer and longer, then were given material that teaches one pattern-copying skill. Past about 3,200 steps the smallest no longer learned it. The largest still could at 8,000. This is one narrow skill, a few runs per point, and a paper by a single independent researcher.
+      3. Learning dynamics (Qwen2.5, 0.5 billion and 1.5 billion): holds up. After about 99 million chunks of medical text, the smaller model kept about 68% of its learning ability on held-out examples of maths, code and question tasks, and the larger about 86%. On the training examples it was about 60% and 77%. We read these from the bars in figure 25, so they are approximate. A 1-billion model of another family (OLMo) kept about 75% and 51%, so the kind of model matters as well as size.
+      4. Knowledge entropy (OLMo, 1 billion and 7 billion): holds up, narrowly. Both got steadily worse at taking in facts from medical papers. The score is how much a model improves on questions about the new facts. Over a similar stretch of training, by number of steps, it fell from 25.2 to 21.4 in the smaller model (118,000 to 554,000 steps) and from about 31.9 to 28.1 in the larger (about 139,000 to 557,000). That is 15% and 12% of the starting score, but nearly the same number of points (3.8 and 3.7). The larger model's numbers are measured from the lines in figure 4a, and no error range is given.
+
+      Looked at but not counted, and which way they point:
+      - Overtrained language models (1 billion and 7 billion): points the same way. The 1-billion model did worse after fine-tuning once it passed 2.5 trillion chunks, and the 7-billion one did not up to 3 trillion. But these are two generations of model, OLMo and OLMo-2, so size is not the only difference. Counting it gives five of five.
+      - Selective weight decay (arXiv 2611.40743, OLMo-2 1 billion and 7 billion): points weakly the other way. After a broadly similar amount of text, the 7-billion model was slightly further behind at relearning its word table, within wide error ranges. The rest of the model was frozen, and the paper says the larger one had its own learning rate, batch size and data order.
+      - Sequential pretraining favors large models (arXiv 2610.09611, 100 million to 1 billion): points the other way, despite its title. Starting on other material raised the final loss on English by roughly 4.5% in the smallest and 6.3% in the largest, read from figure 4. But the larger models also got far more training, and the study changed the kind of earlier training, not the amount. Its clear gain from size is in small image models.
+      - Reusing overtrained models (arXiv 2510.06548, 15 million to 1 billion): more earlier training made later training pay off less. It fits one formula to all sizes, in which this effect doesn't depend on size, and gives no separate result per size.
+      - LLMs as noisy channels (arXiv 2605.23901): fine-tuned models of many sizes, but scored them on general text, not on the new material.
+
+      How firm it is. The four give 4 of 4. If the narrow result in study 4 went the other way, it would be 3 of 4, still a yes. Adding the overtraining study and the two that point the other way would give 5 of 7, which is unclear. So the yes rests on leaving those two out, for the reasons above.
+
+      Fine-tuning updates, reported separately. No counted study used a series of them at two sizes. CoLES (1 to 4 billion parameters) gave models six fine-tuning tasks in a row. It doesn't report learning loss directly. From its tables we worked out the average score on each task just after learning it, and compared that with learning each task alone: 37.8 and 38.0 for Llama 1 billion, 51.2 and 52.2 for Llama 3 billion, 55.8 and 55.6 for Qwen 1.7 billion, 65.1 and 64.9 for Qwen 4 billion. With full fine-tuning that is at most one point lost, with no error range, so we treat it as no clear loss at any size and leave it out. The learning dynamics paper calls the loss weak after three fine-tuning tasks in a row, but shows those learning curves for its half-billion model only. Another paper wrote 20 facts one at a time into models of 4 and 8 billion parameters (arXiv 2607.11020), but measured forgetting.
+
+      Where we looked, on 2026-12-31. Sixteen web searches, several aimed at the last six months, and four searches on arXiv's own page: "language models plasticity loss" (30 results), "catastrophic overtraining" (3), "plasticity pretraining checkpoints fine-tuning" (1) and "loss of plasticity LLM" (11). We downloaded the text of about 30 papers, searched it for model sizes and learning loss, and read the passages found. A study that describes this in other words could have been missed. We couldn't open a page on this topic from Zyphra, the company behind study 1, or conference pages at neurips.cc, because this environment blocks them.
+    settles: "Four independent studies fit, and the largest model holds up in all four, above the three quarters needed. Two of them have a model of at least 1 billion parameters (1.5 billion and 7 billion). No counted study used a series of fine-tuning updates at two sizes, and this is reported separately."
+    sources:
+      - title: "Can scale save us from plasticity loss in large language models?"
+        url: "https://arxiv.org/pdf/2606.24752v1"
+        quote: "for a fixed training duration, the effect of plasticity loss diminishes with model size: it is more severe in the 5M model than in the 314M model"
+      - title: "The kinetics of training, section 7"
+        url: "https://arxiv.org/pdf/2607.27281v1"
+        quote: "larger substrates age slower"
+      - title: "Learning dynamics of continual learning, appendix F, figure 25"
+        url: "https://arxiv.org/pdf/2609.33620v1"
+        quote: "Retained plasticity is measured by downstream loss AUC relative to the corresponding base model"
+      - title: "Knowledge entropy decay, appendix B.4"
+        url: "https://arxiv.org/pdf/2410.01380v3"
+        quote: "In Figure 4a, the 7B model exhibits a clear trend of diminishing knowledge acquisition"
+      - title: "Overtrained language models are harder to fine-tune (not counted)"
+        url: "https://arxiv.org/pdf/2503.19206v2"
+        quote: "catastrophic overtraining is not observed on OLMo-7B models for pre-training token budgets up to 3T tokens"
+      - title: "Selective weight decay (not counted)"
+        url: "https://arxiv.org/pdf/2611.40743v1"
+        quote: "The 7B run is a larger model of the same family with its own learning rate, batch size and data order."
+      - title: "Sequential pretraining favors large models (not counted)"
+        url: "https://arxiv.org/html/2610.09611v1"
+        quote: "we increase both the amount of training data and the optimization budget with model size"
+      - title: "CoLES, six fine-tuning tasks in a row (not counted)"
+        url: "https://arxiv.org/pdf/2612.40958v1"
+        quote: "Within each model family, larger models exhibit less relative forgetting"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all eight listed papers plus arXiv 2510.06548 and checked the figures, reading the charts by eye from the page images: the 6 and 118 turning points (a table in study 1), about 3,200 versus over 8,000 steps, the figure 25 bars (about 68%/86% and 60%/77%, OLMo 75%/51%), the figure 4a values (about 31.9 to 28.1 for 7B; 25.2 to 21.4 for 1B is in a table), the 4.5%/6.3% gaps and the fine-tuning averages (recomputed for full fine-tuning on all four models) all match. The two studies pointing the other way are left out for true reasons: the sequential-pretraining paper varies the kind and not the amount of earlier training and gives larger models more of it, and the weight-decay paper only relearns a word table with the rest of the model frozen (its separate learning rate alone would not be a reason, since the finding allows that). Four of four meets the rule, with 1.5B and 7B models included, and it stays at three of four if study 4 is flipped; I did not repeat the literature search or open arXiv 2605.23901 or 2607.11020 beyond a text download of the first. The weakest point is study 4, where the 7B model's advantage exists only as a share of the starting score (12% versus 15%) and vanishes or slightly reverses in points if the 1B line is read from the same starting step, with no error range, so the yes is a narrow count over few studies, as the finding itself says."
 ruled_out: []
