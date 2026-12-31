@@ -6,7 +6,7 @@ parent: reading-a-whole-model
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "Often not. One study tested 300 descriptions of single parts of GPT-2 XL. They were written by GPT-4 and picked because it had rated them highly, so they weren't a random sample. On a scale where 1 is perfect, they scored 0.56 at saying when the part switches on. In another study, an AI saw only the descriptions of the parts in one layer of a small model and guessed how active each part was. Running the model on those guesses was about as bad as switching the layer off. In two small models built with few connections, 17% and 35% of the single connections tested had a short description that held up on new text. When this was checked on ten more samples, only 10% and 15% held up reliably."
-missing: "The same check gathered across newer methods and bigger models, for parts picked at random instead of the best ones."
+known: "Mostly no, in the two fair tests we found. A December 2026 study tested 300 descriptions of parts of a language model called Gemma 2 2B, picked at random from the parts that weren't extremely rare. An AI read each description and said whether the part would switch on in new text, with the scores adjusted to how rarely parts switch on in real text. On a scale where 1 is perfect, the typical score was 0.01 to 0.05, and 0.07 at best. The same descriptions scored 0.70 to 0.81 when on and off examples were equally common, where guessing gets 0.5. In a 2025 study, an AI guessed the activity of every part in one layer of a small model from the descriptions. Running the model on those guesses was about as bad as switching the layer off. An older test of 300 highly rated descriptions in GPT-2 XL gave 0.56, but those parts weren't picked at random."
+missing: "Fair tests on large models, on a model's original parts (neurons) instead of the parts a second tool pulls out, and with descriptions written by newer methods. Both fair tests used models with 2 billion numbers or fewer. Also unknown: whether a longer description, or one written as a rule a computer can run, does much better on the same fair test."
 why_unknown: "Descriptions are often written from the texts that switch a part on most strongly, and tested on an even mix of on and off examples. In real text most parts are off, so false alarms are easy to miss."
 settled_by: "One search for studies where an AI or a person saw only the description and had to say when the part switches on in new text. The test is fair if the parts were picked at random or all were tested, and if the text had on and off cases as often as real text does, or the guesses were run inside the model. Leave out studies with any other test, such as one that used only the best-rated descriptions, and list them separately. Read the sources here, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. A fair study passes if the typical F1 score (which counts both misses and false alarms, 1 is perfect) is at least 0.8, or if running on the guesses wins back at least 80% of what is lost by switching those parts off. Any study that misses these marks fails. Take each study's best method. Yes: at least two independent fair studies count and two thirds or more pass. No: at least two count and a third or fewer pass. Anything else is unclear."
 
@@ -26,6 +26,71 @@ sources:
     url: "https://arxiv.org/pdf/2501.18838v1"
   - title: "Individual Parameters in Weight-Sparse Transformers Appear Interpretable"
     url: "https://arxiv.org/pdf/2607.02964v1"
+  - title: "Executable annotations of SAE features"
+    url: "https://arxiv.org/pdf/2612.29416v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "No, by this question's rule. We found two independent fair tests, and both fail by a wide margin. In one, 300 randomly picked descriptions had a typical F1 score of 0.01 to 0.05 at the rate parts really switch on (0.07 with the best method), against a pass mark of 0.8. In the other, running a small model on guesses made from the descriptions was about as bad as switching the layer off, against a pass mark of winning back 80% of the loss."
+    notes: >-
+      Fair test 1, Executable annotations of SAE features (Gemma 2 2B, three sets of parts, 100 random parts from each):
+      an AI judge saw the description and one marked word in new text. It was tested on 50 "on" and 2,000 "off" words per part, and the score was then recalculated for the real rate.
+      Typical (median) F1 was 0.0098, 0.046 and 0.012. Letting the judge use a tuned cut-off gave 0.015, 0.067 and 0.019.
+      Descriptions written from 500 "on" and 500 "off" examples gave 0.019, 0.072 and 0.016. The parts were picked at random from those that switch on at least 200 times in the test text, so the rarest are left out.
+      Scored on whole passages instead of single words, the medians were 0.099, 0.28 and 0.14, still far below 0.8.
+      Fair test 2, Partially Rewriting a Transformer in Natural Language (one layer of a Pythia model with about 160 million numbers): all 32,768 parts were replaced by guesses, and random subsets were tried too.
+      In the main result, the guesses win back almost nothing. For random subsets, the paper says the guesses did worse than zeroing out.
+      A better version adjusts the guesses using the true activity on the same text, so it gets help beyond the description.
+      Reading bar heights by eye from Figure A3, the loss rises by about 0.0063 with guesses, 0.0080 with the layer off and 0.0017 with the true activity. That wins back roughly a quarter (our arithmetic), so it fails too.
+      Left out, because the test differs from the rule:
+      Rigorously Assessing Natural Language Explanations of Neurons (F1 0.56) used only descriptions rated 0.8 or higher.
+      Individual Parameters in Weight-Sparse Transformers scores rules written as computer code, for single connections. If counted, it fails: at most 35% of the connections in any model reached even 0.75 on new text.
+      Explaining Attention with Program Synthesis (2606.19317v3) also uses code, and swaps in the best-matching parts first.
+      Automatically Finding Rule-Based Neurons in OthelloGPT (2511.00059) uses rules about a board game, not text.
+      Scaling and evaluating sparse autoencoders (2406.04093) uses word patterns, not sentences.
+      Automatically Interpreting Millions of Features (2410.13928), SAEBench (2503.09532) and Semantic Regexes (2510.06378) set the mix of on and off examples themselves.
+      FADE (2502.16994) picked parts at random but chose text by how active the part was, and gives no F1.
+      Scoring Explanations Without Reading Them (2610.37676) used windows of ordinary text, but half were built around a part's peaks, and it gives a correlation (0.331 on average), not F1.
+      NeuronScope (2601.03671) also gives only a correlation.
+      Where we looked, 31 December 2026: the first 20 results of three arXiv searches, in the order arXiv listed them. The search words were
+      "neuron explanations language models", "feature descriptions sparse autoencoder" and "automated interpretability explanations features language models".
+      We also ran narrower arXiv searches and several web searches. We judged most results by title, and opened about 40 papers, which we mostly searched by key word instead of reading in full.
+      We couldn't open OpenAI's 2023 study that started this kind of scoring (Language models can explain neurons in language models), or Revising and Falsifying Sparse Autoencoder Feature Explanations (NeurIPS 2025). We didn't open Transluce's 2024 neuron description report.
+      Weak points: only two studies count, both on small models and on parts pulled out by a second tool, not neurons. The first is two weeks old. A low score can also come partly from the judge or from parts with no simple meaning, not only from a badly written description.
+    settles: "The rule says no when at least two independent fair studies count and a third or fewer pass. Two count, from different teams using different models and different tests, and neither passes. Counting the left-out study of single connections as well would make it none out of three."
+    sources:
+      - title: "Executable annotations of SAE features (scores at the real rate)"
+        url: "https://arxiv.org/pdf/2612.29416v1"
+        quote: "LLM descriptions score a median F1 of 0.01 for the two 65k SAEs and 0.05 for the 16k SAE."
+      - title: "Executable annotations of SAE features (how parts were picked)"
+        url: "https://arxiv.org/pdf/2612.29416v1"
+        quote: "Out of the 1000 features per SAE in the previous section, 100 are drawn at random. For each feature 50 firing tokens and 2000 non-firing tokens are selected from held-out text"
+      - title: "Executable annotations of SAE features (adjusted to the real rate, appendix C.3)"
+        url: "https://arxiv.org/pdf/2612.29416v1"
+        quote: "reweighted to natural prevalence to compute F1"
+      - title: "Executable annotations of SAE features (best method, table 5: the last two numbers are F1 with more examples, then F1 from the main test)"
+        url: "https://arxiv.org/pdf/2612.29416v1"
+        quote: "L19, 16k (L0=73) 2:5 ×10−3 0.46 3:3 ×10−2 0.072 0.046"
+      - title: "Executable annotations of SAE features (even mix of on and off)"
+        url: "https://arxiv.org/pdf/2612.29416v1"
+        quote: "the same descriptions are judged on a balanced draw of 50 firing and 50 non-firing tokens, giving median balanced accuracies of 0.81, 0.70, and 0.75 for the three SAEs."
+      - title: "Partially Rewriting a Transformer in Natural Language (all parts replaced)"
+        url: "https://arxiv.org/pdf/2501.18838v1"
+        quote: "This result is similar to that of setting the output of the MLP to the zero vector."
+      - title: "Partially Rewriting a Transformer in Natural Language (random parts)"
+        url: "https://arxiv.org/pdf/2501.18838v1"
+        quote: "Randomly selecting which latents to substitute, instead of always substituting the best scoring latents, leads to a bigger performance hit than zeroing out the MLP."
+      - title: "Rigorously Assessing Natural Language Explanations of Neurons (left out: top-rated only)"
+        url: "https://arxiv.org/pdf/2309.10312v1"
+        quote: "neurons whose explanations have a score of at least 0.8"
+      - title: "Individual Parameters in Weight-Sparse Transformers Appear Interpretable (left out: code, single connections)"
+        url: "https://arxiv.org/pdf/2607.02964v1"
+        quote: "Gao et al. (2025) 37.3±3.9% 35.3±3.9%15.0±1.7%"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened both counted studies and the two left-out ones that are quoted. The F1 medians match (0.0098, 0.046 and 0.012; at most 0.072 with the best method; at most 0.28 on whole passages), the 300 parts were drawn at random, and scores were reweighted to the real firing rate. In Partially Rewriting a Transformer, my own reading of Figures 3 and A3 agrees with the finding: almost nothing is won back in the main result and roughly a quarter in the better version, so two independent fair studies fail and the rule gives \"no\". I reran the three arXiv searches and looked at the titles, then keyword-checked seven of the less obvious papers without finding another fair test; I did not open most of the other left-out papers, OpenAI's 2023 study or the NeurIPS 2025 paper. The weakest point is that the answer rests on the minimum of two studies, both on small models and on parts pulled out by a second tool, with the first leaving out parts that fire fewer than 200 times and the second's recovery figure read by eye from a chart, though both miss the marks by far more than those doubts could explain."
 ruled_out: []
