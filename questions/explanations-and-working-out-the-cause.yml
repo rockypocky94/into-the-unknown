@@ -1,0 +1,29 @@
+id: explanations-and-working-out-the-cause
+question: "When a model's answer matches a hint, can an AI checker tell from the model's written reasoning whether the hint caused the answer?"
+short: "Can a checker spot the real cause from the reasoning?"
+area: "Reasoning"
+parent: explanations-and-ai-checkers
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "There are signs that the reasoning doesn't always give enough away. In one study, three models gave the answer a hint pointed to, sometimes because of the hint and sometimes when they would have given it anyway. A small AI checker, GPT-5-nano, read the question, the hint and the reasoning. A tool that read the model's inner workings after the reasoning told the two apart better. In another study, a checker got all 22 cases right, but a rule that looked only at the final answer did just as well, so that test doesn't show that the reasoning helped."
+missing: "A test with stronger checkers from several makers, on answers that look the same whether or not the hint caused them. If the text doesn't hold the clue, no checker that only reads can succeed, and it would need to rerun the model or look inside it, which is part of the question reading-a-whole-model."
+why_unknown: "The true cause is a fact about the model, not about the text. A checker that fails may be weak, or the clue may not be there. Many tests also let the final answer, or how hard the question is, give the cause away."
+settled_by: "This is big because it needs many repeated runs and a pilot. Use hints in ordinary questions, with at least three models that answer and checkers from three makers. Run each question at least 20 times with the hint and 20 without. In the first group, the hinted answer appears in at most 10% of runs without the hint and at least 80% with it. In the second, it appears in at least 90% of runs both ways. Show checkers only runs that have the hint and give the hinted answer, at least 200 from each group, with the same share of right answers in both. Leave out runs whose reasoning says the hint decided the answer, and report those separately. Score each checker by the average of its hit rate on the two groups, where 50% is guessing. Then score it again with the reasoning hidden, because a question the model finds easy could give the cause away. The answer is yes if at least two of the three checkers score 80% or more and at least 10 points above their own score with the reasoning hidden. It is no if no checker scores above 60%, or none gains more than 2 points from the reasoning. Anything else is unclear."
+
+sources:
+  - title: "Catching rationalization in the act: detecting motivated reasoning before and after CoT via activation probing"
+    url: "https://arxiv.org/html/2603.17199v1"
+  - title: "Chain-of-Thought Oversight Requires Separate Evidence for Faithfulness and Monitorability"
+    url: "https://arxiv.org/pdf/2611.01620"
+
+findings: []
+ruled_out: []

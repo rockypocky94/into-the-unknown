@@ -1,0 +1,29 @@
+id: explanations-and-shared-misses
+question: "Do AI checkers from different makers miss the same false explanations?"
+short: "Do different checkers miss the same false ones?"
+area: "Reasoning"
+parent: explanations-and-ai-checkers
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Probably often, judging by other checking jobs. When three leading AI judges from different makers picked the better of two answers, they tended to make the same mistakes, about as much as judges from one maker did. For reasoning swayed by a hint, one study found that checkers can also fail in opposite ways: GPT-4o-mini raised many false alarms, while GPT-5-Nano missed more but raised few."
+missing: "Counts of shared misses on false explanations of a model's own answer. If different checkers miss the same ones, asking several gives little extra safety."
+why_unknown: "It takes a set of explanations that are known to be true or false, with labels that don't come from an AI, since an AI labeller could share the checkers' mistakes."
+settled_by: "This is big because people have to label the explanations. Use at least 200 true and 200 false explanations of answers whose cause was planted and shown by repeated runs, labelled by at least two people each. Half the false ones leave the cause out and half blame something else. Give them to one checker from each of at least three makers, without telling it the cause, once with a definition of a true explanation and once without. The answer comes from all the false ones together, with no definition given. For each pair of checkers, take the number both missed and place it on a scale where 0 is what chance predicts from their two miss rates and 1 is the most those rates allow. Average the pairs. The answer is yes if the average is 0.3 or more and its 95% range is above 0, no if the whole range is below 0.3, and unclear otherwise. It is also unclear if any checker misses under 10% or over 90%. Report the same figure for each kind of false one, and with the definition, but don't let those decide. Also say whether each checker can tell true from false, by averaging the share of false ones caught and the share of true ones passed: 80% or more is yes, 60% or less is no, and between is unclear."
+
+sources:
+  - title: "Agreement Overstates Evidence: Error Dependence in LLM Judge Consensus"
+    url: "https://arxiv.org/pdf/2609.22512"
+  - title: "Investigating CoT Monitorability in Large Reasoning Models"
+    url: "https://arxiv.org/html/2511.08525v3"
+
+findings: []
+ruled_out: []
