@@ -6,7 +6,7 @@ parent: safe-share-of-ai-data
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,9 +14,9 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: low
 
-known: "Two methods already agree for 2025. Using the Pangram detector, one study found that 16.1% of tokens passing FineWeb's quality filters were AI-generated in June 2025, 27.5% in June 2026 and 31.1% in August 2026. A method that uses no detector, measuring how a model trained on a crawl shifts towards ChatGPT text, estimated 12.4% of FineWeb text for 2025, in line with the Binoculars detector. Another study, counting pages rather than tokens, estimated that about 24% of crawlable pages in August 2026 (95% interval 22.9-24.4) contained fully AI-generated or AI-edited text. Detectors can be fooled by rewording."
-missing: "A detector-free estimate for 2026 crawls, which are the ones new models will train on, and how much AI-edited text these figures include."
-why_unknown: "The detector-free method has only been applied up to 2025, and detectors may miss newer models' text or edited text."
+known: "No independent check exists yet for 2026, as far as we could find. Using the Pangram detector, one study found that 16.1% of tokens passing FineWeb's quality filters were AI-generated in June 2025, 27.5% in June 2026 and 31.1% in August 2026. A method that uses no detector, measuring how a model trained on a crawl shifts towards ChatGPT text, estimated 12.4% of FineWeb text for mid-2025, but it stops there. The Binoculars detector, corrected for its errors, gave 7.7 to 11.3% of documents for the same 2025 crawl. Another study, counting pages rather than tokens and before any quality filter, estimated that about 24% of crawlable pages in August 2026 (95% interval 22.9-24.4), and 32.8% of English-only pages, contained fully AI-generated or AI-edited text. It relies partly on an open version of Pangram, so it is not an independent check. Detectors can be fooled by rewording, and Binoculars misses much text from 2026 models."
+missing: "An estimate for FineWeb-filtered 2026 crawls that doesn't rely on Pangram. The detector-free method could be run on one, but it would first need checking on text from newer AI models. Also missing: how much AI-edited text the Pangram figures include."
+why_unknown: "The detector-free method has only been applied up to mid-2025 and was set up with text from an older ChatGPT model. Binoculars, an open detector that isn't Pangram, misses much text from newer models."
 settled_by: "One search for an estimate of the share of AI-written tokens in FineWeb-filtered Common Crawl from 2026 that uses no AI detector, or a detector corrected for its errors and different from Pangram. Yes if it is within a factor of 1.5 of the Pangram figure for the same months. No if it differs by more than a factor of 2. Unclear otherwise, or if none exists. Say whether AI-edited text is counted. Say where you looked."
 
 sources:
@@ -26,10 +26,80 @@ sources:
     url: "https://arxiv.org/pdf/2612.28223"
   - title: "The uneven rise of AI-generated web content"
     url: "https://arxiv.org/pdf/2610.36631"
+  - title: "DeGenTWeb: a first look at websites written mostly by machines"
+    url: "https://arxiv.org/pdf/2605.00087v3"
   - title: "The rise of AI-generated content in Wikipedia"
     url: "https://arxiv.org/abs/2410.08044"
   - title: "Can AI-generated text be reliably detected?"
     url: "https://arxiv.org/abs/2303.11156"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear, because we found no estimate that fits the rule. The one detector-free estimate for filtered web text stops at June 2025. The 2026 estimates we could open either rely on Pangram, at least in part, or count websites instead of tokens. So the Pangram figures of 27.5% for June 2026 and 31.1% for August 2026 have not been independently confirmed or contradicted."
+    notes: >-
+      The rule needs three things at once: FineWeb-filtered text from a 2026 crawl, a share of tokens, and a method that isn't Pangram (no detector, or another detector corrected for its errors).
+      Closest studies, and why each one doesn't count:
+      (1) The deja vu method (AI-meter) uses no detector and measures a token share of FineWeb text, but its newest crawl is June 2025. It gave 12.4% (80% interval 9.8 to 15.6).
+      Pangram gave 16.1% for that month, 1.3 times as much (our arithmetic). Binoculars, corrected for its errors, gave 7.7 to 11.3% of documents, so Pangram is 1.4 to 2.1 times as high.
+      The rule asks about 2026, so this can't settle it. The authors also warn that if part of the shift comes from a changed mix of text types, their 12.4% could be 6.1% or 3.1%.
+      (2) The uneven rise of AI-generated web content covers August 2026 and corrects for detector errors, but one of its two detectors is an open version of Pangram.
+      It also counts pages with at least 500 characters, not tokens, and applies no FineWeb filter. It gives about 24% of all pages and 32.8% of English-only pages.
+      The second number is close to 31.1%, but that isn't a confirmation: the detectors are related, the units differ, and it counts AI-edited pages.
+      Its other detector, Binoculars, agreed with few of the open Pangram flags in the most recent crawls (8 to 13%). The authors put this down to Binoculars catching little AI text on real web pages.
+      (3) DeGenTWeb uses Binoculars, not Pangram, on pages archived up to July 2026. It counts whole websites that are mostly machine-written (20.9% in its summary), not tokens, and doesn't use FineWeb.
+      It calls its figures lower bounds, because sites made with several 2026 models went undetected.
+      Is AI-edited text counted? In the Pangram study, 27.5% and 31.1% cover documents labelled AI. Documents labelled Mixed come on top, and were 7% of tokens in a separate January to June 2026 sample.
+      The paper doesn't say how it treats human text that AI only edited (we searched its full text, including appendices, for "edit", "assist", "polish" and "paraphras").
+      The deja vu method counts AI-edited text and can't separate it. The uneven rise study counts it too.
+      Also opened and left out: The Impact of AI-Generated Text on the Internet (2604.26965v2) stops at mid-2025 and uses Pangram and a related detector.
+      SynthSentry (2609.12353) was tested on mixtures its authors made. SlopShape (2609.15369v3) tests a detector on company blog posts. Neither gives a share for the web.
+      Where we looked, 31 December 2026: about 20 web searches, and five arXiv searches read by title ("AI-generated text web share", "AI-generated text Common Crawl", "FineWeb AI-generated",
+      "machine-generated text prevalence web" and "synthetic text pretraining data contamination web crawl"; the last gave no results). We searched the opened papers by key word instead of reading them all in full.
+      We couldn't open Pew Research Center's August 2026 study, Graphite's 2026 study, or the FineWeb dataset page.
+      The uneven rise paper says Pew used open Pangram, with a check by Pangram 3.3, on English pages, and that Graphite counted articles using an average detector score. By that description neither fits the rule.
+      We also couldn't open several blog round-ups of such studies. An unpublished or newer estimate may exist.
+    sources:
+      - title: "How much is an AI token worth? (the figures to confirm)"
+        url: "https://arxiv.org/pdf/2609.40295v1"
+        quote: "By June 2024, it was 10.1%, 16.1% in June 2025, and 27.5% in June 2026"
+      - title: "How much is an AI token worth? (August 2026)"
+        url: "https://arxiv.org/pdf/2609.40295v1"
+        quote: "in August 2026 the share was 31.1%, 3.6 points above June"
+      - title: "How much is an AI token worth? (AI and Mixed labels, figure 1)"
+        url: "https://arxiv.org/pdf/2609.40295v1"
+        quote: "share of web tokens in documents Pangram 3.3.2 labels AI or Mixed, by month. The AI share alone is 10% in June 2024, 16% in June 2025, 28% in June 2026, and 31% in August 2026."
+      - title: "Measuring AI text in training data without a detector (stops at mid-2025)"
+        url: "https://arxiv.org/pdf/2612.28223v1"
+        quote: "0.2% [0.0, 0.6] for the end of 2022, 1.9% [0.8, 3.7] for 2023, 9.0% [6.5, 12.0] for 2024, and 12.4% [9.8, 15.6] for mid-2025"
+      - title: "Measuring AI text in training data without a detector (Binoculars, corrected)"
+        url: "https://arxiv.org/pdf/2612.28223v1"
+        quote: "6.6 to 9.1% for 2024, and 7.7 to 11.3% for 2025, depending on the threshold."
+      - title: "Measuring AI text in training data without a detector (possible overestimate)"
+        url: "https://arxiv.org/pdf/2612.28223v1"
+        quote: "of the 2025 crawl by 0.70 or 0.52 gives 6.1% or 3.1% instead of 12.4%."
+      - title: "Measuring AI text in training data without a detector (edited text counts)"
+        url: "https://arxiv.org/pdf/2612.28223v1"
+        quote: "The meter cannot tell LLM output from human text that was edited with an LLM or written in a ChatGPT-like style; both count toward the share."
+      - title: "The uneven rise of AI-generated web content (relies on open Pangram)"
+        url: "https://arxiv.org/pdf/2610.36631v1"
+        quote: "The prevalence model therefore uses the open Pangram model and Binoculars-Falcon."
+      - title: "The uneven rise of AI-generated web content (English pages, August 2026)"
+        url: "https://arxiv.org/pdf/2610.36631v1"
+        quote: "32.8% (32.2–33.4%) of English-only pages were estimated to contain fully AI-generated or AI-edited text"
+      - title: "The uneven rise of AI-generated web content (the two detectors rarely agree)"
+        url: "https://arxiv.org/pdf/2610.36631v1"
+        quote: "among the pages that Pangram flags in the most recent crawls, only 8–13% are also flagged by Binoculars."
+      - title: "DeGenTWeb (counts websites)"
+        url: "https://arxiv.org/pdf/2605.00087v3"
+        quote: "20.9% of the sites archived by Common Crawl between January and July 2026"
+      - title: "DeGenTWeb (Binoculars misses newer models)"
+        url: "https://arxiv.org/pdf/2605.00087v3"
+        quote: "Sites created using GPT-6.1 Sol, GPT-6 Sol, GPT-5.5, Claude Opus 5.5, and Kimi K3 evade DeGenTWeb entirely"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all four cited arXiv papers and read around every quote; the numbers, dates, units and caveats match, the ratios (1.3, 1.4 to 2.1) are right, and the claim settles nothing beyond the \"Unclear, or if none exists\" branch, which it meets. My own four arXiv listing searches and two web searches turned up no 2026 token-share estimate for FineWeb-filtered text that avoids Pangram, only the same papers. I did not open the sources it lists as left out (2604.26965, SynthSentry, SlopShape) or try Pew, Graphite or the FineWeb dataset page, so those descriptions are unchecked. The weakest point is that the claim rests on a search finding nothing; also, the 12.4% is in \"ChatGPT-text equivalents\" and the authors say large shares of Llama-3 text are read too low, a caveat the details omit but which does not change the verdict."
 ruled_out: []
