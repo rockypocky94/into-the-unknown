@@ -1,19 +1,22 @@
 name: Follow-up tasks
-# After a merge, opens a challenge task for each new answer and a task for each new small question.
+# After a merge, opens a challenge task for each new answer, a task for each new small question,
+# and split tasks for big questions, up to a limit.
 # It runs only on accepted files, never on a pull request.
 on:
   push:
     branches: [main]
     paths: ["questions/**", "scripts/followups.py", ".github/workflows/followups.yml"]
+  issues:
+    types: [closed] # a finished task makes room for the next one
   workflow_dispatch:
 permissions:
   contents: read
   issues: write
-concurrency:
-  group: followups # one at a time, so that two quick merges can't open the same task twice
 jobs:
   open:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'task'))
+    concurrency:
+      group: followups # one at a time, so that two quick merges can't open the same task twice
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

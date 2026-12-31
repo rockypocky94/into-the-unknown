@@ -5,6 +5,9 @@
 
 - An answered question gets a challenge task for each settling finding that nobody has challenged.
 - A small question that nobody has started gets a search or test task.
+- A big question that nobody has split gets a split task, but only while fewer than LIMIT tasks are open.
+  Those nearest the middle of the map go first. Challenge tasks don't count, since they can wait a long
+  time for a different person or a different AI.
 
 It compares the whole library with every task there has ever been, open or closed. So running it twice
 opens nothing new, a missed run is caught up by the next one, and a task a maintainer closed stays closed.
@@ -23,6 +26,7 @@ from check import filled, load
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO = os.environ.get("GITHUB_REPOSITORY", "rockypocky94/into-the-unknown")
+LIMIT = 20  # open search, test and split tasks, before split tasks stop being added
 HOME = f"https://github.com/{REPO}/blob/main"
 
 CHALLENGE = """\
@@ -57,6 +61,17 @@ The question file shows whether this is a search or a test. If it needs money, a
 The question file has a finding with exact quotes, and saved results if you ran a test, reviewed by a fresh session. It says whether it meets `settled_by`. "Unclear" is a fine result.
 """
 
+SPLIT = """\
+Question: `{id}`
+Type: split
+
+**What to do**
+Break the question into 2 to 5 smaller ones that together would answer it. Go down until a piece can be tested, and no further.
+
+**Done when**
+Each smaller question has its own file, with this one as its parent, at least one source, and a `size`. A fresh session has tried to break the split.
+"""
+
 FOOTER = """
 **Read first:** [the question file]({home}/questions/{id}.yml) and [how to contribute]({home}/CONTRIBUTING.md). To take this task, comment `/claim`.
 
@@ -66,8 +81,11 @@ _Opened automatically from a fixed template after a merge._
 
 
 def existing(issues):
-    """The (question, finding) pairs that already have a task. Finding 0 is the search or test itself."""
-    done = set()
+    """The (question, job) pairs that already have a task, and how many tasks count towards LIMIT.
+
+    A job is "split", "work" (a search or test), or the number of the finding to challenge.
+    """
+    done, busy = set(), 0
     for issue in issues:
         # Only maintainers and this script can add labels, so nobody else can block a task.
         if "pull_request" in issue or "task" not in [label["name"] for label in issue["labels"]]:
@@ -76,29 +94,46 @@ def existing(issues):
         question = re.search(r"^Question: `([a-z0-9-]+)`", body, re.M)
         kind = re.search(r"^Type: (\w+)", body, re.M)
         finding = re.search(r"^Finding: (\d+)", body, re.M)
-        if not question or not kind or kind[1] == "split":
+        if not question or not kind:
             continue
-        n = 0 if kind[1] != "challenge" else int(finding[1]) if finding else 1
-        done.add((question[1], n))
-    return done
+        if kind[1] == "challenge":
+            job = int(finding[1]) if finding else 1
+        else:
+            job = "split" if kind[1] == "split" else "work"
+            busy += issue["state"] == "open"
+        done.add((question[1], job))
+    return done, busy
+
+
+def depth(questions, name):
+    """How many steps a question is from the middle of the map."""
+    steps = 0
+    while name := questions[name]["parent"]:
+        steps += 1
+    return steps
 
 
 def missing(questions, issues):
     """The tasks to open, as (title, body)."""
-    done, out = existing(issues), []
+    done, busy = existing(issues)
+    out, work, splits = [], [], []
+    parents = {q["parent"] for q in questions.values()}
 
-    def add(template, title, name, n=0):
-        if (name, n) not in done:
-            out.append((f"{title}: {questions[name]['short']}", (template + FOOTER).format(id=name, n=n, home=HOME)))
+    def add(to, template, title, name, job):
+        if (name, job) not in done:
+            to.append((f"{title}: {questions[name]['short']}", (template + FOOTER).format(id=name, n=job, home=HOME)))
 
-    for name, q in questions.items():
+    for name, q in sorted(questions.items(), key=lambda item: depth(questions, item[0])):
         if q["status"] == "answered":
             for n, f in enumerate(q["findings"], 1):
                 if filled(f.get("settles")) and not f.get("challenge"):
-                    add(CHALLENGE, "Challenge the answer", name, n)
-        elif q["status"] == "not-started" and q.get("size") == "small":
-            add(WORK, "Look up or test", name)
-    return out
+                    add(out, CHALLENGE, "Challenge the answer", name, n)
+        elif q.get("size") == "small":
+            if q["status"] == "not-started":
+                add(work, WORK, "Look up or test", name, "work")
+        elif q["status"] in ("not-started", "partly-answered") and name not in parents:
+            add(splits, SPLIT, "Split", name, "split")
+    return out + work + splits[:max(0, LIMIT - busy - len(work))]
 
 
 def api(*args, **send):

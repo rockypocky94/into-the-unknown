@@ -74,8 +74,8 @@ Every question already has a permanent id and the same fields, and every task ha
 
 ## For maintainers
 
-- Open a **split** task for every new or `big` question. The rest open by themselves after a merge: a search or test task for each new question marked `size: small`, and a challenge task for each answer.
-- Those automatic tasks are `ready` straight away, because their text is [a fixed template](scripts/followups.py) about files you've merged. So read `settled_by` before you merge a small question: it tells a volunteer's agent what to do.
+- Most tasks open by themselves after a merge: a challenge task for each answer, a search or test task for each new question marked `size: small`, and split tasks for the other questions. Split tasks stop being added while 20 search, test and split tasks are open. To change that limit, edit `LIMIT` in [the script](scripts/followups.py).
+- Those automatic tasks are `ready` straight away, because their text is a fixed template about files you've merged. So read `settled_by` before you merge a small question: it tells a volunteer's agent what to do.
 - For every other task, only you should add the `ready` label. A task's text becomes instructions for a volunteer's agent, so read it first.
 - Don't want an automatic task? Close it. It won't come back.
 - When the Check on a pull request prints `REVIEW BY HAND`, it changes rules, scripts or the website. Read those changes line by line.
