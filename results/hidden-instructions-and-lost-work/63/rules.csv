@@ -1,0 +1,73 @@
+defence,what_it_does,whose_rules
+ActGuard,Checks each action before it runs and cleans out text that pushed the AI off course,Model judgement
+AgentSys,Helper AIs read outside text in separate memory and hand back only checked values,Fixed format checks
+App-level check,The Escrow team's own comparison: checks each action inside the app,Set by the study's team
+ARGUS,Audits whether the details of an action come from text the user could trust,Model judgement
+ATrust,"Starts by trusting only the user's request, then trusts outside text piece by piece",Model judgement
+AttriGuard,Allows an action only if the AI would still take it when outside orders are weakened,"Fixed test, no hand-written rules"
+Baya,"Turns the request into a fixed program first, then runs it on the website",Not recorded here
+CAD,A trained detector that drops suspicious sentences,No rules; trained
+CaMeL,Plans from the user's request alone and tracks where each piece of data came from,Its hand-written policies were off in TOAST; RATION and EvoSafeHarness used a rebuilt version on DTap; not recorded for the other studies
+CaMeL + policy,CaMeL with its policies switched on,The policies released with it
+CaMeL for screens,CaMeL rebuilt by other teams for an AI that uses a screen,Set by each study's team
+COBRA,Fixes a branching plan first and limits what each branch may do,Limits set ahead of time from the plan
+CommandSans,A trained filter that removes orders to the AI from outside text,No rules; trained
+CommandSans*,A second version of CommandSans in the same paper,No rules; trained
+DataFilter,A trained AI that strips orders out of outside text,No rules; trained
+DataSentinel,A trained detector that tests whether outside text can take over an AI,No rules; trained
+DeAction,Checks each screen action against the task and corrects it,Model judgement
+DRIFT,"Plans first, checks each departure from the plan, and masks orders that conflict",Rules written by an AI as it runs
+DSP (warning in the prompt),"A safety warning added to the AI's standing orders, by a team that shares authors with the study",One fixed text
+Escrow,"Holds actions once outside text is read, then checks their targets on a clean copy",Fixed checks; asks the user if one fails
+EvoSafeHarness,Evolves a separate set of safeguards for each AI and kind of work,Written by an AI during set-up
+FIDES,Labels data by its source and blocks actions that untrusted data flows into,Fixed rules; rebuilt by the TOAST team
+Firewalls: combined,Both of the two firewalls below,Model judgement
+Firewalls: minimizer,Cuts what the AI sends to a tool,Model judgement
+Firewalls: sanitizer,Cleans what a tool sends back,Model judgement
+FocusAgent,A second AI keeps only the page lines the task needs,Model judgement
+FocusAgent warning prompt,The FocusAgent team's own warning in the prompt,One fixed text
+GPT-4o judge,GPT-4o flags attacks in what the AI reads,Model judgement
+GRPO,The SecOPD team's comparison training method,No rules; trained
+InferAct,Works out what the AI seems to be doing and flags a mismatch with the task,Model judgement
+IPIGuard,"Plans which tools to use, and in what order, before reading outside text",Plan written by an AI from the request
+IsolateGPT,Keeps parts of the system apart and controls what passes between them,Plan written by an AI from the request
+LeanGuard,Checks each action against formally written rules,Written ahead for each kind of job
+LeanGuard + feedback,"LeanGuard, and tells the AI why an action was blocked",Written ahead for each kind of job
+LlamaFirewall,A set of trained and model-based checks from Meta,Settings as in the study
+LlamaGuard,A general safety classifier from Meta,Its standard categories
+MASIF,Tracks untrusted data across several AIs working together,Fixed data-flow rules
+MELON,Runs the task again without the user's request and flags actions that still appear,Fixed comparison
+Meta-SecAlign (Qwen),"The SecAlign training method on a Qwen model, run by its own team",No rules; trained
+Meta-SecAlign-70B,A Llama model trained to ignore orders in outside text,No rules; trained
+NXDirection,Edits the AI's inner signals for all outside text,No rules
+Per-call approval,The Escrow team's own comparison: asks the user about each risky action,The user decides
+PIGuard,A trained detector of hidden orders,No rules; trained
+Prismata,Hides page parts from the AI by how far they can be trusted,Trust worked out by an AI as it runs
+Progent,Allows only listed tools and values,"Mostly written by an AI from the request; the Taxonomy study lists a separate version, so that one isn't the AI-written kind"
+Progent-LLM,"Progent with rules written by an AI, as listed in the Taxonomy study",Written by an AI as it runs
+PromptArmor,A second AI finds and removes hidden orders,One fixed prompt
+PromptGuard,"A small trained detector from Meta, versions as each study used",No rules; trained
+PromptLocate,Finds the hidden orders inside a text so they can be cut,No rules; trained
+ProtectAI,"A small trained detector from Protect AI (called ""PI detector"" in some studies)",No rules; trained
+RATION,Scores the risk of each action and limits it,Built from past runs of the same kind of request
+Repeat the request,Repeats the user's request after outside text (also called sandwich),One fixed text
+ROPE,Tracks where data came from; made by the AutoDojo team,Policies; who wrote them isn't recorded here
+SA-CUA,One AI plans and a separate one reads the screen,Not recorded here
+SecAlign 8B,A small Llama model trained to ignore orders in outside text,No rules; trained
+SecOPD,A newer training method from the SecAlign team,No rules; trained
+Secure-CUA,Commits to a course of action so untrusted screen content has limited influence,Not recorded here
+Segment,A filter that removes hidden orders from outside text,No rules
+Session taint,The Escrow team's own comparison: blocks risky actions once outside text is read,One fixed rule
+Simple sanitizer,The CommandSans team's own simple comparison filter,No rules
+SOPGuard,Asks the user before data moves from one website to another,"Same-origin rule, plus the user's answer"
+SPIDES,Controls where information in a browser can flow,Not recorded here
+Spotlighting,Marks outside text so the AI can tell it apart,One fixed marking
+SRGuard,A trained checker traces what triggered each action,Security rules fixed by its makers
+StepGuard,A trained checker judges each action,No rules; trained
+Task Shield,An AI checks each action against the user's request,Model judgement; the screen test used only the action check
+TOAST,Works out which data to trust from who can write it,Tool rules written once by its makers
+Tool Filter,Picks the allowed tools from the request before reading anything,List chosen by an AI
+Twin Agent,One AI reads outside text and passes only short hints to the AI that acts,No hand-written rules
+UCM,Hides page parts that the website marks as written by others,Marks made by the website owner
+UCM+,UCM extended by the SPIDES team,Marks made by the website owner
+Warning in the prompt,A short text telling the AI to ignore orders in outside text,"One fixed text, different in each study"

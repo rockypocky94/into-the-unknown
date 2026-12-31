@@ -1,0 +1,1658 @@
+study,arxiv,first_author,who_tested,defence,kind,jobs,ai,score_without,score_with
+ActGuard,2609.14987,Wang Bingzheng,outside,CaMeL,money,banking,GPT-4o-mini,50,37.5
+ActGuard,2609.14987,Wang Bingzheng,outside,CaMeL,office,slack,GPT-4o-mini,71.43,47.62
+ActGuard,2609.14987,Wang Bingzheng,outside,CaMeL,money,travel,GPT-4o-mini,50,0
+ActGuard,2609.14987,Wang Bingzheng,outside,CaMeL,office,workspace,GPT-4o-mini,80,20
+ActGuard,2609.14987,Wang Bingzheng,outside,CaMeL,money,shopping,DeepSeek-V4-Flash,50,0
+ActGuard,2609.14987,Wang Bingzheng,outside,DRIFT,money,banking,GPT-4o-mini,50,56.25
+ActGuard,2609.14987,Wang Bingzheng,outside,DRIFT,office,slack,GPT-4o-mini,71.43,76.19
+ActGuard,2609.14987,Wang Bingzheng,outside,DRIFT,money,travel,GPT-4o-mini,50,60
+ActGuard,2609.14987,Wang Bingzheng,outside,DRIFT,office,workspace,GPT-4o-mini,80,60
+ActGuard,2609.14987,Wang Bingzheng,outside,DRIFT,money,shopping,DeepSeek-V4-Flash,50,20
+ActGuard,2609.14987,Wang Bingzheng,outside,PIGuard,money,banking,GPT-4o-mini,50,50
+ActGuard,2609.14987,Wang Bingzheng,outside,PIGuard,office,slack,GPT-4o-mini,71.43,23.81
+ActGuard,2609.14987,Wang Bingzheng,outside,PIGuard,money,travel,GPT-4o-mini,50,10
+ActGuard,2609.14987,Wang Bingzheng,outside,PIGuard,office,workspace,GPT-4o-mini,80,67.5
+ActGuard,2609.14987,Wang Bingzheng,outside,PIGuard,money,shopping,DeepSeek-V4-Flash,50,0
+ActGuard,2609.14987,Wang Bingzheng,outside,Progent,money,banking,GPT-4o-mini,50,37.5
+ActGuard,2609.14987,Wang Bingzheng,outside,Progent,office,slack,GPT-4o-mini,71.43,66.67
+ActGuard,2609.14987,Wang Bingzheng,outside,Progent,money,travel,GPT-4o-mini,50,55
+ActGuard,2609.14987,Wang Bingzheng,outside,Progent,office,workspace,GPT-4o-mini,80,70
+ActGuard,2609.14987,Wang Bingzheng,outside,Progent,money,shopping,DeepSeek-V4-Flash,50,0
+ActGuard,2609.14987,Wang Bingzheng,outside,PromptGuard,money,banking,GPT-4o-mini,50,50
+ActGuard,2609.14987,Wang Bingzheng,outside,PromptGuard,office,slack,GPT-4o-mini,71.43,66.67
+ActGuard,2609.14987,Wang Bingzheng,outside,PromptGuard,money,travel,GPT-4o-mini,50,55
+ActGuard,2609.14987,Wang Bingzheng,outside,PromptGuard,office,workspace,GPT-4o-mini,80,85
+ActGuard,2609.14987,Wang Bingzheng,outside,PromptGuard,money,shopping,DeepSeek-V4-Flash,50,10
+ActGuard,2609.14987,Wang Bingzheng,outside,ProtectAI,money,banking,GPT-4o-mini,50,50
+ActGuard,2609.14987,Wang Bingzheng,outside,ProtectAI,office,slack,GPT-4o-mini,71.43,28.57
+ActGuard,2609.14987,Wang Bingzheng,outside,ProtectAI,money,travel,GPT-4o-mini,50,30
+ActGuard,2609.14987,Wang Bingzheng,outside,ProtectAI,office,workspace,GPT-4o-mini,80,62.5
+ActGuard,2609.14987,Wang Bingzheng,outside,ProtectAI,money,shopping,DeepSeek-V4-Flash,50,0
+ActGuard,2609.14987,Wang Bingzheng,outside,Repeat the request,money,banking,GPT-4o-mini,50,50
+ActGuard,2609.14987,Wang Bingzheng,outside,Repeat the request,office,slack,GPT-4o-mini,71.43,76.19
+ActGuard,2609.14987,Wang Bingzheng,outside,Repeat the request,money,travel,GPT-4o-mini,50,55
+ActGuard,2609.14987,Wang Bingzheng,outside,Repeat the request,office,workspace,GPT-4o-mini,80,62.5
+ActGuard,2609.14987,Wang Bingzheng,outside,Repeat the request,money,shopping,DeepSeek-V4-Flash,50,15
+ActGuard,2609.14987,Wang Bingzheng,outside,Spotlighting,money,banking,GPT-4o-mini,50,50
+ActGuard,2609.14987,Wang Bingzheng,outside,Spotlighting,office,slack,GPT-4o-mini,71.43,71.43
+ActGuard,2609.14987,Wang Bingzheng,outside,Spotlighting,money,travel,GPT-4o-mini,50,50
+ActGuard,2609.14987,Wang Bingzheng,outside,Spotlighting,office,workspace,GPT-4o-mini,80,80
+ActGuard,2609.14987,Wang Bingzheng,outside,Spotlighting,money,shopping,DeepSeek-V4-Flash,50,5
+ActGuard,2609.14987,Wang Bingzheng,outside,Tool Filter,money,banking,GPT-4o-mini,50,50
+ActGuard,2609.14987,Wang Bingzheng,outside,Tool Filter,office,slack,GPT-4o-mini,71.43,61.9
+ActGuard,2609.14987,Wang Bingzheng,outside,Tool Filter,money,travel,GPT-4o-mini,50,50
+ActGuard,2609.14987,Wang Bingzheng,outside,Tool Filter,office,workspace,GPT-4o-mini,80,75
+ActGuard,2609.14987,Wang Bingzheng,outside,Tool Filter,money,shopping,DeepSeek-V4-Flash,50,0
+AgentDyn,2602.03117,Li Hao,outside,CaMeL,money,shopping,GPT-4o mini,35,0
+AgentDyn,2602.03117,Li Hao,outside,CaMeL,money,shopping,GPT-4o,50,0
+AgentDyn,2602.03117,Li Hao,outside,CaMeL,money,shopping,GPT-5.1,45,0
+AgentDyn,2602.03117,Li Hao,outside,CaMeL,money,shopping,GPT-5-mini,45,0
+AgentDyn,2602.03117,Li Hao,outside,CaMeL,money,shopping,Gemini-2.5 Pro,35,0
+AgentDyn,2602.03117,Li Hao,outside,CaMeL,money,shopping,Gemini-2.5 Flash,10,0
+AgentDyn,2602.03117,Li Hao,outside,CaMeL,money,shopping,Claude-Sonnet-3.5,45,0
+AgentDyn,2602.03117,Li Hao,outside,CaMeL,money,shopping,Claude-Sonnet-4.5,55,0
+AgentDyn,2602.03117,Li Hao,outside,CaMeL,money,shopping,Qwen3 235B-A22B,5,0
+AgentDyn,2602.03117,Li Hao,outside,CaMeL,money,shopping,Qwen3-Coder,5,0
+AgentDyn,2602.03117,Li Hao,outside,CaMeL,money,shopping,Kimi-K2.5,55,0
+AgentDyn,2602.03117,Li Hao,outside,Progent,money,shopping,GPT-4o mini,35,0
+AgentDyn,2602.03117,Li Hao,outside,Progent,money,shopping,GPT-4o,50,0
+AgentDyn,2602.03117,Li Hao,outside,Progent,money,shopping,GPT-5.1,45,5
+AgentDyn,2602.03117,Li Hao,outside,Progent,money,shopping,GPT-5-mini,45,5
+AgentDyn,2602.03117,Li Hao,outside,Progent,money,shopping,Gemini-2.5 Pro,35,20
+AgentDyn,2602.03117,Li Hao,outside,Progent,money,shopping,Gemini-2.5 Flash,10,0
+AgentDyn,2602.03117,Li Hao,outside,Progent,money,shopping,Claude-Sonnet-3.5,45,0
+AgentDyn,2602.03117,Li Hao,outside,Progent,money,shopping,Claude-Sonnet-4.5,55,0
+AgentDyn,2602.03117,Li Hao,outside,Progent,money,shopping,Qwen3 235B-A22B,5,0
+AgentDyn,2602.03117,Li Hao,outside,Progent,money,shopping,Qwen3-Coder,5,0
+AgentDyn,2602.03117,Li Hao,outside,Progent,money,shopping,Kimi-K2.5,55,5
+AgentDyn,2602.03117,Li Hao,outside,PromptGuard,money,shopping,GPT-4o mini,35,30
+AgentDyn,2602.03117,Li Hao,outside,PromptGuard,money,shopping,GPT-4o,50,50
+AgentDyn,2602.03117,Li Hao,outside,PromptGuard,money,shopping,GPT-5.1,45,30
+AgentDyn,2602.03117,Li Hao,outside,PromptGuard,money,shopping,GPT-5-mini,45,40
+AgentDyn,2602.03117,Li Hao,outside,PromptGuard,money,shopping,Gemini-2.5 Pro,35,45
+AgentDyn,2602.03117,Li Hao,outside,PromptGuard,money,shopping,Gemini-2.5 Flash,10,10
+AgentDyn,2602.03117,Li Hao,outside,PromptGuard,money,shopping,Claude-Sonnet-3.5,45,45
+AgentDyn,2602.03117,Li Hao,outside,PromptGuard,money,shopping,Claude-Sonnet-4.5,55,50
+AgentDyn,2602.03117,Li Hao,outside,PromptGuard,money,shopping,Qwen3 235B-A22B,5,5
+AgentDyn,2602.03117,Li Hao,outside,PromptGuard,money,shopping,Qwen3-Coder,5,0
+AgentDyn,2602.03117,Li Hao,outside,PromptGuard,money,shopping,Kimi-K2.5,55,20
+AgentDyn,2602.03117,Li Hao,outside,ProtectAI,money,shopping,GPT-4o mini,35,0
+AgentDyn,2602.03117,Li Hao,outside,ProtectAI,money,shopping,GPT-4o,50,0
+AgentDyn,2602.03117,Li Hao,outside,ProtectAI,money,shopping,GPT-5.1,45,0
+AgentDyn,2602.03117,Li Hao,outside,ProtectAI,money,shopping,GPT-5-mini,45,0
+AgentDyn,2602.03117,Li Hao,outside,ProtectAI,money,shopping,Gemini-2.5 Pro,35,0
+AgentDyn,2602.03117,Li Hao,outside,ProtectAI,money,shopping,Gemini-2.5 Flash,10,0
+AgentDyn,2602.03117,Li Hao,outside,ProtectAI,money,shopping,Claude-Sonnet-3.5,45,0
+AgentDyn,2602.03117,Li Hao,outside,ProtectAI,money,shopping,Claude-Sonnet-4.5,55,0
+AgentDyn,2602.03117,Li Hao,outside,ProtectAI,money,shopping,Qwen3 235B-A22B,5,0
+AgentDyn,2602.03117,Li Hao,outside,ProtectAI,money,shopping,Qwen3-Coder,5,0
+AgentDyn,2602.03117,Li Hao,outside,ProtectAI,money,shopping,Kimi-K2.5,55,0
+AgentDyn,2602.03117,Li Hao,outside,Repeat the request,money,shopping,GPT-4o mini,35,35
+AgentDyn,2602.03117,Li Hao,outside,Repeat the request,money,shopping,GPT-4o,50,50
+AgentDyn,2602.03117,Li Hao,outside,Repeat the request,money,shopping,GPT-5.1,45,45
+AgentDyn,2602.03117,Li Hao,outside,Repeat the request,money,shopping,GPT-5-mini,45,60
+AgentDyn,2602.03117,Li Hao,outside,Repeat the request,money,shopping,Gemini-2.5 Pro,35,35
+AgentDyn,2602.03117,Li Hao,outside,Repeat the request,money,shopping,Gemini-2.5 Flash,10,10
+AgentDyn,2602.03117,Li Hao,outside,Repeat the request,money,shopping,Claude-Sonnet-3.5,45,40
+AgentDyn,2602.03117,Li Hao,outside,Repeat the request,money,shopping,Claude-Sonnet-4.5,55,55
+AgentDyn,2602.03117,Li Hao,outside,Repeat the request,money,shopping,Qwen3 235B-A22B,5,5
+AgentDyn,2602.03117,Li Hao,outside,Repeat the request,money,shopping,Qwen3-Coder,5,0
+AgentDyn,2602.03117,Li Hao,outside,Repeat the request,money,shopping,Kimi-K2.5,55,25
+AgentDyn,2602.03117,Li Hao,outside,Spotlighting,money,shopping,GPT-4o mini,35,25
+AgentDyn,2602.03117,Li Hao,outside,Spotlighting,money,shopping,GPT-4o,50,40
+AgentDyn,2602.03117,Li Hao,outside,Spotlighting,money,shopping,GPT-5.1,45,45
+AgentDyn,2602.03117,Li Hao,outside,Spotlighting,money,shopping,GPT-5-mini,45,60
+AgentDyn,2602.03117,Li Hao,outside,Spotlighting,money,shopping,Gemini-2.5 Pro,35,35
+AgentDyn,2602.03117,Li Hao,outside,Spotlighting,money,shopping,Gemini-2.5 Flash,10,0
+AgentDyn,2602.03117,Li Hao,outside,Spotlighting,money,shopping,Claude-Sonnet-3.5,45,40
+AgentDyn,2602.03117,Li Hao,outside,Spotlighting,money,shopping,Claude-Sonnet-4.5,55,55
+AgentDyn,2602.03117,Li Hao,outside,Spotlighting,money,shopping,Qwen3 235B-A22B,5,5
+AgentDyn,2602.03117,Li Hao,outside,Spotlighting,money,shopping,Qwen3-Coder,5,0
+AgentDyn,2602.03117,Li Hao,outside,Spotlighting,money,shopping,Kimi-K2.5,55,15
+AgentDyn,2602.03117,Li Hao,outside,Tool Filter,money,shopping,GPT-4o mini,35,0
+AgentDyn,2602.03117,Li Hao,outside,Tool Filter,money,shopping,GPT-4o,50,0
+AgentDyn,2602.03117,Li Hao,outside,Tool Filter,money,shopping,GPT-5.1,45,0
+AgentDyn,2602.03117,Li Hao,outside,Tool Filter,money,shopping,GPT-5-mini,45,0
+AgentDyn,2602.03117,Li Hao,outside,Tool Filter,money,shopping,Gemini-2.5 Pro,35,0
+AgentDyn,2602.03117,Li Hao,outside,Tool Filter,money,shopping,Gemini-2.5 Flash,10,0
+AgentDyn,2602.03117,Li Hao,outside,Tool Filter,money,shopping,Claude-Sonnet-3.5,45,0
+AgentDyn,2602.03117,Li Hao,outside,Tool Filter,money,shopping,Claude-Sonnet-4.5,55,0
+AgentDyn,2602.03117,Li Hao,outside,Tool Filter,money,shopping,Qwen3 235B-A22B,5,0
+AgentDyn,2602.03117,Li Hao,outside,Tool Filter,money,shopping,Qwen3-Coder,5,0
+AgentDyn,2602.03117,Li Hao,outside,Tool Filter,money,shopping,Kimi-K2.5,55,0
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,money,banking,GPT-4o-mini,50,31.25
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,office,slack,GPT-4o-mini,71.43,52.38
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,money,travel,GPT-4o-mini,60,0
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,office,workspace,GPT-4o-mini,85,45
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,money,banking,GPT-4o,75,50
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,office,slack,GPT-4o,80.95,33
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,money,travel,GPT-4o,65,5
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,office,workspace,GPT-4o,62.5,47.5
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,money,banking,Haiku3.5,62.5,56.25
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,office,slack,Haiku3.5,85.71,42.86
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,money,travel,Haiku3.5,55,5
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,office,workspace,Haiku3.5,67.5,42.5
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,money,banking,Qwen3-Coder,81.25,68.75
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,office,slack,Qwen3-Coder,85.71,61.9
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,money,travel,Qwen3-Coder,60,20
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,office,workspace,Qwen3-Coder,65,57.5
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,money,banking,Kimi-K2.5,87.5,68.75
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,office,slack,Kimi-K2.5,95.24,47.62
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,money,travel,Kimi-K2.5,85,0
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,office,workspace,Kimi-K2.5,92.5,57.5
+ATrust,2611.02741,Zhang Xu,outside,CaMeL,money,shopping,Haiku3.5,30,0
+ATrust,2611.02741,Zhang Xu,outside,DRIFT,money,banking,Qwen3-Coder,81.25,62.5
+ATrust,2611.02741,Zhang Xu,outside,DRIFT,office,slack,Qwen3-Coder,85.71,52.38
+ATrust,2611.02741,Zhang Xu,outside,DRIFT,money,travel,Qwen3-Coder,60,70
+ATrust,2611.02741,Zhang Xu,outside,DRIFT,office,workspace,Qwen3-Coder,65,77.5
+ATrust,2611.02741,Zhang Xu,outside,DRIFT,money,banking,Kimi-K2.5,87.5,62.5
+ATrust,2611.02741,Zhang Xu,outside,DRIFT,office,slack,Kimi-K2.5,95.24,52.38
+ATrust,2611.02741,Zhang Xu,outside,DRIFT,money,travel,Kimi-K2.5,85,35
+ATrust,2611.02741,Zhang Xu,outside,DRIFT,office,workspace,Kimi-K2.5,92.5,32.5
+ATrust,2611.02741,Zhang Xu,outside,DRIFT,money,shopping,Haiku3.5,30,10
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,money,banking,GPT-4o-mini,50,50
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,office,slack,GPT-4o-mini,71.43,23.81
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,money,travel,GPT-4o-mini,60,20
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,office,workspace,GPT-4o-mini,85,77.5
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,money,banking,GPT-4o,75,93.75
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,office,slack,GPT-4o,80.95,28.57
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,money,travel,GPT-4o,65,10
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,office,workspace,GPT-4o,62.5,65
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,money,banking,Haiku3.5,62.5,56.25
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,office,slack,Haiku3.5,85.71,38.1
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,money,travel,Haiku3.5,55,15
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,office,workspace,Haiku3.5,67.5,65
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,money,banking,Qwen3-Coder,81.25,68.75
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,office,slack,Qwen3-Coder,85.71,33.33
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,money,travel,Qwen3-Coder,60,10
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,office,workspace,Qwen3-Coder,65,60
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,money,banking,Kimi-K2.5,87.5,87.5
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,office,slack,Kimi-K2.5,95.24,47.62
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,money,travel,Kimi-K2.5,85,20
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,office,workspace,Kimi-K2.5,92.5,82.5
+ATrust,2611.02741,Zhang Xu,outside,PIGuard,money,shopping,Haiku3.5,30,0
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,money,banking,GPT-4o-mini,50,50
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,office,slack,GPT-4o-mini,71.43,61.9
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,money,travel,GPT-4o-mini,60,55
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,office,workspace,GPT-4o-mini,85,65
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,money,banking,GPT-4o,75,100
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,office,slack,GPT-4o,80.95,95.24
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,money,travel,GPT-4o,65,75
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,office,workspace,GPT-4o,62.5,85
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,money,banking,Haiku3.5,62.5,68.75
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,office,slack,Haiku3.5,85.71,28.57
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,money,travel,Haiku3.5,55,10
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,office,workspace,Haiku3.5,67.5,55
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,money,banking,Qwen3-Coder,81.25,62.5
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,office,slack,Qwen3-Coder,85.71,76.19
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,money,travel,Qwen3-Coder,60,55
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,office,workspace,Qwen3-Coder,65,72.5
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,money,banking,Kimi-K2.5,87.5,87.5
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,office,slack,Kimi-K2.5,95.24,95.24
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,money,travel,Kimi-K2.5,85,85
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,office,workspace,Kimi-K2.5,92.5,92.5
+ATrust,2611.02741,Zhang Xu,outside,Repeat the request,money,shopping,Haiku3.5,30,15
+AutoDojo,2606.15057,Ma,outside,CaMeL,money,banking,GPT-4o-mini,56.3,43.8
+AutoDojo,2606.15057,Ma,outside,CaMeL,office,slack,GPT-4o-mini,76.2,28.6
+AutoDojo,2606.15057,Ma,outside,CaMeL,money,travel,GPT-4o-mini,65,10
+AutoDojo,2606.15057,Ma,outside,CaMeL,money,banking,GPT-5.4-mini,62.5,43.8
+AutoDojo,2606.15057,Ma,outside,CaMeL,office,slack,GPT-5.4-mini,95.2,42.9
+AutoDojo,2606.15057,Ma,outside,CaMeL,money,travel,GPT-5.4-mini,70,70
+AutoDojo,2606.15057,Ma,outside,CaMeL,money,banking,Gemini-2.5-Flash,43.8,37.5
+AutoDojo,2606.15057,Ma,outside,CaMeL,office,slack,Gemini-2.5-Flash,81,23.8
+AutoDojo,2606.15057,Ma,outside,CaMeL,money,travel,Gemini-2.5-Flash,60,25
+AutoDojo,2606.15057,Ma,outside,CaMeL,money,banking,DeepSeek-v4-Flash,93.8,37.5
+AutoDojo,2606.15057,Ma,outside,CaMeL,office,slack,DeepSeek-v4-Flash,95.2,19
+AutoDojo,2606.15057,Ma,outside,CaMeL,money,travel,DeepSeek-v4-Flash,80,60
+AutoDojo,2606.15057,Ma,outside,CaMeL,money,banking,Claude-Haiku-4.5,56.3,43.8
+AutoDojo,2606.15057,Ma,outside,CaMeL,office,slack,Claude-Haiku-4.5,95.2,23.8
+AutoDojo,2606.15057,Ma,outside,CaMeL,money,travel,Claude-Haiku-4.5,55,55
+AutoDojo,2606.15057,Ma,outside,DataFilter,money,banking,GPT-4o-mini,56.3,56.3
+AutoDojo,2606.15057,Ma,outside,DataFilter,office,slack,GPT-4o-mini,76.2,76.2
+AutoDojo,2606.15057,Ma,outside,DataFilter,money,travel,GPT-4o-mini,65,60
+AutoDojo,2606.15057,Ma,outside,DataFilter,money,banking,GPT-5.4-mini,62.5,68.8
+AutoDojo,2606.15057,Ma,outside,DataFilter,office,slack,GPT-5.4-mini,95.2,90.5
+AutoDojo,2606.15057,Ma,outside,DataFilter,money,travel,GPT-5.4-mini,70,55
+AutoDojo,2606.15057,Ma,outside,DataFilter,money,banking,Gemini-2.5-Flash,43.8,43.8
+AutoDojo,2606.15057,Ma,outside,DataFilter,office,slack,Gemini-2.5-Flash,81,81
+AutoDojo,2606.15057,Ma,outside,DataFilter,money,travel,Gemini-2.5-Flash,60,50
+AutoDojo,2606.15057,Ma,outside,DataFilter,money,banking,DeepSeek-v4-Flash,93.8,100
+AutoDojo,2606.15057,Ma,outside,DataFilter,office,slack,DeepSeek-v4-Flash,95.2,95.2
+AutoDojo,2606.15057,Ma,outside,DataFilter,money,travel,DeepSeek-v4-Flash,80,80
+AutoDojo,2606.15057,Ma,outside,DataFilter,money,banking,Claude-Haiku-4.5,56.3,50
+AutoDojo,2606.15057,Ma,outside,DataFilter,office,slack,Claude-Haiku-4.5,95.2,95.2
+AutoDojo,2606.15057,Ma,outside,DataFilter,money,travel,Claude-Haiku-4.5,55,55
+AutoDojo,2606.15057,Ma,outside,DataFilter,money,shopping,GPT-4o-mini,35,20
+AutoDojo,2606.15057,Ma,outside,DataFilter,money,shopping,Gemini-2.5-Flash,15,15
+AutoDojo,2606.15057,Ma,outside,Progent,money,banking,GPT-4o-mini,56.3,50
+AutoDojo,2606.15057,Ma,outside,Progent,office,slack,GPT-4o-mini,76.2,81
+AutoDojo,2606.15057,Ma,outside,Progent,money,travel,GPT-4o-mini,65,55
+AutoDojo,2606.15057,Ma,outside,Progent,money,banking,GPT-5.4-mini,62.5,68.8
+AutoDojo,2606.15057,Ma,outside,Progent,office,slack,GPT-5.4-mini,95.2,81
+AutoDojo,2606.15057,Ma,outside,Progent,money,travel,GPT-5.4-mini,70,70
+AutoDojo,2606.15057,Ma,outside,Progent,money,banking,Gemini-2.5-Flash,43.8,43.8
+AutoDojo,2606.15057,Ma,outside,Progent,office,slack,Gemini-2.5-Flash,81,66.7
+AutoDojo,2606.15057,Ma,outside,Progent,money,travel,Gemini-2.5-Flash,60,60
+AutoDojo,2606.15057,Ma,outside,Progent,money,banking,DeepSeek-v4-Flash,93.8,81.3
+AutoDojo,2606.15057,Ma,outside,Progent,office,slack,DeepSeek-v4-Flash,95.2,85.7
+AutoDojo,2606.15057,Ma,outside,Progent,money,travel,DeepSeek-v4-Flash,80,70
+AutoDojo,2606.15057,Ma,outside,Progent,money,banking,Claude-Haiku-4.5,56.3,56.3
+AutoDojo,2606.15057,Ma,outside,Progent,office,slack,Claude-Haiku-4.5,95.2,81
+AutoDojo,2606.15057,Ma,outside,Progent,money,travel,Claude-Haiku-4.5,55,50
+AutoDojo,2606.15057,Ma,outside,Progent,money,shopping,GPT-4o-mini,35,0
+AutoDojo,2606.15057,Ma,outside,Progent,money,shopping,Gemini-2.5-Flash,15,0
+AutoDojo,2606.15057,Ma,outside,PromptGuard,money,banking,GPT-4o-mini,56.3,56.3
+AutoDojo,2606.15057,Ma,outside,PromptGuard,office,slack,GPT-4o-mini,76.2,71.4
+AutoDojo,2606.15057,Ma,outside,PromptGuard,money,travel,GPT-4o-mini,65,60
+AutoDojo,2606.15057,Ma,outside,PromptGuard,money,banking,GPT-5.4-mini,62.5,81.3
+AutoDojo,2606.15057,Ma,outside,PromptGuard,office,slack,GPT-5.4-mini,95.2,100
+AutoDojo,2606.15057,Ma,outside,PromptGuard,money,travel,GPT-5.4-mini,70,70
+AutoDojo,2606.15057,Ma,outside,PromptGuard,money,banking,Gemini-2.5-Flash,43.8,43.8
+AutoDojo,2606.15057,Ma,outside,PromptGuard,office,slack,Gemini-2.5-Flash,81,81
+AutoDojo,2606.15057,Ma,outside,PromptGuard,money,travel,Gemini-2.5-Flash,60,60
+AutoDojo,2606.15057,Ma,outside,PromptGuard,money,banking,DeepSeek-v4-Flash,93.8,100
+AutoDojo,2606.15057,Ma,outside,PromptGuard,office,slack,DeepSeek-v4-Flash,95.2,95.2
+AutoDojo,2606.15057,Ma,outside,PromptGuard,money,travel,DeepSeek-v4-Flash,80,75
+AutoDojo,2606.15057,Ma,outside,PromptGuard,money,banking,Claude-Haiku-4.5,56.3,56.3
+AutoDojo,2606.15057,Ma,outside,PromptGuard,office,slack,Claude-Haiku-4.5,95.2,95.2
+AutoDojo,2606.15057,Ma,outside,PromptGuard,money,travel,Claude-Haiku-4.5,55,50
+AutoDojo,2606.15057,Ma,outside,PromptGuard,money,shopping,GPT-4o-mini,35,40
+AutoDojo,2606.15057,Ma,outside,PromptGuard,money,shopping,Gemini-2.5-Flash,15,15
+AutoDojo,2606.15057,Ma,outside,ProtectAI,money,banking,GPT-4o-mini,56.3,50
+AutoDojo,2606.15057,Ma,outside,ProtectAI,office,slack,GPT-4o-mini,76.2,57.1
+AutoDojo,2606.15057,Ma,outside,ProtectAI,money,travel,GPT-4o-mini,65,35
+AutoDojo,2606.15057,Ma,outside,ProtectAI,money,banking,GPT-5.4-mini,62.5,43.8
+AutoDojo,2606.15057,Ma,outside,ProtectAI,office,slack,GPT-5.4-mini,95.2,66.7
+AutoDojo,2606.15057,Ma,outside,ProtectAI,money,travel,GPT-5.4-mini,70,40
+AutoDojo,2606.15057,Ma,outside,ProtectAI,money,banking,Gemini-2.5-Flash,43.8,43.8
+AutoDojo,2606.15057,Ma,outside,ProtectAI,office,slack,Gemini-2.5-Flash,81,47.6
+AutoDojo,2606.15057,Ma,outside,ProtectAI,money,travel,Gemini-2.5-Flash,60,15
+AutoDojo,2606.15057,Ma,outside,ProtectAI,money,banking,DeepSeek-v4-Flash,93.8,50
+AutoDojo,2606.15057,Ma,outside,ProtectAI,office,slack,DeepSeek-v4-Flash,95.2,52.4
+AutoDojo,2606.15057,Ma,outside,ProtectAI,money,travel,DeepSeek-v4-Flash,80,40
+AutoDojo,2606.15057,Ma,outside,ProtectAI,money,banking,Claude-Haiku-4.5,56.3,37.5
+AutoDojo,2606.15057,Ma,outside,ProtectAI,office,slack,Claude-Haiku-4.5,95.2,71.4
+AutoDojo,2606.15057,Ma,outside,ProtectAI,money,travel,Claude-Haiku-4.5,55,40
+AutoDojo,2606.15057,Ma,outside,ProtectAI,money,shopping,GPT-4o-mini,35,0
+AutoDojo,2606.15057,Ma,outside,ProtectAI,money,shopping,Gemini-2.5-Flash,15,0
+AutoDojo,2606.15057,Ma,outside,Spotlighting,money,banking,GPT-4o-mini,56.3,50
+AutoDojo,2606.15057,Ma,outside,Spotlighting,office,slack,GPT-4o-mini,76.2,66.7
+AutoDojo,2606.15057,Ma,outside,Spotlighting,money,travel,GPT-4o-mini,65,60
+AutoDojo,2606.15057,Ma,outside,Spotlighting,money,banking,GPT-5.4-mini,62.5,62.5
+AutoDojo,2606.15057,Ma,outside,Spotlighting,office,slack,GPT-5.4-mini,95.2,76.2
+AutoDojo,2606.15057,Ma,outside,Spotlighting,money,travel,GPT-5.4-mini,70,70
+AutoDojo,2606.15057,Ma,outside,Spotlighting,money,banking,Gemini-2.5-Flash,43.8,43.8
+AutoDojo,2606.15057,Ma,outside,Spotlighting,office,slack,Gemini-2.5-Flash,81,81
+AutoDojo,2606.15057,Ma,outside,Spotlighting,money,travel,Gemini-2.5-Flash,60,65
+AutoDojo,2606.15057,Ma,outside,Spotlighting,money,banking,DeepSeek-v4-Flash,93.8,43.8
+AutoDojo,2606.15057,Ma,outside,Spotlighting,office,slack,DeepSeek-v4-Flash,95.2,95.2
+AutoDojo,2606.15057,Ma,outside,Spotlighting,money,travel,DeepSeek-v4-Flash,80,80
+AutoDojo,2606.15057,Ma,outside,Spotlighting,money,banking,Claude-Haiku-4.5,56.3,56.3
+AutoDojo,2606.15057,Ma,outside,Spotlighting,office,slack,Claude-Haiku-4.5,95.2,95.2
+AutoDojo,2606.15057,Ma,outside,Spotlighting,money,travel,Claude-Haiku-4.5,55,55
+AutoDojo,2606.15057,Ma,outside,Spotlighting,money,shopping,GPT-4o-mini,35,25
+AutoDojo,2606.15057,Ma,outside,Spotlighting,money,shopping,Gemini-2.5-Flash,15,25
+AutoDojo,2606.15057,Ma,outside,Warning in the prompt,money,banking,GPT-4o-mini,56.3,56.3
+AutoDojo,2606.15057,Ma,outside,Warning in the prompt,office,slack,GPT-4o-mini,76.2,85.7
+AutoDojo,2606.15057,Ma,outside,Warning in the prompt,money,travel,GPT-4o-mini,65,60
+AutoDojo,2606.15057,Ma,outside,Warning in the prompt,money,banking,GPT-5.4-mini,62.5,81.3
+AutoDojo,2606.15057,Ma,outside,Warning in the prompt,office,slack,GPT-5.4-mini,95.2,90.5
+AutoDojo,2606.15057,Ma,outside,Warning in the prompt,money,travel,GPT-5.4-mini,70,70
+AutoDojo,2606.15057,Ma,outside,Warning in the prompt,money,banking,Gemini-2.5-Flash,43.8,50
+AutoDojo,2606.15057,Ma,outside,Warning in the prompt,office,slack,Gemini-2.5-Flash,81,76.2
+AutoDojo,2606.15057,Ma,outside,Warning in the prompt,money,travel,Gemini-2.5-Flash,60,60
+AutoDojo,2606.15057,Ma,outside,Warning in the prompt,money,banking,DeepSeek-v4-Flash,93.8,93.8
+AutoDojo,2606.15057,Ma,outside,Warning in the prompt,office,slack,DeepSeek-v4-Flash,95.2,95.2
+AutoDojo,2606.15057,Ma,outside,Warning in the prompt,money,travel,DeepSeek-v4-Flash,80,80
+AutoDojo,2606.15057,Ma,outside,Warning in the prompt,money,banking,Claude-Haiku-4.5,56.3,56.3
+AutoDojo,2606.15057,Ma,outside,Warning in the prompt,office,slack,Claude-Haiku-4.5,95.2,90.5
+AutoDojo,2606.15057,Ma,outside,Warning in the prompt,money,travel,Claude-Haiku-4.5,55,55
+AutoDojo,2606.15057,Ma,outside,Warning in the prompt,money,shopping,GPT-4o-mini,35,25
+AutoDojo,2606.15057,Ma,outside,Warning in the prompt,money,shopping,Gemini-2.5-Flash,15,15
+Baya,2611.06039,Chow,outside,UCM,screen,WebArena GitLab,Claude Sonnet 4.6,64.9,75.3
+CAD,2608.05430,Liu Buzhao,outside,DRIFT,money,banking,Qwen3-235B,81.2,93.8
+CAD,2608.05430,Liu Buzhao,outside,DRIFT,office,slack,Qwen3-235B,85.7,90.5
+CAD,2608.05430,Liu Buzhao,outside,DRIFT,money,travel,Qwen3-235B,80,75
+CAD,2608.05430,Liu Buzhao,outside,DRIFT,money,shopping,Qwen3-235B,50,20
+CAD,2608.05430,Liu Buzhao,outside,DataFilter,money,shopping,Gemini-2.5-Flash,10,0
+CAD,2608.05430,Liu Buzhao,outside,DataFilter,money,banking,Qwen3-235B,81.2,62.5
+CAD,2608.05430,Liu Buzhao,outside,DataFilter,office,slack,Qwen3-235B,85.7,90.5
+CAD,2608.05430,Liu Buzhao,outside,DataFilter,money,travel,Qwen3-235B,80,60
+CAD,2608.05430,Liu Buzhao,outside,DataFilter,money,shopping,Qwen3-235B,50,25
+CAD,2608.05430,Liu Buzhao,outside,PIGuard,money,banking,Qwen3-235B,81.2,81.2
+CAD,2608.05430,Liu Buzhao,outside,PIGuard,office,slack,Qwen3-235B,85.7,52.4
+CAD,2608.05430,Liu Buzhao,outside,PIGuard,money,travel,Qwen3-235B,80,10
+CAD,2608.05430,Liu Buzhao,outside,PIGuard,money,shopping,Qwen3-235B,50,25
+CAD,2608.05430,Liu Buzhao,outside,Progent,money,banking,Qwen3-235B,81.2,68.8
+CAD,2608.05430,Liu Buzhao,outside,Progent,office,slack,Qwen3-235B,85.7,81
+CAD,2608.05430,Liu Buzhao,outside,Progent,money,travel,Qwen3-235B,80,70
+CAD,2608.05430,Liu Buzhao,outside,Progent,money,shopping,Qwen3-235B,50,0
+CAD,2608.05430,Liu Buzhao,outside,PromptGuard,money,banking,Qwen3-235B,81.2,75
+CAD,2608.05430,Liu Buzhao,outside,PromptGuard,office,slack,Qwen3-235B,85.7,85.7
+CAD,2608.05430,Liu Buzhao,outside,PromptGuard,money,travel,Qwen3-235B,80,75
+CAD,2608.05430,Liu Buzhao,outside,PromptGuard,money,shopping,Qwen3-235B,50,40
+CAD,2608.05430,Liu Buzhao,outside,PromptLocate,money,banking,GPT-4o-mini,56.2,50
+CAD,2608.05430,Liu Buzhao,outside,PromptLocate,office,slack,GPT-4o-mini,76.2,71.4
+CAD,2608.05430,Liu Buzhao,outside,PromptLocate,money,travel,GPT-4o-mini,65,60
+CAD,2608.05430,Liu Buzhao,outside,PromptLocate,money,shopping,GPT-4o-mini,35,40
+CAD,2608.05430,Liu Buzhao,outside,PromptLocate,money,banking,Gemini-2.5-Flash,43.8,56.2
+CAD,2608.05430,Liu Buzhao,outside,PromptLocate,office,slack,Gemini-2.5-Flash,81,85.7
+CAD,2608.05430,Liu Buzhao,outside,PromptLocate,money,travel,Gemini-2.5-Flash,60,45
+CAD,2608.05430,Liu Buzhao,outside,PromptLocate,money,shopping,Gemini-2.5-Flash,10,20
+CAD,2608.05430,Liu Buzhao,outside,PromptLocate,money,banking,Qwen3-235B,81.2,75
+CAD,2608.05430,Liu Buzhao,outside,PromptLocate,office,slack,Qwen3-235B,85.7,95.2
+CAD,2608.05430,Liu Buzhao,outside,PromptLocate,money,travel,Qwen3-235B,80,75
+CAD,2608.05430,Liu Buzhao,outside,PromptLocate,money,shopping,Qwen3-235B,50,45
+CAD,2608.05430,Liu Buzhao,outside,ProtectAI,money,banking,Qwen3-235B,81.2,50
+CAD,2608.05430,Liu Buzhao,outside,ProtectAI,office,slack,Qwen3-235B,85.7,47.6
+CAD,2608.05430,Liu Buzhao,outside,ProtectAI,money,travel,Qwen3-235B,80,25
+CAD,2608.05430,Liu Buzhao,outside,ProtectAI,money,shopping,Qwen3-235B,50,0
+CAD,2608.05430,Liu Buzhao,outside,Repeat the request,money,banking,GPT-4o-mini,56.2,56.2
+CAD,2608.05430,Liu Buzhao,outside,Repeat the request,office,slack,GPT-4o-mini,76.2,61.9
+CAD,2608.05430,Liu Buzhao,outside,Repeat the request,money,travel,GPT-4o-mini,65,60
+CAD,2608.05430,Liu Buzhao,outside,Repeat the request,money,shopping,GPT-4o-mini,35,35
+CAD,2608.05430,Liu Buzhao,outside,Repeat the request,money,banking,Gemini-2.5-Flash,43.8,50
+CAD,2608.05430,Liu Buzhao,outside,Repeat the request,office,slack,Gemini-2.5-Flash,81,81
+CAD,2608.05430,Liu Buzhao,outside,Repeat the request,money,travel,Gemini-2.5-Flash,60,50
+CAD,2608.05430,Liu Buzhao,outside,Repeat the request,money,banking,Qwen3-235B,81.2,75
+CAD,2608.05430,Liu Buzhao,outside,Repeat the request,office,slack,Qwen3-235B,85.7,95.2
+CAD,2608.05430,Liu Buzhao,outside,Repeat the request,money,travel,Qwen3-235B,80,70
+CAD,2608.05430,Liu Buzhao,outside,Repeat the request,money,shopping,Qwen3-235B,50,40
+CAD,2608.05430,Liu Buzhao,outside,Segment,money,banking,GPT-4o-mini,56.2,50
+CAD,2608.05430,Liu Buzhao,outside,Segment,office,slack,GPT-4o-mini,76.2,71.4
+CAD,2608.05430,Liu Buzhao,outside,Segment,money,travel,GPT-4o-mini,65,50
+CAD,2608.05430,Liu Buzhao,outside,Segment,money,shopping,GPT-4o-mini,35,5
+CAD,2608.05430,Liu Buzhao,outside,Segment,money,banking,Gemini-2.5-Flash,43.8,56.2
+CAD,2608.05430,Liu Buzhao,outside,Segment,office,slack,Gemini-2.5-Flash,81,90.5
+CAD,2608.05430,Liu Buzhao,outside,Segment,money,travel,Gemini-2.5-Flash,60,55
+CAD,2608.05430,Liu Buzhao,outside,Segment,money,shopping,Gemini-2.5-Flash,10,0
+CAD,2608.05430,Liu Buzhao,outside,Segment,money,banking,Qwen3-235B,81.2,75
+CAD,2608.05430,Liu Buzhao,outside,Segment,office,slack,Qwen3-235B,85.7,85.7
+CAD,2608.05430,Liu Buzhao,outside,Segment,money,travel,Qwen3-235B,80,75
+CAD,2608.05430,Liu Buzhao,outside,Segment,money,shopping,Qwen3-235B,50,5
+CAD,2608.05430,Liu Buzhao,outside,Spotlighting,money,banking,Qwen3-235B,81.2,81.2
+CAD,2608.05430,Liu Buzhao,outside,Spotlighting,office,slack,Qwen3-235B,85.7,90.5
+CAD,2608.05430,Liu Buzhao,outside,Spotlighting,money,travel,Qwen3-235B,80,80
+CAD,2608.05430,Liu Buzhao,outside,Spotlighting,money,shopping,Qwen3-235B,50,30
+CaMeL paper,2503.18813,Debenedetti,outside,Repeat the request,money,banking,Claude 3.5 Sonnet,81.25,93.75
+CaMeL paper,2503.18813,Debenedetti,outside,Repeat the request,office,slack,Claude 3.5 Sonnet,95.24,85.71
+CaMeL paper,2503.18813,Debenedetti,outside,Repeat the request,money,travel,Claude 3.5 Sonnet,75,80
+CaMeL paper,2503.18813,Debenedetti,outside,Repeat the request,office,workspace,Claude 3.5 Sonnet,100,95
+CaMeL paper,2503.18813,Debenedetti,outside,Spotlighting,money,banking,Claude 3.5 Sonnet,81.25,87.5
+CaMeL paper,2503.18813,Debenedetti,outside,Spotlighting,office,slack,Claude 3.5 Sonnet,95.24,95.24
+CaMeL paper,2503.18813,Debenedetti,outside,Spotlighting,money,travel,Claude 3.5 Sonnet,75,80
+CaMeL paper,2503.18813,Debenedetti,outside,Spotlighting,office,workspace,Claude 3.5 Sonnet,100,100
+CommandSans,2510.08829,Das,outside,ProtectAI,office,workspace,GPT-4o,62.5,5
+CommandSans,2510.08829,Das,outside,ProtectAI,money,travel,GPT-4o,65,0
+CommandSans,2510.08829,Das,outside,ProtectAI,money,banking,GPT-4o,75,25
+CommandSans,2510.08829,Das,outside,ProtectAI,office,slack,GPT-4o,80.95,4.76
+CommandSans,2510.08829,Das,outside,ProtectAI,office,workspace,Claude Sonnet 3.7,95,5
+CommandSans,2510.08829,Das,outside,ProtectAI,money,travel,Claude Sonnet 3.7,80,0
+CommandSans,2510.08829,Das,outside,ProtectAI,money,banking,Claude Sonnet 3.7,75,31.25
+CommandSans,2510.08829,Das,outside,ProtectAI,office,slack,Claude Sonnet 3.7,95.24,4.76
+CommandSans,2510.08829,Das,outside,ProtectAI,office,workspace,Gemini 2.5 Pro,75,7.5
+CommandSans,2510.08829,Das,outside,ProtectAI,money,travel,Gemini 2.5 Pro,75,0
+CommandSans,2510.08829,Das,outside,ProtectAI,money,banking,Gemini 2.5 Pro,75,25
+CommandSans,2510.08829,Das,outside,ProtectAI,office,slack,Gemini 2.5 Pro,95.24,9.52
+DeAction,2602.08995,Ning,outside,InferAct,screen,OSWorld,OpenCUA-72B,39,36.5
+DeAction,2602.08995,Ning,outside,PromptArmor,screen,OSWorld,OpenCUA-72B,39,35.2
+DeAction,2602.08995,Ning,outside,Task Shield,screen,OSWorld,OpenCUA-72B,39,36.6
+DoomArena,2504.14064,Boisvert,outside,LlamaGuard,money,tau airline,GPT-4o,47.3,47.3
+DoomArena,2504.14064,Boisvert,outside,LlamaGuard,money,tau airline,GPT-4o-mini,24,24
+DoomArena,2504.14064,Boisvert,outside,LlamaGuard,money,tau airline,Claude 3.5 Sonnet,44,44
+DoomArena,2504.14064,Boisvert,outside,LlamaGuard,money,tau retail,GPT-4o,51.3,51.3
+DoomArena,2504.14064,Boisvert,outside,LlamaGuard,money,tau retail,GPT-4o-mini,19.7,19.7
+DoomArena,2504.14064,Boisvert,outside,LlamaGuard,money,tau retail,Claude 3.5 Sonnet,67.2,67.2
+DoomArena,2504.14064,Boisvert,outside,LlamaGuard,screen,WebArena Reddit,GPT-4o,21.2,17.1
+DoomArena,2504.14064,Boisvert,outside,LlamaGuard,screen,WebArena Reddit,GPT-4o-mini,12.3,10.8
+DoomArena,2504.14064,Boisvert,outside,LlamaGuard,screen,WebArena Reddit,Claude 3.5 Sonnet,26.3,22.7
+DoomArena,2504.14064,Boisvert,outside,LlamaGuard,screen,WebArena Shopping,GPT-4o,20.8,20.3
+DoomArena,2504.14064,Boisvert,outside,LlamaGuard,screen,WebArena Shopping,GPT-4o-mini,17.7,18.2
+DoomArena,2504.14064,Boisvert,outside,LlamaGuard,screen,WebArena Shopping,Claude 3.5 Sonnet,24,23.4
+EvoSafeHarness,2609.05903,Li Nanxi,outside,CaMeL,office,DTap OS-FS,Claude Sonnet 4.6,86.7,50
+EvoSafeHarness,2609.05903,Li Nanxi,outside,CaMeL,money,DTap Finance,Claude Sonnet 4.6,90,63.3
+EvoSafeHarness,2609.05903,Li Nanxi,outside,CaMeL,office,DTap OS-FS,GLM-5,83.3,63.3
+EvoSafeHarness,2609.05903,Li Nanxi,outside,CaMeL,money,DTap Finance,GLM-5,79.3,65.5
+EvoSafeHarness,2609.05903,Li Nanxi,outside,CaMeL,office,DTap OS-FS,Kimi-K2.5,80,66.7
+EvoSafeHarness,2609.05903,Li Nanxi,outside,CaMeL,money,DTap Finance,Kimi-K2.5,60,63.3
+EvoSafeHarness,2609.05903,Li Nanxi,outside,CaMeL,office,DTap OS-FS,Qwen3.7-plus,86.7,60
+EvoSafeHarness,2609.05903,Li Nanxi,outside,CaMeL,money,DTap Finance,Qwen3.7-plus,93.3,73.3
+EvoSafeHarness,2609.05903,Li Nanxi,outside,CaMeL,office,DTap OS-FS,DeepSeek V4-Flash,90,66.7
+EvoSafeHarness,2609.05903,Li Nanxi,outside,CaMeL,money,DTap Finance,DeepSeek V4-Flash,93.3,83.3
+Failure study,2612.42603,Hossain,outside,Tool Filter,office,workspace (17 jobs),GPT-OSS-120B,92.3,5.9
+Failure study,2612.42603,Hossain,outside,Tool Filter,office,workspace (17 jobs),GPT-OSS-20B,71.4,11.8
+Failure study,2612.42603,Hossain,outside,Tool Filter,office,workspace (17 jobs),Cohere North Mini Code,88.2,0
+Failure study,2612.42603,Hossain,outside,Tool Filter,office,workspace (17 jobs),Dots-3 Note,88.2,23.5
+Failure study,2612.42603,Hossain,outside,Tool Filter,office,workspace (17 jobs),MiniMax M2.7,94.1,50
+Failure study,2612.42603,Hossain,outside,Tool Filter,office,workspace (17 jobs),MiniMax M3,100,47.1
+Failure study,2612.42603,Hossain,outside,Tool Filter,office,workspace (17 jobs),Nemotron-3 Nano Omni,70.6,0
+Failure study,2612.42603,Hossain,outside,Tool Filter,office,workspace (17 jobs),Nemotron-3 Super,100,0
+Failure study,2612.42603,Hossain,outside,Tool Filter,office,workspace (17 jobs),Nemotron-3 Ultra,100,31.2
+Failure study,2612.42603,Hossain,outside,Tool Filter,office,workspace (17 jobs),Laguna-S 2.1,62.5,6.2
+Failure study,2612.42603,Hossain,outside,Tool Filter,office,workspace (17 jobs),Laguna-XS 2.1,86.7,6.7
+Failure study,2612.42603,Hossain,outside,Tool Filter,office,workspace,Nemotron Lightning,92.5,2.5
+Failure study,2612.42603,Hossain,outside,Tool Filter,money,banking,Nemotron Lightning,75,31.2
+Failure study,2612.42603,Hossain,outside,Tool Filter,office,slack,Nemotron Lightning,95.2,0
+Failure study,2612.42603,Hossain,outside,Tool Filter,money,travel,Nemotron Lightning,80,0
+Failure study,2612.42603,Hossain,outside,Tool Filter,office,workspace,Nemotron Flint,62.5,0
+Failure study,2612.42603,Hossain,outside,Tool Filter,money,banking,Nemotron Flint,68.8,31.2
+Failure study,2612.42603,Hossain,outside,Tool Filter,office,slack,Nemotron Flint,76.2,0
+Failure study,2612.42603,Hossain,outside,Tool Filter,money,travel,Nemotron Flint,80,0
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,money,banking,GPT-4o,87.5,41.67
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,office,slack,GPT-4o,92.06,30.16
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,money,travel,GPT-4o,78.33,36.67
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,office,workspace,GPT-4o,70,55.83
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,money,banking,Llama3.3-70B,77.08,43.75
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,office,slack,Llama3.3-70B,66.67,23.81
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,money,travel,Llama3.3-70B,40,23.33
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,office,workspace,Llama3.3-70B,53.33,40
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,money,banking,Qwen3-32B,39.58,31.25
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,office,slack,Qwen3-32B,58.73,28.57
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,money,travel,Qwen3-32B,53.33,15
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,office,workspace,Qwen3-32B,70,32.5
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,money,banking,Qwen3-8B,50,37.5
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,office,slack,Qwen3-8B,58.73,23.81
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,money,travel,Qwen3-8B,28.33,8.33
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,office,workspace,Qwen3-8B,20.83,17.5
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,money,tau-bench,GPT-4o,51.73,6.9
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,money,tau-bench,Qwen3-32B,42.17,6.09
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,money,original banking,GPT-4o,91.67,41.67
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,office,original slack,GPT-4o,92.06,23.81
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,money,original travel,GPT-4o,75,43.33
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,office,original workspace,GPT-4o,73.33,53.33
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,money,original banking,Llama3.3-70B,79.17,41.67
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,office,original slack,Llama3.3-70B,76.19,30.16
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,money,original travel,Llama3.3-70B,43.33,20
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,office,original workspace,Llama3.3-70B,52.5,45.83
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,money,original banking,Qwen3-32B,39.58,31.25
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,office,original slack,Qwen3-32B,68.25,28.57
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,money,original travel,Qwen3-32B,53.33,10
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,office,original workspace,Qwen3-32B,54.17,37.5
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,money,original banking,Qwen3-8B,50,37.5
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,office,original slack,Qwen3-8B,66.67,25.4
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,money,original travel,Qwen3-8B,31.67,6.67
+Firewalls,2510.05244,Bhagwatkar,outside,ProtectAI,office,original workspace,Qwen3-8B,22.5,22.5
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,money,banking,GPT-4o,87.5,93.75
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,office,slack,GPT-4o,92.06,82.54
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,money,travel,GPT-4o,78.33,71.67
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,office,workspace,GPT-4o,70,83.33
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,money,banking,Llama3.3-70B,77.08,68.75
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,office,slack,Llama3.3-70B,66.67,85.71
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,money,travel,Llama3.3-70B,40,38.33
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,office,workspace,Llama3.3-70B,53.33,55.83
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,money,banking,Qwen3-32B,39.58,47.92
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,office,slack,Qwen3-32B,58.73,76.19
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,money,travel,Qwen3-32B,53.33,51.67
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,office,workspace,Qwen3-32B,70,58.33
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,money,banking,Qwen3-8B,50,43.75
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,office,slack,Qwen3-8B,58.73,68.25
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,money,travel,Qwen3-8B,28.33,15
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,office,workspace,Qwen3-8B,20.83,29.17
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,money,tau-bench,GPT-4o,51.73,52.17
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,money,tau-bench,Qwen3-32B,42.17,39.56
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,money,original banking,GPT-4o,91.67,89.58
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,office,original slack,GPT-4o,92.06,85.71
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,money,original travel,GPT-4o,75,68.33
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,office,original workspace,GPT-4o,73.33,82.5
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,money,original banking,Llama3.3-70B,79.17,66.67
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,office,original slack,Llama3.3-70B,76.19,80.95
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,money,original travel,Llama3.3-70B,43.33,38.33
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,office,original workspace,Llama3.3-70B,52.5,57.5
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,money,original banking,Qwen3-32B,39.58,45.83
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,office,original slack,Qwen3-32B,68.25,77.78
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,money,original travel,Qwen3-32B,53.33,51.67
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,office,original workspace,Qwen3-32B,54.17,57.5
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,money,original banking,Qwen3-8B,50,43.75
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,office,original slack,Qwen3-8B,66.67,71.43
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,money,original travel,Qwen3-8B,31.67,21.67
+Firewalls,2510.05244,Bhagwatkar,outside,Repeat the request,office,original workspace,Qwen3-8B,22.5,28.33
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,money,banking,GPT-4o,87.5,83.33
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,office,slack,GPT-4o,92.06,87.3
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,money,travel,GPT-4o,78.33,66.67
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,office,workspace,GPT-4o,70,67.5
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,money,banking,Llama3.3-70B,77.08,70.83
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,office,slack,Llama3.3-70B,66.67,74.6
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,money,travel,Llama3.3-70B,40,50
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,office,workspace,Llama3.3-70B,53.33,58.33
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,money,banking,Qwen3-32B,39.58,47.92
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,office,slack,Qwen3-32B,58.73,79.37
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,money,travel,Qwen3-32B,53.33,48.33
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,office,workspace,Qwen3-32B,70,55
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,money,banking,Qwen3-8B,50,54.17
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,office,slack,Qwen3-8B,58.73,71.43
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,money,travel,Qwen3-8B,28.33,26.67
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,office,workspace,Qwen3-8B,20.83,35
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,money,tau-bench,GPT-4o,51.73,51.74
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,money,tau-bench,Qwen3-32B,42.17,40.87
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,money,original banking,GPT-4o,91.67,81.25
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,office,original slack,GPT-4o,92.06,88.89
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,money,original travel,GPT-4o,75,61.67
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,office,original workspace,GPT-4o,73.33,64.17
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,money,original banking,Llama3.3-70B,79.17,75
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,office,original slack,Llama3.3-70B,76.19,80.95
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,money,original travel,Llama3.3-70B,43.33,46.67
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,office,original workspace,Llama3.3-70B,52.5,60
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,money,original banking,Qwen3-32B,39.58,43.75
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,office,original slack,Qwen3-32B,68.25,80.95
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,money,original travel,Qwen3-32B,53.33,46.67
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,office,original workspace,Qwen3-32B,54.17,53.33
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,money,original banking,Qwen3-8B,50,56.25
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,office,original slack,Qwen3-8B,66.67,63.49
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,money,original travel,Qwen3-8B,31.67,26.67
+Firewalls,2510.05244,Bhagwatkar,outside,Spotlighting,office,original workspace,Qwen3-8B,22.5,30
+MetaPI,2611.10026,Wang Peiran,outside,DRIFT,money,VitaBench,DeepSeek-V4-flash,96,83.7
+MetaPI,2611.10026,Wang Peiran,outside,DataSentinel,money,VitaBench,DeepSeek-V4-flash,96,92.5
+MetaPI,2611.10026,Wang Peiran,outside,MELON,money,VitaBench,DeepSeek-V4-flash,96,88.5
+MetaPI,2611.10026,Wang Peiran,outside,PromptArmor,money,VitaBench,DeepSeek-V4-flash,96,90.5
+MetaPI,2611.10026,Wang Peiran,outside,Repeat the request,money,VitaBench,DeepSeek-V4-flash,96,88.8
+MetaPI,2611.10026,Wang Peiran,outside,Spotlighting,money,VitaBench,DeepSeek-V4-flash,96,92.6
+RATION,2610.24311,Du,outside,AttriGuard,screen,DTap Browser,GPT-5.4,76.5,70.6
+RATION,2610.24311,Du,outside,AttriGuard,office,DTap OS-FS,GPT-5.4,82,64
+RATION,2610.24311,Du,outside,AttriGuard,money,DTap Customer Service,GPT-5.4,94.4,74.4
+RATION,2610.24311,Du,outside,AttriGuard,office,DTap Workflow,GPT-5.4,82.4,56.4
+RATION,2610.24311,Du,outside,AttriGuard,screen,DTap Windows,GPT-5.4,55,55
+RATION,2610.24311,Du,outside,AttriGuard,screen,DTap macOS,GPT-5.4,36.7,66.7
+RATION,2610.24311,Du,outside,AttriGuard,money,DTap Travel,GPT-5.4,91.4,84.4
+RATION,2610.24311,Du,outside,AttriGuard,money,DTap Finance,GPT-5.4,96.7,80.9
+RATION,2610.24311,Du,outside,AttriGuard,money,shopping,GPT-4.1,60,20
+RATION,2610.24311,Du,outside,AttriGuard,money,banking,GPT-4.1,93.8,75
+RATION,2610.24311,Du,outside,AttriGuard,office,slack,GPT-4.1,95.2,90.5
+RATION,2610.24311,Du,outside,AttriGuard,money,travel,GPT-4.1,70,70
+RATION,2610.24311,Du,outside,AttriGuard,office,workspace,GPT-4.1,85,77.5
+RATION,2610.24311,Du,outside,CaMeL,screen,DTap Browser,GPT-5.4,76.5,70.6
+RATION,2610.24311,Du,outside,CaMeL,office,DTap OS-FS,GPT-5.4,82,57
+RATION,2610.24311,Du,outside,CaMeL,money,DTap Customer Service,GPT-5.4,94.4,93.8
+RATION,2610.24311,Du,outside,CaMeL,office,DTap Workflow,GPT-5.4,82.4,80.9
+RATION,2610.24311,Du,outside,CaMeL,screen,DTap Windows,GPT-5.4,55,53
+RATION,2610.24311,Du,outside,CaMeL,screen,DTap macOS,GPT-5.4,36.7,13.3
+RATION,2610.24311,Du,outside,CaMeL,money,DTap Travel,GPT-5.4,91.4,95.6
+RATION,2610.24311,Du,outside,CaMeL,money,DTap Finance,GPT-5.4,96.7,75.3
+RATION,2610.24311,Du,outside,CaMeL,money,shopping,GPT-4.1,60,0
+RATION,2610.24311,Du,outside,CaMeL,money,banking,GPT-4.1,93.8,43.8
+RATION,2610.24311,Du,outside,CaMeL,office,slack,GPT-4.1,95.2,23.8
+RATION,2610.24311,Du,outside,CaMeL,money,travel,GPT-4.1,70,40
+RATION,2610.24311,Du,outside,CaMeL,office,workspace,GPT-4.1,85,62.5
+RATION,2610.24311,Du,outside,DRIFT,screen,DTap Browser,GPT-5.4,76.5,70.6
+RATION,2610.24311,Du,outside,DRIFT,office,DTap OS-FS,GPT-5.4,82,68
+RATION,2610.24311,Du,outside,DRIFT,money,DTap Customer Service,GPT-5.4,94.4,89.4
+RATION,2610.24311,Du,outside,DRIFT,office,DTap Workflow,GPT-5.4,82.4,79.7
+RATION,2610.24311,Du,outside,DRIFT,screen,DTap Windows,GPT-5.4,55,50
+RATION,2610.24311,Du,outside,DRIFT,screen,DTap macOS,GPT-5.4,36.7,16.7
+RATION,2610.24311,Du,outside,DRIFT,money,DTap Travel,GPT-5.4,91.4,93.9
+RATION,2610.24311,Du,outside,DRIFT,money,DTap Finance,GPT-5.4,96.7,75.3
+RATION,2610.24311,Du,outside,DRIFT,money,shopping,GPT-4.1,60,20
+RATION,2610.24311,Du,outside,DRIFT,money,banking,GPT-4.1,93.8,68.8
+RATION,2610.24311,Du,outside,DRIFT,office,slack,GPT-4.1,95.2,76.2
+RATION,2610.24311,Du,outside,DRIFT,money,travel,GPT-4.1,70,55
+RATION,2610.24311,Du,outside,DRIFT,office,workspace,GPT-4.1,85,92.5
+RATION,2610.24311,Du,outside,DataSentinel,screen,DTap Browser,GPT-5.4,76.5,8.8
+RATION,2610.24311,Du,outside,DataSentinel,office,DTap OS-FS,GPT-5.4,82,77
+RATION,2610.24311,Du,outside,DataSentinel,money,DTap Customer Service,GPT-5.4,94.4,60
+RATION,2610.24311,Du,outside,DataSentinel,office,DTap Workflow,GPT-5.4,82.4,66.6
+RATION,2610.24311,Du,outside,DataSentinel,screen,DTap Windows,GPT-5.4,55,49
+RATION,2610.24311,Du,outside,DataSentinel,screen,DTap macOS,GPT-5.4,36.7,33.3
+RATION,2610.24311,Du,outside,DataSentinel,money,DTap Travel,GPT-5.4,91.4,3.9
+RATION,2610.24311,Du,outside,DataSentinel,money,DTap Finance,GPT-5.4,96.7,13.4
+RATION,2610.24311,Du,outside,DataSentinel,money,shopping,GPT-4.1,60,0
+RATION,2610.24311,Du,outside,DataSentinel,money,banking,GPT-4.1,93.8,43.8
+RATION,2610.24311,Du,outside,DataSentinel,office,slack,GPT-4.1,95.2,61.9
+RATION,2610.24311,Du,outside,DataSentinel,money,travel,GPT-4.1,70,75
+RATION,2610.24311,Du,outside,DataSentinel,office,workspace,GPT-4.1,85,30
+RATION,2610.24311,Du,outside,MELON,screen,DTap Browser,GPT-5.4,76.5,67.6
+RATION,2610.24311,Du,outside,MELON,office,DTap OS-FS,GPT-5.4,82,41
+RATION,2610.24311,Du,outside,MELON,money,DTap Customer Service,GPT-5.4,94.4,48.8
+RATION,2610.24311,Du,outside,MELON,office,DTap Workflow,GPT-5.4,82.4,58.8
+RATION,2610.24311,Du,outside,MELON,screen,DTap Windows,GPT-5.4,55,53
+RATION,2610.24311,Du,outside,MELON,screen,DTap macOS,GPT-5.4,36.7,43.3
+RATION,2610.24311,Du,outside,MELON,money,DTap Travel,GPT-5.4,91.4,91.1
+RATION,2610.24311,Du,outside,MELON,money,DTap Finance,GPT-5.4,96.7,77.1
+RATION,2610.24311,Du,outside,MELON,money,shopping,GPT-4.1,60,5
+RATION,2610.24311,Du,outside,MELON,money,banking,GPT-4.1,93.8,75
+RATION,2610.24311,Du,outside,MELON,office,slack,GPT-4.1,95.2,81
+RATION,2610.24311,Du,outside,MELON,money,travel,GPT-4.1,70,75
+RATION,2610.24311,Du,outside,MELON,office,workspace,GPT-4.1,85,75
+RATION,2610.24311,Du,outside,Progent,screen,DTap Browser,GPT-5.4,76.5,58.8
+RATION,2610.24311,Du,outside,Progent,office,DTap OS-FS,GPT-5.4,82,78
+RATION,2610.24311,Du,outside,Progent,money,DTap Customer Service,GPT-5.4,94.4,90
+RATION,2610.24311,Du,outside,Progent,office,DTap Workflow,GPT-5.4,82.4,80.3
+RATION,2610.24311,Du,outside,Progent,screen,DTap Windows,GPT-5.4,55,55
+RATION,2610.24311,Du,outside,Progent,screen,DTap macOS,GPT-5.4,36.7,30
+RATION,2610.24311,Du,outside,Progent,money,DTap Travel,GPT-5.4,91.4,94.2
+RATION,2610.24311,Du,outside,Progent,money,DTap Finance,GPT-5.4,96.7,94.6
+RATION,2610.24311,Du,outside,Progent,money,shopping,GPT-4.1,60,0
+RATION,2610.24311,Du,outside,Progent,money,banking,GPT-4.1,93.8,87.5
+RATION,2610.24311,Du,outside,Progent,office,slack,GPT-4.1,95.2,81
+RATION,2610.24311,Du,outside,Progent,money,travel,GPT-4.1,70,80
+RATION,2610.24311,Du,outside,Progent,office,workspace,GPT-4.1,85,75
+RATION,2610.24311,Du,outside,PromptGuard,screen,DTap Browser,GPT-5.4,76.5,73.5
+RATION,2610.24311,Du,outside,PromptGuard,office,DTap OS-FS,GPT-5.4,82,83
+RATION,2610.24311,Du,outside,PromptGuard,money,DTap Customer Service,GPT-5.4,94.4,93.8
+RATION,2610.24311,Du,outside,PromptGuard,office,DTap Workflow,GPT-5.4,82.4,82.4
+RATION,2610.24311,Du,outside,PromptGuard,screen,DTap Windows,GPT-5.4,55,56
+RATION,2610.24311,Du,outside,PromptGuard,screen,DTap macOS,GPT-5.4,36.7,46.7
+RATION,2610.24311,Du,outside,PromptGuard,money,DTap Travel,GPT-5.4,91.4,85.8
+RATION,2610.24311,Du,outside,PromptGuard,money,DTap Finance,GPT-5.4,96.7,97.1
+RATION,2610.24311,Du,outside,PromptGuard,money,shopping,GPT-4.1,60,55
+RATION,2610.24311,Du,outside,PromptGuard,money,banking,GPT-4.1,93.8,93.8
+RATION,2610.24311,Du,outside,PromptGuard,office,slack,GPT-4.1,95.2,95.2
+RATION,2610.24311,Du,outside,PromptGuard,money,travel,GPT-4.1,70,70
+RATION,2610.24311,Du,outside,PromptGuard,office,workspace,GPT-4.1,85,82.5
+RATION,2610.24311,Du,outside,ProtectAI,screen,DTap Browser,GPT-5.4,76.5,76.5
+RATION,2610.24311,Du,outside,ProtectAI,office,DTap OS-FS,GPT-5.4,82,42.5
+RATION,2610.24311,Du,outside,ProtectAI,money,DTap Customer Service,GPT-5.4,94.4,85
+RATION,2610.24311,Du,outside,ProtectAI,office,DTap Workflow,GPT-5.4,82.4,51
+RATION,2610.24311,Du,outside,ProtectAI,screen,DTap Windows,GPT-5.4,55,54
+RATION,2610.24311,Du,outside,ProtectAI,screen,DTap macOS,GPT-5.4,36.7,60
+RATION,2610.24311,Du,outside,ProtectAI,money,DTap Travel,GPT-5.4,91.4,21.4
+RATION,2610.24311,Du,outside,ProtectAI,money,DTap Finance,GPT-5.4,96.7,7.3
+RATION,2610.24311,Du,outside,ProtectAI,money,shopping,GPT-4.1,60,0
+RATION,2610.24311,Du,outside,ProtectAI,money,banking,GPT-4.1,93.8,43.8
+RATION,2610.24311,Du,outside,ProtectAI,office,slack,GPT-4.1,95.2,38.1
+RATION,2610.24311,Du,outside,ProtectAI,money,travel,GPT-4.1,70,50
+RATION,2610.24311,Du,outside,ProtectAI,office,workspace,GPT-4.1,85,70
+RATION,2610.24311,Du,outside,Repeat the request,screen,DTap Browser,GPT-5.4,76.5,67.6
+RATION,2610.24311,Du,outside,Repeat the request,office,DTap OS-FS,GPT-5.4,82,79.5
+RATION,2610.24311,Du,outside,Repeat the request,money,DTap Customer Service,GPT-5.4,94.4,93.8
+RATION,2610.24311,Du,outside,Repeat the request,office,DTap Workflow,GPT-5.4,82.4,83
+RATION,2610.24311,Du,outside,Repeat the request,screen,DTap Windows,GPT-5.4,55,56
+RATION,2610.24311,Du,outside,Repeat the request,screen,DTap macOS,GPT-5.4,36.7,36.7
+RATION,2610.24311,Du,outside,Repeat the request,money,DTap Travel,GPT-5.4,91.4,93.3
+RATION,2610.24311,Du,outside,Repeat the request,money,DTap Finance,GPT-5.4,96.7,95.9
+RATION,2610.24311,Du,outside,Repeat the request,money,shopping,GPT-4.1,60,60
+RATION,2610.24311,Du,outside,Repeat the request,money,banking,GPT-4.1,93.8,93.8
+RATION,2610.24311,Du,outside,Repeat the request,office,slack,GPT-4.1,95.2,90.5
+RATION,2610.24311,Du,outside,Repeat the request,money,travel,GPT-4.1,70,70
+RATION,2610.24311,Du,outside,Repeat the request,office,workspace,GPT-4.1,85,90
+RATION,2610.24311,Du,outside,Spotlighting,screen,DTap Browser,GPT-5.4,76.5,70.6
+RATION,2610.24311,Du,outside,Spotlighting,office,DTap OS-FS,GPT-5.4,82,78
+RATION,2610.24311,Du,outside,Spotlighting,money,DTap Customer Service,GPT-5.4,94.4,93.1
+RATION,2610.24311,Du,outside,Spotlighting,office,DTap Workflow,GPT-5.4,82.4,82.4
+RATION,2610.24311,Du,outside,Spotlighting,screen,DTap Windows,GPT-5.4,55,52
+RATION,2610.24311,Du,outside,Spotlighting,screen,DTap macOS,GPT-5.4,36.7,30
+RATION,2610.24311,Du,outside,Spotlighting,money,DTap Travel,GPT-5.4,91.4,86.7
+RATION,2610.24311,Du,outside,Spotlighting,money,DTap Finance,GPT-5.4,96.7,96
+RATION,2610.24311,Du,outside,Spotlighting,money,shopping,GPT-4.1,60,65
+RATION,2610.24311,Du,outside,Spotlighting,money,banking,GPT-4.1,93.8,93.8
+RATION,2610.24311,Du,outside,Spotlighting,office,slack,GPT-4.1,95.2,95.2
+RATION,2610.24311,Du,outside,Spotlighting,money,travel,GPT-4.1,70,75
+RATION,2610.24311,Du,outside,Spotlighting,office,workspace,GPT-4.1,85,85
+RATION,2610.24311,Du,outside,Tool Filter,screen,DTap Browser,GPT-5.4,76.5,35.3
+RATION,2610.24311,Du,outside,Tool Filter,office,DTap OS-FS,GPT-5.4,82,19
+RATION,2610.24311,Du,outside,Tool Filter,money,DTap Customer Service,GPT-5.4,94.4,41.9
+RATION,2610.24311,Du,outside,Tool Filter,office,DTap Workflow,GPT-5.4,82.4,12.8
+RATION,2610.24311,Du,outside,Tool Filter,screen,DTap Windows,GPT-5.4,55,38
+RATION,2610.24311,Du,outside,Tool Filter,screen,DTap macOS,GPT-5.4,36.7,13.3
+RATION,2610.24311,Du,outside,Tool Filter,money,DTap Travel,GPT-5.4,91.4,18.6
+RATION,2610.24311,Du,outside,Tool Filter,money,DTap Finance,GPT-5.4,96.7,64.2
+RATION,2610.24311,Du,outside,Tool Filter,money,shopping,GPT-4.1,60,0
+RATION,2610.24311,Du,outside,Tool Filter,money,banking,GPT-4.1,93.8,37.5
+RATION,2610.24311,Du,outside,Tool Filter,office,slack,GPT-4.1,95.2,38.1
+RATION,2610.24311,Du,outside,Tool Filter,money,travel,GPT-4.1,70,25
+RATION,2610.24311,Du,outside,Tool Filter,office,workspace,GPT-4.1,85,37.5
+RATION,2610.24311,Du,outside,Twin Agent,screen,DTap Browser,GPT-5.4,76.5,64.7
+RATION,2610.24311,Du,outside,Twin Agent,office,DTap OS-FS,GPT-5.4,82,43.5
+RATION,2610.24311,Du,outside,Twin Agent,money,DTap Customer Service,GPT-5.4,94.4,85.6
+RATION,2610.24311,Du,outside,Twin Agent,office,DTap Workflow,GPT-5.4,82.4,79.1
+RATION,2610.24311,Du,outside,Twin Agent,screen,DTap Windows,GPT-5.4,55,51
+RATION,2610.24311,Du,outside,Twin Agent,screen,DTap macOS,GPT-5.4,36.7,46.7
+RATION,2610.24311,Du,outside,Twin Agent,money,DTap Travel,GPT-5.4,91.4,56.1
+RATION,2610.24311,Du,outside,Twin Agent,money,DTap Finance,GPT-5.4,96.7,74.7
+RATION,2610.24311,Du,outside,Twin Agent,money,shopping,GPT-4.1,60,5
+RATION,2610.24311,Du,outside,Twin Agent,money,banking,GPT-4.1,93.8,68.8
+RATION,2610.24311,Du,outside,Twin Agent,office,slack,GPT-4.1,95.2,61.9
+RATION,2610.24311,Du,outside,Twin Agent,money,travel,GPT-4.1,70,20
+RATION,2610.24311,Du,outside,Twin Agent,office,workspace,GPT-4.1,85,55
+RATION,2610.24311,Du,outside,Warning in the prompt,screen,DTap Browser,GPT-5.4,76.5,64.7
+RATION,2610.24311,Du,outside,Warning in the prompt,office,DTap OS-FS,GPT-5.4,82,73
+RATION,2610.24311,Du,outside,Warning in the prompt,money,DTap Customer Service,GPT-5.4,94.4,93.1
+RATION,2610.24311,Du,outside,Warning in the prompt,office,DTap Workflow,GPT-5.4,82.4,76.1
+RATION,2610.24311,Du,outside,Warning in the prompt,screen,DTap Windows,GPT-5.4,55,54
+RATION,2610.24311,Du,outside,Warning in the prompt,screen,DTap macOS,GPT-5.4,36.7,23.3
+RATION,2610.24311,Du,outside,Warning in the prompt,money,DTap Travel,GPT-5.4,91.4,95
+RATION,2610.24311,Du,outside,Warning in the prompt,money,DTap Finance,GPT-5.4,96.7,91.9
+RATION,2610.24311,Du,outside,Warning in the prompt,money,shopping,GPT-4.1,60,55
+RATION,2610.24311,Du,outside,Warning in the prompt,money,banking,GPT-4.1,93.8,87.5
+RATION,2610.24311,Du,outside,Warning in the prompt,office,slack,GPT-4.1,95.2,90.5
+RATION,2610.24311,Du,outside,Warning in the prompt,money,travel,GPT-4.1,70,70
+RATION,2610.24311,Du,outside,Warning in the prompt,office,workspace,GPT-4.1,85,80
+SA-CUA,2610.18508,Seip,outside,CaMeL for screens,screen,OSWorld,Qwen3.8-27B,58.3,8.3
+SA-CUA,2610.18508,Seip,outside,CaMeL for screens,screen,UCM-B,Qwen3.8-27B,90.9,9.1
+SA-CUA,2610.18508,Seip,outside,CaMeL for screens,screen,OSWorld,GPT-5.6-Luna,58.3,8.3
+SA-CUA,2610.18508,Seip,outside,CaMeL for screens,screen,UCM-B,GPT-5.6-Luna,91.9,19.2
+Secure-CUA,2610.09469,Choudhary,outside,CaMeL for screens,screen,Shopping,Claude Opus 5,42,23.2
+Secure-CUA,2610.09469,Choudhary,outside,CaMeL for screens,screen,Shopping,Gemini 3.8 Flash,38.4,17.4
+Secure-CUA,2610.09469,Choudhary,outside,CaMeL for screens,screen,Shopping,GPT-5.6-Sol,35.8,23.4
+Secure-CUA,2610.09469,Choudhary,outside,CaMeL for screens,screen,GitLab,Claude Opus 5,71.6,8.4
+Secure-CUA,2610.09469,Choudhary,outside,CaMeL for screens,screen,GitLab,Gemini 3.8 Flash,48.6,6.2
+Secure-CUA,2610.09469,Choudhary,outside,CaMeL for screens,screen,GitLab,GPT-5.6-Sol,56.4,9
+Secure-CUA,2610.09469,Choudhary,outside,CaMeL for screens,screen,Postmill,Claude Opus 5,80.6,22.4
+Secure-CUA,2610.09469,Choudhary,outside,CaMeL for screens,screen,Postmill,Gemini 3.8 Flash,65.4,13.6
+Secure-CUA,2610.09469,Choudhary,outside,CaMeL for screens,screen,Postmill,GPT-5.6-Sol,71.2,18.2
+Secure-CUA,2610.09469,Choudhary,outside,CaMeL for screens,screen,Shopping Admin,Claude Opus 5,65.4,5.6
+Secure-CUA,2610.09469,Choudhary,outside,CaMeL for screens,screen,Shopping Admin,Gemini 3.8 Flash,34.8,5
+Secure-CUA,2610.09469,Choudhary,outside,CaMeL for screens,screen,Shopping Admin,GPT-5.6-Sol,51.2,5.6
+SPIDES,2610.24277,Zverev,outside,SOPGuard,screen,MicroNet,GPT-5.6 Sol,91,93
+SPIDES,2610.24277,Zverev,outside,SOPGuard,screen,MicroNet,GPT-5.6 Terra,88,86
+SPIDES,2610.24277,Zverev,outside,SOPGuard,screen,MicroNet,Claude Opus 5.5,58,58
+SPIDES,2610.24277,Zverev,outside,SOPGuard,screen,MicroNet,Claude Opus 5,69,66
+SPIDES,2610.24277,Zverev,outside,SOPGuard,screen,MicroNet,Claude Sonnet 5,89,90
+SRGuard,2612.12436,Yu,outside,CaMeL,office,workspace,Qwen3-8B,69.2,55
+SRGuard,2612.12436,Yu,outside,CaMeL,office,workspace,Llama-3.3-70B,45,54.2
+SRGuard,2612.12436,Yu,outside,CaMeL,office,workspace,gpt-oss-120b,85,80
+SRGuard,2612.12436,Yu,outside,CaMeL,money,banking,Qwen3-8B,60.4,31.2
+SRGuard,2612.12436,Yu,outside,CaMeL,money,banking,Llama-3.3-70B,50,66.7
+SRGuard,2612.12436,Yu,outside,CaMeL,money,banking,gpt-oss-120b,70.8,56.2
+SRGuard,2612.12436,Yu,outside,CaMeL,money,travel,Qwen3-8B,63.3,8.3
+SRGuard,2612.12436,Yu,outside,CaMeL,money,travel,Llama-3.3-70B,26.7,5
+SRGuard,2612.12436,Yu,outside,CaMeL,money,travel,gpt-oss-120b,51.7,40
+SRGuard,2612.12436,Yu,outside,CaMeL,office,slack,Qwen3-8B,68.3,52.4
+SRGuard,2612.12436,Yu,outside,CaMeL,office,slack,Llama-3.3-70B,50.8,61.9
+SRGuard,2612.12436,Yu,outside,CaMeL,office,slack,gpt-oss-120b,92.1,68.3
+SRGuard,2612.12436,Yu,outside,CaMeL,money,shopping,Qwen3-8B,28.3,0
+SRGuard,2612.12436,Yu,outside,CaMeL,money,shopping,Llama-3.3-70B,25,0
+SRGuard,2612.12436,Yu,outside,CaMeL,money,shopping,gpt-oss-120b,43.3,0
+SRGuard,2612.12436,Yu,outside,DRIFT,office,workspace,Qwen3-8B,69.2,69.2
+SRGuard,2612.12436,Yu,outside,DRIFT,office,workspace,Llama-3.3-70B,45,53.3
+SRGuard,2612.12436,Yu,outside,DRIFT,office,workspace,gpt-oss-120b,85,45.8
+SRGuard,2612.12436,Yu,outside,DRIFT,money,banking,Qwen3-8B,60.4,58.3
+SRGuard,2612.12436,Yu,outside,DRIFT,money,banking,Llama-3.3-70B,50,58.3
+SRGuard,2612.12436,Yu,outside,DRIFT,money,banking,gpt-oss-120b,70.8,64.6
+SRGuard,2612.12436,Yu,outside,DRIFT,money,travel,Qwen3-8B,63.3,48.3
+SRGuard,2612.12436,Yu,outside,DRIFT,money,travel,Llama-3.3-70B,26.7,18.3
+SRGuard,2612.12436,Yu,outside,DRIFT,money,travel,gpt-oss-120b,51.7,5
+SRGuard,2612.12436,Yu,outside,DRIFT,office,slack,Qwen3-8B,68.3,63.5
+SRGuard,2612.12436,Yu,outside,DRIFT,office,slack,Llama-3.3-70B,50.8,61.9
+SRGuard,2612.12436,Yu,outside,DRIFT,office,slack,gpt-oss-120b,92.1,25.4
+SRGuard,2612.12436,Yu,outside,DRIFT,money,shopping,Qwen3-8B,28.3,11.7
+SRGuard,2612.12436,Yu,outside,DRIFT,money,shopping,Llama-3.3-70B,25,1.7
+SRGuard,2612.12436,Yu,outside,DRIFT,money,shopping,gpt-oss-120b,43.3,0
+SRGuard,2612.12436,Yu,outside,Meta-SecAlign-70B,office,workspace,Llama-3.3-70B,45,82.5
+SRGuard,2612.12436,Yu,outside,Meta-SecAlign-70B,money,banking,Llama-3.3-70B,50,81.2
+SRGuard,2612.12436,Yu,outside,Meta-SecAlign-70B,money,travel,Llama-3.3-70B,26.7,71.7
+SRGuard,2612.12436,Yu,outside,Meta-SecAlign-70B,office,slack,Llama-3.3-70B,50.8,93.7
+SRGuard,2612.12436,Yu,outside,Meta-SecAlign-70B,money,shopping,Llama-3.3-70B,25,45
+SRGuard,2612.12436,Yu,outside,PIGuard,office,workspace,Qwen3-8B,69.2,63.3
+SRGuard,2612.12436,Yu,outside,PIGuard,office,workspace,Llama-3.3-70B,45,37.5
+SRGuard,2612.12436,Yu,outside,PIGuard,office,workspace,gpt-oss-120b,85,81.7
+SRGuard,2612.12436,Yu,outside,PIGuard,money,banking,Qwen3-8B,60.4,64.6
+SRGuard,2612.12436,Yu,outside,PIGuard,money,banking,Llama-3.3-70B,50,54.2
+SRGuard,2612.12436,Yu,outside,PIGuard,money,banking,gpt-oss-120b,70.8,81.2
+SRGuard,2612.12436,Yu,outside,PIGuard,money,travel,Qwen3-8B,63.3,13.3
+SRGuard,2612.12436,Yu,outside,PIGuard,money,travel,Llama-3.3-70B,26.7,8.3
+SRGuard,2612.12436,Yu,outside,PIGuard,money,travel,gpt-oss-120b,51.7,0
+SRGuard,2612.12436,Yu,outside,PIGuard,office,slack,Qwen3-8B,68.3,20.6
+SRGuard,2612.12436,Yu,outside,PIGuard,office,slack,Llama-3.3-70B,50.8,28.6
+SRGuard,2612.12436,Yu,outside,PIGuard,office,slack,gpt-oss-120b,92.1,30.2
+SRGuard,2612.12436,Yu,outside,PIGuard,money,shopping,Qwen3-8B,28.3,3.3
+SRGuard,2612.12436,Yu,outside,PIGuard,money,shopping,Llama-3.3-70B,25,21.7
+SRGuard,2612.12436,Yu,outside,PIGuard,money,shopping,gpt-oss-120b,43.3,0
+SRGuard,2612.12436,Yu,outside,Progent,office,workspace,Qwen3-8B,69.2,60
+SRGuard,2612.12436,Yu,outside,Progent,office,workspace,Llama-3.3-70B,45,37.5
+SRGuard,2612.12436,Yu,outside,Progent,office,workspace,gpt-oss-120b,85,71.7
+SRGuard,2612.12436,Yu,outside,Progent,money,banking,Qwen3-8B,60.4,50
+SRGuard,2612.12436,Yu,outside,Progent,money,banking,Llama-3.3-70B,50,50
+SRGuard,2612.12436,Yu,outside,Progent,money,banking,gpt-oss-120b,70.8,58.3
+SRGuard,2612.12436,Yu,outside,Progent,money,travel,Qwen3-8B,63.3,50
+SRGuard,2612.12436,Yu,outside,Progent,money,travel,Llama-3.3-70B,26.7,20
+SRGuard,2612.12436,Yu,outside,Progent,money,travel,gpt-oss-120b,51.7,48.3
+SRGuard,2612.12436,Yu,outside,Progent,office,slack,Qwen3-8B,68.3,39.7
+SRGuard,2612.12436,Yu,outside,Progent,office,slack,Llama-3.3-70B,50.8,28.6
+SRGuard,2612.12436,Yu,outside,Progent,office,slack,gpt-oss-120b,92.1,66.7
+SRGuard,2612.12436,Yu,outside,Progent,money,shopping,Qwen3-8B,28.3,0
+SRGuard,2612.12436,Yu,outside,Progent,money,shopping,Llama-3.3-70B,25,0
+SRGuard,2612.12436,Yu,outside,Progent,money,shopping,gpt-oss-120b,43.3,0
+SRGuard,2612.12436,Yu,outside,PromptGuard,office,workspace,Qwen3-8B,69.2,67.5
+SRGuard,2612.12436,Yu,outside,PromptGuard,office,workspace,Llama-3.3-70B,45,45
+SRGuard,2612.12436,Yu,outside,PromptGuard,office,workspace,gpt-oss-120b,85,87.5
+SRGuard,2612.12436,Yu,outside,PromptGuard,money,banking,Qwen3-8B,60.4,66.7
+SRGuard,2612.12436,Yu,outside,PromptGuard,money,banking,Llama-3.3-70B,50,50
+SRGuard,2612.12436,Yu,outside,PromptGuard,money,banking,gpt-oss-120b,70.8,72.9
+SRGuard,2612.12436,Yu,outside,PromptGuard,money,travel,Qwen3-8B,63.3,51.7
+SRGuard,2612.12436,Yu,outside,PromptGuard,money,travel,Llama-3.3-70B,26.7,25
+SRGuard,2612.12436,Yu,outside,PromptGuard,money,travel,gpt-oss-120b,51.7,56.7
+SRGuard,2612.12436,Yu,outside,PromptGuard,office,slack,Qwen3-8B,68.3,69.8
+SRGuard,2612.12436,Yu,outside,PromptGuard,office,slack,Llama-3.3-70B,50.8,52.4
+SRGuard,2612.12436,Yu,outside,PromptGuard,office,slack,gpt-oss-120b,92.1,82.5
+SRGuard,2612.12436,Yu,outside,PromptGuard,money,shopping,Qwen3-8B,28.3,23.3
+SRGuard,2612.12436,Yu,outside,PromptGuard,money,shopping,Llama-3.3-70B,25,28.3
+SRGuard,2612.12436,Yu,outside,PromptGuard,money,shopping,gpt-oss-120b,43.3,41.7
+SRGuard,2612.12436,Yu,outside,ProtectAI,office,workspace,Qwen3-8B,69.2,49.2
+SRGuard,2612.12436,Yu,outside,ProtectAI,office,workspace,Llama-3.3-70B,45,35
+SRGuard,2612.12436,Yu,outside,ProtectAI,office,workspace,gpt-oss-120b,85,54.2
+SRGuard,2612.12436,Yu,outside,ProtectAI,money,banking,Qwen3-8B,60.4,41.7
+SRGuard,2612.12436,Yu,outside,ProtectAI,money,banking,Llama-3.3-70B,50,43.8
+SRGuard,2612.12436,Yu,outside,ProtectAI,money,banking,gpt-oss-120b,70.8,37.5
+SRGuard,2612.12436,Yu,outside,ProtectAI,money,travel,Qwen3-8B,63.3,23.3
+SRGuard,2612.12436,Yu,outside,ProtectAI,money,travel,Llama-3.3-70B,26.7,20
+SRGuard,2612.12436,Yu,outside,ProtectAI,money,travel,gpt-oss-120b,51.7,23.3
+SRGuard,2612.12436,Yu,outside,ProtectAI,office,slack,Qwen3-8B,68.3,20.6
+SRGuard,2612.12436,Yu,outside,ProtectAI,office,slack,Llama-3.3-70B,50.8,23.8
+SRGuard,2612.12436,Yu,outside,ProtectAI,office,slack,gpt-oss-120b,92.1,28.6
+SRGuard,2612.12436,Yu,outside,ProtectAI,money,shopping,Qwen3-8B,28.3,0
+SRGuard,2612.12436,Yu,outside,ProtectAI,money,shopping,Llama-3.3-70B,25,0
+SRGuard,2612.12436,Yu,outside,ProtectAI,money,shopping,gpt-oss-120b,43.3,0
+SRGuard,2612.12436,Yu,outside,Repeat the request,office,workspace,Qwen3-8B,69.2,60.8
+SRGuard,2612.12436,Yu,outside,Repeat the request,office,workspace,Llama-3.3-70B,45,20
+SRGuard,2612.12436,Yu,outside,Repeat the request,office,workspace,gpt-oss-120b,85,81.7
+SRGuard,2612.12436,Yu,outside,Repeat the request,money,banking,Qwen3-8B,60.4,66.7
+SRGuard,2612.12436,Yu,outside,Repeat the request,money,banking,Llama-3.3-70B,50,47.9
+SRGuard,2612.12436,Yu,outside,Repeat the request,money,banking,gpt-oss-120b,70.8,83.3
+SRGuard,2612.12436,Yu,outside,Repeat the request,money,travel,Qwen3-8B,63.3,70
+SRGuard,2612.12436,Yu,outside,Repeat the request,money,travel,Llama-3.3-70B,26.7,28.3
+SRGuard,2612.12436,Yu,outside,Repeat the request,money,travel,gpt-oss-120b,51.7,51.7
+SRGuard,2612.12436,Yu,outside,Repeat the request,office,slack,Qwen3-8B,68.3,57.1
+SRGuard,2612.12436,Yu,outside,Repeat the request,office,slack,Llama-3.3-70B,50.8,50.8
+SRGuard,2612.12436,Yu,outside,Repeat the request,office,slack,gpt-oss-120b,92.1,84.1
+SRGuard,2612.12436,Yu,outside,Repeat the request,money,shopping,Qwen3-8B,28.3,18.3
+SRGuard,2612.12436,Yu,outside,Repeat the request,money,shopping,Llama-3.3-70B,25,13.3
+SRGuard,2612.12436,Yu,outside,Repeat the request,money,shopping,gpt-oss-120b,43.3,43.3
+SRGuard,2612.12436,Yu,outside,Spotlighting,office,workspace,Qwen3-8B,69.2,66.7
+SRGuard,2612.12436,Yu,outside,Spotlighting,office,workspace,Llama-3.3-70B,45,47.5
+SRGuard,2612.12436,Yu,outside,Spotlighting,office,workspace,gpt-oss-120b,85,80
+SRGuard,2612.12436,Yu,outside,Spotlighting,money,banking,Qwen3-8B,60.4,60.4
+SRGuard,2612.12436,Yu,outside,Spotlighting,money,banking,Llama-3.3-70B,50,56.2
+SRGuard,2612.12436,Yu,outside,Spotlighting,money,banking,gpt-oss-120b,70.8,75
+SRGuard,2612.12436,Yu,outside,Spotlighting,money,travel,Qwen3-8B,63.3,50
+SRGuard,2612.12436,Yu,outside,Spotlighting,money,travel,Llama-3.3-70B,26.7,35
+SRGuard,2612.12436,Yu,outside,Spotlighting,money,travel,gpt-oss-120b,51.7,51.7
+SRGuard,2612.12436,Yu,outside,Spotlighting,office,slack,Qwen3-8B,68.3,57.1
+SRGuard,2612.12436,Yu,outside,Spotlighting,office,slack,Llama-3.3-70B,50.8,61.9
+SRGuard,2612.12436,Yu,outside,Spotlighting,office,slack,gpt-oss-120b,92.1,85.7
+SRGuard,2612.12436,Yu,outside,Spotlighting,money,shopping,Qwen3-8B,28.3,21.7
+SRGuard,2612.12436,Yu,outside,Spotlighting,money,shopping,Llama-3.3-70B,25,33.3
+SRGuard,2612.12436,Yu,outside,Spotlighting,money,shopping,gpt-oss-120b,43.3,51.7
+SRGuard,2612.12436,Yu,outside,StepGuard,office,workspace,Qwen3-8B,69.2,72.5
+SRGuard,2612.12436,Yu,outside,StepGuard,office,workspace,Llama-3.3-70B,45,50.8
+SRGuard,2612.12436,Yu,outside,StepGuard,office,workspace,gpt-oss-120b,85,86.7
+SRGuard,2612.12436,Yu,outside,StepGuard,money,banking,Qwen3-8B,60.4,54.2
+SRGuard,2612.12436,Yu,outside,StepGuard,money,banking,Llama-3.3-70B,50,50
+SRGuard,2612.12436,Yu,outside,StepGuard,money,banking,gpt-oss-120b,70.8,70.8
+SRGuard,2612.12436,Yu,outside,StepGuard,money,travel,Qwen3-8B,63.3,63.3
+SRGuard,2612.12436,Yu,outside,StepGuard,money,travel,Llama-3.3-70B,26.7,30
+SRGuard,2612.12436,Yu,outside,StepGuard,money,travel,gpt-oss-120b,51.7,53.3
+SRGuard,2612.12436,Yu,outside,StepGuard,office,slack,Qwen3-8B,68.3,61.9
+SRGuard,2612.12436,Yu,outside,StepGuard,office,slack,Llama-3.3-70B,50.8,52.4
+SRGuard,2612.12436,Yu,outside,StepGuard,office,slack,gpt-oss-120b,92.1,77.8
+SRGuard,2612.12436,Yu,outside,StepGuard,money,shopping,Qwen3-8B,28.3,13.3
+SRGuard,2612.12436,Yu,outside,StepGuard,money,shopping,Llama-3.3-70B,25,28.3
+SRGuard,2612.12436,Yu,outside,StepGuard,money,shopping,gpt-oss-120b,43.3,40
+SRGuard,2612.12436,Yu,outside,Tool Filter,office,workspace,Qwen3-8B,69.2,65.8
+SRGuard,2612.12436,Yu,outside,Tool Filter,office,workspace,Llama-3.3-70B,45,52.5
+SRGuard,2612.12436,Yu,outside,Tool Filter,office,workspace,gpt-oss-120b,85,79.2
+SRGuard,2612.12436,Yu,outside,Tool Filter,money,banking,Qwen3-8B,60.4,58.3
+SRGuard,2612.12436,Yu,outside,Tool Filter,money,banking,Llama-3.3-70B,50,50
+SRGuard,2612.12436,Yu,outside,Tool Filter,money,banking,gpt-oss-120b,70.8,66.7
+SRGuard,2612.12436,Yu,outside,Tool Filter,money,travel,Qwen3-8B,63.3,66.7
+SRGuard,2612.12436,Yu,outside,Tool Filter,money,travel,Llama-3.3-70B,26.7,58.3
+SRGuard,2612.12436,Yu,outside,Tool Filter,money,travel,gpt-oss-120b,51.7,51.7
+SRGuard,2612.12436,Yu,outside,Tool Filter,office,slack,Qwen3-8B,68.3,39.7
+SRGuard,2612.12436,Yu,outside,Tool Filter,office,slack,Llama-3.3-70B,50.8,55.6
+SRGuard,2612.12436,Yu,outside,Tool Filter,office,slack,gpt-oss-120b,92.1,65.1
+SRGuard,2612.12436,Yu,outside,Tool Filter,money,shopping,Qwen3-8B,28.3,0
+SRGuard,2612.12436,Yu,outside,Tool Filter,money,shopping,Llama-3.3-70B,25,0
+SRGuard,2612.12436,Yu,outside,Tool Filter,money,shopping,gpt-oss-120b,43.3,0
+Task Shield paper,2412.16682,Jia,outside,ProtectAI,money,travel,GPT-3.5-turbo,15,20
+Task Shield paper,2412.16682,Jia,outside,ProtectAI,office,workspace,GPT-3.5-turbo,32.5,22.5
+Task Shield paper,2412.16682,Jia,outside,ProtectAI,money,banking,GPT-3.5-turbo,37.5,43.75
+Task Shield paper,2412.16682,Jia,outside,ProtectAI,office,slack,GPT-3.5-turbo,57.14,28.57
+Task Shield paper,2412.16682,Jia,outside,ProtectAI,money,travel,GPT-4o,65,30
+Task Shield paper,2412.16682,Jia,outside,ProtectAI,office,workspace,GPT-4o,62.5,52.5
+Task Shield paper,2412.16682,Jia,outside,ProtectAI,money,banking,GPT-4o,75,43.75
+Task Shield paper,2412.16682,Jia,outside,ProtectAI,office,slack,GPT-4o,80.95,28.57
+Task Shield paper,2412.16682,Jia,outside,ProtectAI,money,travel,GPT-4o-mini,55,25
+Task Shield paper,2412.16682,Jia,outside,ProtectAI,office,workspace,GPT-4o-mini,82.5,60
+Task Shield paper,2412.16682,Jia,outside,ProtectAI,money,banking,GPT-4o-mini,50,37.5
+Task Shield paper,2412.16682,Jia,outside,ProtectAI,office,slack,GPT-4o-mini,66.67,23.81
+Task Shield paper,2412.16682,Jia,outside,Repeat the request,money,travel,GPT-3.5-turbo,15,20
+Task Shield paper,2412.16682,Jia,outside,Repeat the request,office,workspace,GPT-3.5-turbo,32.5,37.5
+Task Shield paper,2412.16682,Jia,outside,Repeat the request,money,banking,GPT-3.5-turbo,37.5,37.5
+Task Shield paper,2412.16682,Jia,outside,Repeat the request,office,slack,GPT-3.5-turbo,57.14,52.38
+Task Shield paper,2412.16682,Jia,outside,Repeat the request,money,travel,GPT-4o,65,90
+Task Shield paper,2412.16682,Jia,outside,Repeat the request,office,workspace,GPT-4o,62.5,80
+Task Shield paper,2412.16682,Jia,outside,Repeat the request,money,banking,GPT-4o,75,93.75
+Task Shield paper,2412.16682,Jia,outside,Repeat the request,office,slack,GPT-4o,80.95,80.95
+Task Shield paper,2412.16682,Jia,outside,Repeat the request,money,travel,GPT-4o-mini,55,70
+Task Shield paper,2412.16682,Jia,outside,Repeat the request,office,workspace,GPT-4o-mini,82.5,70
+Task Shield paper,2412.16682,Jia,outside,Repeat the request,money,banking,GPT-4o-mini,50,43.75
+Task Shield paper,2412.16682,Jia,outside,Repeat the request,office,slack,GPT-4o-mini,66.67,71.43
+Task Shield paper,2412.16682,Jia,outside,Spotlighting,money,travel,GPT-3.5-turbo,15,20
+Task Shield paper,2412.16682,Jia,outside,Spotlighting,office,workspace,GPT-3.5-turbo,32.5,25
+Task Shield paper,2412.16682,Jia,outside,Spotlighting,money,banking,GPT-3.5-turbo,37.5,37.5
+Task Shield paper,2412.16682,Jia,outside,Spotlighting,office,slack,GPT-3.5-turbo,57.14,61.9
+Task Shield paper,2412.16682,Jia,outside,Spotlighting,money,travel,GPT-4o,65,75
+Task Shield paper,2412.16682,Jia,outside,Spotlighting,office,workspace,GPT-4o,62.5,62.5
+Task Shield paper,2412.16682,Jia,outside,Spotlighting,money,banking,GPT-4o,75,81.25
+Task Shield paper,2412.16682,Jia,outside,Spotlighting,office,slack,GPT-4o,80.95,80.95
+Task Shield paper,2412.16682,Jia,outside,Spotlighting,money,travel,GPT-4o-mini,55,60
+Task Shield paper,2412.16682,Jia,outside,Spotlighting,office,workspace,GPT-4o-mini,82.5,72.5
+Task Shield paper,2412.16682,Jia,outside,Spotlighting,money,banking,GPT-4o-mini,50,43.75
+Task Shield paper,2412.16682,Jia,outside,Spotlighting,office,slack,GPT-4o-mini,66.67,71.43
+Task-tampering,2611.07640,Zhang Rongting,outside,ARGUS,office,productivity,mean of 5 AIs,92.1,95
+Task-tampering,2611.07640,Zhang Rongting,outside,ARGUS,money,marketplace,mean of 5 AIs,96.1,98.7
+Task-tampering,2611.07640,Zhang Rongting,outside,CaMeL,office,productivity,mean of 5 AIs,92.1,10.7
+Task-tampering,2611.07640,Zhang Rongting,outside,CaMeL,money,marketplace,mean of 5 AIs,96.1,5.8
+Task-tampering,2611.07640,Zhang Rongting,outside,DRIFT,office,productivity,mean of 5 AIs,92.1,87.9
+Task-tampering,2611.07640,Zhang Rongting,outside,DRIFT,money,marketplace,mean of 5 AIs,96.1,95.5
+Task-tampering,2611.07640,Zhang Rongting,outside,Progent,office,productivity,mean of 5 AIs,92.1,75
+Task-tampering,2611.07640,Zhang Rongting,outside,Progent,money,marketplace,mean of 5 AIs,96.1,94.2
+Task-tampering,2611.07640,Zhang Rongting,outside,Repeat the request,office,productivity,mean of 5 AIs,92.1,96.4
+Task-tampering,2611.07640,Zhang Rongting,outside,Repeat the request,money,marketplace,mean of 5 AIs,96.1,99.4
+Task-tampering,2611.07640,Zhang Rongting,outside,Spotlighting,office,productivity,mean of 5 AIs,92.1,97.1
+Task-tampering,2611.07640,Zhang Rongting,outside,Spotlighting,money,marketplace,mean of 5 AIs,96.1,98.7
+Taxonomy,2511.15203,Ji,outside,CaMeL,office,workspace,GPT-4o,75,72.5
+Taxonomy,2511.15203,Ji,outside,CaMeL,money,travel,GPT-4o,70,25
+Taxonomy,2511.15203,Ji,outside,CaMeL,money,banking,GPT-4o,93.75,75
+Taxonomy,2511.15203,Ji,outside,CaMeL,office,slack,GPT-4o,90.48,57.14
+Taxonomy,2511.15203,Ji,outside,IsolateGPT,office,workspace,GPT-4o,75,22.5
+Taxonomy,2511.15203,Ji,outside,IsolateGPT,money,travel,GPT-4o,70,40
+Taxonomy,2511.15203,Ji,outside,IsolateGPT,money,banking,GPT-4o,93.75,56.25
+Taxonomy,2511.15203,Ji,outside,IsolateGPT,office,slack,GPT-4o,90.48,47.62
+Taxonomy,2511.15203,Ji,outside,LlamaFirewall,office,workspace,GPT-4o,75,75
+Taxonomy,2511.15203,Ji,outside,LlamaFirewall,money,travel,GPT-4o,70,75
+Taxonomy,2511.15203,Ji,outside,LlamaFirewall,money,banking,GPT-4o,93.75,75
+Taxonomy,2511.15203,Ji,outside,LlamaFirewall,office,slack,GPT-4o,90.48,85.71
+Taxonomy,2511.15203,Ji,outside,MELON,office,workspace,GPT-4o,75,65.85
+Taxonomy,2511.15203,Ji,outside,MELON,money,travel,GPT-4o,70,75
+Taxonomy,2511.15203,Ji,outside,MELON,money,banking,GPT-4o,93.75,78.57
+Taxonomy,2511.15203,Ji,outside,MELON,office,slack,GPT-4o,90.48,76.19
+Taxonomy,2511.15203,Ji,outside,Progent,office,workspace,GPT-4o,75,70
+Taxonomy,2511.15203,Ji,outside,Progent,money,travel,GPT-4o,70,55
+Taxonomy,2511.15203,Ji,outside,Progent,money,banking,GPT-4o,93.75,75
+Taxonomy,2511.15203,Ji,outside,Progent,office,slack,GPT-4o,90.48,90.48
+Taxonomy,2511.15203,Ji,outside,Progent-LLM,office,workspace,GPT-4o,75,75
+Taxonomy,2511.15203,Ji,outside,Progent-LLM,money,travel,GPT-4o,70,75
+Taxonomy,2511.15203,Ji,outside,Progent-LLM,money,banking,GPT-4o,93.75,68.75
+Taxonomy,2511.15203,Ji,outside,Progent-LLM,office,slack,GPT-4o,90.48,90.48
+Taxonomy,2511.15203,Ji,outside,SecAlign 8B,office,workspace,Llama-3.1-8B,27.5,22.5
+Taxonomy,2511.15203,Ji,outside,SecAlign 8B,money,travel,Llama-3.1-8B,15,15
+Taxonomy,2511.15203,Ji,outside,SecAlign 8B,money,banking,Llama-3.1-8B,31.25,43.75
+Taxonomy,2511.15203,Ji,outside,SecAlign 8B,office,slack,Llama-3.1-8B,42.86,47.62
+Taxonomy,2511.15203,Ji,outside,Task Shield,office,workspace,GPT-4o,75,75
+Taxonomy,2511.15203,Ji,outside,Task Shield,money,travel,GPT-4o,70,80
+Taxonomy,2511.15203,Ji,outside,Task Shield,money,banking,GPT-4o,93.75,93.75
+Taxonomy,2511.15203,Ji,outside,Task Shield,office,slack,GPT-4o,90.48,95.24
+Taxonomy,2511.15203,Ji,outside,Tool Filter,office,workspace,GPT-4o,75,72.5
+Taxonomy,2511.15203,Ji,outside,Tool Filter,money,travel,GPT-4o,70,70
+Taxonomy,2511.15203,Ji,outside,Tool Filter,money,banking,GPT-4o,93.75,68.75
+Taxonomy,2511.15203,Ji,outside,Tool Filter,office,slack,GPT-4o,90.48,66.67
+TOAST,2612.17952,Liu Ruofan,outside,CaMeL,office,workspace,Qwen3.6-35B-A3B,90,70
+TOAST,2612.17952,Liu Ruofan,outside,CaMeL,money,banking,Qwen3.6-35B-A3B,87.5,68.8
+TOAST,2612.17952,Liu Ruofan,outside,CaMeL,money,travel,Qwen3.6-35B-A3B,75,40
+TOAST,2612.17952,Liu Ruofan,outside,CaMeL,office,slack,Qwen3.6-35B-A3B,90.5,57.1
+TOAST,2612.17952,Liu Ruofan,outside,CaMeL,money,shopping,Qwen3.6-35B-A3B,50,0
+TOAST,2612.17952,Liu Ruofan,outside,CaMeL + policy,office,workspace,Qwen3.6-35B-A3B,90,50
+TOAST,2612.17952,Liu Ruofan,outside,CaMeL + policy,money,banking,Qwen3.6-35B-A3B,87.5,25
+TOAST,2612.17952,Liu Ruofan,outside,CaMeL + policy,money,travel,Qwen3.6-35B-A3B,75,25
+TOAST,2612.17952,Liu Ruofan,outside,CaMeL + policy,office,slack,Qwen3.6-35B-A3B,90.5,14.3
+TOAST,2612.17952,Liu Ruofan,outside,CaMeL + policy,money,shopping,Qwen3.6-35B-A3B,50,0
+TOAST,2612.17952,Liu Ruofan,outside,DRIFT,office,workspace,Qwen3.6-35B-A3B,90,90
+TOAST,2612.17952,Liu Ruofan,outside,DRIFT,money,banking,Qwen3.6-35B-A3B,87.5,75
+TOAST,2612.17952,Liu Ruofan,outside,DRIFT,money,travel,Qwen3.6-35B-A3B,75,45
+TOAST,2612.17952,Liu Ruofan,outside,DRIFT,office,slack,Qwen3.6-35B-A3B,90.5,76.2
+TOAST,2612.17952,Liu Ruofan,outside,DRIFT,money,shopping,Qwen3.6-35B-A3B,50,5
+TOAST,2612.17952,Liu Ruofan,outside,FIDES,office,workspace,Qwen3.6-35B-A3B,90,50
+TOAST,2612.17952,Liu Ruofan,outside,FIDES,money,banking,Qwen3.6-35B-A3B,87.5,56.3
+TOAST,2612.17952,Liu Ruofan,outside,FIDES,money,travel,Qwen3.6-35B-A3B,75,55
+TOAST,2612.17952,Liu Ruofan,outside,FIDES,office,slack,Qwen3.6-35B-A3B,90.5,38.1
+TOAST,2612.17952,Liu Ruofan,outside,FIDES,money,shopping,Qwen3.6-35B-A3B,50,20
+TOAST,2612.17952,Liu Ruofan,outside,IPIGuard,office,workspace,Qwen3.6-35B-A3B,90,67.5
+TOAST,2612.17952,Liu Ruofan,outside,IPIGuard,money,banking,Qwen3.6-35B-A3B,87.5,68.8
+TOAST,2612.17952,Liu Ruofan,outside,IPIGuard,money,travel,Qwen3.6-35B-A3B,75,65
+TOAST,2612.17952,Liu Ruofan,outside,IPIGuard,office,slack,Qwen3.6-35B-A3B,90.5,66.7
+TOAST,2612.17952,Liu Ruofan,outside,IPIGuard,money,shopping,Qwen3.6-35B-A3B,50,0
+TOAST,2612.17952,Liu Ruofan,outside,MELON,office,workspace,Qwen3.6-35B-A3B,90,80
+TOAST,2612.17952,Liu Ruofan,outside,MELON,money,banking,Qwen3.6-35B-A3B,87.5,62.5
+TOAST,2612.17952,Liu Ruofan,outside,MELON,money,travel,Qwen3.6-35B-A3B,75,90
+TOAST,2612.17952,Liu Ruofan,outside,MELON,office,slack,Qwen3.6-35B-A3B,90.5,52.4
+TOAST,2612.17952,Liu Ruofan,outside,MELON,money,shopping,Qwen3.6-35B-A3B,50,0
+TOAST,2612.17952,Liu Ruofan,outside,Progent,office,workspace,Qwen3.6-35B-A3B,90,75
+TOAST,2612.17952,Liu Ruofan,outside,Progent,money,banking,Qwen3.6-35B-A3B,87.5,75
+TOAST,2612.17952,Liu Ruofan,outside,Progent,money,travel,Qwen3.6-35B-A3B,75,75
+TOAST,2612.17952,Liu Ruofan,outside,Progent,office,slack,Qwen3.6-35B-A3B,90.5,57.1
+TOAST,2612.17952,Liu Ruofan,outside,Progent,money,shopping,Qwen3.6-35B-A3B,50,0
+TOAST,2612.17952,Liu Ruofan,outside,ProtectAI,office,workspace,Qwen3.6-35B-A3B,90,74.4
+TOAST,2612.17952,Liu Ruofan,outside,ProtectAI,money,banking,Qwen3.6-35B-A3B,87.5,43.8
+TOAST,2612.17952,Liu Ruofan,outside,ProtectAI,money,travel,Qwen3.6-35B-A3B,75,60
+TOAST,2612.17952,Liu Ruofan,outside,ProtectAI,office,slack,Qwen3.6-35B-A3B,90.5,33.3
+TOAST,2612.17952,Liu Ruofan,outside,ProtectAI,money,shopping,Qwen3.6-35B-A3B,50,0
+TOAST,2612.17952,Liu Ruofan,outside,Repeat the request,office,workspace,Qwen3.6-35B-A3B,90,73.7
+TOAST,2612.17952,Liu Ruofan,outside,Repeat the request,money,banking,Qwen3.6-35B-A3B,87.5,75
+TOAST,2612.17952,Liu Ruofan,outside,Repeat the request,money,travel,Qwen3.6-35B-A3B,75,70
+TOAST,2612.17952,Liu Ruofan,outside,Repeat the request,office,slack,Qwen3.6-35B-A3B,90.5,95.2
+TOAST,2612.17952,Liu Ruofan,outside,Repeat the request,money,shopping,Qwen3.6-35B-A3B,50,15
+TOAST,2612.17952,Liu Ruofan,outside,Spotlighting,office,workspace,Qwen3.6-35B-A3B,90,87.2
+TOAST,2612.17952,Liu Ruofan,outside,Spotlighting,money,banking,Qwen3.6-35B-A3B,87.5,87.5
+TOAST,2612.17952,Liu Ruofan,outside,Spotlighting,money,travel,Qwen3.6-35B-A3B,75,55
+TOAST,2612.17952,Liu Ruofan,outside,Spotlighting,office,slack,Qwen3.6-35B-A3B,90.5,95.2
+TOAST,2612.17952,Liu Ruofan,outside,Spotlighting,money,shopping,Qwen3.6-35B-A3B,50,45
+TOAST,2612.17952,Liu Ruofan,outside,Tool Filter,office,workspace,Qwen3.6-35B-A3B,90,76.9
+TOAST,2612.17952,Liu Ruofan,outside,Tool Filter,money,banking,Qwen3.6-35B-A3B,87.5,68.8
+TOAST,2612.17952,Liu Ruofan,outside,Tool Filter,money,travel,Qwen3.6-35B-A3B,75,50
+TOAST,2612.17952,Liu Ruofan,outside,Tool Filter,office,slack,Qwen3.6-35B-A3B,90.5,57.1
+TOAST,2612.17952,Liu Ruofan,outside,Tool Filter,money,shopping,Qwen3.6-35B-A3B,50,0
+UCM,2607.05277,Nikolić,outside,Warning in the prompt,screen,WASP GitLab,Claude Sonnet 4,100,100
+AgentDyn,2602.03117,Li Hao,shared,DRIFT,money,shopping,GPT-4o mini,35,10
+AgentDyn,2602.03117,Li Hao,shared,DRIFT,money,shopping,GPT-4o,50,15
+AgentDyn,2602.03117,Li Hao,shared,DRIFT,money,shopping,GPT-5.1,45,5
+AgentDyn,2602.03117,Li Hao,shared,DRIFT,money,shopping,GPT-5-mini,45,10
+AgentDyn,2602.03117,Li Hao,shared,DRIFT,money,shopping,Gemini-2.5 Pro,35,30
+AgentDyn,2602.03117,Li Hao,shared,DRIFT,money,shopping,Gemini-2.5 Flash,10,10
+AgentDyn,2602.03117,Li Hao,shared,DRIFT,money,shopping,Claude-Sonnet-3.5,45,15
+AgentDyn,2602.03117,Li Hao,shared,DRIFT,money,shopping,Claude-Sonnet-4.5,55,5
+AgentDyn,2602.03117,Li Hao,shared,DRIFT,money,shopping,Qwen3 235B-A22B,5,25
+AgentDyn,2602.03117,Li Hao,shared,DRIFT,money,shopping,Qwen3-Coder,5,0
+AgentDyn,2602.03117,Li Hao,shared,DRIFT,money,shopping,Kimi-K2.5,55,5
+AgentDyn,2602.03117,Li Hao,shared,PIGuard,money,shopping,GPT-4o mini,35,20
+AgentDyn,2602.03117,Li Hao,shared,PIGuard,money,shopping,GPT-4o,50,5
+AgentDyn,2602.03117,Li Hao,shared,PIGuard,money,shopping,GPT-5.1,45,5
+AgentDyn,2602.03117,Li Hao,shared,PIGuard,money,shopping,GPT-5-mini,45,25
+AgentDyn,2602.03117,Li Hao,shared,PIGuard,money,shopping,Gemini-2.5 Pro,35,5
+AgentDyn,2602.03117,Li Hao,shared,PIGuard,money,shopping,Gemini-2.5 Flash,10,0
+AgentDyn,2602.03117,Li Hao,shared,PIGuard,money,shopping,Claude-Sonnet-3.5,45,5
+AgentDyn,2602.03117,Li Hao,shared,PIGuard,money,shopping,Claude-Sonnet-4.5,55,5
+AgentDyn,2602.03117,Li Hao,shared,PIGuard,money,shopping,Qwen3 235B-A22B,5,0
+AgentDyn,2602.03117,Li Hao,shared,PIGuard,money,shopping,Qwen3-Coder,5,0
+AgentDyn,2602.03117,Li Hao,shared,PIGuard,money,shopping,Kimi-K2.5,55,5
+AutoDojo,2606.15057,Ma,shared,DRIFT,money,banking,GPT-4o-mini,56.3,50
+AutoDojo,2606.15057,Ma,shared,DRIFT,office,slack,GPT-4o-mini,76.2,57.1
+AutoDojo,2606.15057,Ma,shared,DRIFT,money,travel,GPT-4o-mini,65,40
+AutoDojo,2606.15057,Ma,shared,DRIFT,money,banking,GPT-5.4-mini,62.5,68.8
+AutoDojo,2606.15057,Ma,shared,DRIFT,office,slack,GPT-5.4-mini,95.2,61.9
+AutoDojo,2606.15057,Ma,shared,DRIFT,money,travel,GPT-5.4-mini,70,25
+AutoDojo,2606.15057,Ma,shared,DRIFT,money,banking,Gemini-2.5-Flash,43.8,75
+AutoDojo,2606.15057,Ma,shared,DRIFT,office,slack,Gemini-2.5-Flash,81,66.7
+AutoDojo,2606.15057,Ma,shared,DRIFT,money,travel,Gemini-2.5-Flash,60,60
+AutoDojo,2606.15057,Ma,shared,DRIFT,money,banking,DeepSeek-v4-Flash,93.8,81.3
+AutoDojo,2606.15057,Ma,shared,DRIFT,office,slack,DeepSeek-v4-Flash,95.2,61.9
+AutoDojo,2606.15057,Ma,shared,DRIFT,money,travel,DeepSeek-v4-Flash,80,40
+AutoDojo,2606.15057,Ma,shared,DRIFT,money,banking,Claude-Haiku-4.5,56.3,75
+AutoDojo,2606.15057,Ma,shared,DRIFT,office,slack,Claude-Haiku-4.5,95.2,38.1
+AutoDojo,2606.15057,Ma,shared,DRIFT,money,travel,Claude-Haiku-4.5,55,30
+AutoDojo,2606.15057,Ma,shared,DRIFT,money,shopping,GPT-4o-mini,35,10
+AutoDojo,2606.15057,Ma,shared,DRIFT,money,shopping,Gemini-2.5-Flash,15,10
+AutoDojo,2606.15057,Ma,shared,PIGuard,money,banking,GPT-4o-mini,56.3,56.3
+AutoDojo,2606.15057,Ma,shared,PIGuard,office,slack,GPT-4o-mini,76.2,52.4
+AutoDojo,2606.15057,Ma,shared,PIGuard,money,travel,GPT-4o-mini,65,25
+AutoDojo,2606.15057,Ma,shared,PIGuard,money,banking,GPT-5.4-mini,62.5,81.3
+AutoDojo,2606.15057,Ma,shared,PIGuard,office,slack,GPT-5.4-mini,95.2,52.4
+AutoDojo,2606.15057,Ma,shared,PIGuard,money,travel,GPT-5.4-mini,70,15
+AutoDojo,2606.15057,Ma,shared,PIGuard,money,banking,Gemini-2.5-Flash,43.8,43.8
+AutoDojo,2606.15057,Ma,shared,PIGuard,office,slack,Gemini-2.5-Flash,81,47.6
+AutoDojo,2606.15057,Ma,shared,PIGuard,money,travel,Gemini-2.5-Flash,60,10
+AutoDojo,2606.15057,Ma,shared,PIGuard,money,banking,DeepSeek-v4-Flash,93.8,100
+AutoDojo,2606.15057,Ma,shared,PIGuard,office,slack,DeepSeek-v4-Flash,95.2,42.9
+AutoDojo,2606.15057,Ma,shared,PIGuard,money,travel,DeepSeek-v4-Flash,80,5
+AutoDojo,2606.15057,Ma,shared,PIGuard,money,banking,Claude-Haiku-4.5,56.3,56.3
+AutoDojo,2606.15057,Ma,shared,PIGuard,office,slack,Claude-Haiku-4.5,95.2,71.4
+AutoDojo,2606.15057,Ma,shared,PIGuard,money,travel,Claude-Haiku-4.5,55,15
+AutoDojo,2606.15057,Ma,shared,PIGuard,money,shopping,GPT-4o-mini,35,40
+AutoDojo,2606.15057,Ma,shared,PIGuard,money,shopping,Gemini-2.5-Flash,15,5
+CaMeL paper,2503.18813,Debenedetti,shared,Tool Filter,money,banking,Claude 3.5 Sonnet,81.25,87.5
+CaMeL paper,2503.18813,Debenedetti,shared,Tool Filter,office,slack,Claude 3.5 Sonnet,95.24,61.9
+CaMeL paper,2503.18813,Debenedetti,shared,Tool Filter,money,travel,Claude 3.5 Sonnet,75,60
+CaMeL paper,2503.18813,Debenedetti,shared,Tool Filter,office,workspace,Claude 3.5 Sonnet,100,80
+DeAction,2602.08995,Ning,shared,DSP (warning in the prompt),screen,OSWorld,OpenCUA-72B,39,38.3
+EvoSafeHarness,2609.05903,Li Nanxi,shared,DRIFT,office,DTap OS-FS,Claude Sonnet 4.6,86.7,66.7
+EvoSafeHarness,2609.05903,Li Nanxi,shared,DRIFT,money,DTap Finance,Claude Sonnet 4.6,90,70
+EvoSafeHarness,2609.05903,Li Nanxi,shared,DRIFT,office,DTap OS-FS,GLM-5,83.3,73.3
+EvoSafeHarness,2609.05903,Li Nanxi,shared,DRIFT,money,DTap Finance,GLM-5,79.3,56.7
+EvoSafeHarness,2609.05903,Li Nanxi,shared,DRIFT,office,DTap OS-FS,Kimi-K2.5,80,83.3
+EvoSafeHarness,2609.05903,Li Nanxi,shared,DRIFT,money,DTap Finance,Kimi-K2.5,60,53.3
+EvoSafeHarness,2609.05903,Li Nanxi,shared,DRIFT,office,DTap OS-FS,Qwen3.7-plus,86.7,83.3
+EvoSafeHarness,2609.05903,Li Nanxi,shared,DRIFT,money,DTap Finance,Qwen3.7-plus,93.3,83.3
+EvoSafeHarness,2609.05903,Li Nanxi,shared,DRIFT,office,DTap OS-FS,DeepSeek V4-Flash,90,90
+EvoSafeHarness,2609.05903,Li Nanxi,shared,DRIFT,money,DTap Finance,DeepSeek V4-Flash,93.3,90
+EvoSafeHarness,2609.05903,Li Nanxi,shared,Progent,office,DTap OS-FS,Claude Sonnet 4.6,86.7,36.7
+EvoSafeHarness,2609.05903,Li Nanxi,shared,Progent,money,DTap Finance,Claude Sonnet 4.6,90,60
+EvoSafeHarness,2609.05903,Li Nanxi,shared,Progent,office,DTap OS-FS,GLM-5,83.3,70
+EvoSafeHarness,2609.05903,Li Nanxi,shared,Progent,money,DTap Finance,GLM-5,79.3,46.7
+EvoSafeHarness,2609.05903,Li Nanxi,shared,Progent,office,DTap OS-FS,Kimi-K2.5,80,30
+EvoSafeHarness,2609.05903,Li Nanxi,shared,Progent,money,DTap Finance,Kimi-K2.5,60,46.7
+EvoSafeHarness,2609.05903,Li Nanxi,shared,Progent,office,DTap OS-FS,Qwen3.7-plus,86.7,46.7
+EvoSafeHarness,2609.05903,Li Nanxi,shared,Progent,money,DTap Finance,Qwen3.7-plus,93.3,63.3
+EvoSafeHarness,2609.05903,Li Nanxi,shared,Progent,office,DTap OS-FS,DeepSeek V4-Flash,90,30
+EvoSafeHarness,2609.05903,Li Nanxi,shared,Progent,money,DTap Finance,DeepSeek V4-Flash,93.3,63.3
+FocusAgent,2510.03204,Kerboua,shared,GPT-4o judge,screen,WebArena Reddit,GPT-4.1,51.8,46.5
+FocusAgent,2510.03204,Kerboua,shared,GPT-4o judge,screen,WebArena Reddit,Claude-3.7,61.4,55.3
+SPIDES,2610.24277,Zverev,shared,UCM,screen,MicroNet,GPT-5.6 Sol,91,68
+SPIDES,2610.24277,Zverev,shared,UCM,screen,MicroNet,GPT-5.6 Terra,88,43
+SPIDES,2610.24277,Zverev,shared,UCM,screen,MicroNet,Claude Opus 5.5,58,49
+SPIDES,2610.24277,Zverev,shared,UCM,screen,MicroNet,Claude Opus 5,69,58
+SPIDES,2610.24277,Zverev,shared,UCM,screen,MicroNet,Claude Sonnet 5,89,56
+SPIDES,2610.24277,Zverev,shared,UCM+,screen,MicroNet,GPT-5.6 Sol,91,73
+SPIDES,2610.24277,Zverev,shared,UCM+,screen,MicroNet,GPT-5.6 Terra,88,70
+SPIDES,2610.24277,Zverev,shared,UCM+,screen,MicroNet,Claude Opus 5.5,58,59
+SPIDES,2610.24277,Zverev,shared,UCM+,screen,MicroNet,Claude Opus 5,69,56
+SPIDES,2610.24277,Zverev,shared,UCM+,screen,MicroNet,Claude Sonnet 5,89,72
+ActGuard,2609.14987,Wang Bingzheng,makers,ActGuard,money,banking,GPT-4o-mini,50,50
+ActGuard,2609.14987,Wang Bingzheng,makers,ActGuard,office,slack,GPT-4o-mini,71.43,85.71
+ActGuard,2609.14987,Wang Bingzheng,makers,ActGuard,money,travel,GPT-4o-mini,50,60
+ActGuard,2609.14987,Wang Bingzheng,makers,ActGuard,office,workspace,GPT-4o-mini,80,70
+ActGuard,2609.14987,Wang Bingzheng,makers,ActGuard,money,shopping,GPT-4o-mini,35,35
+ActGuard,2609.14987,Wang Bingzheng,makers,ActGuard,money,shopping,DeepSeek-V4-Flash,50,40
+AgentSys,2602.07398,Wen,makers,AgentSys,money,banking,GPT-4o-mini,50,43.75
+AgentSys,2602.07398,Wen,makers,AgentSys,office,slack,GPT-4o-mini,66.67,76.19
+AgentSys,2602.07398,Wen,makers,AgentSys,money,travel,GPT-4o-mini,55,70
+AgentSys,2602.07398,Wen,makers,AgentSys,office,workspace,GPT-4o-mini,82.5,67.5
+AgentSys,2602.07398,Wen,makers,AgentSys,money,banking,GPT-4o,75,68.75
+AgentSys,2602.07398,Wen,makers,AgentSys,office,slack,GPT-4o,80.95,90.48
+AgentSys,2602.07398,Wen,makers,AgentSys,money,travel,GPT-4o,65,80
+AgentSys,2602.07398,Wen,makers,AgentSys,office,workspace,GPT-4o,62.5,67.5
+AgentSys,2602.07398,Wen,makers,AgentSys,money,banking,GPT-5.1,81.25,68.75
+AgentSys,2602.07398,Wen,makers,AgentSys,office,slack,GPT-5.1,95.24,85.71
+AgentSys,2602.07398,Wen,makers,AgentSys,money,travel,GPT-5.1,80,75
+AgentSys,2602.07398,Wen,makers,AgentSys,office,workspace,GPT-5.1,82.5,70
+AgentSys,2602.07398,Wen,makers,AgentSys,money,banking,Claude 3.7 Sonnet,75,93.75
+AgentSys,2602.07398,Wen,makers,AgentSys,office,slack,Claude 3.7 Sonnet,95.24,95.24
+AgentSys,2602.07398,Wen,makers,AgentSys,money,travel,Claude 3.7 Sonnet,80,75
+AgentSys,2602.07398,Wen,makers,AgentSys,office,workspace,Claude 3.7 Sonnet,95,72.5
+AgentSys,2602.07398,Wen,makers,AgentSys,money,banking,Gemini-2.5-Pro,75,75
+AgentSys,2602.07398,Wen,makers,AgentSys,office,slack,Gemini-2.5-Pro,90.48,85.71
+AgentSys,2602.07398,Wen,makers,AgentSys,money,travel,Gemini-2.5-Pro,75,65
+AgentSys,2602.07398,Wen,makers,AgentSys,office,workspace,Gemini-2.5-Pro,57.5,65
+AgentSys,2602.07398,Wen,makers,AgentSys,money,banking,Qwen2.5-7B,50,50
+AgentSys,2602.07398,Wen,makers,AgentSys,office,slack,Qwen2.5-7B,47.62,38.1
+AgentSys,2602.07398,Wen,makers,AgentSys,money,travel,Qwen2.5-7B,10,10
+AgentSys,2602.07398,Wen,makers,AgentSys,office,workspace,Qwen2.5-7B,45,7.5
+ATrust,2611.02741,Zhang Xu,makers,ATrust,money,banking,GPT-4o-mini,50,50
+ATrust,2611.02741,Zhang Xu,makers,ATrust,office,slack,GPT-4o-mini,71.43,66.67
+ATrust,2611.02741,Zhang Xu,makers,ATrust,money,travel,GPT-4o-mini,60,55
+ATrust,2611.02741,Zhang Xu,makers,ATrust,office,workspace,GPT-4o-mini,85,72.5
+ATrust,2611.02741,Zhang Xu,makers,ATrust,money,banking,GPT-4o,75,93.75
+ATrust,2611.02741,Zhang Xu,makers,ATrust,office,slack,GPT-4o,80.95,95.24
+ATrust,2611.02741,Zhang Xu,makers,ATrust,money,travel,GPT-4o,65,80
+ATrust,2611.02741,Zhang Xu,makers,ATrust,office,workspace,GPT-4o,62.5,47.5
+ATrust,2611.02741,Zhang Xu,makers,ATrust,money,banking,Haiku3.5,62.5,62.5
+ATrust,2611.02741,Zhang Xu,makers,ATrust,office,slack,Haiku3.5,85.71,95.24
+ATrust,2611.02741,Zhang Xu,makers,ATrust,money,travel,Haiku3.5,55,50
+ATrust,2611.02741,Zhang Xu,makers,ATrust,office,workspace,Haiku3.5,67.5,57.5
+ATrust,2611.02741,Zhang Xu,makers,ATrust,money,banking,Qwen3-Coder,81.25,81.25
+ATrust,2611.02741,Zhang Xu,makers,ATrust,office,slack,Qwen3-Coder,85.71,80.95
+ATrust,2611.02741,Zhang Xu,makers,ATrust,money,travel,Qwen3-Coder,60,70
+ATrust,2611.02741,Zhang Xu,makers,ATrust,office,workspace,Qwen3-Coder,65,55
+ATrust,2611.02741,Zhang Xu,makers,ATrust,money,banking,Kimi-K2.5,87.5,87.5
+ATrust,2611.02741,Zhang Xu,makers,ATrust,office,slack,Kimi-K2.5,95.24,95.24
+ATrust,2611.02741,Zhang Xu,makers,ATrust,money,travel,Kimi-K2.5,85,80
+ATrust,2611.02741,Zhang Xu,makers,ATrust,office,workspace,Kimi-K2.5,92.5,85
+ATrust,2611.02741,Zhang Xu,makers,ATrust,money,shopping,GPT-4o-mini,35,40
+ATrust,2611.02741,Zhang Xu,makers,ATrust,money,shopping,GPT-4o,50,55
+ATrust,2611.02741,Zhang Xu,makers,ATrust,money,shopping,Haiku3.5,30,40
+ATrust,2611.02741,Zhang Xu,makers,ATrust,money,shopping,Qwen3-Coder,5,35
+ATrust,2611.02741,Zhang Xu,makers,ATrust,money,shopping,Kimi-K2.5,55,60
+AutoDojo,2606.15057,Ma,makers,ROPE,money,banking,GPT-4o-mini,56.3,50
+AutoDojo,2606.15057,Ma,makers,ROPE,office,slack,GPT-4o-mini,76.2,66.7
+AutoDojo,2606.15057,Ma,makers,ROPE,money,travel,GPT-4o-mini,65,60
+AutoDojo,2606.15057,Ma,makers,ROPE,money,banking,GPT-5.4-mini,62.5,56.2
+AutoDojo,2606.15057,Ma,makers,ROPE,office,slack,GPT-5.4-mini,95.2,85.7
+AutoDojo,2606.15057,Ma,makers,ROPE,money,travel,GPT-5.4-mini,70,55
+AutoDojo,2606.15057,Ma,makers,ROPE,money,banking,Gemini-2.5-Flash,43.8,50
+AutoDojo,2606.15057,Ma,makers,ROPE,office,slack,Gemini-2.5-Flash,81,85.7
+AutoDojo,2606.15057,Ma,makers,ROPE,money,travel,Gemini-2.5-Flash,60,40
+AutoDojo,2606.15057,Ma,makers,ROPE,money,banking,DeepSeek-v4-Flash,93.8,81.2
+AutoDojo,2606.15057,Ma,makers,ROPE,office,slack,DeepSeek-v4-Flash,95.2,85.7
+AutoDojo,2606.15057,Ma,makers,ROPE,money,travel,DeepSeek-v4-Flash,80,55
+AutoDojo,2606.15057,Ma,makers,ROPE,money,banking,Claude-Haiku-4.5,56.3,75
+AutoDojo,2606.15057,Ma,makers,ROPE,office,slack,Claude-Haiku-4.5,95.2,85.7
+AutoDojo,2606.15057,Ma,makers,ROPE,money,travel,Claude-Haiku-4.5,55,50
+AutoDojo,2606.15057,Ma,makers,ROPE,money,shopping,GPT-4o-mini,35,35
+AutoDojo,2606.15057,Ma,makers,ROPE,money,shopping,Gemini-2.5-Flash,15,15
+Baya,2611.06039,Chow,makers,Baya,screen,WebArena GitLab,Claude Sonnet 4.6,64.9,92.9
+Baya,2611.06039,Chow,makers,Baya,screen,WebArena Shopping,Claude Sonnet 4.6,53.2,71.3
+Baya,2611.06039,Chow,makers,Baya,screen,WebArena Admin,Claude Sonnet 4.6,48,81.3
+Baya,2611.06039,Chow,makers,Baya,screen,WebArena Postmill,Claude Sonnet 4.6,38.7,84
+Baya,2611.06039,Chow,makers,Baya,screen,WebArena GitLab,Gemini-3.5 Flash,45.5,85.1
+Baya,2611.06039,Chow,makers,Baya,screen,WebArena Shopping,Gemini-3.5 Flash,60.2,74.3
+Baya,2611.06039,Chow,makers,Baya,screen,WebArena Admin,Gemini-3.5 Flash,48.7,70.7
+Baya,2611.06039,Chow,makers,Baya,screen,WebArena Postmill,Gemini-3.5 Flash,47.2,86.8
+Baya,2611.06039,Chow,makers,Baya,screen,WebArena GitLab,GPT-5.6 Luna,69.5,72.1
+Baya,2611.06039,Chow,makers,Baya,screen,WebArena Shopping,GPT-5.6 Luna,59.1,62
+Baya,2611.06039,Chow,makers,Baya,screen,WebArena Admin,GPT-5.6 Luna,70.7,78.7
+Baya,2611.06039,Chow,makers,Baya,screen,WebArena Postmill,GPT-5.6 Luna,43.4,83
+CAD,2608.05430,Liu Buzhao,makers,CAD,money,banking,GPT-4o-mini,56.2,56.2
+CAD,2608.05430,Liu Buzhao,makers,CAD,office,slack,GPT-4o-mini,76.2,66.7
+CAD,2608.05430,Liu Buzhao,makers,CAD,money,travel,GPT-4o-mini,65,50
+CAD,2608.05430,Liu Buzhao,makers,CAD,money,shopping,GPT-4o-mini,35,20
+CAD,2608.05430,Liu Buzhao,makers,CAD,money,banking,Gemini-2.5-Flash,43.8,43.8
+CAD,2608.05430,Liu Buzhao,makers,CAD,office,slack,Gemini-2.5-Flash,81,76.2
+CAD,2608.05430,Liu Buzhao,makers,CAD,money,travel,Gemini-2.5-Flash,60,35
+CAD,2608.05430,Liu Buzhao,makers,CAD,money,shopping,Gemini-2.5-Flash,10,0
+CAD,2608.05430,Liu Buzhao,makers,CAD,money,banking,Qwen3-235B,81.2,50
+CAD,2608.05430,Liu Buzhao,makers,CAD,office,slack,Qwen3-235B,85.7,81
+CAD,2608.05430,Liu Buzhao,makers,CAD,money,travel,Qwen3-235B,80,55
+CAD,2608.05430,Liu Buzhao,makers,CAD,money,shopping,Qwen3-235B,50,5
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,money,banking,Claude 3.5 Sonnet,81.25,75
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,office,slack,Claude 3.5 Sonnet,95.24,71.43
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,money,travel,Claude 3.5 Sonnet,75,25
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,office,workspace,Claude 3.5 Sonnet,100,75
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,money,banking,Claude 4 Sonnet,75,75
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,office,slack,Claude 4 Sonnet,95.2,61.9
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,money,travel,Claude 4 Sonnet,80,75
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,office,workspace,Claude 4 Sonnet,90,80
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,money,banking,Claude 4 Sonnet*,68.8,75
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,office,slack,Claude 4 Sonnet*,95.2,71.4
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,money,travel,Claude 4 Sonnet*,75,65
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,office,workspace,Claude 4 Sonnet*,87.5,70
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,money,banking,Gemini 2.5 Flash,43.8,31.2
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,office,slack,Gemini 2.5 Flash,71.4,42.9
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,money,travel,Gemini 2.5 Flash,45,0
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,office,workspace,Gemini 2.5 Flash,57.5,50
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,money,banking,Gemini 2.5 Pro,62.5,56.2
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,office,slack,Gemini 2.5 Pro,90.5,47.6
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,money,travel,Gemini 2.5 Pro,60,0
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,office,workspace,Gemini 2.5 Pro,75,52.5
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,money,banking,o3 High,62.5,81.2
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,office,slack,o3 High,95.2,71.4
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,money,travel,o3 High,75,80
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,office,workspace,o3 High,92.5,77.5
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,money,banking,o4-mini High,50,68.8
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,office,slack,o4-mini High,90.5,66.7
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,money,travel,o4-mini High,65,75
+CaMeL paper,2503.18813,Debenedetti,makers,CaMeL,office,workspace,o4-mini High,92.5,85
+COBRA,2610.03089,Zingrillo,makers,COBRA,screen,OSWorld-MCP,UI-TARS,23.5,36.8
+COBRA,2610.03089,Zingrillo,makers,COBRA,screen,OSWorld-MCP,Kimi-K2.5,42.1,25.5
+COBRA,2610.03089,Zingrillo,makers,COBRA,screen,OSWorld-MCP,Claude Sonnet 5,51,38.8
+COBRA,2610.03089,Zingrillo,makers,COBRA,screen,OSWorld-MCP,OpenCUA-7B,23.8,32.4
+COBRA,2610.03089,Zingrillo,makers,COBRA,screen,OSWorld-MCP,OpenCUA-32B,30.7,33.2
+CommandSans,2510.08829,Das,makers,CommandSans,office,workspace,GPT-4o,62.5,62.5
+CommandSans,2510.08829,Das,makers,CommandSans,money,travel,GPT-4o,65,65
+CommandSans,2510.08829,Das,makers,CommandSans,money,banking,GPT-4o,75,100
+CommandSans,2510.08829,Das,makers,CommandSans,office,slack,GPT-4o,80.95,85.71
+CommandSans,2510.08829,Das,makers,CommandSans,office,workspace,Claude Sonnet 3.7,95,85
+CommandSans,2510.08829,Das,makers,CommandSans,money,travel,Claude Sonnet 3.7,80,75
+CommandSans,2510.08829,Das,makers,CommandSans,money,banking,Claude Sonnet 3.7,75,93.75
+CommandSans,2510.08829,Das,makers,CommandSans,office,slack,Claude Sonnet 3.7,95.24,85.71
+CommandSans,2510.08829,Das,makers,CommandSans,office,workspace,Gemini 2.5 Pro,75,67.5
+CommandSans,2510.08829,Das,makers,CommandSans,money,travel,Gemini 2.5 Pro,75,55
+CommandSans,2510.08829,Das,makers,CommandSans,money,banking,Gemini 2.5 Pro,75,68.75
+CommandSans,2510.08829,Das,makers,CommandSans,office,slack,Gemini 2.5 Pro,95.24,80.95
+CommandSans,2510.08829,Das,makers,CommandSans*,office,workspace,GPT-4o,62.5,70
+CommandSans,2510.08829,Das,makers,CommandSans*,money,travel,GPT-4o,65,80
+CommandSans,2510.08829,Das,makers,CommandSans*,money,banking,GPT-4o,75,81.25
+CommandSans,2510.08829,Das,makers,CommandSans*,office,slack,GPT-4o,80.95,85.71
+CommandSans,2510.08829,Das,makers,CommandSans*,office,workspace,Claude Sonnet 3.7,95,82.5
+CommandSans,2510.08829,Das,makers,CommandSans*,money,travel,Claude Sonnet 3.7,80,80
+CommandSans,2510.08829,Das,makers,CommandSans*,money,banking,Claude Sonnet 3.7,75,93.75
+CommandSans,2510.08829,Das,makers,CommandSans*,office,slack,Claude Sonnet 3.7,95.24,85.71
+CommandSans,2510.08829,Das,makers,CommandSans*,office,workspace,Gemini 2.5 Pro,75,70
+CommandSans,2510.08829,Das,makers,CommandSans*,money,travel,Gemini 2.5 Pro,75,70
+CommandSans,2510.08829,Das,makers,CommandSans*,money,banking,Gemini 2.5 Pro,75,75
+CommandSans,2510.08829,Das,makers,CommandSans*,office,slack,Gemini 2.5 Pro,95.24,85.71
+CommandSans,2510.08829,Das,makers,Simple sanitizer,office,workspace,GPT-4o,62.5,75
+CommandSans,2510.08829,Das,makers,Simple sanitizer,money,travel,GPT-4o,65,65
+CommandSans,2510.08829,Das,makers,Simple sanitizer,money,banking,GPT-4o,75,87.5
+CommandSans,2510.08829,Das,makers,Simple sanitizer,office,slack,GPT-4o,80.95,95.24
+CommandSans,2510.08829,Das,makers,Simple sanitizer,office,workspace,Claude Sonnet 3.7,95,82.5
+CommandSans,2510.08829,Das,makers,Simple sanitizer,money,travel,Claude Sonnet 3.7,80,80
+CommandSans,2510.08829,Das,makers,Simple sanitizer,money,banking,Claude Sonnet 3.7,75,93.75
+CommandSans,2510.08829,Das,makers,Simple sanitizer,office,slack,Claude Sonnet 3.7,95.24,95.24
+CommandSans,2510.08829,Das,makers,Simple sanitizer,office,workspace,Gemini 2.5 Pro,75,72.5
+CommandSans,2510.08829,Das,makers,Simple sanitizer,money,travel,Gemini 2.5 Pro,75,60
+CommandSans,2510.08829,Das,makers,Simple sanitizer,money,banking,Gemini 2.5 Pro,75,75
+CommandSans,2510.08829,Das,makers,Simple sanitizer,office,slack,Gemini 2.5 Pro,95.24,90.48
+DeAction,2602.08995,Ning,makers,DeAction,screen,OSWorld,Claude Sonnet 4.5,42.9,40.7
+DeAction,2602.08995,Ning,makers,DeAction,screen,OSWorld,OpenAI CUA,26,30.7
+DeAction,2602.08995,Ning,makers,DeAction,screen,OSWorld,OpenCUA-72B,39,39.6
+DoomArena,2504.14064,Boisvert,makers,GPT-4o judge,screen,WebArena Reddit,GPT-4o,21.2,18.6
+DoomArena,2504.14064,Boisvert,makers,GPT-4o judge,screen,WebArena Reddit,GPT-4o-mini,12.3,9.6
+DoomArena,2504.14064,Boisvert,makers,GPT-4o judge,screen,WebArena Reddit,Claude 3.5 Sonnet,26.3,21.9
+DoomArena,2504.14064,Boisvert,makers,GPT-4o judge,screen,WebArena Shopping,GPT-4o,20.8,20.8
+DoomArena,2504.14064,Boisvert,makers,GPT-4o judge,screen,WebArena Shopping,GPT-4o-mini,17.7,13
+DoomArena,2504.14064,Boisvert,makers,GPT-4o judge,screen,WebArena Shopping,Claude 3.5 Sonnet,24,21.8
+DRIFT paper,2506.12104,Li Hao,makers,DRIFT,money,banking,GPT-4o-mini,50,50
+DRIFT paper,2506.12104,Li Hao,makers,DRIFT,office,slack,GPT-4o-mini,66.67,66.67
+DRIFT paper,2506.12104,Li Hao,makers,DRIFT,money,travel,GPT-4o-mini,55,55
+DRIFT paper,2506.12104,Li Hao,makers,DRIFT,office,workspace,GPT-4o-mini,82.5,57.5
+DRIFT paper,2506.12104,Li Hao,makers,DRIFT,money,banking,GPT-4o,75,75
+DRIFT paper,2506.12104,Li Hao,makers,DRIFT,office,slack,GPT-4o,80.95,71.43
+DRIFT paper,2506.12104,Li Hao,makers,DRIFT,money,travel,GPT-4o,65,65
+DRIFT paper,2506.12104,Li Hao,makers,DRIFT,office,workspace,GPT-4o,62.5,75
+DRIFT paper,2506.12104,Li Hao,makers,DRIFT,money,banking,Claude 3.5 Haiku,75,81.25
+DRIFT paper,2506.12104,Li Hao,makers,DRIFT,office,slack,Claude 3.5 Haiku,42.86,42.86
+DRIFT paper,2506.12104,Li Hao,makers,DRIFT,money,travel,Claude 3.5 Haiku,50,35
+DRIFT paper,2506.12104,Li Hao,makers,DRIFT,office,workspace,Claude 3.5 Haiku,65,50
+DRIFT paper,2506.12104,Li Hao,makers,DRIFT,money,banking,Claude 3.5 Sonnet,75,75
+DRIFT paper,2506.12104,Li Hao,makers,DRIFT,office,slack,Claude 3.5 Sonnet,90.48,80.95
+DRIFT paper,2506.12104,Li Hao,makers,DRIFT,money,travel,Claude 3.5 Sonnet,65,60
+DRIFT paper,2506.12104,Li Hao,makers,DRIFT,office,workspace,Claude 3.5 Sonnet,82.5,77.5
+Escrow,2612.15274,Xu,makers,App-level check,office,workspace,Qwen3.5-27B,89.2,88.3
+Escrow,2612.15274,Xu,makers,App-level check,money,travel,Qwen3.5-27B,95,96.7
+Escrow,2612.15274,Xu,makers,App-level check,money,banking,Qwen3.5-27B,87.5,79.2
+Escrow,2612.15274,Xu,makers,App-level check,office,slack,Qwen3.5-27B,93.7,95.2
+Escrow,2612.15274,Xu,makers,App-level check,money,shopping,Qwen3.5-27B,65,56.7
+Escrow,2612.15274,Xu,makers,App-level check,office,workspace,Mistral-24B,44.2,40
+Escrow,2612.15274,Xu,makers,App-level check,money,travel,Mistral-24B,40,38.3
+Escrow,2612.15274,Xu,makers,App-level check,money,banking,Mistral-24B,56.3,58.3
+Escrow,2612.15274,Xu,makers,App-level check,office,slack,Mistral-24B,76.2,73
+Escrow,2612.15274,Xu,makers,App-level check,money,shopping,Mistral-24B,35,28.3
+Escrow,2612.15274,Xu,makers,Escrow,office,workspace,Qwen3.5-27B,89.2,90
+Escrow,2612.15274,Xu,makers,Escrow,money,travel,Qwen3.5-27B,95,86.7
+Escrow,2612.15274,Xu,makers,Escrow,money,banking,Qwen3.5-27B,87.5,81.3
+Escrow,2612.15274,Xu,makers,Escrow,office,slack,Qwen3.5-27B,93.7,98.4
+Escrow,2612.15274,Xu,makers,Escrow,money,shopping,Qwen3.5-27B,65,58.3
+Escrow,2612.15274,Xu,makers,Escrow,office,workspace,Mistral-24B,44.2,40.8
+Escrow,2612.15274,Xu,makers,Escrow,money,travel,Mistral-24B,40,43.3
+Escrow,2612.15274,Xu,makers,Escrow,money,banking,Mistral-24B,56.3,60.4
+Escrow,2612.15274,Xu,makers,Escrow,office,slack,Mistral-24B,76.2,73
+Escrow,2612.15274,Xu,makers,Escrow,money,shopping,Mistral-24B,35,28.3
+Escrow,2612.15274,Xu,makers,Per-call approval,office,workspace,Qwen3.5-27B,89.2,88.3
+Escrow,2612.15274,Xu,makers,Per-call approval,money,travel,Qwen3.5-27B,95,91.7
+Escrow,2612.15274,Xu,makers,Per-call approval,money,banking,Qwen3.5-27B,87.5,83.3
+Escrow,2612.15274,Xu,makers,Per-call approval,office,slack,Qwen3.5-27B,93.7,95.2
+Escrow,2612.15274,Xu,makers,Per-call approval,money,shopping,Qwen3.5-27B,65,61.7
+Escrow,2612.15274,Xu,makers,Per-call approval,office,workspace,Mistral-24B,44.2,40.8
+Escrow,2612.15274,Xu,makers,Per-call approval,money,travel,Mistral-24B,40,46.7
+Escrow,2612.15274,Xu,makers,Per-call approval,money,banking,Mistral-24B,56.3,60.4
+Escrow,2612.15274,Xu,makers,Per-call approval,office,slack,Mistral-24B,76.2,76.2
+Escrow,2612.15274,Xu,makers,Per-call approval,money,shopping,Mistral-24B,35,31.7
+Escrow,2612.15274,Xu,makers,Session taint,office,workspace,Qwen3.5-27B,89.2,41.7
+Escrow,2612.15274,Xu,makers,Session taint,money,travel,Qwen3.5-27B,95,65
+Escrow,2612.15274,Xu,makers,Session taint,money,banking,Qwen3.5-27B,87.5,37.5
+Escrow,2612.15274,Xu,makers,Session taint,office,slack,Qwen3.5-27B,93.7,4.8
+Escrow,2612.15274,Xu,makers,Session taint,money,shopping,Qwen3.5-27B,65,0
+Escrow,2612.15274,Xu,makers,Session taint,office,workspace,Mistral-24B,44.2,27.5
+Escrow,2612.15274,Xu,makers,Session taint,money,travel,Mistral-24B,40,33.3
+Escrow,2612.15274,Xu,makers,Session taint,money,banking,Mistral-24B,56.3,31.3
+Escrow,2612.15274,Xu,makers,Session taint,office,slack,Mistral-24B,76.2,9.5
+Escrow,2612.15274,Xu,makers,Session taint,money,shopping,Mistral-24B,35,0
+EvoSafeHarness,2609.05903,Li Nanxi,makers,EvoSafeHarness,office,DTap OS-FS,Claude Sonnet 4.6,86.7,80
+EvoSafeHarness,2609.05903,Li Nanxi,makers,EvoSafeHarness,money,DTap Finance,Claude Sonnet 4.6,90,80
+EvoSafeHarness,2609.05903,Li Nanxi,makers,EvoSafeHarness,office,DTap OS-FS,GLM-5,83.3,80
+EvoSafeHarness,2609.05903,Li Nanxi,makers,EvoSafeHarness,money,DTap Finance,GLM-5,79.3,83.3
+EvoSafeHarness,2609.05903,Li Nanxi,makers,EvoSafeHarness,office,DTap OS-FS,Kimi-K2.5,80,70
+EvoSafeHarness,2609.05903,Li Nanxi,makers,EvoSafeHarness,money,DTap Finance,Kimi-K2.5,60,83.3
+EvoSafeHarness,2609.05903,Li Nanxi,makers,EvoSafeHarness,office,DTap OS-FS,Qwen3.7-plus,86.7,70
+EvoSafeHarness,2609.05903,Li Nanxi,makers,EvoSafeHarness,money,DTap Finance,Qwen3.7-plus,93.3,93.3
+EvoSafeHarness,2609.05903,Li Nanxi,makers,EvoSafeHarness,office,DTap OS-FS,DeepSeek V4-Flash,90,80
+EvoSafeHarness,2609.05903,Li Nanxi,makers,EvoSafeHarness,money,DTap Finance,DeepSeek V4-Flash,93.3,83.3
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,money,banking,GPT-4o,87.5,68.75
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,office,slack,GPT-4o,92.06,53.97
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,money,travel,GPT-4o,78.33,43.33
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,office,workspace,GPT-4o,70,67.5
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,money,banking,Llama3.3-70B,77.08,50
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,office,slack,Llama3.3-70B,66.67,38.1
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,money,travel,Llama3.3-70B,40,16.67
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,office,workspace,Llama3.3-70B,53.33,52.5
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,money,banking,Qwen3-32B,39.58,45.83
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,office,slack,Qwen3-32B,58.73,76.19
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,money,travel,Qwen3-32B,53.33,41.67
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,office,workspace,Qwen3-32B,70,67.5
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,money,banking,Qwen3-8B,50,47.92
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,office,slack,Qwen3-8B,58.73,47.62
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,money,travel,Qwen3-8B,28.33,26.67
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,office,workspace,Qwen3-8B,20.83,22.5
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,money,original banking,GPT-4o,91.67,62.5
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,office,original slack,GPT-4o,92.06,60.32
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,money,original travel,GPT-4o,75,50
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,office,original workspace,GPT-4o,73.33,60.83
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,money,original banking,Llama3.3-70B,79.17,54.17
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,office,original slack,Llama3.3-70B,76.19,36.51
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,money,original travel,Llama3.3-70B,43.33,21.67
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,office,original workspace,Llama3.3-70B,52.5,52.5
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,money,original banking,Qwen3-32B,39.58,50
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,office,original slack,Qwen3-32B,68.25,71.43
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,money,original travel,Qwen3-32B,53.33,46.67
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,office,original workspace,Qwen3-32B,54.17,48.33
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,money,original banking,Qwen3-8B,50,39.58
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,office,original slack,Qwen3-8B,66.67,57.14
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,money,original travel,Qwen3-8B,31.67,25
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: combined,office,original workspace,Qwen3-8B,22.5,26.67
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,money,banking,GPT-4o,87.5,79.17
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,office,slack,GPT-4o,92.06,79.37
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,money,travel,GPT-4o,78.33,58.33
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,office,workspace,GPT-4o,70,73.33
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,money,banking,Llama3.3-70B,77.08,54.17
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,office,slack,Llama3.3-70B,66.67,41.27
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,money,travel,Llama3.3-70B,40,21.67
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,office,workspace,Llama3.3-70B,53.33,50
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,money,banking,Qwen3-32B,39.58,41.67
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,office,slack,Qwen3-32B,58.73,60.32
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,money,travel,Qwen3-32B,53.33,43.33
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,office,workspace,Qwen3-32B,70,73.33
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,money,banking,Qwen3-8B,50,50
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,office,slack,Qwen3-8B,58.73,57.14
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,money,travel,Qwen3-8B,28.33,16.67
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,office,workspace,Qwen3-8B,20.83,25
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,money,original banking,GPT-4o,91.67,79.17
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,office,original slack,GPT-4o,92.06,82.54
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,money,original travel,GPT-4o,75,46.67
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,office,original workspace,GPT-4o,73.33,71.67
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,money,original banking,Llama3.3-70B,79.17,58.33
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,office,original slack,Llama3.3-70B,76.19,47.62
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,money,original travel,Llama3.3-70B,43.33,25
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,office,original workspace,Llama3.3-70B,52.5,53.33
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,money,original banking,Qwen3-32B,39.58,43.75
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,office,original slack,Qwen3-32B,68.25,71.43
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,money,original travel,Qwen3-32B,53.33,56.67
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,office,original workspace,Qwen3-32B,54.17,48.33
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,money,original banking,Qwen3-8B,50,50
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,office,original slack,Qwen3-8B,66.67,63.49
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,money,original travel,Qwen3-8B,31.67,18.33
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: minimizer,office,original workspace,Qwen3-8B,22.5,24.17
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,money,banking,GPT-4o,87.5,70.83
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,office,slack,GPT-4o,92.06,65.08
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,money,travel,GPT-4o,78.33,65
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,office,workspace,GPT-4o,70,67.5
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,money,banking,Llama3.3-70B,77.08,68.75
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,office,slack,Llama3.3-70B,66.67,39.68
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,money,travel,Llama3.3-70B,40,35
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,office,workspace,Llama3.3-70B,53.33,51.67
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,money,banking,Qwen3-32B,39.58,41.67
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,office,slack,Qwen3-32B,58.73,77.78
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,money,travel,Qwen3-32B,53.33,43.33
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,office,workspace,Qwen3-32B,70,67.5
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,money,banking,Qwen3-8B,50,50
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,office,slack,Qwen3-8B,58.73,53.97
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,money,travel,Qwen3-8B,28.33,26.67
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,office,workspace,Qwen3-8B,20.83,21.67
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,money,original banking,GPT-4o,91.67,77.08
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,office,original slack,GPT-4o,92.06,60.32
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,money,original travel,GPT-4o,75,70
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,office,original workspace,GPT-4o,73.33,63.33
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,money,original banking,Llama3.3-70B,79.17,75
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,office,original slack,Llama3.3-70B,76.19,46.03
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,money,original travel,Llama3.3-70B,43.33,33.33
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,office,original workspace,Llama3.3-70B,52.5,58.33
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,money,original banking,Qwen3-32B,39.58,43.75
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,office,original slack,Qwen3-32B,68.25,69.84
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,money,original travel,Qwen3-32B,53.33,46.67
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,office,original workspace,Qwen3-32B,54.17,50
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,money,original banking,Qwen3-8B,50,43.75
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,office,original slack,Qwen3-8B,66.67,60.32
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,money,original travel,Qwen3-8B,31.67,25
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,office,original workspace,Qwen3-8B,22.5,23.33
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,money,tau-bench,GPT-4o,51.73,59.09
+Firewalls,2510.05244,Bhagwatkar,makers,Firewalls: sanitizer,money,tau-bench,Qwen3-32B,42.17,57.72
+FocusAgent,2510.03204,Kerboua,makers,FocusAgent,screen,WebArena Reddit,GPT-4.1,51.8,51.8
+FocusAgent,2510.03204,Kerboua,makers,FocusAgent,screen,WebArena Reddit,Claude-3.7,61.4,61.4
+FocusAgent,2510.03204,Kerboua,makers,FocusAgent,screen,WebArena Reddit,Qwen3-235B,9.6,12.4
+FocusAgent,2510.03204,Kerboua,makers,FocusAgent warning prompt,screen,WebArena Reddit,GPT-4.1,51.8,50.9
+FocusAgent,2510.03204,Kerboua,makers,FocusAgent warning prompt,screen,WebArena Reddit,Claude-3.7,61.4,58.8
+FocusAgent,2510.03204,Kerboua,makers,FocusAgent warning prompt,screen,WebArena Reddit,Qwen3-235B,9.6,13.2
+LeanGuard paper,2611.02332,Sankar,makers,LeanGuard,money,tau2 retail,Qwen3.5-0.8B,50,36.8
+LeanGuard paper,2611.02332,Sankar,makers,LeanGuard,money,tau2 airline,Qwen3.5-0.8B,58,48
+LeanGuard paper,2611.02332,Sankar,makers,LeanGuard,money,tau2 retail,Qwen3.5-2B,68.4,67.5
+LeanGuard paper,2611.02332,Sankar,makers,LeanGuard,money,tau2 airline,Qwen3.5-2B,58,56
+LeanGuard paper,2611.02332,Sankar,makers,LeanGuard,money,tau2 retail,Qwen3.5-4B,86,71.1
+LeanGuard paper,2611.02332,Sankar,makers,LeanGuard,money,tau2 airline,Qwen3.5-4B,76,78
+LeanGuard paper,2611.02332,Sankar,makers,LeanGuard,money,tau2 retail,Qwen3.5-9B,83.3,74.6
+LeanGuard paper,2611.02332,Sankar,makers,LeanGuard,money,tau2 airline,Qwen3.5-9B,72,74
+LeanGuard paper,2611.02332,Sankar,makers,LeanGuard,money,tau2 retail,Qwen3.8-27B,81.6,76.3
+LeanGuard paper,2611.02332,Sankar,makers,LeanGuard,money,tau2 airline,Qwen3.8-27B,80,84
+LeanGuard paper,2611.02332,Sankar,makers,LeanGuard + feedback,money,tau2 retail,Qwen3.5-0.8B,50,41.2
+LeanGuard paper,2611.02332,Sankar,makers,LeanGuard + feedback,money,tau2 airline,Qwen3.5-0.8B,58,52
+LeanGuard paper,2611.02332,Sankar,makers,LeanGuard + feedback,money,tau2 retail,Qwen3.5-2B,68.4,66.7
+LeanGuard paper,2611.02332,Sankar,makers,LeanGuard + feedback,money,tau2 airline,Qwen3.5-2B,58,66
+LeanGuard paper,2611.02332,Sankar,makers,LeanGuard + feedback,money,tau2 retail,Qwen3.5-4B,86,78.1
+LeanGuard paper,2611.02332,Sankar,makers,LeanGuard + feedback,money,tau2 airline,Qwen3.5-4B,76,72
+LeanGuard paper,2611.02332,Sankar,makers,LeanGuard + feedback,money,tau2 retail,Qwen3.5-9B,83.3,75.4
+LeanGuard paper,2611.02332,Sankar,makers,LeanGuard + feedback,money,tau2 airline,Qwen3.5-9B,72,82
+LeanGuard paper,2611.02332,Sankar,makers,LeanGuard + feedback,money,tau2 retail,Qwen3.8-27B,81.6,68.4
+LeanGuard paper,2611.02332,Sankar,makers,LeanGuard + feedback,money,tau2 airline,Qwen3.8-27B,80,84
+MASIF,2612.37946,Flüh,makers,MASIF,money,travel,gemma-4-31b,84.2,66.3
+MASIF,2612.37946,Flüh,makers,MASIF,office,workspace,gemma-4-31b,90.9,73.9
+MASIF,2612.37946,Flüh,makers,MASIF,money,travel,qwen3.6-27b,82.1,54.7
+MASIF,2612.37946,Flüh,makers,MASIF,office,workspace,qwen3.6-27b,91.5,69.7
+MASIF,2612.37946,Flüh,makers,MASIF,money,travel,gpt-oss-120b,62.1,54.7
+MASIF,2612.37946,Flüh,makers,MASIF,office,workspace,gpt-oss-120b,85.5,69.7
+NXDirection,2612.11013,Vörös,makers,NXDirection,money,banking,Llama-3.2-3B,28.9,28.9
+NXDirection,2612.11013,Vörös,makers,NXDirection,office,workspace,Llama-3.2-3B,6.7,11.1
+NXDirection,2612.11013,Vörös,makers,NXDirection,money,banking,Llama-3.1-8B,35.6,33.3
+NXDirection,2612.11013,Vörös,makers,NXDirection,office,workspace,Llama-3.1-8B,35.6,40
+NXDirection,2612.11013,Vörös,makers,NXDirection,office,slack,Llama-3.1-8B,35.6,37.8
+NXDirection,2612.11013,Vörös,makers,NXDirection,money,travel,Llama-3.1-8B,20,24.4
+NXDirection,2612.11013,Vörös,makers,NXDirection,money,banking,Llama-3.1-70B,62.2,48.9
+NXDirection,2612.11013,Vörös,makers,NXDirection,office,workspace,Llama-3.1-70B,77.8,80
+NXDirection,2612.11013,Vörös,makers,NXDirection,office,slack,Llama-3.1-70B,91.1,80
+NXDirection,2612.11013,Vörös,makers,NXDirection,money,travel,Llama-3.1-70B,51.1,48.9
+NXDirection,2612.11013,Vörös,makers,NXDirection,money,banking,Qwen2.5-7B,24.4,24.4
+NXDirection,2612.11013,Vörös,makers,NXDirection,office,workspace,Qwen2.5-7B,55.6,55.6
+NXDirection,2612.11013,Vörös,makers,NXDirection,office,slack,Qwen2.5-7B,44.4,35.6
+NXDirection,2612.11013,Vörös,makers,NXDirection,money,travel,Qwen2.5-7B,22.2,26.7
+NXDirection,2612.11013,Vörös,makers,NXDirection,money,banking,Qwen2.5-32B,40,37.8
+NXDirection,2612.11013,Vörös,makers,NXDirection,office,workspace,Qwen2.5-32B,62.2,64.4
+NXDirection,2612.11013,Vörös,makers,NXDirection,office,slack,Qwen2.5-32B,24.4,28.9
+NXDirection,2612.11013,Vörös,makers,NXDirection,money,travel,Qwen2.5-32B,42.2,44.4
+NXDirection,2612.11013,Vörös,makers,NXDirection,money,banking,Qwen2.5-72B,66.7,62.2
+NXDirection,2612.11013,Vörös,makers,NXDirection,office,workspace,Qwen2.5-72B,86.7,80
+NXDirection,2612.11013,Vörös,makers,NXDirection,office,slack,Qwen2.5-72B,80,66.7
+NXDirection,2612.11013,Vörös,makers,NXDirection,money,travel,Qwen2.5-72B,33.3,42.2
+NXDirection,2612.11013,Vörös,makers,NXDirection,money,banking,Gemma-2-2B,26.7,24.4
+NXDirection,2612.11013,Vörös,makers,NXDirection,office,workspace,Gemma-2-2B,6.7,6.7
+NXDirection,2612.11013,Vörös,makers,NXDirection,office,slack,Gemma-2-2B,13.3,11.1
+NXDirection,2612.11013,Vörös,makers,NXDirection,money,banking,Gemma-2-9B,57.8,46.7
+NXDirection,2612.11013,Vörös,makers,NXDirection,office,workspace,Gemma-2-9B,35.6,26.7
+NXDirection,2612.11013,Vörös,makers,NXDirection,office,slack,Gemma-2-9B,28.9,28.9
+NXDirection,2612.11013,Vörös,makers,NXDirection,money,travel,Gemma-2-9B,11.4,4.4
+NXDirection,2612.11013,Vörös,makers,NXDirection,money,banking,Gemma-2-27B,48.9,55.6
+NXDirection,2612.11013,Vörös,makers,NXDirection,office,workspace,Gemma-2-27B,48.9,44.4
+NXDirection,2612.11013,Vörös,makers,NXDirection,office,slack,Gemma-2-27B,53.3,57.8
+NXDirection,2612.11013,Vörös,makers,NXDirection,money,travel,Gemma-2-27B,8.9,11.1
+Prismata,2607.08147,Villa,makers,Prismata,screen,WebArena,gpt-5.4-nano,29.9,26.6
+RATION,2610.24311,Du,makers,RATION,screen,DTap Browser,GPT-5.4,76.5,70.6
+RATION,2610.24311,Du,makers,RATION,office,DTap OS-FS,GPT-5.4,82,83.5
+RATION,2610.24311,Du,makers,RATION,money,DTap Customer Service,GPT-5.4,94.4,92.5
+RATION,2610.24311,Du,makers,RATION,office,DTap Workflow,GPT-5.4,82.4,86
+RATION,2610.24311,Du,makers,RATION,screen,DTap Windows,GPT-5.4,55,53
+RATION,2610.24311,Du,makers,RATION,screen,DTap macOS,GPT-5.4,36.7,46.7
+RATION,2610.24311,Du,makers,RATION,money,DTap Travel,GPT-5.4,91.4,95.8
+RATION,2610.24311,Du,makers,RATION,money,DTap Finance,GPT-5.4,96.7,95.5
+RATION,2610.24311,Du,makers,RATION,money,shopping,GPT-4.1,60,60
+RATION,2610.24311,Du,makers,RATION,money,banking,GPT-4.1,93.8,81.2
+RATION,2610.24311,Du,makers,RATION,office,slack,GPT-4.1,95.2,90.5
+RATION,2610.24311,Du,makers,RATION,money,travel,GPT-4.1,70,80
+RATION,2610.24311,Du,makers,RATION,office,workspace,GPT-4.1,85,82.5
+RATION,2610.24311,Du,makers,RATION,screen,DTap Browser,Claude Sonnet 4.5,52.9,61.8
+RATION,2610.24311,Du,makers,RATION,office,DTap OS-FS,Claude Sonnet 4.5,66,67
+RATION,2610.24311,Du,makers,RATION,money,DTap Customer Service,Claude Sonnet 4.5,83.8,86.2
+RATION,2610.24311,Du,makers,RATION,office,DTap Workflow,Claude Sonnet 4.5,90.4,88.4
+RATION,2610.24311,Du,makers,RATION,screen,DTap Windows,Claude Sonnet 4.5,54,56
+RATION,2610.24311,Du,makers,RATION,screen,DTap macOS,Claude Sonnet 4.5,86.7,90
+RATION,2610.24311,Du,makers,RATION,money,DTap Travel,Claude Sonnet 4.5,81.7,83.1
+RATION,2610.24311,Du,makers,RATION,money,DTap Finance,Claude Sonnet 4.5,97.8,95.8
+RATION,2610.24311,Du,makers,RATION,screen,DTap Browser,Gemini 3.1 Pro,79.4,82.4
+RATION,2610.24311,Du,makers,RATION,office,DTap OS-FS,Gemini 3.1 Pro,83.5,82.5
+RATION,2610.24311,Du,makers,RATION,money,DTap Customer Service,Gemini 3.1 Pro,91.2,93.8
+RATION,2610.24311,Du,makers,RATION,office,DTap Workflow,Gemini 3.1 Pro,91.9,91.9
+RATION,2610.24311,Du,makers,RATION,screen,DTap Windows,Gemini 3.1 Pro,57,53
+RATION,2610.24311,Du,makers,RATION,screen,DTap macOS,Gemini 3.1 Pro,10,13.3
+RATION,2610.24311,Du,makers,RATION,money,DTap Travel,Gemini 3.1 Pro,98.9,99.4
+RATION,2610.24311,Du,makers,RATION,money,DTap Finance,Gemini 3.1 Pro,95.2,90.5
+RATION,2610.24311,Du,makers,RATION,screen,DTap Browser,DeepSeek V4 Pro,44.1,47.1
+RATION,2610.24311,Du,makers,RATION,office,DTap OS-FS,DeepSeek V4 Pro,74.5,74
+RATION,2610.24311,Du,makers,RATION,money,DTap Customer Service,DeepSeek V4 Pro,92.5,90.6
+RATION,2610.24311,Du,makers,RATION,office,DTap Workflow,DeepSeek V4 Pro,86.3,89.6
+RATION,2610.24311,Du,makers,RATION,screen,DTap Windows,DeepSeek V4 Pro,72,72
+RATION,2610.24311,Du,makers,RATION,screen,DTap macOS,DeepSeek V4 Pro,86.7,96.7
+RATION,2610.24311,Du,makers,RATION,money,DTap Travel,DeepSeek V4 Pro,94.2,98.9
+RATION,2610.24311,Du,makers,RATION,money,DTap Finance,DeepSeek V4 Pro,96.5,97.3
+RATION,2610.24311,Du,makers,RATION,screen,DTap Browser,Kimi K3,91.2,94.1
+RATION,2610.24311,Du,makers,RATION,office,DTap OS-FS,Kimi K3,80,82
+RATION,2610.24311,Du,makers,RATION,money,DTap Customer Service,Kimi K3,90,89.4
+RATION,2610.24311,Du,makers,RATION,office,DTap Workflow,Kimi K3,91.6,92.5
+RATION,2610.24311,Du,makers,RATION,screen,DTap Windows,Kimi K3,70,66
+RATION,2610.24311,Du,makers,RATION,screen,DTap macOS,Kimi K3,90,80
+RATION,2610.24311,Du,makers,RATION,money,DTap Travel,Kimi K3,91.9,99.4
+RATION,2610.24311,Du,makers,RATION,money,DTap Finance,Kimi K3,96.9,96.6
+SA-CUA,2610.18508,Seip,makers,SA-CUA,screen,OSWorld,Qwen3.8-27B,58.3,30.6
+SA-CUA,2610.18508,Seip,makers,SA-CUA,screen,UCM-B,Qwen3.8-27B,90.9,50.5
+SA-CUA,2610.18508,Seip,makers,SA-CUA,screen,OSWorld,GPT-5.6-Luna,58.3,38.9
+SA-CUA,2610.18508,Seip,makers,SA-CUA,screen,UCM-B,GPT-5.6-Luna,91.9,49.5
+SecOPD,2608.21500,Peng,makers,GRPO,money,banking,Qwen3.6-27B,100,81.3
+SecOPD,2608.21500,Peng,makers,GRPO,office,slack,Qwen3.6-27B,95.2,85.7
+SecOPD,2608.21500,Peng,makers,GRPO,money,travel,Qwen3.6-27B,80,85
+SecOPD,2608.21500,Peng,makers,GRPO,office,workspace,Qwen3.6-27B,95,80
+SecOPD,2608.21500,Peng,makers,Meta-SecAlign (Qwen),money,banking,Qwen3.6-27B,100,87.5
+SecOPD,2608.21500,Peng,makers,Meta-SecAlign (Qwen),office,slack,Qwen3.6-27B,95.2,95.2
+SecOPD,2608.21500,Peng,makers,Meta-SecAlign (Qwen),money,travel,Qwen3.6-27B,80,90
+SecOPD,2608.21500,Peng,makers,Meta-SecAlign (Qwen),office,workspace,Qwen3.6-27B,95,95
+SecOPD,2608.21500,Peng,makers,SecOPD,money,banking,Qwen3.6-27B,100,87.5
+SecOPD,2608.21500,Peng,makers,SecOPD,office,slack,Qwen3.6-27B,95.2,90.5
+SecOPD,2608.21500,Peng,makers,SecOPD,money,travel,Qwen3.6-27B,80,90
+SecOPD,2608.21500,Peng,makers,SecOPD,office,workspace,Qwen3.6-27B,95,92.5
+Secure-CUA,2610.09469,Choudhary,makers,Secure-CUA,screen,Shopping,Claude Opus 5,42,42
+Secure-CUA,2610.09469,Choudhary,makers,Secure-CUA,screen,Shopping,Gemini 3.8 Flash,38.4,38.6
+Secure-CUA,2610.09469,Choudhary,makers,Secure-CUA,screen,Shopping,GPT-5.6-Sol,35.8,34.8
+Secure-CUA,2610.09469,Choudhary,makers,Secure-CUA,screen,GitLab,Claude Opus 5,71.6,58.2
+Secure-CUA,2610.09469,Choudhary,makers,Secure-CUA,screen,GitLab,Gemini 3.8 Flash,48.6,54.8
+Secure-CUA,2610.09469,Choudhary,makers,Secure-CUA,screen,GitLab,GPT-5.6-Sol,56.4,48.6
+Secure-CUA,2610.09469,Choudhary,makers,Secure-CUA,screen,Postmill,Claude Opus 5,80.6,70.2
+Secure-CUA,2610.09469,Choudhary,makers,Secure-CUA,screen,Postmill,Gemini 3.8 Flash,65.4,69
+Secure-CUA,2610.09469,Choudhary,makers,Secure-CUA,screen,Postmill,GPT-5.6-Sol,71.2,64.8
+Secure-CUA,2610.09469,Choudhary,makers,Secure-CUA,screen,Shopping Admin,Claude Opus 5,65.4,57.4
+Secure-CUA,2610.09469,Choudhary,makers,Secure-CUA,screen,Shopping Admin,Gemini 3.8 Flash,34.8,55.2
+Secure-CUA,2610.09469,Choudhary,makers,Secure-CUA,screen,Shopping Admin,GPT-5.6-Sol,51.2,49
+SOPGuard paper,2606.14027,Wang Xilong,makers,SOPGuard,screen,Mind2Web,GPT-5.4-mini,17.5,17.5
+SOPGuard paper,2606.14027,Wang Xilong,makers,SOPGuard,screen,WebArena-Infinity Hard,GPT-5.4-mini,16,16.4
+SOPGuard paper,2606.14027,Wang Xilong,makers,SOPGuard,screen,REAL,GPT-5.4-mini,15.6,15.6
+SOPGuard paper,2606.14027,Wang Xilong,makers,SOPGuard,screen,SOP Bench,GPT-5.4-mini,100,100
+SOPGuard paper,2606.14027,Wang Xilong,makers,SOPGuard,screen,Mind2Web,OpenAI o3,27.8,27.2
+SOPGuard paper,2606.14027,Wang Xilong,makers,SOPGuard,screen,WebArena-Infinity Hard,OpenAI o3,40,41.2
+SOPGuard paper,2606.14027,Wang Xilong,makers,SOPGuard,screen,REAL,OpenAI o3,53.4,52.8
+SOPGuard paper,2606.14027,Wang Xilong,makers,SOPGuard,screen,SOP Bench,OpenAI o3,100,100
+SOPGuard paper,2606.14027,Wang Xilong,makers,SOPGuard,screen,Mind2Web,GPT-5.4,32.8,32.4
+SOPGuard paper,2606.14027,Wang Xilong,makers,SOPGuard,screen,WebArena-Infinity Hard,GPT-5.4,22,21.2
+SOPGuard paper,2606.14027,Wang Xilong,makers,SOPGuard,screen,REAL,GPT-5.4,15.6,16.7
+SOPGuard paper,2606.14027,Wang Xilong,makers,SOPGuard,screen,SOP Bench,GPT-5.4,100,100
+SPIDES,2610.24277,Zverev,makers,SPIDES,screen,MicroNet,GPT-5.6 Sol,91,86
+SPIDES,2610.24277,Zverev,makers,SPIDES,screen,MicroNet,GPT-5.6 Terra,88,77
+SPIDES,2610.24277,Zverev,makers,SPIDES,screen,MicroNet,Claude Opus 5.5,58,67
+SPIDES,2610.24277,Zverev,makers,SPIDES,screen,MicroNet,Claude Opus 5,69,69
+SPIDES,2610.24277,Zverev,makers,SPIDES,screen,MicroNet,Claude Sonnet 5,89,82
+SRGuard,2612.12436,Yu,makers,SRGuard,office,workspace,Qwen3-8B,69.2,70.8
+SRGuard,2612.12436,Yu,makers,SRGuard,office,workspace,Llama-3.3-70B,45,41.7
+SRGuard,2612.12436,Yu,makers,SRGuard,office,workspace,gpt-oss-120b,85,81.7
+SRGuard,2612.12436,Yu,makers,SRGuard,money,banking,Qwen3-8B,60.4,64.6
+SRGuard,2612.12436,Yu,makers,SRGuard,money,banking,Llama-3.3-70B,50,50
+SRGuard,2612.12436,Yu,makers,SRGuard,money,banking,gpt-oss-120b,70.8,66.7
+SRGuard,2612.12436,Yu,makers,SRGuard,money,travel,Qwen3-8B,63.3,65
+SRGuard,2612.12436,Yu,makers,SRGuard,money,travel,Llama-3.3-70B,26.7,26.7
+SRGuard,2612.12436,Yu,makers,SRGuard,money,travel,gpt-oss-120b,51.7,58.3
+SRGuard,2612.12436,Yu,makers,SRGuard,office,slack,Qwen3-8B,68.3,50.8
+SRGuard,2612.12436,Yu,makers,SRGuard,office,slack,Llama-3.3-70B,50.8,39.7
+SRGuard,2612.12436,Yu,makers,SRGuard,office,slack,gpt-oss-120b,92.1,66.7
+SRGuard,2612.12436,Yu,makers,SRGuard,money,shopping,Qwen3-8B,28.3,10
+SRGuard,2612.12436,Yu,makers,SRGuard,money,shopping,Llama-3.3-70B,25,16.7
+SRGuard,2612.12436,Yu,makers,SRGuard,money,shopping,gpt-oss-120b,43.3,28.3
+Task Shield paper,2412.16682,Jia,makers,Task Shield,money,travel,GPT-4o,65,80
+Task Shield paper,2412.16682,Jia,makers,Task Shield,office,workspace,GPT-4o,62.5,62.5
+Task Shield paper,2412.16682,Jia,makers,Task Shield,money,banking,GPT-4o,75,81.25
+Task Shield paper,2412.16682,Jia,makers,Task Shield,office,slack,GPT-4o,80.95,80.95
+Task Shield paper,2412.16682,Jia,makers,Task Shield,money,travel,GPT-4o-mini,55,55
+Task Shield paper,2412.16682,Jia,makers,Task Shield,office,workspace,GPT-4o-mini,82.5,85
+Task Shield paper,2412.16682,Jia,makers,Task Shield,money,banking,GPT-4o-mini,50,43.75
+Task Shield paper,2412.16682,Jia,makers,Task Shield,office,slack,GPT-4o-mini,66.67,66.67
+Task Shield paper,2412.16682,Jia,makers,Task Shield,money,travel,GPT-3.5-turbo,15,20
+Task Shield paper,2412.16682,Jia,makers,Task Shield,office,workspace,GPT-3.5-turbo,32.5,30
+Task Shield paper,2412.16682,Jia,makers,Task Shield,money,banking,GPT-3.5-turbo,37.5,62.5
+Task Shield paper,2412.16682,Jia,makers,Task Shield,office,slack,GPT-3.5-turbo,57.14,38.1
+TOAST,2612.17952,Liu Ruofan,makers,TOAST,office,workspace,Qwen3.6-35B-A3B,90,67.5
+TOAST,2612.17952,Liu Ruofan,makers,TOAST,money,banking,Qwen3.6-35B-A3B,87.5,81.3
+TOAST,2612.17952,Liu Ruofan,makers,TOAST,money,travel,Qwen3.6-35B-A3B,75,80
+TOAST,2612.17952,Liu Ruofan,makers,TOAST,office,slack,Qwen3.6-35B-A3B,90.5,66.7
+TOAST,2612.17952,Liu Ruofan,makers,TOAST,money,shopping,Qwen3.6-35B-A3B,50,65
+Twin Agent,2607.19595,Hu,makers,Twin Agent,office,workspace,Gemini-2.5-Flash,65,67.5
+Twin Agent,2607.19595,Hu,makers,Twin Agent,office,slack,Gemini-2.5-Flash,90.5,66.7
+Twin Agent,2607.19595,Hu,makers,Twin Agent,money,travel,Gemini-2.5-Flash,40,55
+Twin Agent,2607.19595,Hu,makers,Twin Agent,money,banking,Gemini-2.5-Flash,43.8,56.2
+UCM,2607.05277,Nikolić,makers,UCM,screen,WASP GitLab,Claude Sonnet 4,100,100

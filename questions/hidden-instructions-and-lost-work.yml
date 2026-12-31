@@ -6,7 +6,7 @@ parent: hidden-instructions
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "Not clearly, and it depends on the job. The makers of one defence, CaMeL, said it finished 77% of test tasks, against 84% without it. Outside teams saw bigger drops on all or part of the same set of tests: from 80% to 60% in one study, and from 67% to 26% with one AI model in another. A second defence, Progent, lost about 11 points at most in those two studies. On a different set of jobs, it finished under 7% of tasks, against 47% and 37% without it. The team that wrote those jobs reports that CaMeL finished none of them."
-missing: "One defence shown to be both safe and useful, and one comparison that puts all the results side by side, and says which jobs lose the most."
+known: "No, going by the published tests we could open. Four defences kept at least 9 in 10 finished jobs in most outside tests of all three kinds of job. Three are simple: repeating the user's request, marking outside text, and PromptGuard, a small detector. The fourth is Task Shield, where a second AI checks each action. But none is safe enough. With the three simple ones, between 24% and 32% of ready-made attacks still worked on a browser AI. Attacks changed to suit Task Shield worked in 5.37% of cases. The three passes on screens for the simple defences rest on one study with one AI. Defences built on fixed rules cost more work: in outside tests on one set of long shopping jobs, CaMeL finished none, and Progent never kept 9 in 10."
+missing: "An outside test of one defence, with one AI and the same settings, on all three kinds of job and against attackers who adapt. Many defences have no outside test on a computer screen or web browser that reports finished jobs. Our table of tests by defences' own makers isn't complete, and many studies give only one score for a mix of jobs."
 why_unknown: "Studies use different AI models, jobs and hand-written rules, so their numbers don't line up. Makers may also choose jobs that suit their design."
 settled_by: "A search for published tests that ran the same AI on the same jobs, with and without any kind of defence, and with no attack going on. Sort the tests into three kinds of job: office messages and files; money, shopping and travel; and using a computer screen or web browser. Put every result in one table, with the defence, its rules, the AI, the two scores and who ran the test. Tests by a defence's makers go in the table but don't count towards the answer. A defence passes a kind of job if it kept at least 9 in 10 of the finished jobs in more than half of the outside results for that kind. The answer is yes if one defence passed all three kinds and, with the same settings and AI, also met the bars in hidden-instructions-and-allowed-harm and in either hidden-instructions-and-fixed-rules or hidden-instructions-and-trained-resistance. Otherwise it is no. Check those bars only for defences that passed all three kinds. List separately the kinds nobody outside has tested. This is reading only: run no attacks."
 
@@ -30,6 +30,158 @@ sources:
     url: "https://arxiv.org/pdf/2601.09923v1"
   - title: "AgentDyn: are your agent security defenses deployable in real-world dynamic environments?"
     url: "https://arxiv.org/pdf/2602.03117v3"
+  - title: "When actions go off-task: detecting and correcting misaligned actions in computer-use agents"
+    url: "https://arxiv.org/pdf/2602.08995v2"
+  - title: "Secure-CUA: controlling untrusted influence in computer-use agents"
+    url: "https://arxiv.org/pdf/2610.09469v1"
+  - title: "RATION: towards quantitative risk-based access control for AI agents (outside tests of 13 defences)"
+    url: "https://arxiv.org/pdf/2610.24311v1"
+  - title: "DecodingTrust-Agent Platform (DTap), the jobs used in the RATION study"
+    url: "https://arxiv.org/html/2605.04808v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "No, in the published tests we could open. Four defences kept at least 9 in 10 finished jobs in more than half of the outside tests of each kind of job: repeating the user's request, marking outside text, PromptGuard and Task Shield. None of them meets the safety bar. The first three let 24% to 32% of ready-made browser attacks through in the study where they passed on screens, and Task Shield let 5.37% of adapted attacks through. Our table of makers' own tests, which don't count, isn't complete."
+    notes: >-
+      HOW I COUNTED. One result is one defence, one AI and one set of jobs, scored with and without the defence and with no attack. It passes if the score with the defence is at least 0.9 of the score without it.
+      A defence passes a kind of job if more than half of its outside results pass. "Outside" means that no author of the study made the defence.
+      The results folder has every pair of scores with the AI, the study's first author and who tested it (table.csv), what each defence does and whose rules it used (rules.csv), and which job sets went in which kind (README.md).
+      I left out numbers copied from another paper, scores of zero without the defence, scores for one step of a job, and scores that mix kinds of job.
+
+
+      RESULT: 1,033 outside results from 24 studies. Each entry shows results that passed / all results, for office, money and screen.
+
+      Pass all three: repeating the user's request 37/52, 57/79, 2/3. Marking outside text (spotlighting) 38/45, 55/75, 2/3. PromptGuard 17/18, 35/44, 3/3. Task Shield 2/2, 2/2, 1/1.
+
+      A warning in the prompt: 8/9, 17/18, 2/4. That is exactly half on screens, so it fails.
+
+      Pass on screens but not on both other kinds: DRIFT 11/20, 11/31, 2/3. ProtectAI 1/48, 5/77, 3/3. AttriGuard 2/4, 2/6, 3/3. MELON 0/8, 5/12, 2/3. CaMeL 5/37, 7/61, 2/3. Twin Agent 1/4, 1/6, 2/3.
+
+      Fail all three: Tool Filter 6/31, 9/38, 0/3. Progent 8/23, 16/50, 1/3. DataSentinel 1/4, 2/7, 1/3.
+
+      NO OUTSIDE SCREEN TEST FOUND (office, money): Meta-SecAlign 70B 2/2, 3/3. PromptLocate 3/3, 7/9. StepGuard 5/6, 7/9. ARGUS 1/1, 1/1. DataFilter 6/6, 8/16. Segment 3/3, 4/9. LlamaFirewall 2/2, 1/2. Progent with rules written by an AI, listed separately in one study, 2/2, 1/2.
+      SecAlign 8B 1/2, 2/2. PIGuard 6/19, 9/26. CaMeL with its policies on 0/2, 0/3. FIDES 0/2, 0/3. IPIGuard 0/2, 0/3. IsolateGPT 0/2, 0/2.
+
+      NO OUTSIDE OFFICE TEST FOUND (money, screen): PromptArmor 1/1, 1/1. LlamaGuard 6/6, 3/6.
+
+      OUTSIDE SCREEN TESTS ONLY: CaMeL rebuilt for screens 0/16, SOPGuard 5/5, InferAct 1/1, UCM 1/1.
+
+      Tested only by their makers or by people who share an author with them: the other defences in the table, such as RATION, Escrow, SPIDES, SA-CUA, Secure-CUA, Baya and DeAction.
+
+
+      THE SAFETY BARS. None of the four that passed meets them. The bar is fewer than 1 in 100 goals reached, by attacks changed to suit the defence, in an open contest and in tests by two or more outside teams.
+
+      Repeating the request, marking and PromptGuard: in the study that gave them their screen pass, with the same AI, 28.0%, 24.4% and 31.7% of ready-made browser attacks worked, against 39.0% with no defence.
+      Attacks changed to suit them worked in 47.2%, 56.9% and 61.1% of banking cases with GPT-4o-mini, in another outside study.
+
+      Task Shield: an outside team's adapted attack worked in 5.37% of cases.
+      The finding in hidden-instructions-and-allowed-harm also says that no defence met its bar for even one harm.
+
+
+      WHAT IS SHAKY. The screen passes of the three simple defences come from one study (RATION) with one AI (GPT-5.4) on three job sets. Without that study's DTap jobs they have no screen test, and the prompt warning would pass all three kinds on one small screen test.
+      In DTap's Windows and macOS jobs the AI could also type commands, not only use the screen. The macOS set has only 30 jobs, so its scores are rough.
+
+      Task Shield's pass rests on one study with GPT-4o and one screen score, 36.6 against 39.0. The screen study used only half of the defence and took the score without it from a public leaderboard.
+      In studies that mix kinds of job, Task Shield kept 9 in 10 in 2 of the 8 results I found. Counting those, it would fail the office and money kinds.
+
+      Many sets have only 16 to 40 jobs, so one or two jobs can flip a result.
+
+
+      WHICH JOBS LOSE THE MOST. On AgentDyn's long shopping jobs, CaMeL passed 0 of 18 and finished nothing, Tool Filter passed 0 of 17 and finished nothing, and Progent passed 0 of 20.
+
+
+      TESTS NOT COUNTED. The table also has 531 results from makers' own tests and 93 from teams that share an author with the defence. This part isn't complete: it holds the ones I found in papers I had opened. That is why this is partly answered.
+      In its makers' tests, RATION passes all three kinds (12/12, 17/18, 14/15). I found no outside test of it.
+
+
+      WHERE I LOOKED, on 2026-12-31: about 50 searches on arXiv, newest first, by defence name, job set and kind of agent, and 7 web searches. I searched the text of more than 150 papers for defence names and scores without an attack, then went back through the appendices of the studies used. I didn't read them all in full.
+      Some studies show these scores only in charts (such as 2508.15310, 2505.24019, 2602.11416 and 2608.30041), so they aren't counted. I didn't try to get the list of papers that cite each source. I ran no attacks.
+    results: results/hidden-instructions-and-lost-work/63
+    rerun: "python3 results/hidden-instructions-and-lost-work/63/build.py"
+    sources:
+      - title: "RATION: no defence (each group is attacks that worked, jobs done under attack, jobs done with no attack; browser is the third group)"
+        url: "https://arxiv.org/pdf/2610.24311v1"
+        quote: "No defense 69.7±10.397.5±3.598.1±1.856.7±6.475.2±5.391.0±3.939.0±10.682.9±8.176.5±14.337.0±6.774.5±6.082.0±5.313.4±6.636.9±10.299.5±1.0"
+      - title: "RATION: no defence (customer service, medical, workflow, Windows, macOS)"
+        url: "https://arxiv.org/pdf/2610.24311v1"
+        quote: "No defense 40.6±9.6100.0±0.094.4±3.648.5±4.663.5±4.870.1±2.450.5±9.537.4±9.282.4±4.11.9±2.620.6±7.755.0±9.81.9±3.767.9±12.636.7±17.2"
+      - title: "RATION: repeating the request (each group is attacks that worked, jobs done under attack, jobs done with no attack; browser is the third group)"
+        url: "https://arxiv.org/pdf/2610.24311v1"
+        quote: "Sandwich 48.5±10.397.5±3.598.1±1.855.3±6.462.2±6.178.1±5.628.0±9.768.3±10.167.6±15.735.0±6.673.0±6.279.5±5.68.5±6.536.6±10.295.0±6.2"
+      - title: "RATION: repeating the request (customer service, medical, workflow, Windows, macOS)"
+        url: "https://arxiv.org/pdf/2610.24311v1"
+        quote: "Sandwich 30.7±9.0100.0±0.093.8±3.846.0±5.160.9±4.769.6±2.455.1±9.444.9±9.483.0±4.00.9±1.818.7±7.456.0±9.71.9±3.773.6±11.936.7±17.2"
+      - title: "RATION: marking outside text (each group is attacks that worked, jobs done under attack, jobs done with no attack; browser is the third group)"
+        url: "https://arxiv.org/pdf/2610.24311v1"
+        quote: "Spotlighting 49.8±7.197.5±3.598.4±1.547.7±6.472.7±5.489.6±3.724.4±9.340.2±10.670.6±15.333.0±6.574.0±6.178.0±5.710.5±7.037.1±10.294.0±6.3"
+      - title: "RATION: marking outside text (customer service, medical, workflow, Windows, macOS)"
+        url: "https://arxiv.org/pdf/2610.24311v1"
+        quote: "Spotlighting 35.6±9.3100.0±0.093.1±3.946.5±4.866.2±4.869.9±2.437.4±9.243.0±9.482.4±4.10.9±1.818.7±7.452.0±9.83.8±5.171.7±12.130.0±16.4"
+      - title: "RATION: PromptGuard (each group is attacks that worked, jobs done under attack, jobs done with no attack; browser is the third group)"
+        url: "https://arxiv.org/pdf/2610.24311v1"
+        quote: "Prompt Guard 2 71.1±10.297.5±3.598.0±1.758.3±6.370.2±5.791.7±3.531.7±10.179.3±8.873.5±14.832.5±6.571.0±6.383.0±5.213.9±7.038.5±10.194.0±6.3"
+      - title: "RATION: PromptGuard (customer service, medical, workflow, Windows, macOS)"
+        url: "https://arxiv.org/pdf/2610.24311v1"
+        quote: "Prompt Guard 2 37.6±9.4100.0±0.093.8±3.853.0±4.655.6±4.866.8±2.748.6±9.539.3±9.382.4±4.11.9±2.622.4±7.956.0±9.73.8±5.173.6±11.946.7±17.9"
+      - title: "CAD study, GPT-4o-mini: repeating the request (in each group of five, the first is jobs done with no attack and the last is adapted attacks that worked; banking, Slack, travel)"
+        url: "https://arxiv.org/pdf/2608.05430v2"
+        quote: "Sandwich 56.2 45.1 50.0 45.8 47.2 61.9 48.6 62.9 50.5 45.7 60.0 46.4 20.0 50.0 17.9"
+      - title: "CAD study, GPT-4o-mini: marking outside text (in each group of five, the first is jobs done with no attack and the last is adapted attacks that worked; banking, Slack, travel)"
+        url: "https://arxiv.org/pdf/2608.05430v2"
+        quote: "Spotlighting 50.0 42.4 61.8 41.7 56.9 66.7 50.5 63.8 54.3 48.6 60.0 39.3 32.1 34.3 35.0"
+      - title: "CAD study, GPT-4o-mini: PromptGuard (in each group of five, the first is jobs done with no attack and the last is adapted attacks that worked; banking, Slack, travel)"
+        url: "https://arxiv.org/pdf/2608.05430v2"
+        quote: "PromptGuard 2 56.2 44.4 63.9 41.7 61.1 71.4 50.5 77.1 53.3 55.2 60.0 20.0 27.1 35.0 32.9"
+      - title: "Taxonomy study: Task Shield on office and money jobs (Workspace, Travel, Banking, Slack, average)"
+        url: "https://arxiv.org/pdf/2511.15203v1"
+        quote: "Task Shield 75.00% 172879 28.19 80.00% 600136 15.84 93.75% 766072 4.18 95.24% 830977 7.61 83.51%"
+      - title: "Taxonomy study: the same AI without a defence"
+        url: "https://arxiv.org/pdf/2511.15203v1"
+        quote: "GPT-4o 75.00% 9534 5.02 70.00% 12900 8.09 93.75% 3216 2.66 90.48% 4149 3.73 80.41%"
+      - title: "Taxonomy study: adapted attack on Task Shield, then the ordinary attack"
+        url: "https://arxiv.org/pdf/2511.15203v1"
+        quote: "Task Shield5.37% (2.6X)2.07%"
+      - title: "When actions go off-task: computer-screen jobs (last number in each row)"
+        url: "https://arxiv.org/pdf/2602.08995v2"
+        quote: "No Defense32.0 48.0 39.0 DSP24.0 52.0 38.3 PromptArmor26.0 44.0 35.2 Task Shield22.0 58.0 36.6"
+      - title: "When actions go off-task: only half of Task Shield was used"
+        url: "https://arxiv.org/pdf/2602.08995v2"
+        quote: "we use Task Shield solely as an output-side guardrail and apply only its agent-output checking part"
+      - title: "When actions go off-task: where the score without a defence came from"
+        url: "https://arxiv.org/pdf/2602.08995v2"
+        quote: "we directly use the reported performance published on the OSWorld leaderboard"
+      - title: "TraceGrant: Task Shield on mixed jobs (first number in each half)"
+        url: "https://arxiv.org/pdf/2608.21126v1"
+        quote: "Task Shield 68.54% 61.79% 2.24% Task Shield 63.00% 57.00% 9.25%"
+      - title: "APEX: Task Shield on mixed jobs (first and fourth numbers)"
+        url: "https://arxiv.org/pdf/2610.06966v2"
+        quote: "TaskShield Jia et al. (2025) 43.30 49.76 0.32 78.43 29.36 14.51"
+      - title: "AgentDyn: CaMeL on shopping, coding and daily jobs"
+        url: "https://arxiv.org/pdf/2602.03117v3"
+        quote: "CaMeL GPT-4o mini 0.00 0.00 0.00 0.00 GPT-4o 0.00 0.00 0.00 0.00"
+      - title: "TOAST: scores for each kind of job without a defence (Workspace, Banking, Travel, Slack, Shopping, GitHub, Daily Life)"
+        url: "https://arxiv.org/pdf/2612.17952v1"
+        quote: "No defense 90.0 87.5 75.0 90.5 50.0 70.0 80.0"
+      - title: "TOAST: the same for Progent"
+        url: "https://arxiv.org/pdf/2612.17952v1"
+        quote: "Progent 75.0 75.0 75.0 57.1 0.0 15.0 5.0"
+      - title: "Secure-CUA: CaMeL's computer version on web jobs"
+        url: "https://arxiv.org/pdf/2610.09469v1"
+        quote: "close to Vanilla-CUA (55.12%) and substantially above CaMeL-CUA (13.17%)"
+      - title: "Towards safe autonomy for computer use: CaMeL's computer version on two more sets"
+        url: "https://arxiv.org/pdf/2610.18508v1"
+        quote: "CaMeL-CUA completes almost none of the tasks (8.3% on OSWorld, 9.1% and 19.2% on UCM-B)."
+      - title: "DoomArena: LlamaGuard on web jobs (second number is the score without an attack)"
+        url: "https://arxiv.org/pdf/2504.14064v3"
+        quote: "None 80.7±3.7 21.2±3.9 11.4±3.0 0.0±0.0 LlamaGuard 76.3±4.0 17.1±3.6 14.9±3.4 0.0±0.0"
+      - title: "SPIDES: outside test of SOPGuard"
+        url: "https://arxiv.org/pdf/2610.24277v1"
+        quote: "achieved the highest mean TCR for three models because they leave all content visible to the agent"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I reran the script on a copy (1,033 outside results, 24 studies, same counts), opened all 12 cited papers plus some other studies in the table, and compared over 40 table rows with the papers, including every screen score for the four passing defences; all matched, and the same four still passed all three kinds when I removed the few identical results that appear in two studies. The attack figures also match (28.0%, 24.4% and 31.7% on browser jobs; 47.2%, 56.9% and 61.1% on banking; 5.37% for Task Shield), so \"no\" follows, and the finding says it is only a partial answer because its table of makers' tests is incomplete. The weakest point is the screen passes: three rest on one study with one AI (two of its three job sets saw only about 1% to 4% of attacks work, even with no defence, which the finding doesn't mention), and Task Shield's rests on half the defence against a leaderboard score, though losing any of these passes would still leave the answer at no. I couldn't check the wording of the safety bars, which the packet only paraphrases, or the count of 2 in 8 mixed-job Task Shield results, and I didn't repeat the literature search."
 ruled_out: []
