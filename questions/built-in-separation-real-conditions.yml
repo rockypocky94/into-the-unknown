@@ -1,0 +1,31 @@
+id: built-in-separation-real-conditions
+question: "In a working system, do the conditions behind such a safety proof really hold?"
+short: "Do the proofs' conditions hold in practice?"
+area: "Safety"
+parent: hidden-instructions-and-built-in-separation
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Not always. CaMeL's design keeps labels on outside text, but an outside team found that its program lost those labels at one step, so some false data got through. They call it a bug and told its makers. CaMeL's design has an argument for its safety, not a full proof. The makers of LLMbda proved things about the program that really runs, which closes that gap. But they say the developer must still label sources correctly. Two attacks got through, of 1,296. Both changed a file that the user had told the AI to follow, and the plan had marked that file's text as trusted."
+missing: "An outside check of all three conditions for one design that also has a proof. LLMbda is the best place to start, but its paper gives no link to its code, so we don't know whether outsiders can check it."
+why_unknown: "A proof is about a description of a system. People usually test whether attacks work, not whether each condition behind the proof is true."
+settled_by: "This is big because it needs a careful check of a whole program, and the design must first be shown to have a sound proof that text it reads can't add an action. Take one such design and check three conditions, one at a time: each text gets the label of its true source; the program does what the proof describes; and outside text is marked as trusted only when the user asked the AI to follow it. The answer for that design is yes if people who didn't make it checked all three and found no failure left in the newest version, no if any one is shown to fail in the newest version, and unclear if any is unchecked. Each condition could be its own smaller question. Also say whether the same design still does nearly all its usual work, by the bar in hidden-instructions-and-lost-work. Attack no live system and copy no attack text."
+
+sources:
+  - title: "Agent data injection attacks are realistic threats to AI agents"
+    url: "https://arxiv.org/pdf/2607.05120v1"
+  - title: "The LLMbda calculus: AI agents, conversations, and information flow"
+    url: "https://arxiv.org/pdf/2602.20064v2"
+  - title: "Defeating prompt injections by design (CaMeL)"
+    url: "https://arxiv.org/pdf/2503.18813v2"
+
+findings: []
+ruled_out: []

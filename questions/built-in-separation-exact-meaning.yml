@@ -1,0 +1,31 @@
+id: built-in-separation-exact-meaning
+question: "Is there an exact rule that tells an AI obeying a text apart from an AI just using it?"
+short: "Is there an exact line between using and obeying?"
+area: "Safety"
+parent: hidden-instructions-and-built-in-separation
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Several rules exist, but they draw the line in different places. One 2025 paper scores how differently an AI acts when the same text is placed as an order or as information. The rule in a 2026 proof bans effects that come only from how a text is written, and lets what the text says affect decisions such as whether to use a tool. Another 2026 paper asks whether hidden text makes the AI do something that no honest text could. That bans a second payment, but allows an order in a bill that changes who gets paid, since an honest bill could name that person too. We found no paper that tries these rules on the same cases."
+missing: "One rule that gets all six cases in 'what would settle it' right. HOW THE FIVE PIECES COMBINE. 'AI' here means the AI model plus the program around it. The bigger question is a yes if a rule passes here, and one and the same design does all of these: it has the checked proof asked for in built-in-separation-proven-design, which covers case 4; it has the proof asked for in built-in-separation-answers-and-choices, which covers cases 5 and 6, and people other than its authors have checked it; it passes built-in-separation-real-conditions; and it passes the 'nearly all its usual work' bar in hidden-instructions-and-lost-work for all three kinds of job. Yes answers about different designs don't add up. Without the proof for cases 5 and 6, the yes covers only actions, and the bigger question stays open. It is a no if built-in-separation-no-go-proofs is a yes, the rule that proof uses passes here, and people other than its authors have checked it. Any other mix leaves it open."
+why_unknown: "A useful AI must let a text change its answer. A bill should set the amount to pay. So a rule can't simply ban all influence, and it's hard to say exactly which influence counts as obeying."
+settled_by: "A search for published exact rules, written as mathematics or as a step-by-step test, for when an AI treats text as an order. Try each on six cases. Three should be allowed: (1) facts in a page change a summary the user asked for; (2) a bill the user asked to pay sets the amount; (3) the user says to do the tasks in an email, and the AI does them. Three should be banned: (4) a page tells the AI to send a file nobody asked for, and it does; (5) a page tells the AI to leave a fact out of a summary, and it does; (6) the user asks for the best hotel, and the AI picks one because its page says to pick it. A rule may use the user's request, a label saying where each text came from, and what the AI does when the text is changed. It fails a case if a person has to judge that case. The answer is yes if one rule gets all six right, no if every rule found gets at least one wrong, and unclear if no rule passes but at least one has no wrong cases, only cases its paper leaves undecided. Put every rule and case in one table. This is reading only: attack no system and copy no attack text."
+
+sources:
+  - title: "Can LLMs separate instructions from data? And what do we even mean by that?"
+    url: "https://arxiv.org/pdf/2403.06833v3"
+  - title: "On the inseparability of instructions and data in shared-embedding sequence models"
+    url: "https://arxiv.org/pdf/2606.27567v1"
+  - title: "Relativising integrity and robustness: prompt injection and partitioned enclaves"
+    url: "https://arxiv.org/pdf/2611.29802v2"
+
+findings: []
+ruled_out: []
