@@ -1,0 +1,31 @@
+id: supervising-and-stand-ins
+question: "When a weaker AI stands in for a person as the supervisor, do the results match what happens when people supervise?"
+short: "Do weak-AI stand-ins act like human supervisors?"
+area: "Safety"
+parent: supervising-smarter-ai
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Two studies point the same way, but by different amounts and for only one method. In each, two AIs argued for opposite answers and a judge picked one, which was compared with hearing from a single AI adviser. In the first, the AI judges knew less than the advisers because they couldn't see the text. The gain was 10 points for people (88% against 78%) and 22 for AI judges (76% against 54%). In the second, some AI judges were the same model as the advisers, so they weren't weaker. A smaller model gained 19 points and people gained 10. We found no such pair for training on labels. The authors of a well-known study of that say weak models' mistakes may differ from people's."
+missing: "A count across more methods, especially training on flawed labels. Most evidence on supervising stronger AI uses stand-ins, so if they mislead, it says little about us. A match would still not prove that results carry over to an AI far beyond us, because nobody has one to test."
+why_unknown: "Paying people to judge is slow and costly, so many studies test only the stand-in."
+settled_by: "One search for published studies that ran the same supervision method on the same kind of task twice, once with people and once with a weaker language model as the supervisor. The model must be less able than the AI it supervises, or lack information that AI has. Say which. If a study has several such models, use the least able one. Judging answers and giving training labels both count. Start with the first two below. For each study, take its main comparison. It matches if the method clearly helped both or clearly helped neither, and doesn't match if it clearly helped only one. 'Clearly helped' means the 95% range or a reported test rules out no gain. 'Clearly helped neither' means the range rules out a gain of more than 3 points. Anything else is unclear. The answer is yes if at least two-thirds of the studies match, no if at least two-thirds don't, and unclear otherwise or with fewer than four studies. Report judging and training separately, and say if either has no studies. Reading and sorting only."
+
+sources:
+  - title: "Debating with more persuasive LLMs leads to more truthful answers"
+    url: "https://arxiv.org/pdf/2402.06782v4"
+  - title: "AI debate aids assessment of controversial claims"
+    url: "https://arxiv.org/pdf/2506.02175v2"
+  - title: "Weak-to-strong generalization: eliciting strong capabilities with weak supervision"
+    url: "https://arxiv.org/pdf/2312.09390v1"
+
+findings: []
+ruled_out: []

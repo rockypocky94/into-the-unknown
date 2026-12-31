@@ -1,0 +1,31 @@
+id: supervising-and-helped-judges
+question: "When an AI is right more often than people, do people who get AI help judge its answers better than they would by simply trusting it?"
+short: "Do people with AI help beat just trusting the AI?"
+area: "Safety"
+parent: supervising-smarter-ai
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "The results disagree. In a 2022 study, people chatting with an unreliable AI beat both the AI alone and themselves without help. A 2025 study using similar methods found the opposite: helped people were right 71% of the time and the AI alone 75%. Its authors think people in the 2022 study often knew things the AI didn't, an edge that shrinks as AI improves. Another study had people judge AI critiques of AI answers. In most of its comparisons, they were a few points more accurate than the AI."
+missing: "A count across studies that compares helped people with the AI alone. Many studies leave this comparison out. If helped people do no better than the AI, their judgement adds nothing that training could use."
+why_unknown: "In many studies the AI is told to argue for a wrong answer half the time, so nobody can see what plain trust would have scored."
+settled_by: "One search for published studies where people judged a language model's answers with AI help, starting with the three below. Count a study only if there is an answer key, the AI alone was right more often than people alone, and it reports the AI's own score. Count each study once, by its average over all its questions. It is a yes if helped people beat the AI alone and the 95% range is above zero. It is a no if they did worse, or if the range rules out a gain of more than 3 points. Anything else is unclear. The answer is yes if at least two-thirds of the studies say yes, no if at least two-thirds say no, and unclear otherwise or with fewer than four studies. Report separately the studies where people held facts the AI lacked, or the AI held a text that people couldn't see. Reading and sorting only."
+
+sources:
+  - title: "Measuring progress on scalable oversight for large language models"
+    url: "https://arxiv.org/pdf/2211.03540v2"
+  - title: "Confirmation bias: a challenge for scalable oversight"
+    url: "https://arxiv.org/pdf/2507.19486v1"
+  - title: "Scalable oversight for superhuman AI via recursive self-critiquing"
+    url: "https://arxiv.org/pdf/2502.04675v4"
+
+findings: []
+ruled_out: []

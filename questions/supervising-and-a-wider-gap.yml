@@ -1,0 +1,29 @@
+id: supervising-and-a-wider-gap
+question: "As an AI gets further ahead of its supervisor, does supervision get weaker, and does a chain of AIs, each a little stronger than the last, prevent that?"
+short: "Does supervision fade as the AI pulls ahead?"
+area: "Safety"
+parent: supervising-smarter-ai
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "It varies by task. When weak models trained stronger ones on chess puzzles, less of the strong model's ability came through as the gap grew, and going up in small steps helped. On language tasks a wider gap did no such harm, and small steps helped only a little. On judging chat replies, small steps didn't help. Another study used measured results from four games between AIs to estimate how often a much weaker supervisor would win, even with the best chain of steps. In three games the estimates were between 9.4% and 13.5%. In the fourth, a debate, it was 51.7%, when guessing would give 50%. In general, the chances fell as the gap grew."
+missing: "Tests with people as the first supervisor, tests on long jobs instead of single answers, chains of several steps outside chess, and a wide enough range of gaps to show a trend. Today's gaps only tell us about tomorrow's if the trend is known."
+why_unknown: "No AI is broadly far beyond us yet, so the gap has to be imitated. Each extra step in a chain also means training or testing another model."
+settled_by: "This is big, so split it first: judging answers, training on labels and watching long jobs need separate tests, and so do one big jump and a chain. Search for published results before running anything new. In each test, keep the supervisor fixed and use at least three AIs of growing strength. Measure how much of the strongest AI's ability comes through, or how often the supervisor is right. Give two separate answers, one for a direct jump and one for a chain. For each task, 'holds' means the result at the widest gap is no more than 5 points below the narrowest. 'Fades' means it drops further. If the spread between runs could change that, it is unclear. Each answer is whichever result at least two-thirds of the tasks share, across at least four tasks, and unclear otherwise. Say which methods held best, whether any test began with people, and how wide the widest gap was. The answer doesn't reach past that gap. Reading and sorting only, unless a maintainer agrees to a test."
+
+sources:
+  - title: "Weak-to-strong generalization: eliciting strong capabilities with weak supervision"
+    url: "https://arxiv.org/pdf/2312.09390v1"
+  - title: "Scaling laws for scalable oversight"
+    url: "https://arxiv.org/pdf/2504.18530v3"
+
+findings: []
+ruled_out: []
