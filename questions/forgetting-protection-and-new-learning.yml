@@ -6,7 +6,7 @@ parent: forgetting-and-later-learning
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: low
 
-known: "Protection holds the model back, gives part of the training to old material, or keeps updates in separate parts, so it may cost some learning. Early numbers differ by method. In one study on Llama3-8B with four tasks, the score on each task right after learning it averaged 60.60 with no protection, 56.57 with a limit on changing important parts (93%), 57.30 with a method that blocks harmful changes using stored old examples (95%), 53.35 with separate parts kept at right angles (88%), and 61.16 with the paper's own method (101%). In a study with 100 small sets of questions, a limit on changing important parts learned 86.0%, 89.2% and 99.0% of each set right after training on it, on three data sets, against 97.4%, 96.0% and 97.9% with no protection. The first of these varied a lot between runs (spread 15.1). Practice on examples the model wrote itself (99.8%, 99.4% and 100.0%) and separate parts (99.9%, 99.8% and 99.9%) did better than no protection. But no protection was already near the top score there, which hides any cost. In another study, a strong limit on changes held back learning of later tasks, while a mild one did not. In a study with 113 monthly updates of web text, sharing training equally over all past months made the newest month clearly worse learned than giving it half the training."
-missing: "This piece uses each series' own updates as the new material, and mostly short series, so it can't show what protection does to learning of unrelated material after 100 updates. That is forgetting-protection-after-many-updates, which this piece helps with at larger model sizes. How the pieces of forgetting-and-later-learning combine: the bigger question's ratio (protected model after 100 updates against the fresh model) is exactly the ratio in forgetting-long-training-and-learning (plain model after 100 updates against the fresh model) times the ratio in forgetting-protection-after-many-updates (protected against plain, both after 100 updates). If both are at least 97.5% for one method, that method passes at 95.06% or more for the small model tested. A no on one ratio alone doesn't settle it, because the second can be above 100%. Then use the direct comparison with the starting copy in forgetting-protection-after-many-updates: at least 95% leans yes, below 90% for every method leans no, and anything else is unclear. forgetting-wear-and-model-size says whether the first ratio may carry over to larger models. Nothing here tests the second one at those sizes after 100 updates. If this piece finds that every method costs a lot early on, the second ratio leans below 95% too, unless the cost shrinks later. Only the bigger question's own run, at 1 billion and 7 billion parameters, can give a firm yes."
+known: "Mostly not, in short series and with the right setting. By this question's rule, a limit on changing important parts (EWC) learned new updates at least 97.5% as well as no protection in 15 of 18 studies, and practice on stored old examples did in 19 of 22, with models of up to 14 billion parameters. But a low cost doesn't mean good protection: a weak limit may protect little, and a strong one can clearly slow new learning. Protection holds the model back, gives part of the training to old material, or keeps updates in separate parts, so it may cost some learning. Early numbers differ by method. In one study on Llama3-8B with four tasks, the score on each task right after learning it averaged 60.60 with no protection, 56.57 with a limit on changing important parts (93%), 57.30 with a method that blocks harmful changes using stored old examples (95%), 53.35 with separate parts kept at right angles (88%), and 61.16 with the paper's own method (101%). In a study with 100 small sets of questions, a limit on changing important parts learned 86.0%, 89.2% and 99.0% of each set right after training on it, on three data sets, against 97.4%, 96.0% and 97.9% with no protection. The first of these varied a lot between runs (spread 15.1). Practice on examples the model wrote itself (99.8%, 99.4% and 100.0%) and separate parts (99.9%, 99.8% and 99.9%) did better than no protection. But no protection was already near the top score there, which hides any cost. In another study, a strong limit on changes held back learning of later tasks, while a mild one did not. In a study with 113 monthly updates of web text, sharing training equally over all past months made the newest month clearly worse learned than giving it half the training."
+missing: "Whether one setting of one method both protects well and costs little, since the rule here looks only at the cost. Whether it holds for models above 14 billion parameters, and for long series: most studies had 4 to 40 updates. More studies that print the score right after learning would help, as we had to work it out for many. This piece uses each series' own updates as the new material, and mostly short series, so it can't show what protection does to learning of unrelated material after 100 updates. That is forgetting-protection-after-many-updates, which this piece helps with at larger model sizes. How the pieces of forgetting-and-later-learning combine: the bigger question's ratio (protected model after 100 updates against the fresh model) is exactly the ratio in forgetting-long-training-and-learning (plain model after 100 updates against the fresh model) times the ratio in forgetting-protection-after-many-updates (protected against plain, both after 100 updates). If both are at least 97.5% for one method, that method passes at 95.06% or more for the small model tested. A no on one ratio alone doesn't settle it, because the second can be above 100%. Then use the direct comparison with the starting copy in forgetting-protection-after-many-updates: at least 95% leans yes, below 90% for every method leans no, and anything else is unclear. forgetting-wear-and-model-size says whether the first ratio may carry over to larger models. Nothing here tests the second one at those sizes after 100 updates. If this piece finds that every method costs a lot early on, the second ratio leans below 95% too, unless the cost shrinks later. Only the bigger question's own run, at 1 billion and 7 billion parameters, can give a firm yes."
 why_unknown: "Most studies report the final average over all tasks, which mixes how well each task was learned with how much was forgotten. The score right after learning each task is often only in an appendix, or not given."
 settled_by: "One search for studies of language models with at least 4 updates in a row that report the score on each update right after learning it, for no protection and for at least one named protection method, with the same training per update. For each study and method, divide the average score right after learning by that of no protection, using the gain from before learning where the study gives the score before. Leave out comparisons where no protection already scores above 95% of the highest possible score, since a ceiling hides any cost. A method counts if it appears in at least three independent studies left after that. It costs little if the result is at least 97.5% in at least three quarters of its studies, and a lot if it is below 95% in at least three quarters. Yes: at least one method costs little. No: every method that counts costs a lot. Anything else, or no method with three studies, is unclear. Name the methods that cost little, and the largest model in their studies."
 
@@ -29,5 +29,125 @@ sources:
   - title: "TiC-LM: a web-scale benchmark for time-continual LLM pretraining"
     url: "https://arxiv.org/pdf/2504.02107v3"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Yes, by the question's rule. In short series of updates (4 to 40 in most studies), at least two kinds of protection usually learned each new update about as well as no protection. A limit on changing important parts (EWC) reached at least 97.5% in 15 of 18 studies, and practice on stored old examples (replay) in 19 of 22. The largest model in both groups has 14 billion parameters. On that model EWC reached 99.4%, but replay only 92.5%. A low cost doesn't mean good protection: EWC can cost little because it is set too weak to protect much, and in some studies a stronger setting clearly slowed new learning. In most of the studies we worked out the score right after learning from the final score and the forgetting, because the paper doesn't print it."
+    notes: |
+      How we applied the rule, the same way for every study:
+      - No protection means plain training on one update after another, of the same kind (all of the model, or a small add-on called LoRA). Where a paper trained the two differently, we left the comparison out.
+      - We used only runs that the authors seem to have done themselves, and counted papers from one team that share runs as one study.
+      - Each study gives one number per method: the average score right after learning with the method, divided by the same average with no protection, over all the study's models and orders. We took off the score before learning where the paper gives it.
+      - If a study tried several strengths, we used the one with the best final score.
+      - Many papers give the final average and the average change since learning ("backward transfer"). Together these give the average score right after learning exactly, apart from rounding. Studies marked * were worked out this way, at least in part.
+
+      Methods in at least three studies (percent of no protection):
+      - EWC, a limit on changing important parts: 18 studies, 15 at 97.5% or more, 2 below 95%. Costs little.
+      - Replay, practice on stored old examples: 22 studies, 19 at 97.5% or more, 2 below 95%. Costs little.
+      - A-GEM, which adjusts each step so it doesn't hurt stored old examples: 6 of 6. Costs little. Largest model 8 billion.
+      - L2, a limit on moving away from the earlier model: 3 of 3. Costs little, but on the smallest number of studies allowed. Largest model 7 billion.
+      - O-LoRA, small parts kept at right angles: 16 studies, 11 at 97.5% or more, 3 below 95%. Neither.
+      - GEM, an older form of A-GEM: 5 studies, 3 and 1. Neither.
+      - LwF, copying the earlier model's answers: 8 studies, 4 and 4. Neither.
+      - DER++, practice on old examples and old outputs: 4 studies, 2 and 1. Neither.
+
+      The numbers, study by study:
+      - SLoRA (ACL 2026, 8 billion, 4 updates): EWC 81.7, GEM 85.0, O-LoRA 67.1.
+      - CoLES (arXiv 2612.40958, up to 4 billion, 6): EWC 90.1, replay 99.2, O-LoRA 90.1*, LwF 94.2.
+      - RoBERTa study (2612.31557, 4 and 15): EWC 99.6, replay 100.9, O-LoRA 99.5.
+      - SAE study (2606.26629, 8 and 9 billion, 8 and 10): EWC 98.7, replay 102.1, O-LoRA 100.8.
+      - TSR (2607.15587, 0.5 and 7 billion, 8): EWC 101.8, replay 101.1, A-GEM 101.5, O-LoRA 99.5, LwF 101.2, DER++ 61.6.
+      - Qwen3-8B study (2609.23594, 4): EWC 99.8, replay 99.8, O-LoRA 100.4*, LwF 98.5.
+      - Long-tail study (2404.02754, BERT, thousands of tiny updates): EWC 100.0, replay 99.1, A-GEM 100.0, DER++ 99.8.
+      - I-LoRA (2402.18865, 7 billion, 8): EWC 129.0, replay 115.4, A-GEM 106.2, GEM 98.1.
+      - TILA (2611.11684, 8 billion, 8): A-GEM 98.5.
+      - SPARTA (ACL 2026, up to 8 billion, 4 to 15): replay 101.4, O-LoRA 85.1.
+      - TRACE (2310.06762, 7 and 13 billion, 8): replay 96.2.
+      - Muon study (2609.24678, T5): O-LoRA 97.8.
+      - PIECE and SVC, one team (2511.15375 and 2610.11076, 2 to 14 billion, 8)*: EWC 98.9, replay 91.8, GEM 98.4, LwF 79.9, O-LoRA 95.6. For the 14 billion model alone: EWC 99.4, replay 92.5.
+      - SEEKR (2411.06171, 7 billion, 8)*: EWC 99.5, replay 102.8, LwF 82.7, DER++ 102.3.
+      - TreeLoRA (2506.10355, 1 to 7 billion, 8)*: O-LoRA 98.5.
+      - SSR (2403.01244, 7 billion, 5 and 10)*: EWC 100.1, replay 99.6, L2 98.2.
+      - DOC (2509.23893, 7 billion, 4 and 15)*: EWC 98.9, replay 99.5, O-LoRA 100.3, LwF 99.5.
+      - SETA team (2606.07500 and 2601.17616, up to 8 billion, 4 to 15)*: EWC 100.3, GEM 97.3, O-LoRA 100.1.
+      - CoSi (2612.47477, 8 billion, 11)*: EWC 106.2, replay 94.7, O-LoRA 96.1, LwF 104.0, DER++ 96.7.
+      - MedCL-Bench (2603.16738, T5, 10)*: EWC 102.6, replay 99.9, A-GEM 105.2, L2 105.8, GEM 106.7.
+      - CITB (2310.14510, small T5, 19 and 38)*: EWC 123.8, replay 132.2, A-GEM 124.4, L2 106.6.
+      - FOREVER and AIMMerging, one team (2601.03938 and 2509.17348, up to 0.8 billion, 5 and 15)*: EWC 116.6, replay 116.8, O-LoRA 119.6.
+      - SAPT (2401.08295, T5, 15)*: replay 117.0, O-LoRA 107.4.
+      - TSS (2310.09436, BART, 40)*: EWC 96.3. The paper doesn't clearly say whether plain training changed the same parts of the model.
+      - RGD (2411.11932, 0.5 to 13 billion, 15)*: replay 98.8.
+      - OPR (2605.29495, 7 and 8 billion, 8)*: replay 98.8.
+      - LAPS (2609.32499, 1.7 to 8 billion, 8)*: replay 100.8, LwF 64.5.
+      - MOPD (2611.02746, 1.5 billion, 5)*: replay 102.2.
+      - EOUPCT (2609.30935, 2 to 9 billion, 15)*: O-LoRA 99.9.
+
+      Does the yes hold if we count differently? Yes, in each of these checks:
+      - Only studies that print the score right after learning: EWC 6 of 8 (exactly at the line), replay 8 of 9, A-GEM 4 of 4.
+      - Without taking off the score before learning, or averaging the percentages instead of the scores: the same counts for EWC and replay.
+      - Without four studies where plain training did badly and most methods beat it by a wide margin (I-LoRA, CITB, FOREVER, SAPT): EWC 12 of 15, replay 15 of 18, A-GEM 4 of 4.
+      - Leaving out any one study: EWC, replay and A-GEM still pass.
+      - If practice on old examples is not "the same training", because it adds extra examples: replay drops out, and EWC still passes.
+
+      Reasons for caution:
+      - Studies that disagree with the yes for EWC are not weak ones: 81.7% in SLoRA and 90.1% in CoLES, both with scores printed right after learning.
+      - Replay missed the line on the largest model (92.5%). The largest model where replay reached 97.5% in its study has 13 billion parameters (RGD).
+      - Strength matters. In the SAE study, a weak EWC setting kept new learning but still forgot, and a strong one stopped forgetting but learned new tasks far worse. CoLES saw the same pattern. The rule asks only about the cost, not whether one setting gives both.
+      - These are averages. A method can learn early updates well and later ones worse.
+      - Many of these studies use the same few sets of tasks (often one called TRACE), so they are less independent than the count suggests.
+      - Scores above 100% often mean plain training had stopped learning well, not that protection helps in general.
+      - The scores right after learning are printed in only 8 of the 18 EWC studies and 9 of the 22 replay studies. The rest depend on our calculation.
+      - Leaving out unfair comparisons was our choice. It helps EWC: TreeLoRA's 95.4% is left out. Counting it gives 15 of 19, still a yes.
+      - We kept TSS, although it doesn't clearly say which parts plain training changed.
+      - We typed the numbers in from the papers' tables. They are all in table.csv in the results folder, with the table each came from, and build.py repeats the counts.
+
+      Left out: the study of 100 small sets of questions already listed here, because no protection scored 96.0% to 97.9%, above the 95% limit. Series of three updates. Tables copied from other papers. Results shown only as images. Unfair comparisons, such as O-LoRA in MedCL-Bench, which trains about 2.5 million numbers against 222 million for plain training. For the same reason we left out EWC and GEM in TreeLoRA (all of the model, against LoRA, and with fewer passes; EWC scored 95.4%, and counting it gives 15 of 19), O-LoRA in SEEKR (LoRA against all of the model; 87.8%), several methods in TILA, and L2P everywhere, which trains only short prompts. SAPT, a method with separate small parts, then had only two studies. TiC-LM, which doesn't use a score of this kind. Studies that give only final scores.
+
+      Where we looked, on 2026-12-31: seven web searches, several aimed at the last six months, and a scan of the full text of about 150 papers saved during earlier searches in this project, including their appendices, for scores right after learning and backward transfer. We couldn't open two papers on openreview.net or one on proceedings.neurips.cc ("Learn more, but bother less"). Other studies may exist.
+    settles: "It meets the yes rule: at least one method appears in three or more independent studies and reaches at least 97.5% in at least three quarters of them. EWC does so in 15 of 18 (83%) and replay in 19 of 22 (86%), with models up to Qwen3-14B. A-GEM (6 of 6, up to 8 billion parameters) and L2 (3 of 3, up to 7 billion) also pass."
+    results: results/forgetting-protection-and-new-learning/191
+    rerun: "python3 results/forgetting-protection-and-new-learning/191/build.py"
+    sources:
+      - title: "PIECE, table 1, Qwen3-14B with no protection (three orders: code score, final average, change since learning)"
+        url: "https://arxiv.org/pdf/2511.15375v2"
+        quote: "SeqFT 57.93 47.50 -6.4262.8043.31 -9.55 58.54 43.97 -10.67"
+      - title: "PIECE, table 1, Qwen3-14B with EWC"
+        url: "https://arxiv.org/pdf/2511.15375v2"
+        quote: "EWC 58.54 47.22 -6.67 60.98 40.55 -12.45 54.88 47.12 -6.51"
+      - title: "PIECE, table 1, Qwen3-14B with replay"
+        url: "https://arxiv.org/pdf/2511.15375v2"
+        quote: "replay 51.83 47.82 -2.4062.8049.96 -1.08 53.05 49.371.29"
+      - title: "RoBERTa study, table 3, no protection (score right after learning, then final, for 3, 4 and 15 updates)"
+        url: "https://arxiv.org/pdf/2612.31557v1"
+        quote: "Sequential 87.43 78.36 80.68 75.26 65.26 53.80"
+      - title: "RoBERTa study, table 3, EWC"
+        url: "https://arxiv.org/pdf/2612.31557v1"
+        quote: "EWC 86.48 85.22 80.41 78.55 64.92 62.13"
+      - title: "RoBERTa study, table 3, replay"
+        url: "https://arxiv.org/pdf/2612.31557v1"
+        quote: "Replay (stores data) 87.56 85.60 80.62 78.12 66.70 66.66"
+      - title: "Qwen3-8B study, EWC (final, right after learning, change, forgetting)"
+        url: "https://arxiv.org/pdf/2609.23594v1"
+        quote: "EWC 80.87 82.04 -1.56 1.59"
+      - title: "Qwen3-8B study, no protection"
+        url: "https://arxiv.org/pdf/2609.23594v1"
+        quote: "Seq-LoRA 79.6882.24-3.42 3.47"
+      - title: "TILA, A-GEM (first number is the average right after learning)"
+        url: "https://arxiv.org/pdf/2611.11684v1"
+        quote: "A-GEM50.61 ±0.14 46.66±0.12 4.51 11.15 4.27 17.32"
+      - title: "TILA, no protection"
+        url: "https://arxiv.org/pdf/2611.11684v1"
+        quote: "Seq-Train51.37 ±0.13 45.43±0.11 6.79 22.46 7.42 18.55"
+      - title: "SLoRA, table 6, a study that disagrees (last number is the average right after learning, and the gap to no protection)"
+        url: "https://aclanthology.org/2026.acl-long.247.pdf"
+        quote: "EWC 50.20 (-5.55) 68.95 (-1.41) 50.78 (-4.96) 56.35 (-4.20) 56.57 (-4.03)"
+      - title: "SAE study, on weak and strong settings of EWC"
+        url: "https://arxiv.org/pdf/2606.26629v2"
+        quote: "whereas a penalty strong enough to nearly eliminate this loss impairs the learning of new tasks far below the level of unprotected fine-tuning"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I reran build.py on a copy (same output) and compared the table with the papers: most rows by script (not TreeLoRA's numbers, which the script couldn't read), and by eye the EWC and replay rows of about 15 studies (among them SLoRA, CoLES, RoBERTa, SAE, TSR, Qwen3-8B, long-tail, I-LoRA, PIECE and SVC, SEEKR, CITB and MedCL-Bench). The averaging formulas in PIECE, SVC, MedCL-Bench, CITB and CoSi fit the worked-out scores, the TreeLoRA exclusion is justified (its EWC trains without LoRA), and I found one harmless typing slip (FOREVER SuperNI replay pairs 34.7 from one row with -14.1 from another; the paper's row is 34.6 and -14.1). The \"yes\" follows from the rule and also holds through A-GEM (6 of 6), but the search missed at least one fitting study, arXiv 2612.30544 (Table 1, BERT and Qwen3, 4 to 15 updates), where I work out EWC at about 96% of plain training, making EWC 15 of 19, still a pass. The weakest point is that EWC margin: with TreeLoRA counted too it is 15 of 20, exactly at the line, and one more study below 97.5% would then fail EWC; also, the LLaMA-2 half of the SETA table (2606.07500) is left out without a stated reason, and adding it would lift GEM to 4 of 5, so \"GEM: neither\" is not firm."
 ruled_out: []

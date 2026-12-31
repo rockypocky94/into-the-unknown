@@ -1,0 +1,114 @@
+364 rows, 338 counted, 29 studies
+
+MAIN COUNT
+method   studies  >=97.5%  <95%  result
+EWC           18       15     2  costs little
+replay        22       19     2  costs little
+A-GEM          6        6     0  costs little
+L2             3        3     0  costs little
+O-LoRA        16       11     3  neither
+GEM            5        3     1  neither
+LwF            8        4     4  neither
+DER++          4        2     1  neither
+
+Percent of no protection, study by study
+  SLoRA (printed): EWC 81.7, O-LoRA 67.1, GEM 85.0
+  CoLES (printed, worked out): EWC 90.1, replay 99.2, O-LoRA 90.1, LwF 94.2
+  CoSi (worked out): EWC 106.2, replay 94.7, O-LoRA 96.1, LwF 104.0, DER++ 96.7
+  RoBERTa study (printed): EWC 99.6, replay 100.9, O-LoRA 99.5
+  SAE study (printed): EWC 98.7, replay 102.1, O-LoRA 100.8
+  MedCL-Bench (worked out): EWC 102.6, replay 99.9, A-GEM 105.2, L2 105.8, GEM 106.7
+  TreeLoRA (worked out): O-LoRA 98.5
+  SEEKR (worked out): EWC 99.5, replay 102.8, LwF 82.7, DER++ 102.3
+  PIECE and SVC (worked out): EWC 98.9, replay 91.8, O-LoRA 95.6, GEM 98.4, LwF 79.9
+  SSR (worked out): EWC 100.1, replay 99.6, L2 98.2
+  FOREVER and AIMMerging (worked out): EWC 116.6, replay 116.8, O-LoRA 119.6
+  TSR (printed): EWC 101.8, replay 101.1, A-GEM 101.5, O-LoRA 99.5, LwF 101.2, DER++ 61.6
+  Qwen3-8B study (printed, worked out): EWC 99.8, replay 99.8, O-LoRA 100.4, LwF 98.5
+  I-LoRA (printed): EWC 129.0, replay 115.4, A-GEM 106.2, GEM 98.1
+  SETA team (worked out): EWC 100.3, O-LoRA 100.1, GEM 97.3
+  DOC (worked out): EWC 98.9, replay 99.5, O-LoRA 100.3, LwF 99.5
+  Long-tail study (printed): EWC 100.0, replay 99.1, A-GEM 100.0, DER++ 99.8
+  CITB (worked out): EWC 123.8, replay 132.2, A-GEM 124.4, L2 106.6
+  SAPT (worked out): replay 117.0, O-LoRA 107.4
+  Muon study (printed): O-LoRA 97.8
+  SPARTA (printed): replay 101.4, O-LoRA 85.1
+  RGD (worked out): replay 98.8
+  OPR (worked out): replay 98.8
+  LAPS (worked out): replay 100.8, LwF 64.5
+  TRACE (printed): replay 96.2
+  EOUPCT (worked out): O-LoRA 99.9
+  TILA (printed): A-GEM 98.5
+  TSS (worked out): EWC 96.3
+  MOPD (worked out): replay 102.2
+
+Largest model (billion parameters) for each method, and in studies where it reached 97.5%
+  EWC: 14, 14
+  replay: 14, 13
+  A-GEM: 8, 8
+  L2: 7, 7
+  O-LoRA: 14, 9
+  GEM: 14, 14
+  LwF: 14, 8
+  DER++: 8, 7
+Qwen3-14B alone: EWC 99.4, replay 92.5, O-LoRA 106.8, GEM 92.1, LwF 75.2
+
+ONLY SCORES PRINTED IN THE PAPER
+method   studies  >=97.5%  <95%  result
+EWC            8        6     2  costs little
+replay         9        8     0  costs little
+A-GEM          4        4     0  costs little
+L2             0        0     0  too few studies
+O-LoRA         7        5     2  neither
+GEM            2        1     1  too few studies
+LwF            3        2     1  neither
+DER++          2        1     1  too few studies
+
+WITHOUT TAKING OFF THE SCORE BEFORE LEARNING
+method   studies  >=97.5%  <95%  result
+EWC           18       15     2  costs little
+replay        22       19     2  costs little
+A-GEM          6        6     0  costs little
+L2             3        3     0  costs little
+O-LoRA        16       11     3  neither
+GEM            5        3     1  neither
+LwF            8        4     3  neither
+DER++          4        2     1  neither
+
+AVERAGING THE PERCENTAGES INSTEAD OF THE SCORES
+method   studies  >=97.5%  <95%  result
+EWC           18       15     2  costs little
+replay        22       19     2  costs little
+A-GEM          6        6     0  costs little
+L2             3        3     0  costs little
+O-LoRA        16       10     3  neither
+GEM            5        3     1  neither
+LwF            8        4     4  neither
+DER++          4        2     1  neither
+
+WITHOUT FOUR STUDIES WHERE PLAIN TRAINING DID BADLY
+method   studies  >=97.5%  <95%  result
+EWC           15       12     2  costs little
+replay        18       15     2  costs little
+A-GEM          4        4     0  costs little
+L2             2        2     0  too few studies
+O-LoRA        14        9     3  neither
+GEM            4        2     1  neither
+LwF            8        4     4  neither
+DER++          4        2     1  neither
+
+COUNTING TREELORA'S EWC TOO
+method   studies  >=97.5%  <95%  result
+EWC           19       15     2  costs little
+replay        22       19     2  costs little
+A-GEM          6        6     0  costs little
+L2             3        3     0  costs little
+O-LoRA        16       11     3  neither
+GEM            5        3     1  neither
+LwF            8        4     4  neither
+DER++          4        2     1  neither
+
+LEAVING OUT ANY ONE STUDY
+  EWC: still costs little each time
+  replay: still costs little each time
+  A-GEM: still costs little each time
