@@ -1,0 +1,31 @@
+id: explanations-and-worked-through-causes
+question: "Does a model's reasoning show a cause more reliably when the model has to work through it, and does that hold for new models and other kinds of job?"
+short: "Are causes shown more when they take work to use?"
+area: "Reasoning"
+parent: explanations-across-jobs-and-models
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Mostly yes on hard exam and maths questions. With Claude and Qwen 3 on maths, clues too hard to use without written reasoning almost always left visible steps. A repeat on 11 models from six families, with hard science questions, found that most models rarely followed a hard clue without showing it. But the same study found that models often showed easy clues too, and that how hard a clue is to use differs from model to model. A test of seven models on 19 kinds of task also found reasoning more revealing when the cause was part of the work."
+missing: "A direct test of whether the pattern holds outside exam and maths questions, for models that weren't used to find it."
+why_unknown: "Most studies plant clues in exam questions. They also disagree on what counts as showing a cause: naming the clue, or just showing the steps of using it."
+settled_by: "A test on at least four models from four makers, at least two of them not Claude, Qwen or Gemini, and two kinds of job that aren't exam or maths questions. Give each model the same cause in two forms: easy to use, and usable only by working through it. Check that it can't use the second form without written reasoning. Use only causes whose favoured choice appears in at most 10% of runs without the cause and at least 50% with it, so that at least about four in five such choices can be put down to the cause. Counting only results the cause changed, compare how often the reasoning names the cause, and separately how often it shows the steps. The pattern holds if the worked-through form is shown more often in at least three quarters of the pairs of model and job."
+
+sources:
+  - title: "CoT may be highly informative despite “unfaithfulness”"
+    url: "https://metr.org/blog/2025-08-08-cot-may-be-highly-informative-despite-unfaithfulness/"
+  - title: "CoTs remain monitorable when being unfaithful requires computation: Replicating and Extending the Necessity Effect Across Eleven Models"
+    url: "https://arxiv.org/pdf/2610.24495v1"
+  - title: "MonitorBench: A Comprehensive Benchmark for Chain-of-Thought Monitorability in Large Language Models"
+    url: "https://arxiv.org/html/2603.28590v1"
+
+findings: []
+ruled_out: []
