@@ -1,0 +1,31 @@
+id: reward-training-and-partial-credit
+question: "On ordinary coding problems, does giving partial credit first help a model solve more of the ones its original never solves than giving credit only for full marks?"
+short: "Does partial credit unlock unsolved coding problems?"
+area: "Reasoning"
+parent: reward-training-and-training-choices
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "It worked on one kind of made-up puzzle and failed on a harder kind. On ordinary coding, two studies saw no reliable benefit. In one, models trained with full marks only solved 57.6% of problems within 16 tries, against 55.6% with partial credit and 57.8% with partial credit first and full marks later. In the other, partial credit scored 2% lower on a coding test."
+missing: "The same comparison on the problems the original never solves, with many more than 16 tries. Those studies report scores over all problems, which can hide a gain on the hardest ones. The test covers coding only, because a program can pass some of its checks, while a math answer is usually just right or wrong."
+why_unknown: "Reward training learns from differences between tries. If every try fails, all get the same mark and there is nothing to learn from. Partial credit creates a difference, but a program that passes more checks isn't always closer to a full solution."
+settled_by: "Start every version from the same open original of 4 to 8 billion parameters, the same one in all the tests under this parent question. Train each version at least three times, or more if reward-training-and-repeat-runs shows that three is too few. Compare two versions on the same ordinary coding problems, with the same number of training tries: credit only for passing every check, and partial credit first, then full marks. Test on at least 300 other coding problems that the original fails 1,024 times. A problem is newly solved if the original fails it 1,024 times and the trained model solves it at least once in each of two separate sets of 256 tries. The gain is the share newly solved with partial credit first, minus the share with full marks only. Work out 95% ranges by redrawing both the problems and the training runs at random. Yes: the whole range of the gain is above 5 points. No: the whole range is below 5 points. Anything else is unclear. Also repeat the comparison with made-up puzzles in place of the ordinary problems, testing on puzzles the model hasn't seen, and judge it by the same rule, but report it separately. It doesn't change the answer for ordinary problems. Also report lost problems, and how many never-solved problems each version newly solves, including the ordinary one."
+
+sources:
+  - title: "RL Grokking Recipe: How Does RL Unlock and Transfer New Algorithms in LLMs?"
+    url: "https://arxiv.org/html/2509.21016v2"
+  - title: "Exploring Pass-Rate Reward in Reinforcement Learning for Code Generation"
+    url: "https://arxiv.org/pdf/2605.02944v1"
+  - title: "Magistral"
+    url: "https://arxiv.org/pdf/2506.10910v1"
+
+findings: []
+ruled_out: []

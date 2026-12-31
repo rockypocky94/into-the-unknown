@@ -1,0 +1,31 @@
+id: reward-training-and-repeat-runs
+question: "If the same reward training is run again, does the model newly solve mostly the same problems?"
+short: "Do repeat runs unlock the same problems?"
+area: "Reasoning"
+parent: reward-training-and-training-choices
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Not known for newly solved problems, but scores can vary a lot. In a 2026 study that trained a small model 30 times on a number puzzle, runs of the same method differed by up to 52 points, more than the average gap between methods. A separate study that counted newly solved problems trained each version only once."
+missing: "The same check on newly solved problems, in ordinary math and coding. If repeat runs unlock different problems, one run can't show what a training choice does. How the pieces combine: a model can only learn from tries that earn different marks. On problems it always fails, that difference can come from partial credit (reward-training-and-partial-credit), from practice on other problems (reward-training-and-stepping-stones), from hints (reward-training-and-hints), or from a rare success after more or better-aimed tries (reward-training-and-longer-training). The answer to the bigger question is the list of choices that get a yes, with the size of each gain and the subjects it covers. If all four get a no, none of these choices beats ordinary reward training. Each test also reports how many never-solved problems ordinary training newly solves, which shows whether it already gets past the original. If any is unclear, the list is incomplete. This piece tells how to read that list: a yes here means the same problems come within reach each time, and a no means only the average number can be compared, not which problems. All four tests also cover made-up puzzles, reported separately, which shows whether a choice that works on puzzles also works on ordinary problems. Partial credit isn't tested on math. This split leaves out whether choices that work alone also help when combined, and choices not listed here, such as a bonus for unusual solutions, which added 7 points within 32 tries in one study of hard math problems. Also still open: whether the result holds for other or larger models, and whether right answers rest on sound reasoning (reward-training-and-lucky-guesses). A problem the original fails 1,024 times may still be a rare old skill, which reward-training-and-newly-solved-problems covers."
+why_unknown: "Training a model many times is costly, so most studies do it once. Chance decides which tries the model happens to make, and an early lucky success can steer the rest of the training."
+settled_by: "Train one open original of 4 to 8 billion parameters at least five times on the same ordinary math and coding problems, changing only the random starting number, with credit for full marks only. Test on at least 500 other problems that the original fails 1,024 times. A problem is newly solved if the original fails it 1,024 times and the trained model solves it at least once in each of two separate sets of 256 tries. For each pair of runs, the overlap is the number of problems both newly solved, divided by the average number each newly solved. Also test each trained model a second time in the same way and work out its overlap with itself, which shows how much is chance in the testing. Work out 95% ranges by redrawing both the problems and the training runs at random. Yes: the whole range of the average overlap between runs is above half. No: the whole range is below half. Anything else is unclear. It is also unclear if the runs newly solve fewer than 20 problems on average, or if the models overlap with themselves by less than three quarters. Report how much the number of newly solved problems varies between runs, and how many runs it takes to spot a gain of 5 points."
+
+sources:
+  - title: "What Standard Evaluation Misses in Small-Model RLVR: Evidence from 30 Countdown Training Runs"
+    url: "https://arxiv.org/pdf/2612.04560v1"
+  - title: "Understanding Diversity Collapse in RLVR via the Lens of Overtraining"
+    url: "https://arxiv.org/html/2606.15455v1"
+  - title: "When RL Suppresses Its Own Vocabulary: Recovering Reasoning Diversity in Puzzle-to-Math Transfer"
+    url: "https://arxiv.org/pdf/2605.29190v1"
+
+findings: []
+ruled_out: []

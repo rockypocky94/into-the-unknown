@@ -1,0 +1,33 @@
+id: reward-training-and-hints
+question: "Do hints during training, taken away for the test, help a model solve more math and coding problems its original never solves?"
+short: "Do hints in training unlock problems never solved?"
+area: "Reasoning"
+parent: reward-training-and-training-choices
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Early signs are good. In a 2026 study on math, a 1.7-billion model trained with a stronger AI's partial solutions solved 70% of 90 contest problems within 256 tries, against 60% for ordinary reward training, but the two trained on different problems. A 2025 study used the same problems and schedule with and without hints, and the hinted model stayed ahead at every number of tries it tested. In another 2026 study, models first copied a few solutions from a stronger AI and then had reward training. They solved 226 of the 538 problems their originals had failed 256 times. On coding, a fourth study solved 55.3% of problems within 16 tries with hints, against 51.6% without."
+missing: "A fair comparison, with and without hints, on the problems the original never solves. The scores with and without hints cover all problems, so a gain could come from ones the original already solves now and then. The count of 226 has no matching count for training without the copied solutions that we could find. On coding we found only one comparison, with just 16 tries. Hints also bring in knowledge from outside, so a gain here isn't from rewards alone."
+why_unknown: "A hint can turn a problem the model always fails into one it sometimes solves, which gives it something to learn from. But it may only learn to use hints, and then fail without them."
+settled_by: "Start every version from the same open original of 4 to 8 billion parameters, the same one in all the tests under this parent question. Train each version at least three times, or more if reward-training-and-repeat-runs shows that three is too few. Compare two versions on the same ordinary math and coding problems, with the same number of training tries: one without hints, and one that is shown part of a worked solution whenever it fails a problem in all of 8 tries, with less shown as it improves. Neither copies full solutions. Test without hints on at least 300 other problems in math and 300 in coding that the original fails 1,024 times. A problem is newly solved if the original fails it 1,024 times and the trained model solves it at least once in each of two separate sets of 256 tries. The gain is the share newly solved with hints minus the share without. Work out 95% ranges by redrawing both the problems and the training runs at random. In each subject, hints work if the whole range is above 5 points, don't work if it is all below 5, and are unclear otherwise. Yes: they work in both subjects. No: they don't work in either. 'It depends on the subject': they work in one and don't in the other. Anything else is unclear. Also repeat the comparison with made-up puzzles in place of the ordinary problems, testing on puzzles the model hasn't seen, and judge it by the same rule, but report it separately. It doesn't change the answer for ordinary problems. Also report lost problems, and how many never-solved problems each version newly solves, including the ordinary one."
+
+sources:
+  - title: "QuestA: Expanding Reasoning Capacity in LLMs via Question Augmentation"
+    url: "https://arxiv.org/html/2507.13266v3"
+  - title: "Unlocking the Unsolvable: Teacher-Guided Curriculum for Data-Efficient RLVR"
+    url: "https://arxiv.org/pdf/2609.13997v1"
+  - title: "Curriculum Reinforcement Learning Can Incentivize Reasoning Capacity in LLMs Beyond the Base Model"
+    url: "https://arxiv.org/pdf/2606.22317v1"
+  - title: "Placing Puzzle Pieces Where They Matter: A Question Augmentation Framework for Reinforcement Learning"
+    url: "https://arxiv.org/html/2604.15830v1"
+
+findings: []
+ruled_out: []
