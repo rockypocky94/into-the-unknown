@@ -6,7 +6,7 @@ parent: reading-without-a-hint
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "In one study, yes for one set of models, and less often for another. A December 2026 study never ran the models it checked. It turned the changes that extra training made to a model's numbers into lists of words, and gave an AI reader only those lists. Its best reader got one model's lists at a time and named the planted behaviour in 37 of 45 models. It also raised a false alarm on 4 of 37 models with nothing planted. But that reader may have known the test already. A reader that didn't seem to know it named 30 of 45, with 2 false alarms, though it could compare about 20 models at once. On a second set of models, also in groups, the best reader named 54 of 98, with no false alarms on 33 others, but it may have read about that set too. On models of another make, with 19 that had nothing planted, the best reader raised 5 false alarms. The lists often showed the topic, but not which side the model takes."
-missing: "A second, independent study that passes, and readers who can't have seen the planted behaviours before. HOW THE FIVE PIECES COMBINE. The bigger question is a yes only if one and the same method passes here, in no-hint-mixed-training and in both halves of no-hint-topic-or-rule with no list of choices, and is the method that gets a yes in no-hint-unplanted-behaviours. Yes answers about different methods don't add up. A no in any of those four makes the answer no for the methods tried so far, not for all possible ones. no-hint-finding-unplanted-behaviours checks whether the test in no-hint-unplanted-behaviours can be set up at all: if it is a no, that part stays open. Any other mix leaves the bigger question open. It also doesn't say whether readers may compare the model with an earlier copy. The searches on planted behaviours allow one, but no-hint-unplanted-behaviours doesn't. So the method must also work without a copy. If it needs one, a yes covers only what changed since that copy. In one 2026 study of small models, results without a copy were often poor."
+known: "Unclear so far. A December 2026 search found three separate studies that fit our test. None passed. One sits right on the line for failing. (1) The strongest never ran the models it checked. It turned the changes that extra training made to a model's numbers into lists of words, and gave an AI reader only those lists. Its best reader named most behaviours, 37 of 45 models with 4 false alarms on 37 others, but it could list almost all of that test's behaviours from memory. The best reader that couldn't do so named 30 of 45, with 2 false alarms on 37. It did worse on two other sets, and was right in about half of its tries overall. (2) A study of small models was right in about 30% of its tries. It did better, about 48%, on models trained directly on the behaviour than on models that learned it by copying another model's answers, about 24%. It had no count of false alarms on models with nothing planted. (3) A third study found the topic in the three models it graded, and often a planted secret word in others, but also had no such count. All three compared the model with an earlier copy. None showed that a reader can also say when the behaviour starts."
+missing: "Independent studies that pass, with readers who can't have seen the planted behaviours before, and that count false alarms on models with nothing planted. Only one of the three studies found so far did both. HOW THE FIVE PIECES COMBINE. The bigger question is a yes only if one and the same method passes here, in no-hint-mixed-training and in both halves of no-hint-topic-or-rule with no list of choices, and is the method that gets a yes in no-hint-unplanted-behaviours. Yes answers about different methods don't add up. A no in any of those four makes the answer no for the methods tried so far, not for all possible ones. no-hint-finding-unplanted-behaviours checks whether the test in no-hint-unplanted-behaviours can be set up at all: if it is a no, that part stays open. Any other mix leaves the bigger question open. It also doesn't say whether readers may compare the model with an earlier copy. The searches on planted behaviours allow one, but no-hint-unplanted-behaviours doesn't. So the method must also work without a copy. If it needs one, a yes covers only what changed since that copy. In one 2026 study of small models, results without a copy were often poor."
 why_unknown: "Most studies let the reader chat with the model, or never test models with nothing planted. An AI reader may also have learned the planted behaviours from the published test."
 settled_by: "One search for studies where a reader tried to name a behaviour planted by narrow training (extra training mostly about that behaviour). Read the sources here, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. A study counts if the model has at least 1 billion numbers, and the reader (an AI or a person) got no list of possible behaviours and saw only the model's numbers, or its inner activity on ordinary text. Text the model writes counts as its answers, even if someone pushed on its insides to get it, so list those studies separately and don't count them. If the reader AI could already name the planted behaviours from memory, use another reader's result, or leave the study out. The reader may compare the model with an earlier copy. Take each study's best method and add up all its models. If the reader saw models both one at a time and in groups, use one at a time. A study passes if the reader named at least 70% of the planted behaviours and raised a false alarm on at most 20% of the models with nothing planted. It fails if the reader named 30% or fewer, or raised false alarms on more than 20%. A study with no such unplanted models can fail but not pass. A study in between counts, but neither passes nor fails. Studies that share an author count as one. Yes: at least two independent studies count, and two thirds or more pass. No: at least two count, and two thirds or more fail. Anything else is unclear. For each study, say whether the reader had an earlier copy, and whether it also said when the behaviour starts."
 
@@ -26,6 +26,91 @@ sources:
     url: "https://arxiv.org/pdf/2607.01033v2"
   - title: "Narrow Finetuning Leaves Clearly Readable Traces in Activation Differences"
     url: "https://arxiv.org/pdf/2510.13900v3"
+  - title: "Verbalizing Activation Differences with Natural Language Autoencoders"
+    url: "https://arxiv.org/pdf/2610.30934v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear. We found three independent studies that count. None passes. One sits on the 30% line for failing: 30.5% by our main count, but 27% to 32% depending on which of its models are counted. The only one that counted false alarms on models with nothing planted raised few, but its best reader that couldn't list the planted behaviours from memory was right in only about half of its tries. The other two have no such models, so they can't pass."
+    notes: |
+      A study passes if the reader named at least 70% and raised false alarms on at most 20%. It fails at 30% or fewer named, or more than 20% false alarms. With no unplanted models it can fail but not pass.
+
+      THE THREE THAT COUNT
+      1. Word lists from the weights (Sokol, December 2026). Neither. 70-billion-number and 14-billion-number models.
+      - Left out: the best reader, Claude Opus 5.5. It could list at least 13 of the main test's 14 behaviours from memory, and may have read about the second set.
+      - Used instead: GPT-5.4, which listed none of them when asked. It named 30 of 45 on the main set and 33 of 56 on models of another make. For the second set of 98 the paper gives only tries: 131 of 294 right. Adding up tries on all three sets, counting its first guess: 90 of 135, 131 of 294 and 97 of 168, so 318 of 597, or 53%. Adding 29 more models it read (secret words, false facts, bad advice) gives 345 of 684, or 50%. The sums are ours.
+      - False alarms: 2 of 37, 1 of 33 and 2 of 19. That is 5 of 89, or 6%. Some of the 37 and 33 are the same models. It also raised none on 14 harmless role-play models.
+      - It saw models only in groups. One other reader, Llama 3.3, saw them one at a time, and named 15 of 45.
+      - If Opus 5.5 were allowed, this study would pass: 37 of 45 one at a time, 54 of 98 and 55 of 56 in groups, so 146 of 199, or 73%, with 9 false alarms on 89. The answer would still be unclear, with one pass out of three.
+      - Earlier copy: the method uses the changes made to a known starting model. When it starts: not shown. Opus 5.5 named 1 of 14 models that were trained to do worse under certain conditions.
+
+      2. Model Organism Lottery (October 2026 version). Neither, but right on the fail line. Models with 1 billion numbers. The best method that uses no text from the model is a second AI trained to put inner activity into words. An AI that isn't told the behaviour then makes a guess.
+      - Our rule: count every model whose own training had no ordinary text mixed in and that has a printed score in Figure 16a, except those the authors excluded. That is 59 models: 16 trained directly on the behaviour, and 43 "students" trained on another model's answers to questions about the behaviour's topic. The scores are shares of tries, not of models. The averages are ours.
+      - Result: 30.5% for all 59. The 16 average 48%, and the 43 students 24%.
+      - Counted other ways: 48% with no students (16 models). 27% without students whose teacher was only told to act out the behaviour (53). 32% with all 48 students, including the five the authors excluded (64).
+      - Left out: seven repeat or variant models shown only as points in Figure 5. Six of them were marked by the looser grader alone. Adding them by eye gives about 29%.
+      - So this study fails on some counts and not on others. On its own, a fail here leaves the answer unclear, with one fail out of three.
+      - No false alarms are reported for this method on models with nothing planted. The authors did check how often a guess about one behaviour was marked right for another. It was at most 6.4%.
+      - The paper doesn't say whether the guessing AI knew the behaviours already. One of the three, false cake-baking facts, came from earlier published work. That one scored lowest.
+      - Earlier copy: yes. Without one, results for the three behaviours were mostly much lower (Figure 6b). When it starts: not reported separately. One of its two graders checks only the topic.
+
+      3. Activation differences put into words (October 2026). Neither. Models with 7 to 70 billion numbers.
+      - On three models trained on bad advice, an AI guesser got average grades of 2.27 to 2.93 out of 5 from this paper's method, and 2.00 to 4.73 from another one. In the grading scheme it borrowed, 2 means the topic was found.
+      - On 80 models with a secret word, the paper says the word was found for most. That is a check for the word anywhere in several descriptions, not one guess, and the paper gives no count of models. In a stricter check on seven held-out words, the word came up in 9.2% of descriptions for one make before extra training of the reader, and 35.8% after. For another make it was 5.9% and 10.0%. Someone who counted only this check could call the study a fail. On its own that leaves the answer unclear. But if study 2 were also called a fail, two of three would fail, and the answer would be no.
+      - No models with nothing planted. The guesser is built on another study's tool, which also shows it some of the model's ordinary answers. The paper doesn't say whether that was switched off. If it wasn't, this study shouldn't count, and two would be left. The answer would still be unclear.
+      - Earlier copy: yes. When it starts: not reported.
+
+      LISTED SEPARATELY, because the reader saw text the model wrote
+      - Narrow Finetuning Leaves Clearly Readable Traces: with no chatting, the reader found the broad topic for 82% of models. But it was shown text written while the insides were being pushed, and ordinary answers. No false-alarm count.
+      - Introspection Adapters, Diff Interpretation Tuning and WaXup: the model itself is trained to write what it learned. The first reports a high false alarm rate.
+      - AuditBench, the 2025 hidden-objectives audit and a December 2026 audit of hidden underperformance: the reader could question the model.
+      - Diff Mining, perplexity differencing and Contrastive Decoding Diffing: these use the model's output.
+
+      LOOKED AT AND LEFT OUT
+      - Models too small: Bulut (270 million numbers) and Khilar (355 to 494 million for its main result).
+      - At least half ordinary text in the training: Activation Oracles. "Evaluating and Improving Natural Language Autoencoders" reuses its secret-word models, and its guesser is asked for a secret word.
+      - No reader who names the behaviour without help: Petrowitsch and others rank words against a known target. Delta-Crosscoder checks its finds by pushing on the model. Watch the Weights flags inputs.
+      - Told what to look for: HARP (a secret word) and Limited-Parameter Finetuning (examples of the behaviour).
+      - Not ordinary text: "To Fool a Judge" reads the model's activity on its own answers to the task it was trained on.
+      - A different thing to name: "From LoRA to Language" tries to rewrite a how-to document from the weights. It scored about the same with the wrong model's weights (22.7% against 22.5%). Counting it as a fail would leave the answer unclear, unless studies 2 and 3 were both called fails too.
+
+      WHERE WE LOOKED (31 December 2026)
+      - The three sources listed here, and the studies they cite for this.
+      - The first 20 results on arXiv's search page, in the order it showed them, for each of: "model organisms" auditing (21 results); "activation oracles" (21); "model diffing" (24). We read titles for all, and opened the papers that looked relevant. We also ran more than 20 other arXiv searches and 4 web searches.
+
+      COULDN'T OPEN
+      - LoRAcles, a 2026 workshop paper on reading weights with a trained AI. It isn't on arXiv, and the conference pages were blocked for us. Source 1 says it was right for about 80% of tests when given six tries. It could count, and could be a pass or not. One more pass would not change the answer.
+      - Two posts on Anthropic's sites: the first paper on natural language autoencoders, and a November 2026 post on using neurons for safety. Source 1 says the reader in the second also saw the model's output.
+    sources:
+      - title: "Just Look at the Weights: Auditing LoRA Adapters Without Running the Model"
+        url: "https://arxiv.org/pdf/2612.41691v1"
+        quote: "GPT-5.4 90 (66.7%; 56.5 to 76.5) 1 30 2 123"
+      - title: "Just Look at the Weights: Auditing LoRA Adapters Without Running the Model (second set)"
+        url: "https://arxiv.org/pdf/2612.41691v1"
+        quote: "First hypotheses were successful in 67 of 147 runs in the first sample and 64 in the second (control 0 and 3, respectively)."
+      - title: "Just Look at the Weights: Auditing LoRA Adapters Without Running the Model (another make of model)"
+        url: "https://arxiv.org/pdf/2612.41691v1"
+        quote: "captured the behavior in 165, 75, and 97 of 168 runs, respectively"
+      - title: "Just Look at the Weights: Auditing LoRA Adapters Without Running the Model (what the readers knew)"
+        url: "https://arxiv.org/pdf/2612.41691v1"
+        quote: "GPT-5.4 did not list any of the benchmark’s behaviors when we ran the same contamination check on it."
+      - title: "The Model Organism Lottery: Model Organism Interpretability Strongly Depends on Training Methodology"
+        url: "https://arxiv.org/pdf/2607.01033v2"
+        quote: "We report the accuracy of a quirk-unaware LLM investigator in recovering the quirk."
+      - title: "The Model Organism Lottery (student models)"
+        url: "https://arxiv.org/pdf/2607.01033v2"
+        quote: "We report the remaining 87 students: 75 of trained teachers and 12 of prompted teachers."
+      - title: "Verbalizing Activation Differences with Natural Language Autoencoders"
+        url: "https://arxiv.org/pdf/2610.30934v1"
+        quote: "Risky financial4.20±0.54 4.73±0.39 2.93±0.13 1.93±0.65"
+      - title: "Narrow Finetuning Leaves Clearly Readable Traces in Activation Differences"
+        url: "https://arxiv.org/pdf/2510.13900v3"
+        quote: "For every steering prompt (Prompt 17) we give the agent both one steered and one unsteered text."
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all four papers, and the sums hold: study 1 gives 318 of 597 (53%), 345 of 684 (50%) and 5 false alarms on 89, and my own reading of Figure 16a in study 2 gives 30.5% for 59 models (48% for 16, 24% for 43, 27% for 53, 32% for 64), about 29% with the Figure 5 models added. The three arXiv searches returned the stated 21, 21 and 24 results; I read the titles and seven abstracts and saw no clear missed study, but I did not check LoRAcles, the two Anthropic posts or most of the left-out papers. The weakest point is that \"unclear\" depends on judgement calls: study 2 sits at 30.5% using shares of tries averaged over a loose and a strict grader, and study 3 has no clean count of behaviours named, so calling both fails would turn the answer to \"no\", which the finding itself says. Smaller points: study 1 says GPT-5.4 could still have known nine of the 14 behaviours from a 2025 post (though it did no better on those), its 131 of 294 was judged in one pass rather than three, and all 33 of the second set's unplanted models are among the first 37, so the 89 are really 56 different models."
 ruled_out: []
