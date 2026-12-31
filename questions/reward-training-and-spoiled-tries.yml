@@ -1,0 +1,31 @@
+id: reward-training-and-spoiled-tries
+question: "When an original model misses problems its reward-trained version solves, is it only because its answers were cut off or marked wrong for their form?"
+short: "Did cut-off or badly formed answers cause the misses?"
+area: "Reasoning"
+parent: reward-training-and-newly-solved-problems
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Sometimes this matters a lot, but nobody has checked it on a list of newly solved problems, as far as we found. In one study, a small original model never finished 78% of its answers. In another pair, the original was cut off in 31% of tries and the reward-trained model in 12%, which fell to 6% and under 1% once the length limit was raised. A third study found that on some puzzles the original could partly do the task but didn't follow the required answer format. A fourth scored its math problems more loosely, accepting any boxed answer, and the original's results rose on every test."
+missing: "How many newly solved problems the original would solve with room to finish and fair marking. The question reward-training-and-mistrals-lead asks this about one model's average lead, not about newly solved problems."
+why_unknown: "Original models haven't been trained to stop or to put the answer where the marker looks. Most studies report only right or wrong, so a spoiled try looks the same as a wrong one."
+settled_by: "Use one math pair and one coding pair where only reward training separates the two models, such as Qwen2.5-Math-7B with its SimpleRL-Zoo version, and DeepSeek-R1-Distill-Qwen-7B with AceReason-Nemotron-7B. Give both models 256 tries at the same problems, none of them used in training, and list the ones only the reward-trained model solved. Give the original 2,000 fresh tries at each listed problem with the setup its study used, and 2,000 with a fair setup: enough room that at most 5% of tries are cut off, worked examples that show only the form of an answer, and marking that accepts the final answer in any form. Choose the fair setup on other problems. A miss was spoiled if the original gets at least 5 right with the fair setup and clearly more than with the first one (a one-sided exact test at the 5% level). For each pair, the answer is yes if at least three quarters of the misses were spoiled, no if a quarter or fewer were, and 'some were' in between. It is unclear if no setup keeps cut-off tries to 5%, or if a pair has fewer than 20 listed problems."
+
+sources:
+  - title: "When Pass@k Crossovers Are Real—and Why: Paired Inference and the Markov Kernel of RLVR"
+    url: "https://arxiv.org/html/2609.22547v3"
+  - title: "The Invisible Leash? Why RLVR May or May Not Escape Its Origin"
+    url: "https://arxiv.org/html/2507.14843v4"
+  - title: "Understanding Diversity Collapse in RLVR via the Lens of Overtraining"
+    url: "https://arxiv.org/html/2606.15455v1"
+
+findings: []
+ruled_out: []

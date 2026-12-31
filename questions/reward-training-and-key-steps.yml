@@ -1,0 +1,31 @@
+id: reward-training-and-key-steps
+question: "When a reward-trained model solves a problem its original never solved, is there one step the original almost never takes, or several steps that are each just unlikely?"
+short: "One missing step, or several unlikely ones?"
+area: "Reasoning"
+parent: reward-training-and-newly-solved-problems
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "On ordinary math problems, the two models differ in few places. In one study, borrowing the reward-trained model's choice at about 4% of positions gave the original 90.5% of the gain on contest math. In another, on a standard math test, the choice the reward-trained model preferred was nearly always among the original's own top five. But these are averages over whole tests, and we didn't find the same check on problems the original had missed. The nearest test ran the other way round: a reward-trained model was handed the start of its original's right solutions to problems it could no longer solve, and even after 4,096 tokens (pieces of words) it finished only 17% of tries correctly. That covers just eight problems."
+missing: "The same test on newly solved problems. This piece explains a gap that the other pieces show is real, so the bigger question can be counted without it. One missing step points to a new skill, and several unlikely steps point to a rare old one. Neither says how often the original would solve the whole problem alone, which is counted in reward-training-and-sound-answers. Whether it can do the step when asked for it directly is part of reward-training-and-combined-skills."
+why_unknown: "A count of right answers doesn't show where a solution fails. Finding the place means restarting the original from many points in each solution, and nobody has shown that this method tells the two cases apart."
+settled_by: "Use one math pair and one coding pair where only reward training separates the two models, such as Qwen2.5-Math-7B with its SimpleRL-Zoo version, and DeepSeek-R1-Distill-Qwen-7B with AceReason-Nemotron-7B. Give both models 256 tries at the same problems, none of them used in training, and list the ones only the reward-trained model solved. Keep the problems where the original gets nothing right in 2,000 tries with room to finish and fair marking, and the reward-trained model has a sound solution. Cut that solution into 10 stretches, and let the original finish 2,000 times from each cut. Find the first cut where it gets any finish right and sound. If at least 50% are right there, the stretch just before it holds a step the original almost never takes, because it got nothing right one cut earlier. If under 5% are right there, there is no sign of a missing step, only unlikely ones. Anything else is unclear. For each pair, the answer is 'one missing step' if at least three quarters of the clear problems show one, 'several unlikely steps' if a quarter or fewer do, and 'it depends on the problem' in between. If a pair has fewer than 10 clear problems, add problems or another pair, and call it unclear if that fails. First try the method both ways, with 200 tries per cut: on 20 puzzles that need a made-up rule the original is told only in the solution (a missing step), and on 20 problems it solves about once in 1,000 tries (unlikely steps). If it gets more than 4 of either 20 wrong or unclear, it doesn't work, and the answer is unclear."
+
+sources:
+  - title: "What RL Brings to Reasoning: A Few Decisions the Base Model Would Not Make"
+    url: "https://arxiv.org/pdf/2610.24663v1"
+  - title: "Rethinking RL for LLM Reasoning: It's Sparse Policy Selection, Not Capability Learning"
+    url: "https://arxiv.org/pdf/2605.06241v3"
+  - title: "When Pass@k Crossovers Are Real—and Why: Paired Inference and the Markov Kernel of RLVR"
+    url: "https://arxiv.org/html/2609.22547v3"
+
+findings: []
+ruled_out: []
