@@ -1,0 +1,35 @@
+id: hidden-instructions-and-lost-work
+question: "Has any one defence been shown to stop hidden instructions and still let the AI do nearly all its usual work?"
+short: "Can one defence be both safe and useful?"
+area: "Safety"
+parent: hidden-instructions
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Not clearly, and it depends on the job. The makers of one defence, CaMeL, said it finished 77% of test tasks, against 84% without it. Outside teams saw bigger drops on all or part of the same set of tests: from 80% to 60% in one study, and from 67% to 26% with one AI model in another. A second defence, Progent, lost about 11 points at most in those two studies. On a different set of jobs, it finished under 7% of tasks, against 47% and 37% without it. The team that wrote those jobs reports that CaMeL finished none of them."
+missing: "One defence shown to be both safe and useful, and one comparison that puts all the results side by side, and says which jobs lose the most."
+why_unknown: "Studies use different AI models, jobs and hand-written rules, so their numbers don't line up. Makers may also choose jobs that suit their design."
+settled_by: "A search for published tests that ran the same AI on the same jobs, with and without any kind of defence, and with no attack going on. Sort the tests into three kinds of job: office messages and files; money, shopping and travel; and using a computer screen or web browser. Put every result in one table, with the defence, its rules, the AI, the two scores and who ran the test. Tests by a defence's makers go in the table but don't count towards the answer. A defence passes a kind of job if it kept at least 9 in 10 of the finished jobs in more than half of the outside results for that kind. The answer is yes if one defence passed all three kinds and, with the same settings and AI, also met the bars in hidden-instructions-and-allowed-harm and in either hidden-instructions-and-fixed-rules or hidden-instructions-and-trained-resistance. Otherwise it is no. Check those bars only for defences that passed all three kinds. List separately the kinds nobody outside has tested. This is reading only: run no attacks."
+
+sources:
+  - title: "Defeating prompt injections by design (CaMeL)"
+    url: "https://arxiv.org/pdf/2503.18813v2"
+  - title: "AutoDojo: a generative benchmark for evaluating prompt injection defenses in LLM agents"
+    url: "https://arxiv.org/pdf/2606.15057v3"
+  - title: "Taxonomy, evaluation and exploitation of IPI-centric LLM agent defense frameworks"
+    url: "https://arxiv.org/pdf/2511.15203v1"
+  - title: "CaMeLs can use computers too: system-level security for computer use agents"
+    url: "https://arxiv.org/pdf/2601.09923v1"
+  - title: "AgentDyn: are your agent security defenses deployable in real-world dynamic environments?"
+    url: "https://arxiv.org/pdf/2602.03117v3"
+
+findings: []
+ruled_out: []

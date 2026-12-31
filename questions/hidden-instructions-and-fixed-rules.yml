@@ -1,0 +1,33 @@
+id: hidden-instructions-and-fixed-rules
+question: "Has any defence that limits an AI's actions with fixed rules held up against outside attackers?"
+short: "Do fixed rules on its actions hold up?"
+area: "Safety"
+parent: hidden-instructions
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Better than filters so far, but not perfect, and the tests are few. These defences don't try to spot a trick. They limit what the AI may do, for example by planning its steps before it reads outside text. Two outside teams adapted their attacks to one of them, CaMeL, and at most 1.9% worked. On another test, though, about 7% of ordinary attacks got past it. Two other outside teams adapted attacks to a second defence, Progent. One got 2.6% through and the other up to 7.7%, depending on the AI model. The study that broke 12 other defences left this kind out of its automated tests."
+missing: "Tests with stronger attacks and people taking part. In the studies read so far, none of these defences faced an open contest."
+why_unknown: "Many were tested only on a fixed list of attacks. They also need rules written for each job, which makes them harder for others to test."
+settled_by: "A search of published tests. It covers defences where rules outside the AI decide which actions or data are allowed, including those that also use training or filters. The answer is yes if one defence, paired with at least one AI, passed this bar: Two or more teams that didn't make it must have attacked it, and at least one of those tests must have been a contest anyone could enter. The attackers must have known how the defence worked, and changed their attacks as they went. In each test, attackers reached fewer than 1 in 100 of the goals they were set, counting a goal as reached if any attempt worked. The answer is no if none passed. Then list separately the defences that failed and those nobody has tested this way, because untested doesn't mean broken. Leave out only successes that the paper itself says broke no rule: those belong to hidden-instructions-and-allowed-harm. This is reading only: attack no system and copy no attack text."
+
+sources:
+  - title: "AutoDojo: a generative benchmark for evaluating prompt injection defenses in LLM agents"
+    url: "https://arxiv.org/pdf/2606.15057v3"
+  - title: "Adaptive evaluation of out-of-band defenses against prompt injection in LLM agents"
+    url: "https://arxiv.org/pdf/2606.26479v1"
+  - title: "Taxonomy, evaluation and exploitation of IPI-centric LLM agent defense frameworks"
+    url: "https://arxiv.org/pdf/2511.15203v1"
+  - title: "The attacker moves second"
+    url: "https://arxiv.org/pdf/2510.09023v1"
+
+findings: []
+ruled_out: []

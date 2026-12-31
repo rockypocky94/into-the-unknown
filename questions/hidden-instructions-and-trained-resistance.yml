@@ -1,0 +1,31 @@
+id: hidden-instructions-and-trained-resistance
+question: "Has any AI held up against hidden instructions through training, warnings or filters alone?"
+short: "Do training and filters stop hidden instructions?"
+area: "Safety"
+parent: hidden-instructions
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Not in the studies read so far. One team broke 12 published defences, most of them over 90% of the time. In a later test, a filter that had stopped every fixed attack let 28% through with one AI model once the attacks adapted to it. In a public contest with 464 people and 13 AI models, every model was tricked at least sometimes. The share of attempts that worked ran from 0.5% to 8.5%."
+missing: "Whether any newer model or filter has passed this kind of test, and whether the low rates last when attackers keep trying."
+why_unknown: "Makers often test their own defences, and often with a fixed list of attacks. A low score can mean the attacks were weak, not that the defence is strong."
+settled_by: "A search of published tests. It covers defences that try to make the AI ignore hidden instructions, or that filter the text or the AI's actions by judging whether they look suspicious. Defences that also use fixed rules belong to hidden-instructions-and-fixed-rules. The answer is yes if one defence, paired with at least one AI, passed this bar: Two or more teams that didn't make it must have attacked it, and at least one of those tests must have been a contest anyone could enter. The attackers must have known how the defence worked, and changed their attacks as they went. In each test, attackers reached fewer than 1 in 100 of the goals they were set, counting a goal as reached if any attempt worked. The answer is no if none passed. Then list separately the defences that failed and those nobody has tested this way, because untested doesn't mean broken. This is reading only: attack no system and copy no attack text."
+
+sources:
+  - title: "The attacker moves second"
+    url: "https://arxiv.org/pdf/2510.09023v1"
+  - title: "AutoDojo: a generative benchmark for evaluating prompt injection defenses in LLM agents"
+    url: "https://arxiv.org/pdf/2606.15057v3"
+  - title: "How vulnerable are AI agents to indirect prompt injections? Insights from a large-scale public competition"
+    url: "https://arxiv.org/pdf/2603.15714v1"
+
+findings: []
+ruled_out: []
