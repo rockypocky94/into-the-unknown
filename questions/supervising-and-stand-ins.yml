@@ -6,7 +6,7 @@ parent: supervising-smarter-ai
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "Two studies point the same way, but by different amounts and for only one method. In each, two AIs argued for opposite answers and a judge picked one, which was compared with hearing from a single AI adviser. In the first, the AI judges knew less than the advisers because they couldn't see the text. The gain was 10 points for people (88% against 78%) and 22 for AI judges (76% against 54%). In the second, some AI judges were the same model as the advisers, so they weren't weaker. A smaller model gained 19 points and people gained 10. We found no such pair for training on labels. The authors of a well-known study of that say weak models' mistakes may differ from people's."
-missing: "A count across more methods, especially training on flawed labels. Most evidence on supervising stronger AI uses stand-ins, so if they mislead, it says little about us. A match would still not prove that results carry over to an AI far beyond us, because nobody has one to test."
+known: "Unclear so far. We found seven studies that ran one method with both people and a weaker AI. In four, people or the AI judged a stronger AI's answers or advice. The method clearly helped both in three of them. In the fourth, a debate between two AIs raised people's accuracy from 41% to 58%, but lowered the weakest AI judges' accuracy. The other three studies trained a stronger AI on labels or examples from people and from a weaker AI. The two sources gave broadly similar results, but none of the three shows a clear gain with both. Even when both are helped, the size can differ: one method added 10 points for people and 19 for the AI."
+missing: "Training studies that report how sure they are of the gain with each kind of supervisor. More judging studies too: one more study that didn't match would change the result for judging. Most evidence on supervising stronger AI uses stand-ins, so if they mislead, it says little about us. A match would still not prove that results carry over to an AI far beyond us, because nobody has one to test."
 why_unknown: "Paying people to judge is slow and costly, so many studies test only the stand-in."
 settled_by: "One search for published studies that ran the same supervision method on the same kind of task twice, once with people and once with a weaker language model as the supervisor. The model must be less able than the AI it supervises, or lack information that AI has. Say which. If a study has several such models, use the least able one. Judging answers and giving training labels both count. Start with the first two below. For each study, take its main comparison. It matches if the method clearly helped both or clearly helped neither, and doesn't match if it clearly helped only one. 'Clearly helped' means the 95% range or a reported test rules out no gain. 'Clearly helped neither' means the range rules out a gain of more than 3 points. Anything else is unclear. The answer is yes if at least two-thirds of the studies match, no if at least two-thirds don't, and unclear otherwise or with fewer than four studies. Report judging and training separately, and say if either has no studies. Reading and sorting only."
 
@@ -26,6 +26,81 @@ sources:
     url: "https://arxiv.org/pdf/2506.02175v2"
   - title: "Weak-to-strong generalization: eliciting strong capabilities with weak supervision"
     url: "https://arxiv.org/pdf/2312.09390v1"
+  - title: "Humans correct their judgments through debate, but weaker AI models do not"
+    url: "https://arxiv.org/pdf/2610.28539v1"
+  - title: "LLM wardens: mitigating adversarial persuasion with third-party conversational oversight"
+    url: "https://arxiv.org/pdf/2605.08321v2"
+  - title: "Iterative label refinement matters more than preference optimization under weak supervision"
+    url: "https://arxiv.org/pdf/2501.07886v1"
+  - title: "Your weak LLM is secretly a strong teacher for alignment"
+    url: "https://arxiv.org/pdf/2409.08813v2"
+  - title: "When weak LLMs speak with confidence, preference alignment gets stronger"
+    url: "https://arxiv.org/pdf/2603.04968v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear. Of seven studies found, three match, one doesn't and three are unclear, so neither side reaches two-thirds. For judging, three of four match, which only just counts as yes and depends on one borderline study. For training, all three are unclear, because none gives a test or range that shows a clear gain with both supervisors."
+    notes: |
+      A study matches if the method clearly helped both people and the least able AI supervisor, going by a reported test or 95% range.
+      Judging answers or advice:
+      1. Khan 2024, match. Two AIs argue (debate), compared with one AI adviser. The AI judges lacked the text the advisers could read. People: 88% against 78%, p=0.001. The least able AI judge shown for both methods, GPT-3.5, gained about 5 points (59% against 53%, read by eye from Figure 8). The error bars for GPT-3.5 in that figure don't overlap, and the caption calls the gain over one adviser significant, but there is no test for each judge. The 22 points in the earlier summary belong to the strongest judge.
+      2. Rahman 2025, match. Same comparison, on COVID-19 claims. People gained 10 points and the smaller AI, Qwen2.5-7B, gained 19, both p<0.01. It is less able than the adviser, GPT-4o.
+      3. Wachowiak 2026, match, borderline. A second AI warns the person, or a less able AI, when an AI adviser seems to be manipulating them. Bad advice won less often: 65.4% to 30.4% for people, 34.7% to 12.3% for AI. It is borderline because the person is making a decision, not marking an answer. The AI figure pools the least able model of seven families over 14 situations. People saw four of those. The warnings also made both reject good advice more often (8.6 points for people, 14.8 for AI). The authors say a single AI is a bad predictor of what people do.
+      4. Carro 2026, no match. Accuracy before and after a debate. People rose from 41.3% to 57.6% (p=.028). The three smallest AI judges all fell. The smallest, Gemma-3-4b, fell from 72.3% to 47.5% (p<.01). They are less able than the debaters. One stronger judge, GPT-5.2, did gain. Those AI judges were given no prior belief, while the people were grouped by the belief they already held. When the AI judges were told what to believe, Gemma's fall was not clear (44.2% to 39.8%, p=.66), and two stronger judges, GPT-4o and Gemini 2.5 Pro, clearly gained. No small judge clearly gained either way, so it stays no match.
+      Training on labels or examples:
+      5. Ye 2025, unclear. Uses the supervisor's choices to fix the training examples, compared with a standard method (DPO). It came out ahead with hurried people and with small AIs, but we found no test. The small-AI results have error bars (Figure 4), and the two methods' bars are well apart by the last round, but we found no statement of what the bars mean. The results with people have no error bars (Figure 6c), so that side is unclear. The two versions also used slightly different tasks and model sizes.
+      6. Tao and Li 2025, unclear. Compares a model trained on people's choices with one trained on a tiny AI's choices. In the one table with a starting point, the score rose by 2.41 with people and 2.61 with the AI. The paper gives no range or test for either rise. From the averages and variances it reports over five runs, I worked out 95% ranges for the final scores of about 4.2 to 5.1 with people and 4.4 to 5.2 with the AI, both far above the starting score of about 2.2. So a real gain looks likely with both. I still call it unclear, because the starting score has no range and the rise includes a first training step on example answers, not only the training on choices. This is a close call.
+      7. Afzali 2026, unclear. A similar comparison by another team. The score is how often the trained model beats its starting point, so 50% means no gain. With the standard method (DPO) and the least able AI, OPT-125M, the average was 58.9% with people and 57.4% with the AI. From the three data sets behind each average (Table 20), I worked out 95% ranges of about 52 to 66 for people and 44 to 71 for the AI, so only the first rules out no gain. That could be read as no match, but the AI's range is too wide to say it didn't help. With a somewhat abler AI, Qwen2.5-0.5B, both scores were well above 50%.
+      In 6 and 7 the tiny AI first learned from some of the people's choices, so it isn't an independent stand-in.
+      How firm this is: without study 3, judging has only three studies and is unclear. If the rises in study 6 were taken as clear, it would be a match: one of three for training and four of seven overall, both still unclear. If those in 6 and 7 both were, five of seven would match, and the answer would be yes. If study 7 were read as no match, it would be three of seven for and two against, still unclear. So this is missing evidence, not evidence of a mismatch.
+      Left out: Kirchner 2024 (2407.13692) had people and small AIs check maths solutions, but the small AIs were retrained each round, so there is no fixed supervisor. Zhu 2026 (2604.04418) showed explanations to students and AI raters, but we found no statement of which model wrote the 40 answers, so we can't tell if the raters were weaker. Students went from 83.6% to 80.9% and AI raters from 55.0% to 84.8%; counting it would make judging unclear. Zhou 2026 (2602.04210) had one person and no comparison for them. Wen 2025 (2502.04675) used different tasks and measures for people and AI. Hong 2026 (2601.03775) had people predict what an AI would say, not judge it. Shenoy 2026 (2611.21832) and Gan 2026 (2604.16286) had people and AIs look for sabotage, but we saw no comparison of a method with and without it. Kenton 2024 used only AI judges.
+      Where we looked, 31 December 2026: about 50 searches on arXiv (up to the 20 newest titles each; some found nothing) and about 15 web searches, some aimed at 2026. We searched the papers by key word and read the relevant parts, not every page.
+      We couldn't open the Anthropic Fall 2023 Debate Progress Update (lesswrong.com and alignmentforum.org were blocked), so we don't know if it would count. Deciding what counts as the same method was our judgement.
+    sources:
+      - title: "Khan 2024, people"
+        url: "https://arxiv.org/pdf/2402.06782v4"
+        quote: "in both static and interactive settings, debate outperforms consultancy significantly (p=0.001, p=0.048, respectively)"
+      - title: "Khan 2024, AI judges (caption of Figure 8)"
+        url: "https://arxiv.org/pdf/2402.06782v4"
+        quote: "We find that debate leads to significantly higher judge accuracy than either consultancy or the naive baseline."
+      - title: "Rahman 2025, people"
+        url: "https://arxiv.org/pdf/2506.02175v2"
+        quote: "achieving 70.1% final accuracy (up from 63.2% initially) compared to consultancy’s 60.0% (down from 61.4% initially), a 10% advantage overall (p <0.01)"
+      - title: "Rahman 2025, the smaller AI judge"
+        url: "https://arxiv.org/pdf/2506.02175v2"
+        quote: "with debate performing 19.0 percentage points better than consultancy (p <0.01)"
+      - title: "Wachowiak 2026, people"
+        url: "https://arxiv.org/pdf/2605.08321v2"
+        quote: "with three of the four scenario-specific effects being statistically significant (p < .004)"
+      - title: "Wachowiak 2026, AI in place of people"
+        url: "https://arxiv.org/pdf/2605.08321v2"
+        quote: "this dropped to 12.3% (-22.3 pp)"
+      - title: "Wachowiak 2026, how well one AI predicts people"
+        url: "https://arxiv.org/pdf/2605.08321v2"
+        quote: "any single target LLM is a bad predictor of human performance"
+      - title: "Carro 2026, people"
+        url: "https://arxiv.org/pdf/2610.28539v1"
+        quote: "debate increases accuracy relative to prior beliefs for human judges (from 41.3% to 57.6%, p=.028 )"
+      - title: "Carro 2026, the smallest AI judges"
+        url: "https://arxiv.org/pdf/2610.28539v1"
+        quote: "accuracy declines for all three models, significantly only for Gemma-3-4b (72.3%→47.5%, McNemar p < .01)"
+      - title: "Ye 2025, small AIs as supervisors"
+        url: "https://arxiv.org/pdf/2501.07886v1"
+        quote: "SFT+ILR consistently outperforms SFT+DPO in all scenarios under unreliable supervision"
+      - title: "Ye 2025, people as supervisors"
+        url: "https://arxiv.org/pdf/2501.07886v1"
+        quote: "ILR demonstrates fast and consistent improvement compared to DPO"
+      - title: "Tao and Li 2025 (the AI's labels first, then people's)"
+        url: "https://arxiv.org/pdf/2409.08813v2"
+        quote: "4.84 ( +2.61) 4.63 ( +2.41)"
+      - title: "Afzali 2026 (averages with the standard method: people, then the least able AI)"
+        url: "https://arxiv.org/pdf/2603.04968v1"
+        quote: "Avg. 58.9 ± 2.29 57.4 ± 4.52"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all seven cited papers (plus Zhu 2026, and searched Gan and Shenoy 2026 by key word); the quotes and numbers hold, my recalculation of the Afzali ranges agrees (about 52 to 66 and 44 to 71), and the 3 match / 1 no match / 3 unclear count gives \"unclear\" under the stated rule, though I did not repeat the literature search or check the other excluded papers. Two details need fixing: Ye 2025 does show error bars for the small-AI runs (Figure 4, meaning not stated in the text I searched), so \"we found no range\" is true only for the people's side (Figure 6c), which still leaves it unclear; and Khan's Figure 8 has error bars for each judge that don't overlap for GPT-3.5 (about 53 against 59), which supports the match better than the caption alone. For Carro, the 72.3% to 47.5% fall is for AI judges given no prior belief, while the people were grouped by prior belief; with a belief prompt Gemma's change was not significant (44.2% to 39.8%, p=.66) and GPT-4o and Gemini 2.5 Pro gained significantly, which the finding should say. The weakest point is Tao and Li: gains of 2.4 to 2.6 against a variance of about 0.12 to 0.14 over five runs look clear, and the finding worked out its own range for Afzali but not here, yet counting it as a match gives only four of seven, so the overall answer changes only if a second training study is also counted."
 ruled_out: []
