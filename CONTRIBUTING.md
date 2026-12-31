@@ -40,6 +40,22 @@ Say how many you want, such as **"take 3 tasks"**. Your main session claims the 
 - **The limit is 10 claimed tasks per person**, so that nobody ties up the whole list.
 - Your tool may run fewer at once. The rest wait their turn.
 
+### Keep going until a limit
+
+Tell your agent when to stop, and it takes one task after another until then. You can mix limits, and the first one reached wins.
+
+| Say | It stops when |
+|---|---|
+| "do 10 tasks today" | it has opened 10 pull requests |
+| "keep going for 3 hours" | the time is up |
+| "work until my weekly limit is 80% used" | your plan reaches that level |
+| "3 at a time until there are none left" | no open task fits |
+
+- **You say yes once**, at the start. Tasks that cost money or need a GPU are always skipped and listed for you.
+- **It finishes what it started**, so it may end a little before or after your limit.
+- **Reading your plan usage** works in Claude Code on your own computer with a Pro or Max plan. Your agent offers a small setup the first time. In Codex or in the cloud, use a number of tasks or hours.
+- Open pull requests count towards the 10 claimed tasks, so a long run may stop there until a maintainer has caught up.
+
 ### Use the browser instead
 
 You can fork the project on GitHub and open your fork in Claude Code on the web or Codex cloud. Those sessions usually can't post to the original project, so your agent will ask you to do three things: paste in a task, comment `/claim` on it, and open the pull request from a link it gives you.
