@@ -1,0 +1,31 @@
+id: reading-parts-in-words
+question: "Does a short written description of one part of a model say correctly when that part switches on?"
+short: "Do descriptions of a model's parts hold up?"
+area: "Inside the model"
+parent: reading-a-whole-model
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Often not. One study tested 300 descriptions of single parts of GPT-2 XL. They were written by GPT-4 and picked because it had rated them highly, so they weren't a random sample. On a scale where 1 is perfect, they scored 0.56 at saying when the part switches on. In another study, an AI saw only the descriptions of the parts in one layer of a small model and guessed how active each part was. Running the model on those guesses was about as bad as switching the layer off. In two small models built with few connections, 17% and 35% of the single connections tested had a short description that held up on new text. When this was checked on ten more samples, only 10% and 15% held up reliably."
+missing: "The same check gathered across newer methods and bigger models, for parts picked at random instead of the best ones."
+why_unknown: "Descriptions are often written from the texts that switch a part on most strongly, and tested on an even mix of on and off examples. In real text most parts are off, so false alarms are easy to miss."
+settled_by: "One search for studies where an AI or a person saw only the description and had to say when the part switches on in new text. The test is fair if the parts were picked at random or all were tested, and if the text had on and off cases as often as real text does, or the guesses were run inside the model. Leave out studies with any other test, such as one that used only the best-rated descriptions, and list them separately. Read the sources here, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. A fair study passes if the typical F1 score (which counts both misses and false alarms, 1 is perfect) is at least 0.8, or if running on the guesses wins back at least 80% of what is lost by switching those parts off. Any study that misses these marks fails. Take each study's best method. Yes: at least two independent fair studies count and two thirds or more pass. No: at least two count and a third or fewer pass. Anything else is unclear."
+
+sources:
+  - title: "Rigorously Assessing Natural Language Explanations of Neurons"
+    url: "https://arxiv.org/pdf/2309.10312v1"
+  - title: "Partially Rewriting a Transformer in Natural Language"
+    url: "https://arxiv.org/pdf/2501.18838v1"
+  - title: "Individual Parameters in Weight-Sparse Transformers Appear Interpretable"
+    url: "https://arxiv.org/pdf/2607.02964v1"
+
+findings: []
+ruled_out: []

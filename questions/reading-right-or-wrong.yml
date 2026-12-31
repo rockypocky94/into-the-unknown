@@ -1,0 +1,33 @@
+id: reading-right-or-wrong
+question: "Can any test tell a right explanation of a model's insides from a wrong one?"
+short: "Can we tell a right reading from a wrong one?"
+area: "Inside the model"
+parent: reading-a-whole-model
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Not reliably yet. One study explained the same behaviour of one small model in thousands of reasonable ways. Any two of the explanations led to different official statements 73% of the time. Another found that a common score changes a lot with small choices in how it is measured. On made-up data where the true parts were known, three of four methods got a good score (71%) but found only 7% to 9% of the true parts. Researchers have built 86 small models whose workings are known, so explanations can be checked against the truth."
+missing: "A score that is proven on models with known workings, then shown to pick explanations that also predict what ordinary models do on new inputs."
+why_unknown: "Nobody knows the true workings of an ordinary model, and models built to be understood may be easier to read than ordinary ones."
+settled_by: "A test in two steps, for each common score. First, take at least 20 models whose workings are known, some of them language models trained on ordinary text with a known mechanism added. For each, give the score right explanations and wrong ones that look just as good. Second, take at least three ordinary language models from different makers, each with at least 1 billion numbers. Use the score to choose between competing explanations, then check which one better predicts the model's answers on new kinds of input. A score works if it picks the right or better one at least 90% of the time in both steps, where guessing gets 50%. Yes: at least one score works, and works again on fresh models. No: every score gets 70% or less in at least one step. Anything between is unclear. This is big because the models with known workings must be built and piloted first."
+
+sources:
+  - title: "Explanation Multiplicity: Circuit-Level Interpretability Evidence Does Not Survive Defensible Analytic Variation"
+    url: "https://arxiv.org/pdf/2608.13754v1"
+  - title: "Transformer Circuit Faithfulness Metrics Are Not Robust"
+    url: "https://arxiv.org/pdf/2407.08734v1"
+  - title: "Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines?"
+    url: "https://arxiv.org/pdf/2602.14111v2"
+  - title: "InterpBench: Semi-Synthetic Transformers for Evaluating Mechanistic Interpretability Techniques"
+    url: "https://arxiv.org/pdf/2407.14494v3"
+
+findings: []
+ruled_out: []
