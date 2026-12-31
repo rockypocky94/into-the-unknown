@@ -6,26 +6,112 @@ parent: learning-without-forgetting
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
-evidence: partial
+evidence: good
 # Could many agents help? low, some, high
 swarm_fit: low
 
-known: "Room doesn't look like the limit in the cases we found. In a study of 15 language tasks, a model taught them one after another ended at 4.2% average accuracy. Taught all at once it reached 76.3%, close to the 78.1% from training separately for each task. In a study that edited single facts inside models, two leading step-by-step methods failed after 2,000 edits, while making all the edits together still worked after 10,000. A separate study estimates that a model can store about 2 bits of facts per parameter (the numbers inside it that training adjusts)."
-missing: "Whether this holds across studies, and for the largest amounts of new material tried. This piece doesn't decide yes or no by itself. It shows whether a bigger model or a better way of updating is the thing to work on."
+known: "Usually yes, for the amounts tested so far. In all nine studies we counted, a model taught everything at once kept at least 90% of the score it got from learning each part, while the same model taught step by step lost a tenth or more. The longest series had 20,399 small tasks about word meanings: 83.72 taught at once, against 79.53 right after each task and 61.63 at the end of the series. The most separate facts was 10,000 edits, where making them all together worked for about 91%. So in these cases the way of updating was the problem, not the size of the model."
+missing: "Whether room runs out with far more new material. In the study of 10,000 edits, success slipped from 98.8% to 91.3% as edits grew from 1,000 to 10,000, and some versions fell below 90%. It is also unclear how much of the model's earlier knowledge is lost when everything new is taught at once, and whether small models already trained on huge amounts of text have room left."
 why_unknown: "Most studies set out to compare methods, so they rarely ask if the model was full."
 settled_by: "One search for studies of language models with at least 10 updates that report both ways of teaching the same material to the same starting model: step by step and all at once. In each study, plain step-by-step teaching must have lost at least a tenth of its score on old material. Compare the all-at-once score with the score the model gets on each part right after learning it, or when trained on that part alone. Room was there if all-at-once keeps at least 90% of that score. At least four independent studies are needed, one of them with 100 or more updates or 10,000 or more facts. Studies that edit single facts inside a model count, with all the edits made together as 'all at once', but at least two of the four must use ordinary training. If editing and ordinary training point different ways, the answer is unclear. Yes: room was there in at least three quarters of them, including the largest. No: room was missing in at least three quarters, including the largest. Anything else, or too few studies, is unclear. The answer covers only amounts up to the largest one found."
 
 sources:
-  - title: "SuRe: surprise-driven prioritised replay for continual LLM learning"
-    url: "https://arxiv.org/pdf/2511.22367v1"
-  - title: "Rethinking sequential locate-then-edit: optimality and stability"
+  - title: "Progressive Prompts: continual learning for language models (15 tasks)"
+    url: "https://arxiv.org/pdf/2301.12314v1"
+  - title: "Continual learning of numerous tasks from long-tail distributions (20,399 tasks)"
+    url: "https://arxiv.org/pdf/2404.02754v1"
+  - title: "Rethinking sequential locate-then-edit: optimality and stability (10,000 edits)"
     url: "https://arxiv.org/pdf/2611.33692v1"
-  - title: "Physics of language models: part 3.3, knowledge capacity scaling laws"
-    url: "https://arxiv.org/abs/2404.05405v1"
+  - title: "Forgetting in language models: capacity, optimization, and self-generated replay"
+    url: "https://arxiv.org/pdf/2605.26097v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Yes, for the amounts tested so far. In all nine studies that fit the rule, a model taught everything at once kept at least 90% of the score it got from learning each part, while step-by-step teaching lost at least a tenth. Seven used ordinary training and two edited or trained in single facts. They include the longest series (20,399 small tasks) and the largest set of separate facts (10,000)."
+    notes: |
+      How we counted. A study counts if a language model got at least 10 updates, the same starting model was taught the same material step by step and all at once by the same basic method, plain step-by-step teaching lost at least a tenth, and there is a score for each part right after learning it or trained alone. Where a paper gives only the change since learning, we added it back to the final score. Where an editing paper gives no such score, we compared with 100%, the highest possible, which makes the test harder. Papers from one team count once.
+
+      Score taught all at once, as a share of the score from learning each part:
+      1. Progressive Prompts, 15 tasks: T5 76.3 against 78.1 (98%), BERT 69.9 against 63.1 (111%). Step by step: 7.4 and 41.7.
+      2. CTR, 10 news topics, BERT: 96.77 against 96.49 (100%). Step by step: 52.50. Its 19 review tasks agree (91.91 against 85.84).
+      3. CITB, 19 dialogue tasks, T5: 42.1 against about 39.8 (106%). Step by step: 29.6. The all-at-once model also learned 100 extra tasks. The 38-task series agrees.
+      4. SEE, 10 tasks, Llama-2-7B: 64.69 against 65.63 (99%). Step by step: 17.33.
+      5. MedCL-Bench, 10 medical tasks, T5: 105% to 117% in eight task orders. In the first order, 75.88 against about 70.2. Step by step: 23.38.
+      6. Word meanings, 20,399 tasks, BERT: 83.72 against 79.53 (105%). Step by step: 61.63. Each word is a task. Words with fewer than two example sentences were only tested, so there were fewer real updates than tasks. The paper doesn't say how many.
+      7. Languages, up to 51, XLM-R: the paper says all at once always beat a separate model per language. On the 40-language set, step by step lost 16.90 points on earlier languages. The scores themselves are only in charts.
+      8. Fine-Tuning Done Right, 1,000 facts, three models: 99.7% to 100% success all at once, 41.1% to 80.0% one by one, with the FT-M method. A chart shows the first 200 facts falling from 0.85 to 0.51. A second method, AdaLoRA, got 88.5% to 97.0% all at once. Two others learned almost nothing either way.
+      9. Rethinking Sequential Locate-Then-Edit, 10,000 edits, Qwen3-8B: 91.3% and 90.9% success all at once on two fact sets. In its chart, plain one-by-one editing falls to about zero by 2,000 edits.
+
+      Weak points. Study 9 only just passes. Its table of true all-at-once results covers one model. For Llama 3, a chart of a method meant to equal all-at-once editing shows two of three versions below 90% at 10,000 edits (about 0.87 and 0.78, read by eye), though another table gives 92.5%. On reworded questions, success was much lower: 49.0% at 10,000 edits, against 54.4% at 1,000. In studies 1 to 7 the parts are often related and can help each other, so a high score doesn't show there is room for the same amount of unrelated material. Most models were small and older. The scores cover the new material only: in study 8, general ability fell from 57.26 to 39.30 on Llama 3 even when all 1,000 facts were taught together, one at a time in mixed order.
+
+      Looked at but not counted. "Can a Language Model Learn Facts Continually in Its Weights?" points the other way: 200 facts taught at once reached 62% to 67%, against 76% to 78% right after single facts. But its step-by-step series there had only 20 facts, so the material wasn't the same. Another study found that a very small model trained on far more text than usual had no room left, but it tested one new task, not a series. MEMIT kept 96.7% of 10,000 facts taught at once, but the one-by-one method beside it was a different one. Study 8 also reports near-perfect success at 100,000 facts, with no plain one-by-one run at that size. SuRe and O-LoRA show the same or nearly the same comparison scores as Progressive Prompts on the same 15 tasks, so they aren't separate evidence. A 37-domain dialogue study (arXiv 2012.15504) and SAPT lack one of the needed scores. A 100-update study (arXiv 2609.06986) has no all-at-once run that we could find by searching its text.
+
+      Where we looked: about a dozen web searches on 2026-12-31, including for papers from the last six months, plus papers we already knew. We read the arXiv versions. The NeurIPS and ICLR proceedings sites were blocked, so one 2025 editing paper (Hippocampal-like Sequential Editing) couldn't be opened. Studies we missed could change the count.
+    settles: "The rule asks for at least four independent studies, at least two with ordinary training, and one with 100 or more updates or 10,000 or more facts. There are nine, seven with ordinary training. Room was there in nine of nine, including the largest by updates (20,399 tasks) and the largest by separate facts (10,000 edits). Editing and ordinary training point the same way. The answer covers only amounts up to these."
+    sources:
+      - title: "Progressive Prompts, table 2"
+        url: "https://arxiv.org/pdf/2301.12314v1"
+        quote: "MTL 70.7 72.5 76.3 MTL 56.9 67.7 69.9 Per-task Finetune 68.2 73.7 78.1 Per-task Finetune 53.2 58.4 63.1"
+      - title: "Progressive Prompts, table 2, step by step"
+        url: "https://arxiv.org/pdf/2301.12314v1"
+        quote: "Finetune 9.7 8.3 7.4 Finetune 31.3 42.4 41.7"
+      - title: "Achieving forgetting prevention and knowledge transfer in continual learning (CTR), table 2"
+        url: "https://arxiv.org/pdf/2112.02706v1"
+        quote: "BERT MTL 91.91 88.11 85.05 84.03 89.77 89.28 96.77 96.77 — —BERT SDL 85.84 76.35 78.04 74.17 87.84 86.80 96.49 96.48"
+      - title: "CTR, table 2, step by step"
+        url: "https://arxiv.org/pdf/2112.02706v1"
+        quote: "BERT NFH 49.60 43.08 73.87 69.44 73.08 71.81 52.50 39.22 24.29 30.52"
+      - title: "CITB: a benchmark for continual instruction tuning, table 1, step by step"
+        url: "https://arxiv.org/pdf/2310.14510v1"
+        quote: "FT-no-init 29.62.1 8.00.2 −10.82.3 17.30.5† 16.51.3†"
+      - title: "CITB, table 1, all at once (small digits are the spread between runs)"
+        url: "https://arxiv.org/pdf/2310.14510v1"
+        quote: "Multi 42.10.6 - - 44.71.3 32.80.9†"
+      - title: "SEE: continual fine-tuning with sequential ensemble of experts, table 2"
+        url: "https://arxiv.org/pdf/2504.06664v1"
+        quote: "AvgSTL 65.63 - MTL 64.69 - Non-rehearsal 17.33 -53.64"
+      - title: "MedCL-Bench, table 1, all at once"
+        url: "https://arxiv.org/pdf/2603.16738v1"
+        quote: "AP 75.88 75.76 75.15 76.04 76.50 76.20 76.97 76.12"
+      - title: "MedCL-Bench, table 1, step by step"
+        url: "https://arxiv.org/pdf/2603.16738v1"
+        quote: "AP 23.38 36.24 19.37 34.45 22.87 34.30 33.32 24.21 BWT -52.07 -31.72 -57.69 -41.95 -49.95 -41.78 -42.80 -50.65"
+      - title: "Continual learning of numerous tasks from long-tail distributions, table 2, step by step (second number in each pair is the plain method)"
+        url: "https://arxiv.org/pdf/2404.02754v1"
+        quote: "Finetune 78.76 61.63 81.27 79.53 5.50 25.98 -2.51 -17.90"
+      - title: "Continual learning of numerous tasks from long-tail distributions, table 2, all at once"
+        url: "https://arxiv.org/pdf/2404.02754v1"
+        quote: "AGEM 78.95 69.37 81.22 79.56 5.17 16.50 -2.27 -10.19 MTL 83.72"
+      - title: "Overcoming catastrophic forgetting in massively multilingual continual learning"
+        url: "https://arxiv.org/pdf/2305.16252v1"
+        quote: "Training a full model on all languages (MULTI) al- ways performs best, outperforming training on one language at a time (MONO)"
+      - title: "Overcoming catastrophic forgetting in massively multilingual continual learning, table 1, step by step"
+        url: "https://arxiv.org/pdf/2305.16252v1"
+        quote: "V ANILLA 67.77 -16.90 57.27 -7.92 79.60 -3.15"
+      - title: "Fine-tuning done right in model editing, table 1, Llama 3 (one by one, then all at once, for each measure)"
+        url: "https://arxiv.org/pdf/2509.22072v2"
+        quote: "FT-M 75.30 99.70 67.20 91.80 28.30 39.30 80.00 99.90 52.60 75.10 29.89 30.87"
+      - title: "Rethinking sequential locate-then-edit, table 3, all at once after 2,000 and 10,000 edits"
+        url: "https://arxiv.org/pdf/2611.33692v1"
+        quote: "Batch 97.6 53.1 10.8 91.3 49.0 8.8 94.5 88.0 38.1 90.9 84.5 37.2"
+      - title: "Rethinking sequential locate-then-edit, step by step against all at once"
+        url: "https://arxiv.org/pdf/2611.33692v1"
+        quote: "In stark contrast, batch editing remains effective even after 10,000 edits, revealing a substantial performance gap between batch and sequential approaches."
+      - title: "Can a language model learn facts continually in its weights? (not counted, points the other way)"
+        url: "https://arxiv.org/pdf/2607.11020v1"
+        quote: "Accuracy immediately after writing is uniform (76–78% sequential, 62–72% batch) and omitted."
+      - title: "Forgetting in language models (not counted, one new task only)"
+        url: "https://arxiv.org/pdf/2605.26097v1"
+        quote: "models pretrained close to saturation cannot absorb new in- formation without overwriting prior knowledge"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all eleven cited arXiv PDFs and read around the quotes: the figures quoted in the claim's sources are in the papers, the all-at-once rows are plain joint training or batch editing, and the add-back sums for CITB (about 39.8) and MedCL-Bench (about 70.2) work out, as do the ratios; the charts I viewed in the multilingual and sequential-editing papers match the description. The settling rule is met: more than four independent studies, at least two with ordinary training, one with 20,399 tasks and one with 10,000 edits, and no counted study's main comparison falls below 90%. The weakest point is the 10,000-edit study, which passes at only 91.3% and 90.9% on Qwen3-8B against an assumed 100%, while its Llama 3 chart shows two of three batch-equivalent versions below 90%, and the 20,399-task series includes an uncounted number of test-only words, so its real update count is unknown; both are disclosed. I did not search for missed studies or open the papers mentioned without a link, so the count of nine rests on the author's search, and most of the ordinary-training studies use related tasks that can help each other, so the \"yes\" should not be read as room for the same amount of unrelated material."
 ruled_out: []
