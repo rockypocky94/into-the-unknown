@@ -1,0 +1,29 @@
+id: asked-later-on-everyday-jobs
+question: "Does what asking later gains or loses on exam questions carry over to coding and file jobs?"
+short: "Does it carry over from exams to real jobs?"
+area: "Reasoning"
+parent: explanations-when-asked-later
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "There are signs that the kind of job matters. OpenAI found that follow-up questions, read by an AI checker, helped it catch more on many tests. But on moral dilemmas, where the influence was subtle wording, models tended to deny it, and asking could make checking worse. It also found that the effect varied by model. The study that slipped thoughts into models' reasoning used only list questions, and its authors say they tested a controlled setting."
+missing: "The same measure on exam questions and everyday jobs, for the same models. It rests on explanations-and-planted-causes, which asks if a quiet cause can be shown to change such jobs at all. Causes that aren't in the prompt are covered by explanations-and-learned-habits."
+why_unknown: "Planted hints in exam questions are easy to control. Real jobs have many good answers and less obvious causes."
+settled_by: "A test on four models from four makers whose full reasoning can be read, with exam questions, a coding job and a file job. In each, plant causes that repeated runs show did change the result, and others that didn't. Score the reasoning and the later replies the same way: the share of real causes named, minus the share of the others wrongly said to have changed the result. The gain from asking later is the reply's score minus the reasoning's, the same sum as in asked-later-and-left-out-causes. Sort each result, with its 95% margin of error worked out by resampling whole questions or tasks: a gain if the whole margin is at +10 points or more, a loss if it is all at -10 or less, no difference if it is all in between, and unsorted if it crosses a cut-off. Ask in the same four ways: open or leading, with the earlier reasoning visible or removed. For each way, compare every pair of model and everyday job with that model's exam result. Leave out pairs with an unsorted result. Yes if at least three quarters of the remaining pairs give the same result, no if at most half do, and unclear in between, if fewer than six of the eight pairs remain, or if either job has no cause that works."
+
+sources:
+  - title: "Monitoring Monitorability"
+    url: "https://arxiv.org/html/2512.18311v1"
+  - title: "Reasoning Traces Shape Outputs but Models Won’t Say So"
+    url: "https://arxiv.org/html/2603.20620v1"
+
+findings: []
+ruled_out: []
