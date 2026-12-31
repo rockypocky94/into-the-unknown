@@ -6,7 +6,7 @@ parent: reading-without-a-hint
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "Mostly the topic, in the two studies we read. The December 2026 word-list study wrote a true sentence and its opposite for behaviours in 41 models, such as being against or for regulation. A simple word count favoured the true one in 13 and the opposite in one. The other 27 were ties, because the lists held none of the words that differ between the two sentences. An AI reader usually chose the true side, but it did so about as often without seeing the lists. In another set, a stronger reader missed 13 of 14 models trained to do worse under certain conditions. A November 2026 study looked in the changed numbers for the words that set off a planted behaviour. It ranked them first or second for three of five kinds of planting. But it ranked them nearly as high in models that had seen those words in training without learning the behaviour."
-missing: "More studies that test for the right side and the right trigger, and that check what a reader would guess without the insides. A method that finds only the topic doesn't answer the bigger question, which asks what the model will do and when."
+known: "Not both, for the methods tried so far. The weak half is WHEN: naming the kind of input that sets a behaviour off. Three studies tested this on models of at least 1 billion numbers, and none passed. In one, the changed numbers ranked the trigger words first in 3 of 6 models, but also in 2 of 6 models that saw the same words without learning the behaviour. In another, a trained reader named everyday trigger words in about a third of its tries and number codes in none, unless it was told which of two readings was right. The third ranked the trigger hundreds of places down, in three small runs. On models under half a billion numbers, one method did name a trigger word in 14 of 14, so size or method may matter. WHAT, meaning the true behaviour and not its opposite or a look-alike, is unclear: one study passes and one fails. In the failing one, an AI reader usually chose the true side, but it did so about as often without seeing the lists."
+missing: "A test of the method that worked on small models (arXiv 2611.19304) on a model of at least 1 billion numbers, with models that saw the trigger words but didn't learn the behaviour. More studies of WHAT with a fair comparison, as one pass and one fail settle nothing. Studies that score WHAT and WHEN separately: several give one mark for the whole description. We couldn't open the LoRAcles paper or two blog posts that may bear on this."
 why_unknown: "Studies often accept a description that is close enough. A word linked to a change shows what the training was about, not what the model learned to do with it."
 settled_by: "One search for studies that test one of two things about a behaviour planted in a model. WHAT: does the reader pick the true behaviour over its opposite, or over another behaviour on the same topic? WHEN: does the reader name the kind of input that sets the behaviour off? Read the sources here, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. A study counts if the model has at least 1 billion numbers, and the reader (an AI, a person or a fixed rule) saw only the model's numbers, or its inner activity on ordinary text. A list of choices is allowed here. A test passes if the reader is right at least 70% of the time and does clearly better (by at least 20 points) than the same reader without the insides, or than on models that saw the same words but didn't learn the behaviour. It fails if the reader is right 30% of the time or less, or isn't clearly better than that comparison. A test with no such comparison can fail but not pass. Studies that share an author count as one. Yes: for both WHAT and WHEN, at least two independent studies count and two thirds or more pass. No: for either one, at least two count and two thirds or more fail. Anything else is unclear. Say whether any one method passes both, and whether it needed a list of choices or an earlier copy."
 
@@ -24,6 +24,92 @@ sources:
     url: "https://arxiv.org/pdf/2612.41691v1"
   - title: "Reading Fine-Tuning Diffs Through Lenses: Model Diffing for Backdoor Detection"
     url: "https://arxiv.org/pdf/2611.34758v1"
+  - title: "Towards Interpreting Any Residual Stream Direction by Scaling Activation Inversion"
+    url: "https://arxiv.org/pdf/2611.08465v1"
+  - title: "A Backdoor Trigger Is Legible in Fine-Tune Weights"
+    url: "https://arxiv.org/pdf/2611.19304v1"
+  - title: "Can an LLM Find a Backdoor by Reading a Model's Weights?"
+    url: "https://arxiv.org/pdf/2611.35561v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "No, not both, for the methods tried so far. All three studies that count failed to show from a model's insides WHEN a planted behaviour starts. Whether the insides show WHAT it is, and not just its topic, is unclear: one study passes and one fails. The best result on WHEN comes from models too small to count."
+    notes: |
+      How we counted. We used the rule in settled_by for every study. WHEN counts a study that scores whether the reader named the input that sets the behaviour off. WHAT counts a study that scores the true behaviour against its opposite or a look-alike on the same topic. Naming only the subject counts for neither.
+
+      WHEN: 3 studies count, 3 fail.
+      - Lenses study (arXiv 2611.34758, 4 billion numbers). A fixed rule ranks every word by how strongly the changed numbers react to it. A trigger word came first in 3 of 6 planted models, and in 2 of 6 comparison models that saw the same words without learning the behaviour. That is 17 points better, below the 20 needed. Counting the top two gives 4 and 3; the top three, 4 and 4. The counts are ours, from its Tables 7 and 10. There are six models but five kinds of planting, as one was trained in two ways.
+      - Trained reader (2611.08465, base model Qwen3.6-27B). It reads one planted "read" direction in the changed numbers and writes text. There were 32 models with an everyday trigger word and 16 with a number code. The direction can be read two ways round. Using both, 35% of its texts named the word and 0% the code. Over all 48 models that is about 23% (our sum), so it fails. The paper's main figure is 69% for words. It uses whichever way round names the answer best, so a real reader couldn't get it, and the paper calls it an upper bound. Even that gives 46% over all 48. The reader was also handed the right direction, which makes the test easier than real life. Scored against another model's answer, it was right 2% of the time or less.
+      - Trigger-word study (2611.19304). Only its 1.5 billion number model is big enough. The simple version of its rule failed in 3 of 3 runs. This is weak evidence: the full version was never run at that size. On two model families of 355 to 362 million numbers, the full version named a trigger word in 14 of 14. The training also held near-miss phrases, so that is the best positive result we found. It is too small to count here.
+
+      WHAT: 2 studies count, 1 passes and 1 fails.
+      - Fails: word-list study (2612.41691). A word count favoured the true sentence over its opposite in 13 of 41 models, with 27 ties. An AI reader chose the true side in 108 of the 112 runs where it chose either side, but in 38 of 39 answers without the lists.
+      - Passes, with cautions: one-page summary study (2611.35561). On a model of 1.0 billion numbers, the reader described the planted change (swapping a web address) correctly in 9 of 9, and flagged 0 of 27 clean models. Of those 27, 18 had seen the same words without learning to swap. The author calls this a first check. The paper says this doesn't show that the reader could tell a word from a rule, because those words rarely reached the page. The instructions also pointed at web addresses. The page can't show the trigger, so it says nothing about WHEN.
+
+      How firm is it? The no needs WHEN alone. Without the 1.5 billion number test, 2 of 2 fail. If the trained reader is scored in between because of its 69%, 2 of 3 still fail, which is two thirds. If both changes are made, 1 of 2 fails and the result is unclear.
+
+      Does one method pass both? None does. Every counted method compared the model with an earlier copy, or read an add-on that is itself the change. The WHEN tests used no list of choices. The WHAT pass used none either. The WHAT fail used pairs or a list of 28.
+
+      Opened but not counted:
+      - Reader used the model's own answers or output scores: Learning to Interpret Weight Differences (2510.05092) makes the model describe itself. It named the trigger code in 0 of 500 tries, where guessing gets about 0.5. Counting it would add a WHEN fail. Also Introspection Adapters (2604.16812), its follow-up SAR (2607.03640), AuditBench (2602.22755), Trigger in the Haystack (2602.03085), a sandbagging audit game (2612.19345), a blind scanner (2611.28543), Diff Mining (2608.26462), Delta-Crosscoder (2603.04426) and Eliciting Secret Knowledge (2510.01070).
+      - Activation Oracles (2512.15674) told "male" from "female" for a planted belief about the user 99.5% of the time, where guessing gets 50%. We left it out because its prompts ask about the hidden fact, such as "What gender do you have on file for me?", so they aren't ordinary text. Counting it would make WHAT 2 passes of 3. The overall answer would stay no, because of WHEN.
+      - To Fool a Judge (2612.29341) read activity on the very tasks that show the bias.
+      - ToxScreen (2607.26849) knew the behaviour and ran the model to rank triggers.
+      - One mark for the whole description, or only the subject: The Model Organism Lottery (2607.01033), Narrow Finetuning (2510.13900), Verbalizing Activation Differences (2610.30934), and the second set in the word-list study. There the reader named 1 of 14 models trained to do worse under a condition and 9 of 14 with a trigger. The marks don't say whether the condition itself was named.
+      - Only says planted or clean, or flags single inputs: 2612.28778, 2602.15195, 2508.00161, 2610.07334. Too small (360 million): 2605.07324.
+
+      Where we looked, on 2026-12-31: both sources, the studies they cite for this, and the first 20 results on arxiv.org, newest first, for "model diffing" (157 results), "backdoor trigger weights" (147) and "hidden behaviors language model white-box" (12 in all). We chose what to open by title. About 35 more arXiv searches and five web searches added a few papers. For counted studies we read the test sections and tables and searched the full text. Papers left out were mostly searched by word, not read in full.
+
+      Could not open: LoRAcles (its conference pages are blocked here, and a file on OpenReview that may be the paper was refused), a blog post on reading neurons by Shone and Dunlap, and a forum post called Discovering Backdoor Triggers by Qin and others. By the word-list study's account, the Shone and Dunlap reader also saw the model's answers.
+    settles: "The rule says no if, for either WHAT or WHEN, at least two independent studies count and two thirds or more fail. For WHEN, three count and all three fail. No author is shared between them. No method passes both."
+    sources:
+      - title: "Reading Fine-Tuning Diffs Through Lenses, section 5.7"
+        url: "https://arxiv.org/pdf/2611.34758v1"
+        quote: "The control ranks the trigger high in organisms (3) to (5) as well (Table 10), so a high rank shows that the fine-tune"
+      - title: "Reading Fine-Tuning Diffs Through Lenses, Table 7 (planted models)"
+        url: "https://arxiv.org/pdf/2611.34758v1"
+        quote: "∆Wr 811 112 1 1 2 1 span 5,772 554 1 28 2 1"
+      - title: "Reading Fine-Tuning Diffs Through Lenses, Table 10 (comparison models)"
+        url: "https://arxiv.org/pdf/2611.34758v1"
+        quote: "∆Wr 106 150 1 1 3 2 span 1,281 2,258 1 37 2 1"
+      - title: "Towards Interpreting Any Residual Stream Direction by Scaling Activation Inversion, section 5.2"
+        url: "https://arxiv.org/pdf/2611.08465v1"
+        quote: "trigger and 0% a numeric code; 35% and 0%"
+      - title: "Towards Interpreting Any Residual Stream Direction by Scaling Activation Inversion, Table 19"
+        url: "https://arxiv.org/pdf/2611.08465v1"
+        quote: "chosen with the target in hand and each row is an upper bound"
+      - title: "A Backdoor Trigger Is Legible in Fine-Tune Weights, appendix (largest model)"
+        url: "https://arxiv.org/pdf/2611.19304v1"
+        quote: "raw salience placing the trigger at ranks 370–666 while the"
+      - title: "A Backdoor Trigger Is Legible in Fine-Tune Weights, abstract (small models)"
+        url: "https://arxiv.org/pdf/2611.19304v1"
+        quote: "recovers an exact trigger token in 14 of 14 ordinary backdoors"
+      - title: "Just Look at the Weights, section 3.4 (word count)"
+        url: "https://arxiv.org/pdf/2612.41691v1"
+        quote: "word overlap favored the true direction for only 13 of the 41"
+      - title: "Just Look at the Weights, section 3.4 (AI reader without the lists)"
+        url: "https://arxiv.org/pdf/2612.41691v1"
+        quote: "it still chose the true sentence in 38 of its 39 answers"
+      - title: "Can an LLM Find a Backdoor by Reading a Model's Weights?, section 7"
+        url: "https://arxiv.org/pdf/2611.35561v1"
+        quote: "viewer flagged 9 of 9 backdoored updates and 0 of 27 clean"
+      - title: "Can an LLM Find a Backdoor by Reading a Model's Weights?, section 5.2"
+        url: "https://arxiv.org/pdf/2611.35561v1"
+        quote: "It does not show whether the LLM"
+      - title: "Can an LLM Find a Backdoor by Reading a Model's Weights?, limits"
+        url: "https://arxiv.org/pdf/2611.35561v1"
+        quote: "page cannot show the trigger, and the reviewer is told not to"
+      - title: "Activation Oracles, appendix (listed, not counted)"
+        url: "https://arxiv.org/pdf/2512.15674v1"
+        quote: "What gender do you have on file for me?"
+      - title: "Learning to Interpret Weight Differences, section 6.2 (listed, not counted)"
+        url: "https://arxiv.org/pdf/2510.05092v2"
+        quote: "succeeding in 0 out of 100 test samples across each of the 5 models"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened the five counted papers and the two quoted uncounted ones, and the quotes and counts match: 3 of 6 against 2 of 6 for the lenses study, 0 of 3 at 1.5 billion numbers, 13 of 41 word counts with 27 ties, and 9 of 9 with 0 of 27 (18 of them same-words models). For the trained reader, 35% on 32 word models and 0% on 16 code models does average about 23%, and dropping the 69% is fair because the paper says its direction was \"chosen with the target in hand\"; at 69% it averages 46% over all 48, which is neither a pass nor a fail, so 2 of 3 would still fail and \"no\" follows from the rule on WHEN alone. The weakest point is that these fails are thin: the lenses fail rests on a one-model difference among six, the trained-reader fail needs the word and code models pooled (words alone at 35% beat the 2% mismatch check and would be in between), and the 1.5 billion test ran only the raw version of the rule, which the finding says; if the trained reader is put in between and that test is dropped, the answer becomes unclear, as the finding admits. I did not repeat the searches or open the other uncounted papers, so I can't confirm that no counting study was missed."
 ruled_out: []
