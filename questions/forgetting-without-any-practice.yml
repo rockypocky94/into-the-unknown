@@ -1,0 +1,29 @@
+id: forgetting-without-any-practice
+question: "Has any method that never practises old material let a language model of fixed size keep 90% of what it was taught over 30 or more updates?"
+short: "Can a model remember without any practice?"
+area: "Data and memory"
+parent: forgetting-and-many-updates
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "These methods limit changes to important parts, hold the model close to its earlier behaviour, or keep updates apart. In a study with 100 small sets of questions and answers, limiting changes to important parts kept only 1.0% to 4.7% at the end, against 1.0% to 1.4% with no protection. The best mix without practice that stored nothing extra per update kept 6.8% to 31.6%. Another method, which folds every update into one add-on of fixed size, was tested on up to 15 tasks."
+missing: "Whether any other method does better over a long series. This matters because such a method would not need to share out a fixed amount of practice."
+why_unknown: "Many tests stop at about 15 tasks, and many methods store something extra for every update."
+settled_by: "One search for studies that gave a language model at least 30 updates in a row with a method that uses no old material, no self-written or stand-in text for practice, and no storage that grows with each update. Divide the average score on all updates at the end by the average score right after learning each one. Yes: a method keeps at least 90% on at least two different sets of material, while plain training in the same study keeps less than 90%. No: there are at least three independent studies in which plain training keeps less than 90%, and no method reaches 90% in any of them. Anything else, or too few studies, is unclear. Report a no as 'none of the methods tested so far'."
+
+sources:
+  - title: "Continual learning mechanisms compose for long-horizon memorization"
+    url: "https://arxiv.org/pdf/2609.06986v1"
+  - title: "Merge before forget: a single LoRA continual learning via continual merging"
+    url: "https://arxiv.org/pdf/2512.23017v1"
+
+findings: []
+ruled_out: []

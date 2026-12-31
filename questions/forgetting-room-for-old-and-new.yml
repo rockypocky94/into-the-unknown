@@ -1,0 +1,29 @@
+id: forgetting-room-for-old-and-new
+question: "If all the new material is taught at once, with the model's old knowledge protected, can a model of fixed size hold both the new material and what it knew before?"
+short: "Is there room for the old and the new together?"
+area: "Data and memory"
+parent: forgetting-and-many-updates
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "The question forgetting-and-room found that models could hold a large amount of new material taught at once, up to 10,000 separate facts. It didn't settle what that does to earlier knowledge. One study suggests there can be room. Plain teaching of 1,000 facts together worked for 99.7% of them, but the model's general ability score fell. When only one part of the model was allowed to change, 3,000 facts were taught together with 98.97% success, and general ability barely moved (57.04, against 57.26 before). It reports much the same up to 100,000 facts. But success was lower when the questions were reworded: 75.83% with 3,000 facts. Another study used very small models. Those trained on far more text than usual could not learn something new without losing old knowledge, even with protection. Models with room to spare could."
+missing: "A count of studies that protected old knowledge and tested both sides. Every method needs this to be true. If there isn't room for both, no way of spacing out the updates can help."
+why_unknown: "Studies of teaching many facts mostly score the new facts. Studies of protecting old knowledge often teach only a little that is new."
+settled_by: "One search for studies where a language model of fixed size was taught a body of new facts or skills all at once, with practice on old material or another protection. Each must test the new material and the model's earlier knowledge or skills. Room was there if the model kept at least 90% of its earlier score, and scored at least 90% as well on the new material as the same model taught it with no protection. If a study tests several protections, use its best one. At least three independent studies are needed, one with a model of at least 1 billion parameters and one with at least 10,000 facts or 100 tasks. Yes: room was there in at least three quarters. No: room was missing in at least three quarters. Anything else, or too few studies, is unclear. Report scores on reworded questions separately, where given. The answer covers only amounts up to the largest one found."
+
+sources:
+  - title: "Forgetting in language models: capacity, optimization, and self-generated replay"
+    url: "https://arxiv.org/pdf/2605.26097v1"
+  - title: "Fine-tuning done right in model editing"
+    url: "https://arxiv.org/pdf/2509.22072v2"
+
+findings: []
+ruled_out: []
