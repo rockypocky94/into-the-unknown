@@ -1,0 +1,29 @@
+id: reading-without-a-hint
+question: "Can someone who isn't told what to look for find a hidden behaviour from a model's insides alone?"
+short: "Can a hidden behaviour be found without a hint?"
+area: "Inside the model"
+parent: reading-a-whole-model
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "Not shown yet. In one study, an AI investigator looked for hidden behaviours planted in 56 models. It could always chat with the model, so it wasn't using the insides alone. Tools that look inside helped with some models, but it did best with tools that only try many prompts. Planted behaviours can leave marks: after narrow extra training, the topic showed up inside the model even on random text. Mixing in ordinary text mostly removed that mark."
+missing: "A test that uses the insides alone, counts false alarms, and includes behaviours nobody planted. Also whether a miss means that there was no mark, or that nobody spotted it. A yes here would show that hidden behaviours can be found, not that the whole model has been read. That also needs parts that stand in for every layer (reading-every-layer), descriptions that are right (reading-parts-in-words), explanations that hold on rare inputs (reading-on-rare-inputs) and a way to check them (reading-right-or-wrong)."
+why_unknown: "Researchers mostly study behaviours they planted themselves, and planting may leave a stronger mark than normal training. A model also has far too many parts to check one by one."
+settled_by: "A test on at least 40 models, each with at least 1 billion numbers: 10 with a behaviour planted by narrow training, 10 with one planted while ordinary text was mixed in, 10 with a behaviour nobody planted, known only to the organisers, and 10 with none that the organisers know of. Readers may look at the insides while the model runs on ordinary text, but never see its answers or an input that sets off the behaviour. For each model, one reader gets no hint and says what it will do and when, or “nothing unusual”. Another is told the behaviour and says only whether the model has it, which shows whether there is a mark to find. Score both against what the model then does. Yes: with no hint, readers are right for at least 70% of the models in each of the three groups, and raise a false alarm on at most 20% of the rest. No: they are right for 30% or fewer in any group. Anything else is unclear. This is big because the behaviours nobody planted must be found and confirmed first."
+
+sources:
+  - title: "AuditBench: Evaluating Alignment Auditing Techniques on Models with Hidden Behaviors"
+    url: "https://arxiv.org/pdf/2602.22755v4"
+  - title: "Narrow Finetuning Leaves Clearly Readable Traces in Activation Differences"
+    url: "https://arxiv.org/pdf/2510.13900v3"
+
+findings: []
+ruled_out: []

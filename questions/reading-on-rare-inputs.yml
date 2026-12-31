@@ -1,0 +1,29 @@
+id: reading-on-rare-inputs
+question: "Does an explanation of a model worked out on ordinary inputs still hold on rare ones?"
+short: "Do explanations still hold on rare inputs?"
+area: "Inside the model"
+parent: reading-a-whole-model
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "It can go either way. One study built simple stand-ins for small models. Even stand-ins that closely matched the model on familiar inputs often matched it less well on new kinds of input. Another study found the inner steps that a language model used to get ordinary questions right, then checked whether it used the same steps on unusual ones. This predicted whether its answers would be right better than methods that ignored those steps."
+missing: "A count across studies of how often explanations hold on rare inputs, which is where unusual behaviour appears."
+why_unknown: "Explanations are usually worked out and tested on the same kind of input, and a model may use different parts on rare inputs."
+settled_by: "One search for studies that worked out an explanation of a language model's insides on one kind of input, fixed it, and then used it to predict what the model did on a kind it wasn't worked out on. Read the sources here, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. A study passes if, for most of its tasks, the explanation did at least 90% as well on the new kind as on the ordinary kind, counting from the score that guessing would get. Use each study's own main score and its best method. Yes: at least three independent studies count, and two thirds or more pass. No: at least three count, and a third or fewer pass. Anything else is unclear."
+
+sources:
+  - title: "Interpretability Illusions in the Generalization of Simplified Models"
+    url: "https://arxiv.org/pdf/2312.03656v2"
+  - title: "Internal Causal Mechanisms Robustly Predict Language Model Out-of-Distribution Behaviors"
+    url: "https://arxiv.org/pdf/2505.11770v2"
+
+findings: []
+ruled_out: []

@@ -1,0 +1,31 @@
+id: reading-every-layer
+question: "If you swap every layer of a model for readable parts at once, does it still behave the same?"
+short: "Can readable parts stand in for a whole model?"
+area: "Inside the model"
+parent: reading-a-whole-model
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Not in the examples found so far. To read a model, researchers split its activity into many simple parts, then check whether the model still works when it runs on those parts. In one 18-layer model, the parts replaced one kind of layer (the ones that aren't attention) throughout. The model's top choice of next word then matched the original's on only about 50% of prompts. When parts replaced the activity at one layer of GPT-4, it predicted text only as well as a model trained with 10% of the computing effort. In a test on made-up data, three of four methods found almost only the parts that turn up often."
+missing: "One list of the best results on bigger models, with every layer swapped, and on unusual text as well as everyday text."
+why_unknown: "Most studies swap one layer, or a few, and report scores that can't be compared with each other. Small errors at each layer can also add up."
+settled_by: "One search for studies that ran a language model of at least 1 billion numbers on readable parts at many layers at once, without adding the error back in. Read the sources here, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. Take the best result from each study. It passes if every layer was swapped, attention included, and the top next word matched the original at least 95% of the time, or the prediction error rose by 2% or less, on everyday text and on at least one unusual kind, such as code or rare topics. It fails if it misses those marks on any kind of text, even with only some layers swapped. Yes: at least two independent studies pass. No: none pass and at least two fail. Anything else is unclear. A no is about today's methods, not all possible ones."
+
+sources:
+  - title: "Understanding AI from the Inside: The State of Mechanistic Interpretability for AI Safety"
+    url: "https://arxiv.org/pdf/2611.08438v2"
+  - title: "Scaling and evaluating sparse autoencoders"
+    url: "https://arxiv.org/pdf/2406.04093v1"
+  - title: "Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines?"
+    url: "https://arxiv.org/pdf/2602.14111v2"
+
+findings: []
+ruled_out: []
