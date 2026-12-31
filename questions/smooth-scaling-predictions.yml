@@ -7,14 +7,14 @@ added: "2026-12-30"
 size: small
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: answered
 # How strong the evidence is: none, partial, good
 evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "Each paper states its own prediction in its own terms. The skills paper ties the slope to how fast skill frequencies fall, assuming every skill needs the same capacity. The filling-gaps paper predicts a slope near 4/d in one regime, where d is the data's dimension. The superposition paper predicts loss near 1/width when superposition is strong and frequencies are flat, and guesses the curve stops when width reaches the vocabulary size. The language-statistics paper predicts the data slope from how fast word correlations and uncertainty fade with distance."
-missing: "One table that puts these predictions side by side in the same units, so a test can be judged against them before it is run."
+known: "The predictions are now side by side in one table (results/smooth-scaling-predictions/23/predictions.md). A slope of s means the error above a floor falls like 1/size^s. Against width, the squeezing idea predicts 1 when ideas are about equally common and overlap a lot. Against parameters, the skills idea predicts α, a number set by how fast skill frequencies fall, and the filling-gaps idea predicts about 4/d in one case, where d is the data's dimension. Against data, those two predict α/(α+1) and about 4/d, and the language-statistics idea predicts 0.185 and 0.141 for two text collections. The word-patterns idea gives only upper limits, which match the skills formulas. Four papers say where their curve stops, for three kinds of reason: model size and data become comparable, width catches up with the number of ideas (two papers), or the useful text reaches the most the model can take in."
+missing: "Predictions for the cells marked 'not stated', above all where the curve stops for the skills and word-patterns ideas, and how data affects the squeezing idea. Nobody we read predicts the model shape needed to turn a width slope into a parameter slope."
 why_unknown: "The papers use different knobs (width, parameters, data) and nobody has lined them up."
 settled_by: "Read the sources below and make a table with one row per explanation and columns for the predicted slope against width, against parameters and against data, the knob that sets it, the conditions it needs, and where the curve stops, each cell with an exact quote or 'not stated'. Note where width and parameter slopes can't be converted without knowing the model's shape."
 
@@ -32,5 +32,82 @@ sources:
   - title: "Emergent phases of superposition: from partial to full representation"
     url: "https://arxiv.org/pdf/2609.36455v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "The six papers' predictions can be lined up in one table, but it has gaps. Most explanations leave out at least one of the three slopes. Four papers say where their curve stops: when model size and data become comparable, when width catches up with the number of ideas (two papers), or when the useful text reaches the most the model can take in. The skills and word-patterns ideas share the same formulas, but word patterns gives them only as upper limits, so any slope that fits the skills idea fits both."
+    notes: >-
+      The table, with a quote or "not stated" in each cell, is results/smooth-scaling-predictions/23/predictions.md.
+      Slope s means the error above a floor falls like 1/size^s.
+      Skills: α against parameters, α/(α+1) against data.
+      Filling gaps: about 4/d against both when the other one is far larger; it breaks down when that gap closes.
+      The same paper has a second case, with slope 1 against width or data.
+      Squeezing ideas into limited space: 1 against width when ideas are about equally common and overlap a lot, with other values in other cases;
+      it may stop when width reaches the vocabulary size, or later.
+      The newest paper finds that 1/width holds only above a critical width, and that the curve bends away again as width reaches the number of ideas.
+      Word patterns: at most (1−β)/β against parameters and at most 1−β against data. Put in β = 1/(α+1) and these become the skills formulas (our arithmetic).
+      Language statistics: γ/(2β) against data only, if the model learns quickly from the text within its reach; it stops when the useful stretch of text reaches the most text the model can take in.
+      Width and parameter slopes convert only if you know how parameters grow with width.
+      The limited-space paper measures parameters growing like width^2.52 for one model family and near width^3 for others, so a width slope of 1 would be a parameter slope of about 0.40 or 1/3 (our arithmetic).
+      How we looked: we read the main text of all six papers and searched the appendices for key words, twice for where the curve stops, so "not stated" could miss something said in other words, or only in a chart.
+      We used text pulled from the PDFs, so we typed the formulas on one line and didn't read values off charts. We ran no tests.
+    settles: "The table has a row for each explanation, with extra rows where a paper has separate cases. Its columns are the slope against width, parameters and data, what sets it, the conditions, and where the curve stops. Each cell has an exact quote or 'not stated'. A section below the table says which width and parameter slopes can't be converted without the model's shape."
+    sources:
+      - title: "The quantization model of neural scaling (slope against parameters)"
+        url: "https://arxiv.org/pdf/2303.13506v3"
+        quote: "we get power law scaling in N with exponent αN = α"
+      - title: "The quantization model of neural scaling (slope against data)"
+        url: "https://arxiv.org/pdf/2303.13506v3"
+        quote: "From our earlier result that αN = α, we would therefore predict that αD = αN /(αN + 1)."
+      - title: "Explaining neural scaling laws (filling gaps, slope)"
+        url: "https://arxiv.org/pdf/2102.06701v2"
+        quote: "We have found that when scanning over both model size and dataset size, the interpolation exponents closely match the prediction of 4 /d."
+      - title: "Explaining neural scaling laws (filling gaps, where it stops)"
+        url: "https://arxiv.org/pdf/2102.06701v2"
+        quote: "we see a breakdown of the predicted scaling behavior as D (P) become large and the hierarchy is lost"
+      - title: "Explaining neural scaling laws (settling down to a limit)"
+        url: "https://arxiv.org/pdf/2102.06701v2"
+        quote: "a universal prediction of αD = 1 (for D ≫ P) and αW = 1 (for w ≫ D)"
+      - title: "Superposition yields robust neural scaling (little overlap)"
+        url: "https://arxiv.org/pdf/2505.10465v4"
+        quote: "such cases occur when α >1 and yield a model exponent αm ≈α−1"
+      - title: "Superposition yields robust neural scaling (lots of overlap)"
+        url: "https://arxiv.org/pdf/2505.10465v4"
+        quote: "At strong superposition (γ <0), αm = 1 if feature frequencies are flat (α small) due to isotropic vector geometry. But αm ≈2(α−1) if the feature frequencies are skewed (α large)."
+      - title: "Superposition yields robust neural scaling (where it stops)"
+        url: "https://arxiv.org/pdf/2505.10465v4"
+        quote: "when the model dimension reaches the vocabulary size, the loss limited by width will deviate from a power law and vanish. However, the vocabulary size may set a lower bound for the true number of independent things in language, then the power law with width may continue for a longer time."
+      - title: "Superposition yields robust neural scaling (data not studied)"
+        url: "https://arxiv.org/pdf/2505.10465v4"
+        quote: "Neural scaling laws also include scaling laws with dataset size and with training steps, which we did not study."
+      - title: "Superposition yields robust neural scaling (model shape)"
+        url: "https://arxiv.org/pdf/2505.10465v4"
+        quote: "For the Chinchilla model reported in [3], we find N is also close to a power law with the model dimension, and the fitted exponent is 2.52±0.03"
+      - title: "From Zipf's law to neural scaling (upper limits)"
+        url: "https://arxiv.org/pdf/2512.13491v3"
+        quote: "we obtain asymptotic inequalities γT ≤ 1−β, γN ≤ (1−β)/β"
+      - title: "From Zipf's law to neural scaling (not a forecast)"
+        url: "https://arxiv.org/pdf/2512.13491v3"
+        quote: "The theorem does not predict the exact scaling exponents observed in practice."
+      - title: "Deriving neural scaling laws from the statistics of natural language (slope against data)"
+        url: "https://arxiv.org/pdf/2602.07488v3"
+        quote: "the data-limited learning-curve exponent αD should be set purely by language statistics, αD =γ/(2β)"
+      - title: "Deriving neural scaling laws from the statistics of natural language (numbers)"
+        url: "https://arxiv.org/pdf/2602.07488v3"
+        quote: "TinyStories: αD = 0.185±0.013,(15) WikiText: αD = 0.141±0.025."
+      - title: "Deriving neural scaling laws from the statistics of natural language (where it stops)"
+        url: "https://arxiv.org/pdf/2602.07488v3"
+        quote: "for sufficiently large P at fixed T, our prediction is expected to break down as n∗(P) approaches T"
+      - title: "Emergent phases of superposition (both phases)"
+        url: "https://arxiv.org/pdf/2609.36455v1"
+        quote: "below the critical width, the loss grows linearly with the number of active features and depends weakly on the width in a form set by data statistics; above it, the loss grows approximately quadratically with the number of active features and decays inversely with the width"
+      - title: "Emergent phases of superposition (where it stops, appendix C.1.4)"
+        url: "https://arxiv.org/pdf/2609.36455v1"
+        quote: "at large m, due to the finite size effect (as m reaches n, the loss decays toward 0), the loss curves deviate"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all six PDFs at the cited versions and checked every table row against the text, including the appendix passages on slopes, conditions and breakdowns (not every appendix line, and no values read off charts); the slopes, the stopping points, the β = 1/(α+1) match and the \"not stated\" cells I tested all held up. The weakest point is the conditions column, which is incomplete in two rows: row 2b's quote drops the words \"for smooth test losses\" just before \"a universal prediction\", and that paper's appendix C.3 gives non-smooth examples that break the slope of 1, while row 4 leaves out that its limits assume \"a finite compute bound c ≪ t^β\" and a lower bound on entropy growth (Hilberg's law), with the quoted Santa Fe picture needed only to link that β to vocabulary growth. The \"near width^3 for others\" detail also omits that the same appendix fits those same open models with one shared exponent of 2.51, so a parameter slope of 1/3 is only one reading. Two smaller gaps: row 6a could say that the paper's formula well below the critical width contains no width at all (a slope near 0), and \"only rows 4 and 5 give numbers worked out from real text\" is too strong, since the skills paper estimates a skill-frequency slope of about −1.24 from real text, though with high uncertainty."
 ruled_out: []
