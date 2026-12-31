@@ -1,0 +1,27 @@
+id: test-scores-and-translation-work
+question: "When people judge translations made by AI, do models with higher test scores come out ahead?"
+short: "Do test scores predict good translation?"
+area: "Measuring and using AI"
+parent: test-scores-and-real-work
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: none
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "The results needed for a comparison are partly there. In a 2025 contest, professional annotators scored translations by people, chat models and translation systems in about 15 language pairs. In some pairs, such as English to Italian, at least eight general AI models were scored. The order of the models changed from one language pair to another."
+missing: "A comparison of those human scores with the same models' scores on popular tests that aren't about translation. We haven't looked for one yet."
+why_unknown: "The contest compares translation systems with each other, not with general AI tests. People scored only some of the systems, partly chosen by automatic scores, so weak models are often missing and any link is harder to see."
+settled_by: "One search for the same models' published test scores, matched to the 2025 contest's human scores. Use every language pair where people scored at least eight general AI models, and leave out systems built only for translation. For each pair, compare the human ranking with one popular general test and one test of many languages, both named before comparing. Report how closely the rankings agree (a rank correlation), a 95% range for each, and how much the answer changes between language pairs. Don't treat the pairs as independent, because the same models appear in them. If the ranges include both no agreement and strong agreement, the answer is unclear."
+
+sources:
+  - title: "Findings of the WMT25 General Machine Translation Shared Task"
+    url: "https://aclanthology.org/2025.wmt-1.22.pdf"
+
+findings: []
+ruled_out: []

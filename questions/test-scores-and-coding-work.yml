@@ -1,0 +1,29 @@
+id: test-scores-and-coding-work
+question: "When programmers judge AI help with their own real code, do models with higher test scores come out ahead?"
+short: "Do test scores predict real coding help?"
+area: "Measuring and using AI"
+parent: test-scores-and-real-work
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "In one study, programmers picked between suggestions from 10 models while writing their own code. The order of the models barely matched their order on three popular coding tests. It matched better with a ranking based on people's votes in a chat tool. Separately, project maintainers reviewed finished changes from five models and would have accepted far fewer than the automatic test passed."
+missing: "How uncertain that weak match is with only 10 models, and whether it holds for finished changes, not just short suggestions, and for newer models."
+why_unknown: "Programmers' time is costly. Most studies that ask them to judge finished work cover only a few models."
+settled_by: "One search for published results where programmers judged at least eight models on real coding work, starting with the 10-model study below. Before comparing, name two popular tests to use: one general and one for this kind of work. For each, report how closely the two rankings agree (a rank correlation) and a 95% range for it. A range that includes both no agreement and strong agreement means unclear. If no source covers eight models, say where you looked and give the largest one found. Say whether people judged short suggestions or finished changes, because a result for one may not hold for the other."
+
+sources:
+  - title: "Copilot Arena: A Platform for Code LLM Evaluation in the Wild"
+    url: "https://arxiv.org/pdf/2502.09328v1"
+  - title: "Many SWE-bench-Passing PRs Would Not Be Merged into Main"
+    url: "https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/"
+
+findings: []
+ruled_out: []

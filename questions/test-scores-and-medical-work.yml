@@ -1,0 +1,29 @@
+id: test-scores-and-medical-work
+question: "When doctors judge AI answers to the questions that come up in their work, do models with higher test scores come out ahead?"
+short: "Do test scores predict help for doctors?"
+area: "Measuring and using AI"
+parent: test-scores-and-real-work
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Partly, for older models. In one study, three clinicians marked answers from 19 models to questions about hospital discharge notes. Their marks agreed moderately with scores on a well-known medical exam test, and hardly at all with another medical test. In a second study, clinicians compared answers to their own questions and ranked 10 models, but we found no comparison with test scores in it."
+missing: "Whether the second study's ranking matches the same models' test scores, and how uncertain both results are. The first study gives no 95% range for its match with test scores."
+why_unknown: "Each study covers one kind of medical question. The first used older models, and the second had few votes for some models."
+settled_by: "One search for published results where doctors or other clinicians judged at least eight models on questions from real medical work, starting with the two studies below. Before comparing, name two popular tests to use: one general and one for this kind of work. For each, report how closely the two rankings agree (a rank correlation) and a 95% range for it. A range that includes both no agreement and strong agreement means unclear. If no source covers eight models, say where you looked and give the largest one found. Do this for each study separately, and say whether they agree."
+
+sources:
+  - title: "EHRNoteQA: An LLM Benchmark for Real-World Clinical Practice Using Discharge Summaries"
+    url: "https://arxiv.org/pdf/2402.16040v5"
+  - title: "MedArena: Comparing LLMs for Medicine-in-the-Wild Clinician Preferences"
+    url: "https://arxiv.org/pdf/2603.15677v1"
+
+findings: []
+ruled_out: []

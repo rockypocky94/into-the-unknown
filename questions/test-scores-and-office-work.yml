@@ -1,0 +1,29 @@
+id: test-scores-and-office-work
+question: "When skilled people judge AI on whole office or freelance jobs, do models with higher test scores come out ahead?"
+short: "Do test scores predict office work?"
+area: "Measuring and using AI"
+parent: test-scores-and-real-work
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Two studies from 2025 had people compare AI work with a professional's on whole jobs. One covered many office jobs and seven models, judged by experts from the same field. The other covered freelance projects such as design and data analysis, with six AI agents, and none managed more than 2.5% of the projects well enough. So the original papers each cover fewer than the eight models we ask for."
+missing: "How newer human judgements of eight or more models line up with test scores. The freelance study has an online ranking that may now cover enough, but we couldn't open it to check."
+why_unknown: "Judging one office job took experts over an hour on average, so few models get checked. An automatic judge is cheaper, but in that study it agreed with experts less often (66%) than experts agreed with each other (71%)."
+settled_by: "One search for published results where skilled people judged at least eight models on whole jobs outside coding, medicine and translation, such as office, legal, finance or design work. Start with later results from the two studies below, including the freelance study's online ranking. Leave out rankings where an AI was the judge. Before comparing, name two popular tests to use: one general and one for this kind of work. For each, report how closely the two rankings agree (a rank correlation) and a 95% range for it. A range that includes both no agreement and strong agreement means unclear. If no source covers eight models, say where you looked and give the largest one found. If a ranking lists AI agents, match each to its underlying model, count each model once using its best result, and leave out agents whose model isn't named. Say that the tools around a model can change its rank. Don't add up models from different studies to reach eight."
+
+sources:
+  - title: "GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks"
+    url: "https://arxiv.org/pdf/2510.04374v1"
+  - title: "Remote Labor Index: Measuring AI Automation of Remote Work"
+    url: "https://arxiv.org/pdf/2510.26787v1"
+
+findings: []
+ruled_out: []
