@@ -6,7 +6,7 @@ parent: safe-share-of-ai-data
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,12 +14,14 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "Online, people and platforms choose which AI text gets posted, and builders can filter it again. In one study, a checker that picked which AI outputs to keep prevented the decline, even when the checker was imperfect. A theory paper found that when a scoring model chooses which outputs survive, retraining moves towards what it prefers, but in small image tests this also strengthened the scoring model's biases. Text from many models is not enough on its own: a 2026 study found that wild AI web text, from many models, still raised loss on human text once a model had about 20 human tokens per parameter, and that common quality filters keep AI documents more often than human ones."
-missing: "Side-by-side tests at the same share, measured on human-written text, of filtered against unfiltered AI text."
+known: "Online, people and platforms choose which AI text gets posted, and builders can filter it again. In one study, a checker that picked which AI outputs to keep prevented the decline, even when the checker was imperfect. A theory paper found that when a scoring model chooses which outputs survive, retraining moves towards what it prefers, but in small image tests this also strengthened the scoring model's biases. Text from many models is not enough on its own: a 2026 study found that wild AI web text, from many models, still raised loss on human text once a model had about 20 human tokens per parameter, and that common quality filters keep AI documents more often than human ones. A 2026 search found only one study that meets the rule: picking Cosmopedia text that looks like human text left the harm to loss on human text about the same as unpicked AI text of the same size."
+missing: "A second side-by-side test at the same share and size, measured by loss on human-written text, with a real-only run. Most filtering studies change the share of AI text, change the amount, or report task scores or variety instead."
 why_unknown: "Choosing is hard to copy in a lab the way it happens online, and most filtering studies measure the task they filtered for, not loss on human text."
 settled_by: "One search for published experiments that compare filtered or chosen AI-written text against unfiltered AI text, at the same share and the same total size, and report loss or error on held-out human-written data next to a real-only run. Call a comparison less harmful if the filtered text's gap to real-only is at most half that of the unfiltered text, more harmful if larger, and the same otherwise. Yes if at least 2 independent studies find less harm and none finds more. No if at least 2 find the same or more harm and none finds less. Unclear otherwise. Also note any other harm, such as stronger bias. Say where you looked."
 
 sources:
+  - title: "How to synthesize text data without model collapse?"
+    url: "https://arxiv.org/pdf/2412.14689"
   - title: "How much is an AI token worth? Scaling laws for wild AI-generated web text"
     url: "https://arxiv.org/pdf/2609.40295"
   - title: "Beyond model collapse: scaling up with synthesized data requires verification"
@@ -27,5 +29,96 @@ sources:
   - title: "Self-consuming generative models with curated data provably optimize human preferences"
     url: "https://arxiv.org/abs/2407.09499"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear. Only one published study met the rule (same share, same size, loss on held-out human text, a run on real text only), and it found the same harm: AI text picked to look like human text hurt loss on human text about as much as unpicked AI text. No study met the rule and found less harm. The question's rule needs two studies either way."
+    notes: >-
+      Rule I applied to every study: it counts only if it trains on AI text that was filtered or chosen and on unfiltered AI
+      text from the same source, with the same share of AI text and the same total amount (I allowed nothing beyond
+      what the paper states as equal), plus a run on real text only, and reports loss (or perplexity) on held-out human-written text.
+      Gap = loss of the run minus loss of the real-only run, with loss = log of perplexity, summed over all the human test sets the paper reports.
+      Less harm = the filtered gap is at most half the unfiltered gap.
+      (1) Counted: Zhu et al. (ToEdit, ICML 2025), Table 14, OLMo-237M trained from scratch on 8.4B tokens. Real only (Dolma) vs 100% Cosmopedia
+      vs 100% Cosmopedia picked by DSIR importance sampling towards human text (8.4B training tokens each), tested on 7 human-text sets.
+      Only the DSIR 10M run is a clean same-size comparison: it sees 8.4B unique tokens once, like the unfiltered run. The DSIR 1M run
+      repeats 0.6B unique tokens for 14 epochs. My calculation from the table: filtered gap / unfiltered gap = 1.10 (DSIR 10M) and
+      0.97 (DSIR 1M). Read literally, the rule calls any larger gap "more harmful", so 1.10 is "more harm"; but nearly all of the excess
+      comes from one test set, M2D2-S2ORC (perplexity 496.40 picked vs 204.22 unpicked); without it the ratio is 1.01. I call this
+      "about the same" in the claim; either reading leaves one study, which can't reach yes or no.
+      Wikitext-103 perplexity: real 187.36, unfiltered 1605.73, picked 1309.53 (1M) and 1757.03 (10M).
+      The same table has three more pickers trained on different amounts (7.1B to 13.68B tokens), so they don't meet
+      the size rule; their ratios are 0.57 (perplexity filter, 1M, 13.68B tokens), 0.84, 0.88, 0.89, 1.04 and 1.09. None is at or
+      below half (less harm); the two above 1 would be "more harm" on a literal reading.
+      Share is 100% AI in all of these, not a mix.
+      (2) Left out, share or size changes: Drayson et al. (EMNLP 2025) picked training text with an AI-text detector from a pool of
+      human and AI text. It beat training on all the pool and even beat human text only on WikiText-2 perplexity, but it works by
+      favouring human text, so the AI share falls, and it draws 1.5 times the pool size. Gambetta et al. (2026) kept the most surprising
+      documents from a mixed pool; nearly all it kept were human-written, and it reports variety and common-sense scores, not loss.
+      (3) Left out, task scores instead of loss: Feng et al. (ICLR 2025), news summaries scored by ROUGE against human-written summaries,
+      same amount of data: picking with the true answers or by the model's own perplexity beat the model trained on the same
+      amount of real data, while picking with Llama-3 was about as bad as random picking. Zhang et al. (2024), translation scored by BLEU,
+      same amount: picking by predicted quality helped only a little and stayed "far" from real data (same harm); picking with an
+      AI-text detector kept up with real data when training a strong model from scratch, but not for GPT-4 text or text from a weak model.
+      Yi et al. (2026) found filtered summaries improved ROUGE while unfiltered ones stayed level, but showed no real-only run of the same size.
+      Qiao et al. (ICML 2026) found picking by ROUGE against one narrow topic did worse than random picking on other topics.
+      If task scores against human references were allowed, Feng would count as less harm (for its best pickers), Zhang would be
+      mixed, and Qiao as more harm except that it has no real-only run, so the answer would still be unclear.
+      Other harms: Guo et al. (NAACL 2024 findings) found a grammar-acceptability filter made the loss of variety worse; Mitchell (2026)
+      found a filter on model surprise gave no gain in variety, while a filter on text entropy did. Ferbach et al. (in known) found picking
+      by a scoring model strengthened its bias in image tests. Russell et al. (in known) found web quality filters keep AI text more often than human text.
+      Also read and left out (no unfiltered AI control at the same size, or no loss on human text): 2607.17043 (KITE changes generation too),
+      2605.23054 (random 70% vs quality top 70%, same size, but its measures are computed on the generated text), 2609.29988,
+      2609.12353, 2612.28498 (Othello), 2610.01493, 2509.04796, 2509.08972, 2611.21348, 2510.01631, 2603.18534.
+      Where I looked: web searches (Dec 2026) on model collapse with filtering, verification, curation, detectors and data selection;
+      arXiv search, newest first, on 2026-12-31: title "model collapse" (first 100 of 818 read), title "synthetic data filtering" (8, all read),
+      all fields "synthetic data verification collapse" (11, all read), "self-consuming curation" (45, all read). For each likely paper I searched the
+      full text, appendices included, for perplexity, held-out, filter and random. Couldn't open: the ICLR 2026 proceedings PDF, an OpenReview PDF
+      and the ACL preview server (blocked here); papers.nips.cc was blocked, so I used arXiv copies. Numbers from Feng, Zhang and Yi were read from charts and text, not tables.
+    sources:
+      - title: "Zhu et al., How to synthesize text data without model collapse? (method)"
+        url: "https://arxiv.org/pdf/2412.14689"
+        quote: "We apply importance sampling from DSIR (Xie et al., 2023) to filter synthetic data."
+      - title: "Zhu et al., same paper, their reading"
+        url: "https://arxiv.org/pdf/2412.14689"
+        quote: "the training results of selected synthetic samples still fluctuates around the original performance of the synthetic data, indicating that even biased sampling cannot correct the distributional shift."
+      - title: "Zhu et al., Table 14, training tokens per run"
+        url: "https://arxiv.org/pdf/2412.14689"
+        quote: "Training Tokens8.4B 8.4B 8.4B 8.4B 8.4B8.4B 8.4B 10.5B 7.4B 13.68B 9B 8.9B 7.1B"
+      - title: "Zhu et al., Table 14, Wikitext-103 perplexity (0% to 100% AI, then DSIR 1M and 10M)"
+        url: "https://arxiv.org/pdf/2412.14689"
+        quote: "Wikitext-103187.36 185.5 260.08 367.46 1605.731309.53 1757.03"
+      - title: "Drayson et al., Machine-generated text detection prevents language model collapse (left out: share changes)"
+        url: "https://arxiv.org/pdf/2502.15654v6"
+        quote: "This formulation increases the selection probability of samples likely to be human"
+      - title: "Gambetta et al., Learning by surprise (left out: share changes)"
+        url: "https://arxiv.org/pdf/2410.12341"
+        quote: "although nearly all selected documents are human-authored, the share of AI-generated documents increases slightly toward later simulation steps"
+      - title: "Feng et al., Beyond model collapse (left out: task score)"
+        url: "https://arxiv.org/pdf/2406.07515"
+        quote: "Surprisingly, self-selection leads to better performance than the generator, while Llama-3 verification results in performance similar to random selection."
+      - title: "Zhang et al., Regurgitative training (left out: task score), quality picking"
+        url: "https://arxiv.org/pdf/2407.12835"
+        quote: "the magnitudes of performance improvement are all rather small and still far from reaching the performance level of training with real data"
+      - title: "Zhang et al., same paper, detector picking"
+        url: "https://arxiv.org/pdf/2407.12835"
+        quote: "regurgitative training with ranked data keeps up with, and even slightly outperforms, training with real data for more than 20 batches"
+      - title: "Yi et al., Escaping model collapse via synthetic data verification (left out: no real-only run)"
+        url: "https://arxiv.org/pdf/2510.16657"
+        quote: "In contrast, the unfiltered baseline fluctuates around its initial score without meaningful improvement."
+      - title: "Qiao et al., When sample selection bias precipitates model collapse (other harm)"
+        url: "https://arxiv.org/pdf/2606.13732"
+        quote: "ROUGE-based local selection yields weaker held-out topic generalization than random selection."
+      - title: "Guo et al., The curious decline of linguistic diversity (other harm)"
+        url: "https://arxiv.org/pdf/2311.09807"
+        quote: "The introduction of fresh human data only minimally mitigates the observed decrease, while filtering significantly amplifies the decline."
+      - title: "Mitchell, No model required: text entropy rate filtering (variety only)"
+        url: "https://arxiv.org/pdf/2610.01493"
+        quote: "logprob-based filtering (the most established model-access-requiring baseline) provides no significant text-diversity benefit on any metric"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all nine linked PDFs and recomputed all eight Table 14 ratios for Zhu et al.; they match the finding (DSIR 0.97 and 1.10, others 0.57 to 1.09), the two DSIR runs do have 8.4B training tokens like the unfiltered run, and the paper itself says selection \"cannot correct the distributional shift\". The passages I checked in Drayson, Gambetta, Feng, Zhang, Yi, Qiao, Guo and Mitchell fit the stated reasons for leaving them out or the side harms reported, and three extra web searches turned up no second study that meets the rule, so \"unclear\" follows, but I did not repeat the arXiv title searches or open Ferbach or most of the papers listed only by number. The weakest point is the label \"same\": read literally, the rule calls any larger gap \"more harmful\", so DSIR 10M (1.10) would count as more harm, and that excess comes almost entirely from one test set (M2D2-S2ORC, 496.40 vs 204.22; without it the ratio is 1.01); one study still cannot reach yes or no either way. The finding should also say that the DSIR 1M run repeats only 0.6B unique tokens for 14 epochs, against 8.4B unique tokens seen once in the unfiltered run, so only the 10M run is a clean same-size comparison."
 ruled_out: []
