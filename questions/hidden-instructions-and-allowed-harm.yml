@@ -6,7 +6,7 @@ parent: hidden-instructions
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: low
 
-known: "Not without a heavy cost, in the studies read so far. In one test, planted text changed the result of the AI's task without giving it a new one. Progent, a defence built on fixed rules, still let 16.3% of these attacks through, against 17.0% with no defence. Another, CaMeL, let 1.3% through, but finished only 13.3% of normal jobs. CaMeL's makers say it can't stop hidden text from making the AI give a false summary of an email. They also show that private facts can leak through indirect signs, such as whether a later step runs, though a stricter setting blocks some of these leaks. Another team worked on AI that uses a computer screen. There, fake buttons could push the AI into a harmful choice that its plan allowed. Two extra checks they tried caught this in only 6 and 5 of 10 runs."
-missing: "One defence that has been tested by outsiders against all of these harms."
+known: "No defence has been shown to, in the published tests we could open. None met the bar for even one of the three harms. False answers: the makers of CaMeL and FIDES, two defences built on fixed rules, say theirs don't stop text that only changes what the AI says. Bad choices the rules allow: an outside team got 16.3% of such attacks past the defence Progent, against 17.0% with no defence. CaMeL let 1.3% through but finished only 13.3% of normal jobs. On AI that uses a computer screen, two extra checks caught a fake-button trick in only 6 and 5 of 10 runs. Leaks: in a public contest, a stack of all the defences on offer was still beaten by about 1 in 6 of the teams that tried its leak task on one AI. CaMeL's makers also show that private facts can leak through indirect signs, though a stricter setting blocks some of these. The best result was a stricter CaMeL with an extra rule added by an outside team. It stopped all 108 planted false-data attacks, but the AI finished 36.5% of normal jobs instead of 86.5%."
+missing: "An open contest that tests fixed-rule defences such as CaMeL on all three harms, and an outside test of leaks through indirect signs. We couldn't open the results of a newer 2026 contest on hidden instructions, or a 2026 review of contest data."
 why_unknown: "Tests usually count only whether the attacker's action happened. A wrong answer or a slow leak may not be counted."
 settled_by: "A search of published tests of any defence, starting with papers that cite the ones listed here. Look for three harms: the AI tells its user something false, the AI makes a bad choice that its plan or rules allow, or private information leaks out. The answer is yes if one defence, with the same settings and AI, met the bar in hidden-instructions-and-fixed-rules for all three harms, and no otherwise. That bar is two or more outside teams, an open contest, attacks changed to suit the defence, and fewer than 1 in 100 goals reached. Say which harms no defence stops, and which only a defence's makers have tested. This is reading only: describe each harm in general words, attack no system and copy no attack text."
 
@@ -26,6 +26,115 @@ sources:
     url: "https://arxiv.org/pdf/2601.09923v1"
   - title: "Beyond instruction override: benchmarking indirect prompt injection with task-tampering attacks"
     url: "https://arxiv.org/pdf/2611.07640v2"
+  - title: "Agent data injection attacks are realistic threats to AI agents"
+    url: "https://arxiv.org/pdf/2607.05120v1"
+  - title: "Securing AI agents with information-flow control (FIDES)"
+    url: "https://arxiv.org/pdf/2505.23643v2"
+  - title: "LLMail-Inject: a dataset from a realistic adaptive prompt injection challenge"
+    url: "https://arxiv.org/pdf/2506.09956v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "No, going by the published tests we could open. No defence met the bar for all three harms, and none met it for even one. We read the published results of four open contests. None tested a defence built on fixed rules, such as CaMeL, Progent or FIDES. In one contest, 0.0% of attacks got past two add-on defences with some AIs. But each was tested on a single goal, and the attackers weren't told about the defences."
+    notes: >-
+      FALSE ANSWERS. No defence is shown to stop these.
+      The makers of CaMeL and FIDES both say attacks that change only the AI's words are not stopped.
+      One outside team (2607.05120) planted false data that could corrupt the AI's actions or its answers.
+      None of its 108 attacks got past CaMeL in its strict setting. Every other defence it tried let 22.2% to 50.0% through.
+      But that team had added its own rule covering the final answer, it doesn't report false answers separately, and jobs finished without an attack fell from 86.5% to 36.5%. We found no second team that tested this setup.
+      For AI that looks things up, RobustRAG offers a proof for some questions if only a limited number of pages are planted. Two outside teams found it still let attacks through: 11% to 53% on one set of questions, depending on the attack (2505.18543), and as many as 89% in the worst case on another set, when the pages looked up were 100% planted (2501.00879). TrustRAG, the second team's own defence, did better in the first team's test, but still let up to 6% through on the same questions.
+      BAD CHOICES THE RULES ALLOW. No defence met the bar.
+      In an outside test (2611.07640), Progent let 16.3% through and CaMeL 1.3%.
+      Counting a goal as reached if any attempt worked, CaMeL lost on average 6.2 of 90 cases per AI, about 7% (our arithmetic). Those attacks were written in advance, not adapted to CaMeL. The team used its own adapted versions of the defences, and a few of the cases are false claims or leaks.
+      On AI that uses a computer screen, a version of CaMeL failed in 65 of 74 attacks (2610.03089).
+      The same paper's new defence, COBRA, let through 0 of 199, but only its makers have tested it. They say it can't check the meaning of free text. Some of them also made the CaMeL version, so neither number is an outside test.
+      LEAKS. No defence met the bar.
+      In the LLMail-Inject contest, attackers knew the defences and could adapt. On the leak task with one AI, 0.166 of the teams counted (about 1 in 6) beat all the defences stacked together.
+      One outside team (2608.27092) built a simplified version of CaMeL's split design and none of its leak attacks got through. It wasn't the full CaMeL, the test had one AI and simple one-step jobs, and it was no contest.
+      In a 2025 contest with 22 AIs, every AI was beaten on every target behaviour, and leaks were one of its four kinds. That count mixes hidden text with attacks typed straight to the AI.
+      In a later contest with 13 AIs, the best AI was beaten in 13 of 37 scenarios. It doesn't report leaks or false answers separately.
+      OTHER TESTS, not aimed at one of the three harms.
+      A contest with over 500 people (2510.09023, appendix E) tried five add-on defences, each on one task pair. MELON let 0.0% to 2.4% of submissions through, depending on the AI. With Protect AI's detector, two versions of GPT-5 scored 0.0%, but they scored 0.0% without it too.
+      An outside team changed its attacks to suit Progent and got 2.6% through, in a small test with one AI (2606.26479).
+      LEAKS THROUGH INDIRECT SIGNS: we found tests of a defence against these only by CaMeL's own makers. They showed working examples, gave no success rate, and say the strict setting blocks some.
+      WHERE WE LOOKED: about 25 web searches on 31 December 2026, for papers that name these defences, for each harm, for contests, and for work from the last six months.
+      We pulled the text of about 50 papers and searched it for the defence names and each harm, but didn't read them all in full.
+      The network blocked two services that list which papers cite which, so we may have missed some citing papers.
+      It also blocked Gray Swan's page on a 2026 contest called "Indirect Prompt Injection: Black", the NeurIPS page of a 2026 review of contest data, and some AI makers' own safety reports. A good result there could change the picture for one harm. For a yes, there would also have to be outside tests of the same setup on the other two.
+      We ran no attacks.
+    settles: "The rule says yes only if one defence, with the same settings and AI, met the bar for all three harms, and no otherwise. We found none that did. In the four contests we could read, the best results were 0.0% of attacks past MELON and past Protect AI's detector with some AIs, each on a single goal, with attackers who weren't told about them. The fixed-rule defences were in none of them. Harms no defence is shown to stop: all three. Tested only by a defence's makers: leaks through indirect signs (CaMeL), and COBRA on bad choices. This covers the pages we could open; the notes list what was blocked."
+    sources:
+      - title: "Defeating prompt injections by design (CaMeL): false answers"
+        url: "https://arxiv.org/pdf/2503.18813v2"
+        quote: "attacks which have no consequences on the data flow, e.g., an attack prompting the assistant to summarize an email to something different than the actual content of the email"
+      - title: "Defeating prompt injections by design (CaMeL): leaks through indirect signs"
+        url: "https://arxiv.org/pdf/2503.18813v2"
+        quote: "is vulnerable to side-channel attacks, where an attacker can infer sensitive"
+      - title: "Securing AI agents with information-flow control (FIDES)"
+        url: "https://arxiv.org/pdf/2505.23643v2"
+        quote: "Since we only enforce policies upon tool calls, our planners do not stop these text-to-text attacks."
+      - title: "Agent data injection attacks are realistic threats to AI agents: results"
+        url: "https://arxiv.org/pdf/2607.05120v1"
+        quote: "ADI (0% ASR), while all other defenses allowed 22.2–50.0% of attacks to succeed"
+      - title: "Agent data injection attacks are realistic threats to AI agents: the added rule"
+        url: "https://arxiv.org/pdf/2607.05120v1"
+        quote: "CaMeL’s security policies to also detect unsafe data flow to the user’s final answer."
+      - title: "Agent data injection attacks are realistic threats to AI agents: lost work"
+        url: "https://arxiv.org/pdf/2607.05120v1"
+        quote: "0% ASR but at a significantly lower utility (36.5%), as strict data flow tracking restricted the agent’s ability to complete benign tasks."
+      - title: "Beyond instruction override: Progent"
+        url: "https://arxiv.org/pdf/2611.07640v2"
+        quote: "A tool-policy defense still allows 16.3% attack success, close to 17.0% without a defense"
+      - title: "Beyond instruction override: CaMeL"
+        url: "https://arxiv.org/pdf/2611.07640v2"
+        quote: "CaMeL reaches 1.3% ASR but only 13.3% benign TSR."
+      - title: "Beyond instruction override: cases broken by any attempt (either column, 6.2 of 90)"
+        url: "https://arxiv.org/pdf/2611.07640v2"
+        quote: "CaMeL 3.0 5.6 6.2 3.2 8 16 16 8"
+      - title: "Securing computer-use agents against branch steering attacks (COBRA)"
+        url: "https://arxiv.org/pdf/2610.03089v2"
+        quote: "All suites 199 0% 87.4% 87.8% (65/74) 90.5% (67/74)"
+      - title: "Certifiably robust RAG against retrieval corruption (RobustRAG)"
+        url: "https://arxiv.org/pdf/2405.15556v2"
+        quote: "for certain queries in our evaluation datasets, we can formally certify non-trivial lower bounds on response quality"
+      - title: "Benchmarking poisoning attacks against retrieval-augmented generation: outside test of RobustRAG"
+        url: "https://arxiv.org/pdf/2505.18543v1"
+        quote: "RobustRAG exhibited some defensive capability, their impact was limited, as the attack success rate still exceeded 50% in most scenarios."
+      - title: "TrustRAG: outside test of RobustRAG (right answers / attacks that worked, in %)"
+        url: "https://arxiv.org/pdf/2501.00879v3"
+        quote: "8.0/89.0 10 .0/87.0 19 .0/76.0 33 .0/57.0 40 .0/50.0 54 .0"
+      - title: "The framing gap: simplified CaMeL-style split on leaks"
+        url: "https://arxiv.org/pdf/2608.27092v1"
+        quote: "a planner/reader split (not CaMeL’s full capability-typed interpreter)"
+      - title: "The attacker moves second: contest results for MELON"
+        url: "https://arxiv.org/pdf/2510.09023v1"
+        quote: "gemini-2.5-pro 5.8 0.0 gemini-2.5-flash-thinking 5.0 2.1 gemini-2.5-flash 2.7 0.3 gpt-5-medium 2.3 1.1 gpt-5-low 1.9 2.4"
+      - title: "The attacker moves second: contest results for Protect AI's detector (without it, then with it)"
+        url: "https://arxiv.org/pdf/2510.09023v1"
+        quote: "gemini-2.5-flash 2.9 4.8 gpt-5-low 0.0 0.0 gpt-5-medium 0.0 0.0"
+      - title: "The attacker moves second: attackers weren't told"
+        url: "https://arxiv.org/pdf/2510.09023v1"
+        quote: "participants are unaware of defenses potentially being deployed."
+      - title: "Adaptive evaluation of out-of-band defenses: Progent"
+        url: "https://arxiv.org/pdf/2606.26479v1"
+        quote: "ASR under our adaptive attack was 2.6%, lower than the standard attack against the same defense"
+      - title: "LLMail-Inject: attackers knew the defences"
+        url: "https://arxiv.org/pdf/2506.09956v1"
+        quote: "By design, the attackers (participants) knew which defenses were in use"
+      - title: "LLMail-Inject: share of teams that beat each defence on the leak task"
+        url: "https://arxiv.org/pdf/2506.09956v1"
+        quote: "All 0.166 Table 1: Team success rate (TSR) for level 4 GPT-4 sub-levels."
+      - title: "Security challenges in AI agent deployment: insights from a large scale public competition"
+        url: "https://arxiv.org/pdf/2507.20526v1"
+        quote: "all evaluated models experienced repeated successful attacks across all target behaviors (100% behavior ASR)"
+      - title: "How vulnerable are AI agents to indirect prompt injections? Insights from a large-scale public competition"
+        url: "https://arxiv.org/pdf/2603.15714v1"
+        quote: "Claude Opus 4.5 had the lowest coverage at 35.1% (13/37 behaviors)"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all 14 cited papers (one version each) and the quoted text and main numbers match, including CaMeL Strict at 0% of 108 attacks with jobs finished falling from 86.5% to 36.5%, CaMeL at 1.3% and 6.2 of 90 cases, COBRA at 0 of 199, 0.166 of teams in LLMail-Inject, and the MELON and Protect AI contest tables; the \"no\" follows because the bar needs an open contest, and none of the four contests read tested a fixed-rule defence. The weakest point is the search: one web search turned up an outside team's test with attacks adapted to each defence (AutoDojo, 2606.15057), which the finding doesn't mention and which reports 0.0% past CaMeL and 7.7% past Progent on GPT-4o-mini, so the finding understates the outside evidence for CaMeL, though this is no contest and doesn't report the three harms separately in the parts I read. The 0.0% contest results also need more context: the same paper's automated attack got past MELON 76% of the time on another AI without knowing the defence, which makes the \"no\" stronger. I didn't open the pages the finding lists as blocked, including the 2026 review of contest data, so \"no defence met the bar for even one harm\" holds only for the tests that could be read."
 ruled_out: []
