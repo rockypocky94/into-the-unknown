@@ -1,0 +1,29 @@
+id: familiar-tasks-told-in-words
+question: "Once a large model has been told a familiar task and the possible answers in words, do examples still raise its score?"
+short: "Do examples add anything once the task is explained?"
+area: "Inside the model"
+parent: learning-from-examples-familiar-tasks
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Often not by much, but it varies. A 2024 study tested four models on well-known sorting tasks. Once the prompt listed the allowed answers, adding five examples changed the average score by about 3 percentage points or less in three of them, but raised it by about 12 in Llama 2 13B. None of the four is known to have 65 billion parameters or more. In a 2025 study, five examples took Llama 3 70B from 78.9% to 80.6% at sorting requests to a voice assistant, but Llama 2 70B from 60.8% to 70.8%. On sorting news in the same study, five examples took both models to 0%, which looks like unusable output and not a fair comparison."
+missing: "A count across models of at least 65 billion parameters. If examples add little, a reminder in words is enough for the bigger question. If they add more, that alone doesn't show the model needs the pairs: it could be the example texts that help (familiar-tasks-hidden-answers)."
+why_unknown: "Many studies compare examples with a bare question that never lists the possible answers. That makes the examples look more useful than they are."
+settled_by: "One search. Read the sources here, the studies they cite for this, and the first 20 results of three searches, and list the search words. Count a result if the model is known to have at least 65 billion parameters and had no extra training for the task, the task is a well-known sorting task with fixed answers, and both prompts state the task and list the answers. One prompt must add four or more examples with right answers, picked without looking at the question being tested. Leave out a result if the score with examples is less than 10 percentage points above guessing, or if the output was mostly unusable. Use one result per model and task: the one with the number of examples nearest 16. Yes, if examples add at least 5 points in at least two thirds of the results. No, if they add less than 5 points, or lower the score, in at least two thirds. Unclear for anything else, or with fewer than two models, three tasks or two independent studies. List models of unknown size separately."
+
+sources:
+  - title: "Does In-Context Learning Really Learn? Rethinking How Large Language Models Respond and Solve Tasks via In-Context Learning"
+    url: "https://arxiv.org/pdf/2404.07546v2"
+  - title: "Advancing Single and Multi-task Text Classification through Large Language Model Fine-tuning"
+    url: "https://arxiv.org/pdf/2412.08587v2"
+
+findings: []
+ruled_out: []

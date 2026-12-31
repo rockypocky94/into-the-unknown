@@ -1,0 +1,27 @@
+id: familiar-tasks-separate-lists
+question: "Can a large model still use right examples when the texts are in one numbered list and their answers in another?"
+short: "Do examples work as two separate lists?"
+area: "Inside the model"
+parent: learning-from-examples-familiar-tasks
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "A related test suggests so. A 2023 study showed a large OpenAI model its worked examples in small groups: first the numbered questions, then the numbered answers. On three language tasks the scores stayed within about 2 percentage points of the usual layout. But the model also had to answer several questions at once, the answers included reasoning steps, and there was no score without examples. So it doesn't show how much of the examples' help was kept."
+missing: "The share of the help that numbered lists keep, in open models of at least 65 billion parameters. The fair test of the bigger question takes the numbers away and shuffles the answers. If the numbered lists already lose the help, a low score there would come from the layout, not from the missing pairs."
+why_unknown: "Example prompts almost always put each answer right after its text, and tests of other layouts have been about saving cost."
+settled_by: "Pilot this first, because it needs rented computers. Use two open models of at least 65 billion parameters and at least three well-known sorting tasks where 16 right examples in the usual layout beat the task explained in words by at least 10 percentage points. Compare five prompts in one run: (1) a bare question; (2) the task and its possible answers in words; (3) the words plus the 16 examples in the usual layout; (4) the words plus a numbered list of the texts, then a list of answers with matching numbers; (5) the same as 4, but with no numbers and the answers shuffled. Yes, if the 95% range for the share of the gain from prompt 2 to prompt 3 that prompt 4 keeps is wholly above three quarters in both models. No, if it is wholly below three quarters in both. Anything else is unclear. Prompt 5 doesn't count towards this answer. It is there so the bigger question's own rule can be applied to the same models, tasks and examples. Report its share of the gain twice, starting from prompt 1 and from prompt 2."
+
+sources:
+  - title: "Batch Prompting: Efficient Inference with Large Language Model APIs"
+    url: "https://arxiv.org/pdf/2301.08721v2"
+
+findings: []
+ruled_out: []

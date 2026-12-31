@@ -1,0 +1,31 @@
+id: familiar-tasks-random-answers
+question: "When the examples carry random answers, how much of their help does a large model keep on familiar tasks?"
+short: "How much help survives random answers?"
+area: "Inside the model"
+parent: learning-from-examples-familiar-tasks
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Results differ. A 2022 study found that random answers cost nearly all its models, GPT-3 included, no more than 5 percentage points. A 2023 study gave Llama 2 70B as many examples as would fit. Random answers cost it more than 13 points on eight of nine tasks. Its charts also show the scores with no examples, which are needed to work out the share of the help that survives, but it doesn't work out that share. Our rough reading of the charts near 16 examples is about half, both for Llama 2 70B and for LLaMA 65B."
+missing: "The share itself, for several large models at the same number of examples. If most of the help survives, the right pairs aren't needed. If less survives, that doesn't show they are needed, because random answers may do harm of their own (familiar-tasks-misled-by-random-answers)."
+why_unknown: "Studies report how many points are lost, not what share of the gain that is. They also use very different numbers of examples, and the loss often grows with more examples."
+settled_by: "One search. Read the sources here, the studies they cite for this, and the first 20 results of three searches, and list the search words. Count a model if it is known to have at least 65 billion parameters and a study gives its scores on the same well-known sorting tasks with no examples, with right answers and with random ones. Reading scores off a chart is fine if you say so. Use the number of examples nearest 16, between 8 and 32. The starting score is the score with no examples or the score from guessing, whichever is higher. Keep tasks where right answers add at least 10 points to it. For each model, add up the points gained with random answers over all kept tasks, counting losses as minus, and divide by the points gained with right answers. If two studies test the same model, average their shares. The answer is “most” if the share is above 60%, “about half” from 40% to 60%, and “less than half” below 40%, whichever fits at least two thirds of the models. Unclear if none does, or with fewer than two models or fewer than three kept tasks in a model. Also report the share at the largest number of examples."
+
+sources:
+  - title: "In-Context Learning Learns Label Relationships but Is Not Conventional Learning"
+    url: "https://arxiv.org/pdf/2307.12375v4"
+  - title: "Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?"
+    url: "https://arxiv.org/pdf/2202.12837v2"
+  - title: "Ground-Truth Labels Matter: A Deeper Look into Input-Label Demonstrations"
+    url: "https://arxiv.org/pdf/2205.12685v2"
+
+findings: []
+ruled_out: []

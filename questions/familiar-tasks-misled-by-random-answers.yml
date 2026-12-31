@@ -1,0 +1,29 @@
+id: familiar-tasks-misled-by-random-answers
+question: "Can examples with random answers mislead a large model, leaving it worse off on a familiar task than with no examples at all?"
+short: "Can random answers mislead a large model?"
+area: "Inside the model"
+parent: learning-from-examples-familiar-tasks
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Probably yes, but nobody has checked it as a finding here. In one 2023 study’s charts, the score for sorting film reviews starts at about 84% for Llama 2 70B with no examples, and falls to about 60% after more than 100 examples with random answers. For LLaMA 65B it falls from about 86% to about 50%. With only a few examples it doesn't fall. These are our readings off the charts, and they seem to meet the rule below. In a 2022 study of a 6-billion model, 16 such examples took the same task from 75% to 54%."
+missing: "A count for models of at least 65 billion parameters, and how many examples it takes. If random answers can do harm of their own, a low score with them can't show that the right pairs are needed. If no such harm is found, that isn't proof there is none, because a useful reminder could be hiding it. Either way, familiar-tasks-hidden-answers is the fairer test, because it shows nothing false."
+why_unknown: "A lower score with random answers than with right ones can mean two things: the model lost useful pairs, or it believed false ones. Falling below the score with no examples can't be explained by lost pairs alone."
+settled_by: "One search. Read the sources here, the studies they cite for this, and the first 20 results of three searches, and list the search words. Count a model if it is known to have at least 65 billion parameters and a study gives its scores on well-known sorting tasks with no examples and with random answers. Reading scores off a chart is fine if you say so. Keep tasks where the score with no examples is at least 15 percentage points above guessing, so there is something to lose. A model is misled if, on at least one kept task, random answers push the score at least 10 points below the score with no examples, at any number of examples the study tried. Yes, if at least two models are misled. No, if none is, with at least two models and at least two kept tasks in each. Unclear for anything else. For each model, say on how many kept tasks it happened, and from how many examples."
+
+sources:
+  - title: "In-Context Learning Learns Label Relationships but Is Not Conventional Learning"
+    url: "https://arxiv.org/pdf/2307.12375v4"
+  - title: "Ground-Truth Labels Matter: A Deeper Look into Input-Label Demonstrations"
+    url: "https://arxiv.org/pdf/2205.12685v2"
+
+findings: []
+ruled_out: []
