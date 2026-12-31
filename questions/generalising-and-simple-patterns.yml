@@ -1,0 +1,33 @@
+id: generalising-and-simple-patterns
+question: "When many patterns fit the same training text, does a language model lean towards the simplest, and does that come from its design or from training?"
+short: "Do models lean towards the simplest pattern?"
+area: "Learning"
+parent: why-models-generalise
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Small networks do lean towards simple patterns when several fit their examples. Language models show signs of it too: GPT-3 favours simpler number sequences, and so do language models that haven't been trained at all, which points to the design. Studies of small networks disagree about training. In one on images, plain gradient training led random settings that fit the same examples by 21 to 30 points with 30 examples, but by only 5 to 14 points with 600."
+missing: "Whether trained language models pick the simplest of several patterns that fit equally well, and whether larger ones lean as strongly as small ones. This lean only helps if the real pattern is simple too, which is generalising-and-simple-text."
+why_unknown: "There is no single agreed way to say how simple a pattern is, and random settings almost never fit more than a few examples."
+settled_by: "Split this further first. It needs an agreed measure of simplicity, made-up text that two or more patterns fit equally well, and language models of several sizes. Yes: at every size, models follow the simplest pattern on new text clearly more often than the others. No: at no size do they. Anything else is unclear. If yes, compare untrained models, different designs and different training methods to say where the lean comes from."
+
+sources:
+  - title: "Deep neural networks have an inbuilt Occam's razor"
+    url: "https://arxiv.org/pdf/2304.06670"
+  - title: "The no free lunch theorem, Kolmogorov complexity, and the role of inductive biases in machine learning"
+    url: "https://arxiv.org/pdf/2304.05366"
+  - title: "Revisiting the volume hypothesis"
+    url: "https://arxiv.org/pdf/2606.31282v2"
+  - title: "A distributional simplicity bias in the learning dynamics of transformers"
+    url: "https://arxiv.org/pdf/2410.19637"
+
+findings: []
+ruled_out: []

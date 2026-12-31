@@ -1,0 +1,31 @@
+id: generalising-and-simple-text
+question: "Do language models handle new text well because real text follows the kind of simple patterns they lean towards?"
+short: "Is real text simple in the way models like?"
+area: "Learning"
+parent: why-models-generalise
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "A lean towards simple patterns helps only if the real pattern is simple. In small networks that fit all their examples, new examples went well when the true rule was simple and badly when it was very complex. For language it is less clear. Small language models did worse on altered languages that break the rules of human ones. A 2026 study found that this gap shrinks in bigger models and nearly vanishes for some altered languages, but grows for randomly shuffled text. But its large models had already read ordinary text before they were trained on the altered kind."
+missing: "A measure of how simple real text is, and a test with models that start from nothing. It also depends on how simplicity is measured, which generalising-and-simple-patterns has to settle."
+why_unknown: "Nobody has an agreed way to measure how simple the patterns in real text are."
+settled_by: "Split this further first. It needs a measure of simplicity, then versions of the same text with harder and harder patterns, each still fully predictable from its rules. Train new models of several sizes until they fit each version equally well. Then place real text on the same scale, and use its place to forecast how well a model trained on it will do on new text. Yes: results fall steadily as the patterns get harder, at every size, and real text sits near the simple end, with results close to the forecast. No: results don't fall at any size, or real text sits near the hard end. Anything else is unclear."
+
+sources:
+  - title: "Deep neural networks have an inbuilt Occam's razor"
+    url: "https://arxiv.org/pdf/2304.06670"
+  - title: "The no free lunch theorem, Kolmogorov complexity, and the role of inductive biases in machine learning"
+    url: "https://arxiv.org/pdf/2304.05366"
+  - title: "Scaling makes it possible: how large models master impossible languages"
+    url: "https://arxiv.org/pdf/2611.02015"
+
+findings: []
+ruled_out: []

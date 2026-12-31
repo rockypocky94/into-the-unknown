@@ -1,0 +1,31 @@
+id: generalising-without-copies
+question: "Do large language models still answer well when no copy or close rewording of the question was in their training text?"
+short: "Do they still do well with no copy to lean on?"
+area: "Learning"
+parent: why-models-generalise
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "The evidence is mixed. When the makers of GPT-3 kept only test questions with no run of 13 words in common with its training text, most scores hardly changed. But a 2026 study searched the training text of an open model for reworded copies, which word matching misses, and found them for 78% of the problems in one coding test. Training on reworded copies raised scores."
+missing: "A count across studies that looks for reworded copies as well as exact ones. Questions with copies may also simply be easier, so a drop doesn't prove memorising. The neighbouring question test-scores-and-new-questions asks how far popular test scores fall on new questions. This one asks whether there is any skill left to explain once copies are gone."
+why_unknown: "Few models have training text that outsiders can search, and simple word matching misses rewordings."
+settled_by: "One search for studies that check a test against the training text of a language model with at least 1 billion parameters, and give the score on questions with no copy found. Compare it with the score on questions that have copies or, if that isn't given, on the whole test, but only if at least a quarter of the questions had copies. Count points above guessing, and take the middle result across a study's tests. Questions with copies may be easier, so if the study also gives scores for a model that never saw the copies, take off the drop which that model shows too. At least four independent studies are needed, two of which looked for reworded copies. Yes: the model keeps at least 90% of its points in at least three quarters of the studies, and in at least half of those that looked for rewordings. No: it keeps less than half of its points in at least three quarters of the studies, and at least two of those have such a comparison model. Anything else, or too few studies, is unclear."
+
+sources:
+  - title: "Language models are few-shot learners (GPT-3)"
+    url: "https://arxiv.org/pdf/2005.14165v4"
+  - title: "Soft contamination means benchmarks test shallow generalization"
+    url: "https://arxiv.org/pdf/2602.12413v1"
+  - title: "Generalization vs. memorization: tracing language models' capabilities back to pretraining data"
+    url: "https://arxiv.org/pdf/2407.14985v4"
+
+findings: []
+ruled_out: []
