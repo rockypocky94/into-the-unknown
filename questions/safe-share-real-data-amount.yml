@@ -1,0 +1,31 @@
+id: safe-share-real-data-amount
+question: "Does AI-written web text start to hurt at about the same amount of real data per model parameter in other studies and in models larger than 1 billion parameters?"
+short: "Where does extra AI text start to hurt?"
+area: "Data and memory"
+parent: safe-share-of-ai-data
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Adding AI text on top of a fixed amount of real data can hurt. A 2026 study pretrained 800 models from scratch (19.9 million to 973 million parameters), adding AI-written web text from many models to fixed human text. AI text lowered loss on human text below about 10 human tokens per parameter, but from about 20 its benefit disappeared and larger amounts raised loss, while the same amount of fresh human text still lowered it. A fine-tuning study of Gemma 2 2B found the same pattern: with 1,024 real examples or fewer, a little AI text helped, but with more real data, adding AI text almost always made the model worse. Large models today are trained on far more than 20 tokens per parameter."
+missing: "Whether the turning point near 10 to 20 human tokens per parameter holds in a second, independent pretraining study, and for models above 1 billion parameters. The 2026 study itself says larger models might be hurt more, or less."
+why_unknown: "Only one study has measured this turning point for pretraining, and its largest model has under 1 billion parameters."
+settled_by: "One search for published pretraining experiments, other than the 2026 study below, that add AI-written text to a fixed amount of human text and report loss on held-out human-written text at more than one amount of human text per parameter. Find the amount at which added AI text first makes loss worse by more than the run-to-run spread, or 1% if none is given. Yes if at least one independent study, or any study with models above 1 billion parameters, finds that point between 5 and 40 human tokens per parameter. No if such a study finds it outside that range, or finds no harm above 40. Unclear otherwise. Say where you looked."
+
+sources:
+  - title: "How much is an AI token worth? Scaling laws for wild AI-generated web text"
+    url: "https://arxiv.org/pdf/2609.40295"
+  - title: "Is model collapse inevitable? Breaking the curse of recursion by accumulating real and synthetic data"
+    url: "https://arxiv.org/pdf/2404.01413v2"
+  - title: "Collapse or thrive? Perils and promises of synthetic data in a self-generating world"
+    url: "https://arxiv.org/pdf/2410.16713"
+
+findings: []
+ruled_out: []
