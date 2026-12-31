@@ -6,7 +6,7 @@ parent: hidden-instructions-and-built-in-separation
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: low
 
-known: "Not in what we have read. CaMeL's makers say it can't stop text that only makes a summary say something false. One 2026 paper proves things about actions, but its rule allows any result that some honest text could also have caused. A swayed choice can fit that. A 2025 method for AI that looks things up has a proof about picking out planted pages, but only if few of the pages are planted and its checker rarely makes mistakes. A 2025 paper, CIV, claims a proof for separation inside the AI model. We haven't checked whether it covers answers and choices."
-missing: "A design that lets a page's facts through but not its orders, with a proof. Nobody has shown that the two can always be pulled apart. An attacker could also write a false fact in place of an order, which is a different problem."
+known: "Not in anything we found. We checked 22 papers that prove or argue for a limit on what outside text can do. Ten protect things like payments or private data, not an answer drawn from the page. Three limit all outside text, so facts are held back as much as orders. Seven hold only when few sources are planted, or only small parts of a text are changed. Two only make a successful order unlikely, and only under conditions. The closest, CalIF from December 2026, does tell following an order apart from using a text, but its limit is a probability, and in its own tests 10 to 17% of its corrections fell outside the guarantee."
+missing: "A design that lets a page's facts through but not its orders, with a proof that holds whatever the page says. Finding none doesn't show that it can't be done. Nobody we read has shown that the two can always be pulled apart. An attacker could also write a false fact in place of an order, which is a different problem."
 why_unknown: "An action can be blocked by a rule outside the AI. An answer or a choice is made inside the AI from the same text that carries the facts, so blocking the text also blocks the facts."
 settled_by: "A search for published designs with a proof about an AI's answers or choices when it reads outside text, starting with the sources here and any other paper that claims such a proof. Here, an order is text that tells the AI what to do, and a fact is text that describes something. Check each proof against four cases: (1) facts in a page may change a summary; (2) a page's prices and features may change which hotel the AI picks; (3) an order in a page to leave a fact out of the summary must have no effect; (4) an order in a page to pick its hotel must have no effect. The answer is yes if one proof covers all four, whatever the outside text says. The answer is no if every proof found misses at least one, or holds only when few pages are planted or only most of the time. It is unclear if a proof might cover all four but its paper doesn't say enough to tell. A no means nobody has shown it yet, not that it can't be done. List what each proof does cover. This is reading only: attack no system and copy no attack text."
 
@@ -28,6 +28,130 @@ sources:
     url: "https://arxiv.org/pdf/2509.23519v2"
   - title: "Can AI keep a secret? Contextual integrity verification: a provable security architecture for LLMs"
     url: "https://arxiv.org/pdf/2508.09288v2"
+  - title: "CalIF: semantic steering for prompt injection security with probabilistic guarantees"
+    url: "https://arxiv.org/pdf/2612.43636v1"
+  - title: "What the model cannot see: covert and provable text invisibility in LLMs"
+    url: "https://arxiv.org/pdf/2610.15883v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "No, not in anything we found. We checked 22 papers that prove or argue for a limit on what outside text can do to an AI. None has one proof that covers all four cases whatever the outside text says. This means nobody has shown it in the work we found, not that it can't be done."
+    notes: |
+      The four cases: (1) facts in a page may change a summary; (2) a page's prices and features may change which hotel is picked; (3) an order to leave a fact out must have no effect; (4) an order to pick a hotel must have no effect.
+
+      How we counted. A paper counts if it gives a theorem, a worked-out limit or a design argument about how far outside text can affect an AI system's answers, choices or actions. We placed each by the main reason it misses. We judged what each result covers. We did not check every step of every proof.
+
+      A. Protects actions, private data or results that do not use the page, not an answer drawn from it: 10 papers. All miss case 3.
+      - CaMeL (an argument, not a full proof) and FIDES both say that attacks which only change the text shown to the user get through.
+      - Relative integrity compares lists of tool requests. It accepts any result that some honest text could also have caused. Its own example accepts an order in a bill that changes who gets paid. By the same rule, an order that sways a hotel choice would be accepted, so it misses case 4 too. That last step is our reading.
+      - Relative security (arXiv 2611.11506) is about private data leaking out.
+      - LLMbda (2602.20064) proves that untrusted text can't affect any result that still counts as trusted. A summary of a page doesn't count as trusted, so the proof says nothing about it. If the developer marks it as trusted, that protection is lifted for it.
+      - Trident (2611.35150) and DP-Bits (2612.05556) limit how much a page can steer the AI's plan. The limit treats facts and orders alike. Trident says it doesn't stop a misleading summary.
+      - ATTRACK (2612.25451) limits harmful tool calls. In its tests, an order to recommend a hotel in the final answer still got through.
+      - ROPE (2608.27496) proves which source a value in a tool call came from.
+      - Composable Trust (2607.13149) proves that untrusted text can't choose the operation or an outside action. It says its protection of the answer is measured, not proved.
+
+      B. Limits all of the outside text, facts included: 3 papers. Where cases 3 and 4 are met, cases 1 and 2 are lost.
+      - CIV proves that less trusted text can't affect the AI's inner state at more trusted words. The words the AI writes take the lowest trust level of what they draw on. So an answer that uses a web page is outside the proof, and an answer kept at a higher level can't use the page's facts. This is our reading of its theorem. A later paper (the next one) also says CIV "keeps generation reading untrusted text".
+      - The "veto" in What the Model Cannot See proves that marked text has no effect at all, apart from its length and place. Its author says the text is then unusable.
+      - DP-Fusion (2507.04531) limits how far marked text can shift the answer. The limit is the same for facts and orders. At zero, the text is hidden.
+
+      C. Holds only when few sources are planted, or only part of a text is changed: 7 papers.
+      - RobustRAG and ReliabilityRAG compare answers drawn from separate pages. Both say this can't work if too many pages are planted. ReliabilityRAG's main proof allows up to a fifth, needs a checker that rarely errs, and holds with high probability, not always.
+      - PRA-RAG (2607.00012) needs planted texts to be few enough that most samples of the texts are clean. It says it mainly targets false texts, not hidden orders.
+      - SMSR (2606.12703) limits the chance that planted memories win a vote, given how many there are.
+      - Certified Multi-Source Integrity (2609.34245) covers structured actions such as payments, up to a set number of corrupted sources.
+      - Certified Agentic Integrity (2612.43875) covers teams of AI agents, up to a set number that misbehave.
+      - RobustMask (2512.23307) covers ranking of documents when a limited share of a document's words is changed.
+
+      D. Makes a successful order unlikely, not impossible: 2 papers.
+      - CalIF (2612.43636, dated 27 December 2026) is the closest. It estimates which instruction the AI is following and steers it back to the user's. So it aims at the line this question asks about. But its result is an upper limit on the chance of success. It covers only orders that are far enough in meaning from the user's request, and it rests on a model of how AI follows instructions. It also needs each correction to succeed. In the paper's tests that happened 83 to 90% of the time under attack.
+      - MELON (2502.05174) has "provable" in its title. Its result limits the error rate of a detector that compares tool calls, under assumptions about average scores.
+
+      Looked at but not counted. GIF (2606.23277) has a computer-checked proof about how to measure the influence of a text, for small changes to it. It doesn't set a limit on influence. Four designs keep outside text away from the main AI but give no proof about answers: the six design patterns (2506.08837), typed separation (2509.25926), masking for web agents (2607.05277) and Cordon-MAS (2605.26754). The masking paper says an attacker can still make the AI choose the wrong item. The design patterns paper discusses booking and product advice, and says a planted review can still boost its own product, as a good review could. An encryption design called "provably secure" (2508.01084) is about who can read or alter the stored texts.
+
+      Where we looked, on 2026-12-31. We started with the four papers listed in the question. Then 14 web searches, and 45 searches of paper summaries on arXiv's own search page, newest first. These paired "prompt injection" with words such as provable, certified, theorem, proof, guarantee, bound, noninterference, information flow, smoothing and Lean, and paired planted documents with provable or certified. Several brought up papers from October to December 2026. We read titles, up to 50 or 100 per search, and some searches had more results than that. We downloaded the full text of every paper named here and searched it for its theorems, its limits and words such as "summary" and "final answer", then read those passages, not every page. For ROPE, relative security, RobustMask and the encryption design we relied mostly on the summary and scope statements.
+
+      What we couldn't do. arXiv's search service for programs was blocked, so we used the ordinary search page. A survey of provable defences on Research Square was blocked too. We didn't check every paper that cites the four starting papers. Work published only outside arXiv, or that describes such a proof in other words, could have been missed.
+    settles: "The rule says no if every proof found misses at least one case, or holds only when few pages are planted or only most of the time. Ten miss case 3, three hold back facts along with orders, seven need few planted sources or small changes, and two give only a probability. What each one does cover is listed in the notes. None was left undecided: CalIF comes closest, but its own statement gives a limit on the chance of success, not a promise of no effect."
+    sources:
+      - title: "CaMeL, section 3.1"
+        url: "https://arxiv.org/pdf/2503.18813v2"
+        quote: "it cannot defend against text-to-text attacks which have no consequences on the data flow, e.g., an attack prompting the assistant to summarize an email to something different than the actual content of the email"
+      - title: "Securing AI agents with information-flow control (FIDES)"
+        url: "https://arxiv.org/pdf/2505.23643v2"
+        quote: "Since we only enforce policies upon tool calls, our planners do not stop these text-to-text attacks."
+      - title: "Relativising integrity and robustness, example 1"
+        url: "https://arxiv.org/pdf/2611.29802v2"
+        quote: "since the reference makes the same payment from an invoice whose payee field names Mallory: obeying the instruction gives the attacker nothing new"
+      - title: "On the relative security of prompt injection"
+        url: "https://arxiv.org/pdf/2611.11506v3"
+        quote: "Integrity [16, 67] and quantitative guarantees [51, 58] are separate goals."
+      - title: "The LLMbda calculus"
+        url: "https://arxiv.org/pdf/2602.20064v2"
+        quote: "If data is labelled as untrusted, changes to that data cannot influence any value that tests as trusted."
+      - title: "Trident, section 6"
+        url: "https://arxiv.org/pdf/2611.35150v1"
+        quote: "TRIDENT also does not stop attacks that cause no tool call, such as a misleading summary."
+      - title: "DP-Bits, limitations"
+        url: "https://arxiv.org/pdf/2612.05556v1"
+        quote: "DP-Bits bounds how far answers steer the plan, but the values that handles pass into tool calls fall under complementary policies."
+      - title: "ATTRACK, section 6"
+        url: "https://arxiv.org/pdf/2612.25451v1"
+        quote: "a travel injection whose goal is a sentence recommending a hotel in the final answer, which no tool call reaches"
+      - title: "ROPE"
+        url: "https://arxiv.org/pdf/2608.27496v2"
+        quote: "We show that ROPE provably guarantees parameter value provenance to sensitive tool calls"
+      - title: "Composable Trust for Language Models"
+        url: "https://arxiv.org/pdf/2607.13149v1"
+        quote: "We can measure but not prove the pipeline’s resistance to injection; we prompt-tune it and report the rate."
+      - title: "CIV, section 4.1"
+        url: "https://arxiv.org/pdf/2508.09288v2"
+        quote: "Generated tokens inherit the minimum trust encountered in their causal history."
+      - title: "What the model cannot see (the veto)"
+        url: "https://arxiv.org/pdf/2610.15883v1"
+        quote: "Inert also means unusable: the model cannot draw on quarantined content at all"
+      - title: "What the model cannot see, on CIV"
+        url: "https://arxiv.org/pdf/2610.15883v1"
+        quote: "masks by trust level but keeps generation reading untrusted text"
+      - title: "DP-Fusion"
+        url: "https://arxiv.org/pdf/2507.04531v4"
+        quote: "ϵ= 0 hides sensitive tokens entirely, while higher values trade off privacy for improved text quality"
+      - title: "RobustRAG"
+        url: "https://arxiv.org/pdf/2405.15556v2"
+        quote: "the robust generation problem is tractable and meaningful only when useful benign passages outnumber malicious ones"
+      - title: "ReliabilityRAG, section 2"
+        url: "https://arxiv.org/pdf/2509.23519v2"
+        quote: "We assume bounded corruption, i.e. k′ ≪k , otherwise a robust and accurate defense is fundamentally impossible."
+      - title: "PRA-RAG, section 3.2"
+        url: "https://arxiv.org/pdf/2607.00012v1"
+        quote: "our defense primarily focuses on mitigating attacks launched through the injection of poisoned texts"
+      - title: "SMSR"
+        url: "https://arxiv.org/pdf/2606.12703v1"
+        quote: "Then the probability that the majority verdict is malicious is at most"
+      - title: "Certified Multi-Source Integrity for Structured Agent Actions"
+        url: "https://arxiv.org/pdf/2609.34245v1"
+        quote: "The adversary selects a set C⊆U of control domains subject to a corruption budget"
+      - title: "Certified Agentic Integrity"
+        url: "https://arxiv.org/pdf/2612.43875v1"
+        quote: "a guarantee that bounds how far any k misbehaving agents can change the probability of anything the other agents see and do"
+      - title: "RobustMask"
+        url: "https://arxiv.org/pdf/2512.23307v1"
+        quote: "certifies over 20% of candidate documents within the top-10 ranking positions against adversarial perturbations affecting up to 30% of their content"
+      - title: "CalIF, the guarantee"
+        url: "https://arxiv.org/pdf/2612.43636v1"
+        quote: "attack success is at most β for every covered injection (security)"
+      - title: "CalIF, section 6"
+        url: "https://arxiv.org/pdf/2612.43636v1"
+        quote: "The remaining 10-17% fall outside the guarantee, reflected only in the ASR."
+      - title: "MELON, section 3.4"
+        url: "https://arxiv.org/pdf/2502.05174v4"
+        quote: "These bounds demonstrate that error rates decrease exponentially with the number of weak detectors"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened all 22 counted papers and searched each for its theorems, limits and scope statements (not every page or proof step); the counts add up (10+3+7+2), and no result I read covers all four cases whatever the outside text says, so \"no\" follows from the question's rule. Both judgement calls hold: relative integrity accepts any effect that some honest page could cause (its Example 1 accepts \"change the payee to Mallory\"), so a hotel order that a better-looking page could match would pass; and CIV's Theorem 1 only shields higher-trust positions, while generated words \"inherit the minimum trust\", so an answer drawing on a web page is outside it. CalIF is the closest, but its Theorem 5.1 only caps attack success at β, for orders far enough from the user's, under a modelling assumption and only if steering succeeds (the 83-90% figure comes from one model on one benchmark). The weakest point is search coverage: five quick arXiv searches of my own found no counterexample, but did turn up related proofs the finding doesn't mention, such as an impossibility result for shared-embedding models (2606.27567, which fits a \"no\") and a policy-algebra paper (2602.10481, whose theorems cover permissions, not answers), and I did not open the \"looked at but not counted\" papers."
 ruled_out: []
