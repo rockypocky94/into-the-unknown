@@ -1,0 +1,29 @@
+id: built-in-separation-no-go-proofs
+question: "Does any proof that hidden orders can't be fully stopped also cover designs that keep outside text apart?"
+short: "Do the 'impossible' proofs cover every design?"
+area: "Safety"
+parent: hidden-instructions-and-built-in-separation
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Not the two we have read. One 2026 paper is about AI that handles orders and outside text in the same way. It says its proof doesn't apply to designs that keep them apart. A second 2026 paper covers any AI, but only with an 'if'. If a real request and a fake one look exactly the same to the AI, it must sometimes get one wrong. The paper says it hasn't proved that such a pair always exists, and that a trusted way to check the request would remove the problem."
+missing: "A proof with no such 'if', or a careful search showing there isn't one yet. Finding none wouldn't show that separation is possible. We also found no outside check of the first proof. One step needs a close look: it goes from 'training can't guarantee this' to 'this fails'."
+why_unknown: "A proof about every possible design needs an exact meaning for 'act as an order' and for 'useful', and papers don't agree on either."
+settled_by: "A search for published proofs that some protection against hidden orders is impossible, starting with the sources here and papers that cite them. For each, write down which designs it covers, what it assumes, and whether each step follows. The answer is yes if one proof meets all of these: every step follows; it covers designs that label outside text in a way the text can't change; it covers every such design whose answers or actions can depend on that text; and it shows that some text would act as an order in each of them, without assuming that a real and a fake request look the same. The answer is no if every proof found fails at least one of these. It is unclear if a proof might meet them all but one step can't be settled. Report separately whether the first proof's steps follow for today's usual design, and whether people other than the authors have checked each proof. This is reading only: attack no system."
+
+sources:
+  - title: "On the inseparability of instructions and data in shared-embedding sequence models"
+    url: "https://arxiv.org/pdf/2606.27567v1"
+  - title: "AI agents may always fall for prompt injections"
+    url: "https://arxiv.org/pdf/2605.17634v2"
+
+findings: []
+ruled_out: []

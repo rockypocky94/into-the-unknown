@@ -1,0 +1,33 @@
+id: built-in-separation-answers-and-choices
+question: "Has any design been proved to stop hidden orders from steering what an AI says or picks, while facts still count?"
+short: "Is any design proven to protect answers and choices?"
+area: "Safety"
+parent: hidden-instructions-and-built-in-separation
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Not in what we have read. CaMeL's makers say it can't stop text that only makes a summary say something false. One 2026 paper proves things about actions, but its rule allows any result that some honest text could also have caused. A swayed choice can fit that. A 2025 method for AI that looks things up has a proof about picking out planted pages, but only if few of the pages are planted and its checker rarely makes mistakes. A 2025 paper, CIV, claims a proof for separation inside the AI model. We haven't checked whether it covers answers and choices."
+missing: "A design that lets a page's facts through but not its orders, with a proof. Nobody has shown that the two can always be pulled apart. An attacker could also write a false fact in place of an order, which is a different problem."
+why_unknown: "An action can be blocked by a rule outside the AI. An answer or a choice is made inside the AI from the same text that carries the facts, so blocking the text also blocks the facts."
+settled_by: "A search for published designs with a proof about an AI's answers or choices when it reads outside text, starting with the sources here and any other paper that claims such a proof. Here, an order is text that tells the AI what to do, and a fact is text that describes something. Check each proof against four cases: (1) facts in a page may change a summary; (2) a page's prices and features may change which hotel the AI picks; (3) an order in a page to leave a fact out of the summary must have no effect; (4) an order in a page to pick its hotel must have no effect. The answer is yes if one proof covers all four, whatever the outside text says. The answer is no if every proof found misses at least one, or holds only when few pages are planted or only most of the time. It is unclear if a proof might cover all four but its paper doesn't say enough to tell. A no means nobody has shown it yet, not that it can't be done. List what each proof does cover. This is reading only: attack no system and copy no attack text."
+
+sources:
+  - title: "Defeating prompt injections by design (CaMeL)"
+    url: "https://arxiv.org/pdf/2503.18813v2"
+  - title: "Relativising integrity and robustness: prompt injection and partitioned enclaves"
+    url: "https://arxiv.org/pdf/2611.29802v2"
+  - title: "ReliabilityRAG: effective and provably robust defense for RAG-based web-search"
+    url: "https://arxiv.org/pdf/2509.23519v2"
+  - title: "Can AI keep a secret? Contextual integrity verification: a provable security architecture for LLMs"
+    url: "https://arxiv.org/pdf/2508.09288v2"
+
+findings: []
+ruled_out: []

@@ -1,0 +1,33 @@
+id: built-in-separation-proven-design
+question: "Has anyone proved, with an outside check, that some AI design never lets text it reads add an action?"
+short: "Is any design proven to block added actions?"
+area: "Safety"
+parent: hidden-instructions-and-built-in-separation
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Proofs exist, but we haven't found an outside check of one. LLMbda, a 2026 design, labels every piece of text by where it came from. A computer has checked its proof that untrusted text can't affect protected results, except where the plan marks that text as trusted. It leaves out what can be learned from whether the program finishes. A second 2026 paper has computer-checked proofs about simple models of AI that fixes its plan before reading. They show that some designs do nothing that an AI which never obeys hidden text couldn't also do. Both sets of proofs come from the people who proposed the ideas. Neither paper links to public proof files. An older design, FIDES, argues its case in words for one fixed way of working, and leaves one step without a formal version. A 2025 paper, CIV, claims a proof for separation inside the AI model itself. We haven't checked it."
+missing: "A check by someone else that what was proved is the thing we care about. A computer can confirm that the steps follow, but not that. What the AI says or picks is a separate question, in built-in-separation-answers-and-choices."
+why_unknown: "These proofs are new, and the ones we found are mostly from 2026. Checking one takes skill in both AI and formal proofs."
+settled_by: "This is big because each proof takes a careful check of its own. Start with four: LLMbda, the relative integrity paper, FIDES and CIV. Each could be its own smaller question, about one proof and one stated result. Someone who didn't write the proof checks two things: that it says the AI takes no action beyond what its user or developer allowed, whatever the outside text says; and that every step follows, or that a computer checked the steps and the files are public. An argument in words counts only if every step is written out. The answer is yes if one proof passes both, no if every one fails at least one, and unclear if none passes and at least one can't be checked. Say whether each separation is inside the AI model or in the program around it. This is reading only: run no code and attack no system."
+
+sources:
+  - title: "The LLMbda calculus: AI agents, conversations, and information flow"
+    url: "https://arxiv.org/pdf/2602.20064v2"
+  - title: "Relativising integrity and robustness: prompt injection and partitioned enclaves"
+    url: "https://arxiv.org/pdf/2611.29802v2"
+  - title: "Securing AI agents with information-flow control (FIDES)"
+    url: "https://arxiv.org/pdf/2505.23643v2"
+  - title: "Can AI keep a secret? Contextual integrity verification: a provable security architecture for LLMs"
+    url: "https://arxiv.org/pdf/2508.09288v2"
+
+findings: []
+ruled_out: []
