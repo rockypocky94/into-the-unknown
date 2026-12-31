@@ -1,0 +1,33 @@
+id: generalising-and-early-forecasts
+question: "Can any measure taken without new text tell which language models will do better on new text?"
+short: "Can we tell without testing on new text?"
+area: "Learning"
+parent: why-models-generalise
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: low
+
+known: "Not yet shown. A test of more than 40 measures on over 10,000 image networks found that some failed and some looked promising. For language models, a 2026 study found a measure that tracked the gap between old and new text in models with 3 billion parameters. Another team proved limits on how badly some language models can do on new text, but a limit is not a forecast. Smooth curves already predict how bigger models will do, but they are fitted to earlier results on new text and don't say why."
+missing: "Whether any measure works on models it wasn't built on. Even a yes would give only an order, not a score or a reason. Here is how the five pieces combine. If generalising-without-copies says no, there is little pattern learning to explain. If it says yes, three pieces test the causes: too little room (generalising-with-room-to-spare), a lean towards simple patterns (generalising-and-simple-patterns) and text that suits that lean (generalising-and-simple-text). The last two only explain it together. This piece says whether a working forecast already exists to check them against. The last step belongs to the bigger question: turn the causes that held, and the amount of text, into a forecast of the score, and test it on a new, larger model."
+why_unknown: "Most measures were tested on small image networks, and training many language models to compare them is expensive."
+settled_by: "One search for studies that check such a measure against results on new text, across at least five language models or training runs that differ in size, data or training method. The measure may use the model and its training text, but no new text, and must be fixed before these models are tested. Count how often it puts two models in the right order. A Kendall rank correlation of 0.6 means the same thing. Yes: one measure gets at least 80% of pairs right in at least two independent studies, one of them with a model of at least 1 billion parameters. No: at least three independent studies tested such measures, and none got 80% in any study. Anything else, or too few studies, is unclear."
+
+sources:
+  - title: "Fantastic generalization measures and where to find them"
+    url: "https://arxiv.org/pdf/1912.02178"
+  - title: "A training-time diagnostic for generalization via the log-alignment ratio"
+    url: "https://arxiv.org/pdf/2605.28975"
+  - title: "Non-vacuous generalization bounds for large language models"
+    url: "https://arxiv.org/pdf/2312.17173"
+  - title: "Loss-to-loss prediction: scaling laws for all datasets"
+    url: "https://arxiv.org/pdf/2411.12925"
+
+findings: []
+ruled_out: []

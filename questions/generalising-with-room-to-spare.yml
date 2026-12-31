@@ -1,0 +1,33 @@
+id: generalising-with-room-to-spare
+question: "When a language model has enough room to store its training text and really does store it, does it get worse at new text?"
+short: "Does storing everything make a model worse?"
+area: "Learning"
+parent: why-models-generalise
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "If models learn patterns only because they can't store everything, spare room should hurt. One study measured room at about 3.6 bits for each of a model's parameters, and found that models memorise until they are full and only then start to pick up general patterns. But in another, with 100 million tokens (word pieces) of text, the best result came with 20 to 60 times more parameters and passes over the text than the usual advice for reading a text once. And small networks doing made-up sums could memorise every wrong answer mixed into their examples and still get new sums right, so storing and learning patterns can go together."
+missing: "Room was measured mainly on random strings, and nobody has shown that the same figure holds for ordinary text. A model's best result can also come before it has stored the text, so results are needed from after that point."
+why_unknown: "Studies of repeated text set out to find the best use of computing power, so they rarely check whether the model had stored the text."
+settled_by: "Split this further first. It needs a way to measure room for ordinary text, then models of several sizes trained on the same text until those with room have stored it. Yes: once they have stored it, they do worse on new text than at their own best and than smaller models without the room. No: they do as well as both. Anything in between is unclear."
+
+sources:
+  - title: "How much do language models memorize?"
+    url: "https://arxiv.org/pdf/2505.24832v3"
+  - title: "Scaling data-constrained language models"
+    url: "https://arxiv.org/pdf/2305.16264v5"
+  - title: "Prescriptive scaling laws for data constrained training"
+    url: "https://arxiv.org/pdf/2605.01640"
+  - title: "To grok or not to grok: disentangling generalization and memorization on corrupted algorithmic datasets"
+    url: "https://arxiv.org/pdf/2310.13061"
+
+findings: []
+ruled_out: []
