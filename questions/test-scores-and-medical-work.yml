@@ -6,7 +6,7 @@ parent: test-scores-and-real-work
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,9 +14,9 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: low
 
-known: "Partly, for older models. In one study, three clinicians marked answers from 19 models to questions about hospital discharge notes. Their marks agreed moderately with scores on a well-known medical exam test, and hardly at all with another medical test. In a second study, clinicians compared answers to their own questions and ranked 10 models, but we found no comparison with test scores in it."
-missing: "Whether the second study's ranking matches the same models' test scores, and how uncertain both results are. The first study gives no 95% range for its match with test scores."
-why_unknown: "Each study covers one kind of medical question. The first used older models, and the second had few votes for some models."
+known: "Partly. In a study of 19 older models, three doctors marked answers to questions about hospital discharge notes. Models with higher scores on a general test (MMLU) and a medical exam test (MedQA) tended to get better marks. The match was moderate: about 0.6, where 1 is a perfect match and 0 is none. Two studies of newer models, with 10 models each, are too small to tell. Their 95% ranges run from no match to a strong one. In one of them, the model that doctors rated highest has no score that we could find."
+missing: "A study where doctors judge many newer models that all have scores on the same tests. With about 10 models, the range is too wide to tell. We also found a study of ten models that answered questions for anaesthetists, but couldn't open it, so it still needs reading."
+why_unknown: "Doctors' time is costly, so most studies compare only a few models. Each study here covers one kind of medical question, and one had few votes for some models."
 settled_by: "One search for published results where doctors or other clinicians judged at least eight models on questions from real medical work, starting with the two studies below. Before comparing, name two popular tests to use: one general and one for this kind of work. For each, report how closely the two rankings agree (a rank correlation) and a 95% range for it. A range that includes both no agreement and strong agreement means unclear. If no source covers eight models, say where you looked and give the largest one found. Do this for each study separately, and say whether they agree."
 
 sources:
@@ -24,6 +24,71 @@ sources:
     url: "https://arxiv.org/pdf/2402.16040v5"
   - title: "MedArena: Comparing LLMs for Medicine-in-the-Wild Clinician Preferences"
     url: "https://arxiv.org/pdf/2603.15677v1"
+  - title: "Evaluating Clinical Competencies of Large Language Models with a General Practice Benchmark"
+    url: "https://arxiv.org/pdf/2503.17599v3"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Three studies that we could read had doctors judge at least eight models on questions or cases from real medical work. In the largest (19 older models), doctors' marks rose with test scores: the match was 0.61 for the general test MMLU (95% range 0.18 to 0.85) and 0.60 for the medical exam test MedQA (0.16 to 0.84). In the other two (10 newer models each), the result is unclear, because every main range includes both no match and a strong match. So the studies don't contradict each other, but the two newer ones can't confirm the link."
+    notes: >-
+      A match of 1 means the two rankings are the same, and 0 means no link (Spearman's rank correlation). We call 0.7 or more strong.
+      Study 1 is EHRNoteQA: 19 models, each doctor marking 100 different questions. We averaged the three doctors. Our script repeats the paper's own figures for each doctor.
+      Many of its models are versions of the same few base models, so they aren't fully separate; redrawing whole families still kept the range above 0.
+      Study 2 is MedArena: clinicians chose between two answers to their own questions.
+      MMLU 0.10 (range -0.65 to 0.75, 8 models); MedQA 0.64 (-0.30 to 0.95, 7 models).
+      We found no usable score for the top-rated model, Gemini 2.0 Flash Thinking, or for the Perplexity model, and no MedQA score for o1.
+      With the makers' own MMLU figures, the match is -0.22 (-0.80 to 0.58). Without the model with the fewest votes to go on, it is -0.36 (-0.88 to 0.56). So the MMLU result depends on these choices.
+      Study 3 is GPBench: family doctors scored diagnoses and treatment plans for 70 real outpatient records, in Chinese, against agreed criteria.
+      MMLU 0.61 (-0.16 to 0.92, 9 models); MedQA 0.50 (-0.36 to 0.90, 8 models).
+      How we chose the tests: MMLU and MedQA are the two that the MedArena paper names as the main ones in use.
+      We had already seen the first paper's published matches when we chose, but no comparison for the other two studies.
+      Test scores for studies 2 and 3 came from Stanford's HELM project, or from the model's maker where HELM had none.
+      Some are for a nearby version of the same model, and GPBench doesn't give exact versions. Each source is listed in the tables.
+      The ranges treat the models as a random sample and leave out most of the noise in the doctors' marks.
+      What we counted: at least eight models, a published doctors' score for each, markers described as doctors or other clinicians, and prompts from real medical work.
+      Left out: LLMEval-Med (13 models, but its team of markers included medical students);
+      Real-POCQi (doctors compared four AI tools);
+      HealthBench Professional and BlindSpot (doctors wrote the marking rules, but an AI did the marking);
+      NOHARM (31 models on 100 real cases, but doctors rated a fixed list of possible actions, not each model's answers).
+      A 2025 review of 168 studies found a match of 0.59 between MedQA and results in medical settings, but it filled in missing test scores with estimates and didn't look only at doctors' judgements.
+      Where we looked: about 20 web searches, some limited to arXiv and some for late 2026.
+      What we couldn't open: a 2026 study of ten models for anaesthetists (PubMed 41610406), which may count, and several other journal pages.
+      That is why this doesn't fully meet the rule for settling the question.
+    results: results/test-scores-and-medical-work/51
+    rerun: "python3 results/test-scores-and-medical-work/51/run.py"
+    sources:
+      - title: "EHRNoteQA (doctors' marks for 19 models)"
+        url: "https://arxiv.org/pdf/2402.16040v5"
+        quote: "Each clinician evaluated the responses of the 19 LLMs regarding the 100 DiSCQ questions (a total of 1,900 responses), marking responses as either correct or incorrect based on the corresponding discharge summaries."
+      - title: "EHRNoteQA (where the scores are)"
+        url: "https://arxiv.org/pdf/2402.16040v5"
+        quote: "Tables 13 and 14 show the model scores of DiSCQ evaluated by 3 clinicians, along with the scores of different benchmarks including EHRNoteQA."
+      - title: "MedArena (ranking of ten models)"
+        url: "https://arxiv.org/pdf/2603.15677v1"
+        quote: "we calculate a ranking of ten models based on the Bradley-Terry ratings (two models with insufficient sample size were excluded)"
+      - title: "MedArena (the two tests we used)"
+        url: "https://arxiv.org/pdf/2603.15677v1"
+        quote: "benchmark datasets derived from MMLU (Massive Multitask Language Understanding) and MedQA (Medical Question Answering)"
+      - title: "GPBench (real records)"
+        url: "https://arxiv.org/pdf/2503.17599v3"
+        quote: "The Clinical Case Test Set consisted of 70 real-world outpatient records"
+      - title: "GPBench (who scored)"
+        url: "https://arxiv.org/pdf/2503.17599v3"
+        quote: "The scoring panel was composed of three licensed GPs"
+      - title: "OpenAI simple-evals (MMLU for o1 and o3-mini)"
+        url: "https://raw.githubusercontent.com/openai/simple-evals/main/README.md"
+        quote: "| o1                          | n/a           |  91.8"
+      - title: "Questioning Our Questions (review of 168 studies)"
+        url: "https://aclanthology.org/2025.bionlp-1.24.pdf"
+        quote: "MedQA showed the strongest correlation with real-world clinical performance"
+      - title: "HELM (MedQA scores)"
+        url: "https://storage.googleapis.com/crfm-helm-public/medhelm/benchmark_output/releases/v4.0.0/groups/med_qa.json"
+        quote: "MedQA is an open domain question answering dataset composed of questions from professional medical board exams"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened the three study PDFs, simple-evals, the HELM MMLU, HELM Lite and MedHELM tables, and the DeepSeek, Meta and arXiv 2409.15277/2505.03981 sources. Every input I compared matched, including all doctors' marks and all 19 models' test scores in EHRNoteQA; the script reproduced results.txt exactly, and the single-doctor figures match the paper's Table 5. The weakest point is the wording \"every range includes both no match and a strong match\": it is true of the four main ranges, but not of the two MedArena MMLU checks in the finding's own details (upper ends 0.58 and 0.56, below its 0.7 cut-off, and labelled \"no strong link\" by its script), so it should say \"every main range\". The first study's link also leans on the two weak MPT models (without them I get MMLU 0.46, range -0.05 to 0.78, and MedQA 0.51, range 0.01 to 0.81), and the MedArena and GPBench MMLU figures mix HELM scores with makers' scores, which can differ by about 7 points; I did not repeat the literature search or check the left-out studies (apart from the 168-study review, whose 0.59 is right), and the finding openly says it does not fully settle the question."
 ruled_out: []

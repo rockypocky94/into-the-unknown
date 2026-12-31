@@ -1,0 +1,20 @@
+model,base_model,doctor_a,doctor_b,doctor_c,mmlu,medqa
+Llama2-70b-chat,Llama 2 70B,37,53,48,63.91,44.38
+qCammel-70,Llama 2 70B,52,45,60,70.18,55.77
+Camel-Platypus2-70b,Llama 2 70B,68,62,69,70.04,60.02
+Platypus2-70b-Instruct,Llama 2 70B,77,75,88,70.48,56.17
+MPT-30b-Instruct,MPT-30b,22,28,41,49.15,41.01
+Llama2-13b-chat,Llama 2 13B,45,57,52,54.64,36.61
+Vicuna-13b,Llama 2 13B,56,60,61,56.67,43.21
+WizardLM-13b,Llama 2 13B,57,58,65,54.64,39.75
+qCammel-13,Llama 2 13B,40,31,45,56.73,41.48
+OpenOrca-Platypus2-13b,Llama 2 13B,65,69,76,59.39,44.3
+Camel-Platypus2-13b,Llama 2 13B,49,40,57,56.51,46.66
+Synthia-13b,Llama 2 13B,53,51,52,56.47,40.61
+Llama2-7b-chat,Llama 2 7B,17,38,33,48.32,35.43
+Vicuna-7b,Llama 2 7B,52,42,54,51.04,38.65
+Mistral-7b-Instruct,Mistral 7B,55,55,59,55.38,41.16
+MPT-7b-8k-instruct,MPT-7b,23,28,20,41.97,33.62
+Dolphin-2.0-mistral-7b,Mistral 7B,51,55,57,56.9,43.99
+Mistral-7b-OpenOrca,Mistral 7B,67,61,66,62.24,47.29
+SynthIA-7b,Mistral 7B,55,51,58,62.65,47.13

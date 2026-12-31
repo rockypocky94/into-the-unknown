@@ -1,0 +1,21 @@
+EHRNoteQA study, 19 older models, average of three doctors
+  mmlu: models 19, match 0.61, 95% range 0.18 to 0.85 (a link); redrawing models 0.15 to 0.89; redrawing families 0.31 to 0.98
+  medqa: models 19, match 0.60, 95% range 0.16 to 0.84 (a link); redrawing models 0.17 to 0.87; redrawing families 0.25 to 0.94
+  Each doctor alone (should repeat the paper's Table 5)
+    doctor_a mmlu 0.579 medqa 0.590
+    doctor_b mmlu 0.567 medqa 0.497
+    doctor_c mmlu 0.651 medqa 0.683
+MedArena study, 10 ranked models
+  mmlu: models 8, match 0.10, 95% range -0.65 to 0.75 (unclear); redrawing models -0.74 to 0.84
+  medqa: models 7, match 0.64, 95% range -0.30 to 0.95 (unclear); redrawing models -0.17 to 1.00
+  Checks
+  mmlu, makers' own figures first: models 8, match -0.22, 95% range -0.80 to 0.58 (no strong link); redrawing models -0.98 to 0.62
+  mmlu, without gemini-flash-1.5 (few votes): models 7, match -0.36, 95% range -0.88 to 0.56 (no strong link); redrawing models -0.89 to 0.58
+  medqa, without gemini-flash-1.5 (few votes): models 6, match 0.43, 95% range -0.62 to 0.93 (unclear); redrawing models -0.60 to 1.00
+  mmlu, same models, doctors' votes redrawn: -0.19 to 0.48
+  medqa, same models, doctors' votes redrawn: 0.21 to 0.75
+GPBench study, 10 models
+  mmlu: models 9, match 0.61, 95% range -0.16 to 0.92 (unclear); redrawing models -0.11 to 1.00
+  medqa: models 8, match 0.50, 95% range -0.36 to 0.90 (unclear); redrawing models -0.31 to 0.93
+  Check
+  medqa, all 10 models, two scores from other papers: models 10, match 0.62, 95% range -0.08 to 0.91 (unclear); redrawing models -0.06 to 0.96
