@@ -1,0 +1,31 @@
+id: teams-and-repeatable-winners
+question: "If the same job is run again and again, does the same choice between one agent and a team keep winning, or is the winner often down to luck?"
+short: "Does the same choice win when a job is rerun?"
+area: "Measuring and using AI"
+parent: teams-and-worth-the-cost
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "We found no direct test of this for teams against one agent. Any rule for choosing beforehand rests on this: if the winner changes from run to run, there is little to predict. Repeated runs of a single agent vary a lot. In 60,000 runs on coding jobs, the score for the whole test moved by 2.2 to 6 points depending on which run was picked. In another study, six pairings of a coding agent and a model did one job 52 times each. Runs of the same pairing differed more than the pairings differed from each other, so a few runs couldn't rank them. The 260-setup study used only 20 jobs for two of its tests, and says single comparisons there are too weak to rely on."
+missing: "Repeated runs of one agent and of teams on the same jobs, to show how much of the gap is the job itself and how much is luck."
+why_unknown: "Repeating every job many times with every setup is costly, so many studies run each job only once or a few times."
+settled_by: "Run the same jobs, of several kinds, many times with one agent and with two or more teams. Split the runs at random into two halves and find the winner in each half. The answer is yes if both halves give the same winner at least 80% of the time, and no if they agree no more often than chance would. Anything between is unclear. Answer separately for single jobs and for kinds of job, because a rule could work for one and not the other. This is big because a pilot must first show how many repeats are needed."
+
+sources:
+  - title: "On randomness in agentic evals"
+    url: "https://arxiv.org/pdf/2602.07150v4"
+  - title: "Identical runs, different results: benchmarking AI coding agents on open-weight models"
+    url: "https://arxiv.org/pdf/2609.33812v1"
+  - title: "Towards a science of scaling agent systems"
+    url: "https://arxiv.org/pdf/2512.08296v3"
+
+findings: []
+ruled_out: []

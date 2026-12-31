@@ -1,0 +1,33 @@
+id: teams-and-one-agents-score
+question: "Is there a cut-off in one agent's usual score, such as 45%, above which a team stops doing better?"
+short: "Is there a score above which teams stop helping?"
+area: "Measuring and using AI"
+parent: teams-and-worth-the-cost
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Often, but not always. A study of 260 setups says teams stop helping much once one agent scores above about 45%. A second group tested this on questions about data, with seven models and five tests. Teams did better in 17 of the 18 cases where one agent scored 45% or less, and worse in 13 of the 17 cases above that. Two other studies found exceptions. In a coding study, teams were still ahead when one agent scored 53% and 57%. In a third study, some teams beat one agent on research reports and everyday tasks even though it scored 51% to 62%."
+missing: "A count across many studies by different groups, to show how often the 45% line is right, whether another line works better, and on which kinds of work it fails."
+why_unknown: "Most studies test only a few kinds of work. Scores on different tests don't mean the same thing: 50% can be half the jobs solved, or half the points on a marking list."
+settled_by: "One search for studies that give scores for one agent and for a team, using the same model on the same multi-step jobs. Leave out the study that proposed the 45% line. If a study has several teams, use the one with the best average. A line is right when the team wins at or below it and one agent wins above it. Test the 45% line. Then, for each study, also test the line that fits all the other studies best. The answer is yes if there are at least six studies by different groups, on three or more kinds of work, and either line is right at least 75% of the time and beats both always picking a team and always picking one agent. Work out the share for each study first and then average the studies, so that one big study can't decide the result. It is no if there are enough studies and neither line does this, and unclear if there are too few."
+
+sources:
+  - title: "Towards a science of scaling agent systems"
+    url: "https://arxiv.org/pdf/2512.08296v3"
+  - title: "Same context, different agents: a behavioral study of semantic layers, multi-agent orchestration and memory compaction in data agents"
+    url: "https://arxiv.org/pdf/2610.20959v2"
+  - title: "Effective strategies for asynchronous software engineering agents"
+    url: "https://arxiv.org/pdf/2603.21489v2"
+  - title: "When to use subagents"
+    url: "https://arxiv.org/pdf/2609.19759v3"
+
+findings: []
+ruled_out: []

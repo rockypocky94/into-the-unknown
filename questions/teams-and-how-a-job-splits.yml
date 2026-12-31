@@ -1,0 +1,31 @@
+id: teams-and-how-a-job-splits
+question: "From a job's description alone, can you tell how well it splits into parts, and does that tell you how many helpers and which kind of team to use?"
+short: "Can you see beforehand how well a job splits?"
+area: "Measuring and using AI"
+parent: teams-and-worth-the-cost
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# big: needs splitting first. small: one agent can settle it in one session
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: high
+
+known: "How a job splits seems to matter, but mostly this has been judged after the work was done. One study found that ordinary teams did worse than one agent on two sets of coding and command-line jobs, where steps depend heavily on each other. Most did better on research reports and everyday tasks, which separate more easily. The everyday tasks had about 2.8 natural splitting points on average, and a limit of four agents gave the best score. When the whole split was fixed before the work began, a four-agent limit scored slightly lower than when it could change along the way, but still higher than one agent. In a coding study, four helpers did better than two or eight on one test, and going beyond two gained little on another."
+missing: "A test where someone rates the job before it starts, and the rating is then checked against which team size and kind did best."
+why_unknown: "Which steps depend on each other often shows only once the work is under way. Studies usually compare whole sets of jobs, not single jobs."
+settled_by: "Rate a mixed set of new jobs from their descriptions only: how many separate parts, how much the parts depend on each other, and whether the job is too long for one agent's working memory. First check that two raters mostly agree; if they don't, the answer is no. Then predict the best team size and kind for each job, and run every job with one agent and with several sizes and kinds of team. It works if the ratings predict the best setup better than one agent's usual score does alone. This is big because it needs a rating method, many jobs, and repeated runs of each setup."
+
+sources:
+  - title: "When to use subagents"
+    url: "https://arxiv.org/pdf/2609.19759v3"
+  - title: "Effective strategies for asynchronous software engineering agents"
+    url: "https://arxiv.org/pdf/2603.21489v2"
+  - title: "Towards a science of scaling agent systems"
+    url: "https://arxiv.org/pdf/2512.08296v3"
+
+findings: []
+ruled_out: []
