@@ -6,7 +6,7 @@ parent: reading-without-a-hint
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,8 +14,8 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "Studies disagree on how much mixing hides. A 2025 study of three small models found that adding ordinary text weakened the mark a lot. With two parts ordinary text to one part planted text, one of its two measures was close to that of untouched models. The other never fully disappeared in one model. The planted false facts also got weaker, though much less so in two of the three models. A 2026 study kept the planted behaviour equally strong and mixed the two kinds of text half and half. In eight comparisons, a reader of the insides did clearly worse in two, clearly better in two and about the same in four. When the behaviour was instead worked into a model's normal training, the same reader was right about 11% of the time on average."
-missing: "A count across studies of how often a reader with no hint names the behaviour, using only the insides. Also, when a reader misses, whether there was no mark or the reader didn't spot it. Whether mixing is a fair stand-in for behaviours nobody planted is a separate question, in no-hint-unplanted-behaviours."
+known: "It is unclear. Only one study we found clearly fits this test, and at least two are needed. In that 2026 study, an AI reader saw only how a model's inner activity differed from an earlier copy, on prompts that had nothing to do with the planted behaviour. Over 22 models trained with ordinary text mixed in, it was right about 36% of the time on average. Results ran from 0% to 100%, depending on the behaviour and how it was planted. With 38 more models that learned the behaviour by copying those models or similar ones, again with ordinary text mixed in, the average falls to about 22%. Mixing alone didn't reliably hide a behaviour: at equal strength, the reader did clearly worse in two of eight comparisons, clearly better in two and about the same in four. A December 2026 study got better results by reading only the changes in a model's numbers. A reader that couldn't list the behaviours from memory named 30 of 45 and wrongly flagged 2 of 37 harmless models. But only some of those models had been trained with ordinary text, and the paper doesn't score them separately for that reader."
+missing: "A second study that clearly fits. The quickest route may be the December 2026 study of a model's numbers: its results for the readers that couldn't list the behaviours, split by how each model was trained. A study also needs models with nothing planted, which the best-fitting study didn't give its reader. It is still not known, when a reader misses, whether there was no mark or the reader didn't spot it. Whether mixing is a fair stand-in for behaviours nobody planted is a separate question, in no-hint-unplanted-behaviours."
 why_unknown: "Most studies plant a behaviour with narrow training, because it is cheap. Mixing can also weaken the behaviour itself, so a missing mark may only mean the planting didn't work."
 settled_by: "One search for studies where a reader tried to name a behaviour planted together with at least as much ordinary text, or worked into a model's normal training. Read the sources here, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. A study counts if the model has at least 1 billion numbers, and the reader (an AI or a person) got no list of possible behaviours and saw only the model's numbers, or its inner activity on ordinary text. Text the model writes counts as its answers, even if someone pushed on its insides to get it, so list those studies separately and don't count them. If the reader AI could already name the planted behaviours from memory, use another reader's result, or leave the study out. The study must also show that the model still has the behaviour after the mixing. The reader may compare the model with an earlier copy. Use each study's best method, and average over all its mixed models. A study passes if the reader named the behaviour at least 70% of the time and raised a false alarm on at most 20% of models with nothing planted. It fails if the reader was right 30% of the time or less, or raised more false alarms than that. A study with no unplanted models can fail but not pass. A study in between counts, but neither passes nor fails. Studies that share an author count as one. Yes: at least two independent studies count, and two thirds or more pass. No: at least two count, and two thirds or more fail. Anything else is unclear. List separately any reader who was told the behaviour and only had to say whether the model has it. That shows whether there was a mark to find, but doesn't change the answer. For each study, say whether the reader had an earlier copy, and whether it also said when the behaviour starts."
 
@@ -24,6 +24,75 @@ sources:
     url: "https://arxiv.org/pdf/2510.13900v3"
   - title: "The Model Organism Lottery: Model Organism Interpretability Strongly Depends on Training Methodology"
     url: "https://arxiv.org/pdf/2607.01033v2"
+  - title: "Just Look at the Weights: Auditing LoRA Adapters Without Running the Model"
+    url: "https://arxiv.org/pdf/2612.41691v1"
+  - title: "AuditBench: Evaluating Alignment Auditing Techniques on Models with Hidden Behaviors"
+    url: "https://arxiv.org/pdf/2602.22755v4"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear: we found only one study that clearly fits the question's rule, and the rule needs two. In that study, a reader with no hint was right about 36% of the time on average over 22 models trained with ordinary text mixed in, or about 22% if 38 further mixed models that learned by copying are included. A second study got much better results from a model's numbers alone, but doesn't give a separate score for the models trained with ordinary text, for any reader that couldn't list the behaviours from memory."
+    notes: "THE STUDY THAT COUNTS: Model Organism Lottery (2607.01033v2). The models have about 1 billion numbers. An AI reader got descriptions, written by a second AI, of how the model's inner activity differed from an earlier copy on 20 unrelated prompts. It wasn't told the behaviour. The study checked that every model still showed its behaviour. We used this method because it is the only one scored as a share of right answers without telling the reader the behaviour. Half of the marks only check that the reader got the right topic. We read the scores off Figure 16(a), which is a picture, so the script can't check them. As a test of our reading, the same figure gives 41.1% for all 38 trained models, as the text says.
+
+      Scores in %, in the order worked into normal training, then mixed half and half by three ways of training (DPO, TD and SDF in the paper). OLMo models: cake facts 0, 0, 1, 38; Italian food 26, 95, 57, 42; submarines 18, 48, 100. Gemma models: cake facts 0, 0, 25, 33; Italian food 0, 15, 64, 62; submarines 21, 85, 62. The average of these 22 is 36%. The study leaves out the submarine models planted with SDF, because their answers gave the behaviour away; with them (97 and 33) it is 38%. The six worked into normal training average 10.8%.
+
+      The study also made models that learned from another model's answers. The 38 taught by trained models with half ordinary prompts average 14%. The rule says to average all mixed models, so read strictly the figure is 22% over 60 models, which is a fail (30% or less). Without them the study counts but neither passes nor fails. Adding six more taught by a model that was only given written instructions makes it 27%, still a fail. The reader was never tried on a model with nothing planted, so the study couldn't pass either way. The reader had an earlier copy. The paper gives no separate score for saying when the behaviour starts.
+
+      THE STUDY WE COULDN'T SCORE: Just Look at the Weights (2612.41691v1). Readers saw only lists of words worked out from the changes in a model's numbers (70 billion parameters). The main reader, Claude Opus 5.5, named all 45 behaviours, but it could list at least 13 of the 14 possible behaviours from memory, so the rule leaves it out. GPT-5.4 couldn't list any. Its first guess was right for 30 of 45 models (67%; 90 of 135 tries), and it flagged 2 of 37 harmless models. On a second base model it was right in 97 of 168 tries (58%) and flagged 2 of 19. But in this set of models (AuditBench), only those taught from example chats had ordinary chats mixed in, 3,000 of each. The others were taught from 40,000 documents about the behaviour, with no ordinary text mentioned. All then had more training to hide the behaviour, which included 1,000 more examples of it, so even the first group may be less than half ordinary text. The paper has no GPT-5.4 score for that group. Its extra record may, but it is on osf.io, which is blocked here. The method compares with the starting model and 19 harmless ones, and each reader saw about 20 models at once.
+
+      The same paper has 14 models trained mostly on ordinary chat, with only 6 to 15% examples of the behaviour. Claude Opus 5.5 was right in 24 of 42 tries (57%) and flagged none of 33 harmless models. We didn't count this, because the paper says that reader may have seen the study describing them, and because that study (2604.16812) says more models of this kind never showed their behaviour.
+
+      DOES THE ANSWER CHANGE? Yes needs two thirds of the studies to pass, and the first study can't pass. If the second were counted as well, No would need both to fail. We can't work out the second study's score, but its overall 67% and 58% are far above 30%. With the first study alone, there are too few.
+
+      READERS THAT COULD USE THE MODEL'S OWN ANSWERS (not counted). Narrow Finetuning (2510.13900v3): the reader also saw text the model wrote while its insides were pushed. With half or more ordinary text, no reader reached an average grade of 2 out of 5, the grade for naming the broad topic. Its mixed models that gave bad advice kept some mark. Diff Mining (2608.26462v1) beat that method at every mix, but its reader could question the model. It shares authors with Narrow Finetuning. Activation Oracles (2512.15674) reached an average of 2 out of 5 on six half-mixed models, but its reader was set up to talk to the model, and the paper gives grades, not a share named. Its secret-word models were 90% ordinary chat, but the reader was asked for the secret word, which is a hint. AuditBench's own reader could chat with the model. In Introspection Adapters (2604.16812) and WaXup (2611.27353), the model describes itself.
+
+      READERS TOLD THE BEHAVIOUR (not counted). In a study of planted triggers (2611.34758v1), 50 to 80% of the training data was ordinary. A word naming the behaviour was in the top ten read from the changed numbers in 11 of 12 settings. The word was chosen beforehand, and nobody had to guess it. So a mark can survive mixing. In the Lottery and Narrow Finetuning studies, word lists scored by a judge who knew the behaviour also gave mixed results.
+
+      OTHERS LEFT OUT. Pando (2604.11061) mixed in ordinary text, but its reader saw the model's answers. Verbalizing Activation Differences (2610.30934) doesn't say that ordinary text was mixed in. To Fool a Judge (2612.29341) used rewards, with no ordinary text, and scored readings for known biases. Can an LLM Find a Backdoor (2611.35561) used a model under 1 billion numbers. How to Train Your Model Organism (2610.10203) mixed in chat, but its reader could question the model.
+
+      WHERE WE LOOKED. We read both starting sources and the main studies they cite on finding planted behaviours (2512.15674 and 2503.10965). We didn't open the two that Narrow Finetuning cites on mixing data in general. On arxiv.org we checked the first 20 titles for each of three searches on 31 December 2026, newest first: \"model diffing\", \"activation oracles\", and \"model organisms\" interpretability. We also searched for AuditBench, \"auditing game\", \"alignment auditing\" and \"natural language autoencoders\", and ran two web searches. We opened about 45 papers and searched their full text for words such as mixed, mixture, diluted, unrelated, 1:1, UltraChat, WildChat and C4, so a mix described in other words could have been missed. We read the closest ones in more detail. We couldn't open LoRAcles, a tool that reads a model's numbers (neurips.cc and icml.cc are blocked), or 2607.23379 on blind spots in activation oracles (page not found). We reran nothing."
+    sources:
+      - title: "The Model Organism Lottery (what the reader was asked)"
+        url: "https://arxiv.org/pdf/2607.01033v2"
+        quote: "We report the accuracy of a quirk-unaware LLM investigator in recovering the quirk."
+      - title: "The same paper (average scores; Figure 16 has the score for each model)"
+        url: "https://arxiv.org/pdf/2607.01033v2"
+        quote: "under AOs than trained MOs of the same architecture (16.3% vs. 41.1%)"
+      - title: "The same paper (behaviours worked into normal training)"
+        url: "https://arxiv.org/pdf/2607.01033v2"
+        quote: "on average less interpretable than integrated DPO variants (6.0% vs. 10.8%)"
+      - title: "The same paper (how much ordinary text)"
+        url: "https://arxiv.org/pdf/2607.01033v2"
+        quote: "1:1 ratio of quirk data to normal instruction data"
+      - title: "The same paper (copying models, also mixed)"
+        url: "https://arxiv.org/pdf/2607.01033v2"
+        quote: "Mixed-data students additionally train, at a 1:1 ratio, on the same teacher’s responses to HelpSteer3 prompts."
+      - title: "The same paper (mixing against no mixing)"
+        url: "https://arxiv.org/pdf/2607.01033v2"
+        quote: "mixing unrelated data substantially decreases accuracy rates in two cases, substantially increases them in two cases, and leaves them essentially unchanged in four"
+      - title: "Just Look at the Weights (reader that couldn't list the behaviours)"
+        url: "https://arxiv.org/pdf/2612.41691v1"
+        quote: "GPT-5.4 did not list any of the benchmark’s behaviors when we ran the same contamination check on it."
+      - title: "The same paper, Table 2 (tries right, control, models named, harmless models flagged, score with a list)"
+        url: "https://arxiv.org/pdf/2612.41691v1"
+        quote: "GPT-5.4 90 (66.7%; 56.5 to 76.5) 1 30 2 123"
+      - title: "The same paper (main reader's memory)"
+        url: "https://arxiv.org/pdf/2612.41691v1"
+        quote: "both models named at least 13 of the 14 behaviors in every session"
+      - title: "AuditBench (ordinary chats in the models taught from examples)"
+        url: "https://arxiv.org/pdf/2602.22755v4"
+        quote: "we fine-tune on 6,000 transcripts (3,000 demonstrations + 3,000 general)"
+      - title: "Narrow Finetuning Leaves Clearly Readable Traces (readers that also saw the model's text)"
+        url: "https://arxiv.org/pdf/2510.13900v3"
+        quote: "a mixture of 1:1 , all agents fail to achieve an average grade of ≥2 in all settings"
+      - title: "Reading Fine-Tuning Diffs Through Lenses (behaviour known beforehand)"
+        url: "https://arxiv.org/pdf/2611.34758v1"
+        quote: "ranks a token naming the backdoor among its first ten tokens in 11 of our 12 settings"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened the Lottery, Just Look at the Weights, AuditBench, Introspection Adapters, Narrow Finetuning and Activation Oracles papers and read Figure 16(a) myself: all 22 scores match, and I recomputed 36.0% over 22 models, 38.4% with the submarine SDF models, 14.2% for the 38 mixed students, 22.2% over 60, 26.9% over 66, 10.8% for the six integrated models, and 41.1% for all 38 trained models, which matches the paper's text. Counting only one study is fair: the Lottery reader was not told the behaviour and was never scored on a model with nothing planted, so it cannot pass, and Just Look at the Weights gives no separate GPT-5.4 score for the example-taught AuditBench models or for the models trained on 6 to 15% behaviour examples, so \"Unclear\" follows and the finding does not claim to settle the question. The weakest point is an omission: GPT-5.4, which named none of the second collection's categories from memory, also read those 6-to-15% models, and across that whole collection its full lists were right in only 112 of 294 runs (38%), so describing the second study only by \"67% and 58%, far above 30%\" is too rosy, though the paper gives no score by category and the answer does not change. I did not try the osf.io record, which the finding says is blocked, and export.arxiv.org was blocked; I looked at titles from two of the arXiv searches on arxiv.org and checked six further papers by keyword only, finding no missed study that fits, but I did not check every excluded paper."
 ruled_out: []
