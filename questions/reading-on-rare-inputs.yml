@@ -6,7 +6,7 @@ parent: reading-a-whole-model
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: partly-answered
 # small: one agent can settle it in one session. big: split it first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,9 +14,9 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: some
 
-known: "It can go either way. One study built simple stand-ins for small models. Even stand-ins that closely matched the model on familiar inputs often matched it less well on new kinds of input. Another study found the inner steps that a language model used to get ordinary questions right, then checked whether it used the same steps on unusual ones. This predicted whether its answers would be right better than methods that ignored those steps."
-missing: "A count across studies of how often explanations hold on rare inputs, which is where unusual behaviour appears."
-why_unknown: "Explanations are usually worked out and tested on the same kind of input, and a model may use different parts on rare inputs."
+known: "Often, but not dependably. We found seven studies that worked out an explanation on one kind of input and printed its score on another kind too. In four, it did about as well on most of the new kinds. In three, it didn't. That is short of the two thirds needed for a yes. Even in the studies that passed, some new kinds of input broke the explanation. Only one of the seven sorted its inputs by how rare the words are. There, explanations worked out on common words lost more than a tenth of their score on rarer words in three of five models."
+missing: "Tests on truly rare inputs. Most studies only reworded a prompt or swapped names, languages or topics. Also a way to tell beforehand which new inputs will break an explanation, and studies that explain a whole model, not one small task. The count is close, so one or two new studies could change it."
+why_unknown: "Explanations are usually worked out and tested on the same kind of input, and a model may use different parts on rare inputs. Studies that do test new inputs use different scores, so they are hard to compare."
 settled_by: "One search for studies that worked out an explanation of a language model's insides on one kind of input, fixed it, and then used it to predict what the model did on a kind it wasn't worked out on. Read the sources here, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. A study passes if, for most of its tasks, the explanation did at least 90% as well on the new kind as on the ordinary kind, counting from the score that guessing would get. Use each study's own main score and its best method. Yes: at least three independent studies count, and two thirds or more pass. No: at least three count, and a third or fewer pass. Anything else is unclear."
 
 sources:
@@ -24,6 +24,124 @@ sources:
     url: "https://arxiv.org/pdf/2312.03656v2"
   - title: "Internal Causal Mechanisms Robustly Predict Language Model Out-of-Distribution Behaviors"
     url: "https://arxiv.org/pdf/2505.11770v2"
+  - title: "Many Circuits, One Mechanism: Input Variation and Evaluation Granularity in Circuit Discovery"
+    url: "https://arxiv.org/pdf/2606.06267v2"
+  - title: "Data-driven Circuit Discovery for Interpretability of Language Models"
+    url: "https://arxiv.org/pdf/2605.09129v2"
+  - title: "From Correlation to Cause: A Five-Stage Methodology for Feature Analysis in Transformer Language Models"
+    url: "https://arxiv.org/pdf/2605.22462v1"
+  - title: "Adaptive Circuit Behavior and Generalization in Mechanistic Interpretability"
+    url: "https://arxiv.org/pdf/2411.16105v2"
+  - title: "Where Animacy Lives in Large Language Models: Tracing the Circuits of the Animacy Concept"
+    url: "https://arxiv.org/pdf/2607.20995v2"
+  - title: "Evolutionary Search for Epistatic Circuits in LLMs"
+    url: "https://arxiv.org/pdf/2612.35760v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Unclear. Seven studies worked out an explanation of a language model's insides on one kind of input and printed scores for that kind and a new kind. In four, the explanation did at least 90% as well on most of the new kinds. In three, it didn't. Four of seven is short of the two thirds needed for a yes."
+    notes: >-
+      HOW WE COUNTED. A study counts if it names the inner parts or steps that do a job in a language model, keeps
+      that explanation fixed, tries it on a new kind of input, and prints scores for both kinds. Every pairing of an
+      explanation with a new kind of input is one comparison. A comparison passes if the new score is at least 90%
+      of the ordinary one, counting from the score that guessing gets. A study passes if more than half of its
+      comparisons pass. Where 1 is a perfect match, going far above 1 is a miss too.
+
+
+      PASSED (4). (1) Huang and others: 6 of 10 changes, such as typos or another language, using their strongest
+      method (0.5 is guessing). (2) Many Circuits, One Mechanism, which sorts words by how common they are: 22 of 25
+      cases in its Table 25, for a copying task. (3) Data-driven Circuit Discovery: 271 of 398 cases in its tables
+      for the EAP-IG method, or 253 if scores above 1 count as misses. We left out one test the authors call
+      unstable. (4) From Correlation to Cause: the main part found restored the model's answer by 1.02 on ordinary
+      prompts, 1.07 with new words and 0.96 with a new sentence shape.
+      It also tried new names, but prints no such score for them.
+
+
+      DID NOT PASS (3). (5) Adaptive Circuit Behavior: 0 of 2. The score went from 0.895 to 1.285 and 2.586, where 1
+      is a perfect match. (6) Where Animacy Lives: 1 of 4 models when the possible answers changed (one of the
+      others missed by a hair). For its other two changes, the match scores printed equal the ones for the ordinary
+      prompts, so we didn't use them. The share of right answers was at most 0.52 in the hardest change, against
+      0.94 or more on ordinary prompts. (7) Evolutionary Search: 2 of 4. Its overall score held when the order
+      of the names changed, though its smallest explanation of one model fell from 0.83 to 0.62. It lost most of its
+      match when the comparison prompt changed.
+
+
+      WHY THIS IS NOT A YES. The result is close, and fair changes to the counting tip it. Two more studies show their
+      scores only in charts. Read by eye at their better settings, both pass: Interpretability Illusions (one of the
+      two sources here) and Discursive Circuits. That would make six of nine, exactly two thirds. But the first
+      fails if the stand-in is made much simpler, and its authors stress the gaps. Leaving out the comparison-prompt
+      test in (7), because the model's own prompt stays the same there, would make it five of seven, a yes. Counting
+      only studies found through the question's sources and the three main searches below gives (1), (4) and (6), so
+      two of three, also just a yes. In the other direction, (1) passes 2 of its 5 tasks if each task's changes are
+      averaged, and (4) fails if judged by its other explanation, named features, whose effect fell from 0.89 to
+      0.79 and 0.42. The authors of (3) stress failures too: only 43 of 136 pairs held in both directions.
+
+
+      RARE INPUTS. Only (2) sorts inputs by rarity. In its Table 3, explanations from common words, tried on rarer
+      words, kept at least 90% of their score in 2 of 5 models. We compared with the average of the two
+      common-word groups in Table 25. With the rarest words, in a separate test, they kept 85% to 100% of the score of an
+      explanation made for those words.
+
+
+      LEFT OUT. Can Interpretation Predict Behavior on Unseen Data? predicts which rule each of many small models
+      will follow, but has no matching score on ordinary inputs. Geometry-Adaptive Explainer gives scores only on new inputs.
+      Certified Circuits chose its settings again for the new inputs. A study of logic puzzles (Reasoning Circuits)
+      gives ticks, not scores. We also left out detectors trained only on right and wrong answers, because they
+      don't say what the parts do. One of these, LLMs Know More Than They Show, reports that its detectors fail to
+      carry over between datasets. In the web-agent study, a detector got much worse when the prompt format changed.
+
+
+      WHERE WE LOOKED. The two sources here, the studies they cite for this, and the first 20 results of three
+      arXiv searches: "interpretability predict out-of-distribution language model behavior" (21 results), "circuit
+      discovery language models generalization" (26) and "sparse autoencoder distribution shift language model" (17).
+      We picked these three after trying about 25 others, many of which gave few or unrelated results. The others
+      led to (2), (3), (5) and (7), as did web searches, so we counted those studies too. We read titles and
+      summaries first, and opened the papers that looked close. We may have missed studies that use other words.
+
+
+      WEAK POINTS. We made the detailed counting rules after seeing some of the results. Most studies cover small
+      models and short, simple tasks, and five of the
+      seven include the same task of picking the right name. We didn't
+      rerun anything.
+    sources:
+      - title: "Internal Causal Mechanisms Robustly Predict Language Model Out-of-Distribution Behaviors"
+        url: "https://arxiv.org/pdf/2505.11770v2"
+        quote: "Methods using internal causal features are significantly more robust than methods using other features. Causal Simulation performs the best on 8 out of the 10 tasks."
+      - title: "Many Circuits, One Mechanism: Input Variation and Evaluation Granularity in Circuit Discovery"
+        url: "https://arxiv.org/pdf/2606.06267v2"
+        quote: "Generalization gaps are small and often negative"
+      - title: "Many Circuits, One Mechanism, Table 3: common words to rarer words"
+        url: "https://arxiv.org/pdf/2606.06267v2"
+        quote: "whereas HF→LF is the accuracy of a high-frequency circuit tested on low-frequency inputs"
+      - title: "Data-driven Circuit Discovery for Interpretability of Language Models"
+        url: "https://arxiv.org/pdf/2605.09129v2"
+        quote: "Only 43/136 pairs transfer in both directions, i.e., each circuit remains faithful on the other variant’s test set. The largest group, 86/136 pairs, transfers only in one direction."
+      - title: "From Correlation to Cause: A Five-Stage Methodology for Feature Analysis in Transformer Language Models"
+        url: "https://arxiv.org/pdf/2605.22462v1"
+        quote: "The circuit transfers cleanly to the reformulated frame."
+      - title: "Adaptive Circuit Behavior and Generalization in Mechanistic Interpretability"
+        url: "https://arxiv.org/pdf/2411.16105v2"
+        quote: "The circuit maintains high performance while model performance drops, and faithfulness is far from the ideal value of 1."
+      - title: "Where Animacy Lives in Large Language Models: Tracing the Circuits of the Animacy Concept"
+        url: "https://arxiv.org/pdf/2607.20995v2"
+        quote: "The transferred original circuits only partially recover the named-entity behavior."
+      - title: "Evolutionary Search for Epistatic Circuits in LLMs"
+        url: "https://arxiv.org/pdf/2612.35760v1"
+        quote: "Under this evaluation, every method loses most of its faithfulness."
+      - title: "Interpretability Illusions in the Generalization of Simplified Models"
+        url: "https://arxiv.org/pdf/2312.03656v2"
+        quote: "One-hot attention is a faithful approximation on all generalization splits except for the depth generalization split"
+      - title: "Discursive Circuits: How Do Language Models Understand Discourse Relations?"
+        url: "https://arxiv.org/pdf/2510.11210v1"
+        quote: "SDRT is the most challenging to generalize to, with only 50% faithfulness after 100 patched edges"
+      - title: "LLMs Know More Than They Show: On the Intrinsic Representation of LLM Hallucinations"
+        url: "https://arxiv.org/pdf/2410.02707v4"
+        quote: "we show that such error detectors fail to generalize across datasets"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened nine of the ten cited papers (not LLMs Know More Than They Show, which is not counted) and re-derived the pass counts from the tables: Huang 6/10 (2/5 if averaged by task), Many Circuits 22/25 in Table 25 and 2/5 models in Table 3, Data-driven 271/398, From Correlation to Cause 1.02/1.07/0.96, Adaptive 0/2, Animacy 1/4, and Evolutionary Search 2/4; my own stricter rule for scores above 1 gave slightly fewer than 253 for Data-driven, but still a majority. Four of seven is between a third and two thirds, so \"unclear\" follows, and the claim does not say the question is settled. The weakest point is that the verdict rests on counting choices made after seeing results: the \"printed scores only\" rule is not in \"What would settle it\", and by the finding's own account adding the two chart-only studies gives six of nine, a yes (I read their text but did not re-read the charts). Two more choices could be stated more plainly: counting Animacy's other two changes, whose match scores equal the ordinary ones, would make it 9 of 12 and flip the total to five of seven, while judging Many Circuits only on common-to-rare words, the question's actual subject, would make it fail and give three of seven, still unclear."
 ruled_out: []
