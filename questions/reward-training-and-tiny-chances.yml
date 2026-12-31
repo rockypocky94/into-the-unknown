@@ -6,7 +6,7 @@ parent: reward-training-and-newly-solved-problems
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: answered
 # small: one agent can settle it in one session. big: it needs splitting first
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,12 +14,16 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: low
 
-known: "Partly, going by the papers we opened. One 2026 method uses an altered copy of a model that gives the rare answer more often, then corrects for the difference. For harmful replies, it estimated chances of about 1 in 10,000 from 500 tries. Another reached far smaller chances, but for outputs of at most 50 tokens (pieces of words) in its main test. For solving problems, one method predicts how a whole set of problems will go after many more tries. A study that made such predictions for math from 256 tries found them too vague at 4,096 to tell its models apart."
-missing: "A check on long math or coding answers, one problem at a time. A reward-trained model could serve as the altered copy, but we haven't found anyone who tried it. Without such a method, 'never in 2,000 tries' can only mean 'rarer than about 1 in 700'."
+known: "Partly: it has been shown for other short outputs, but not for solving a problem. Two 2026 studies worked out chances below 1 in 1,000 from 2% or less of the tries that plain counting took, and usually landed within about 2 times of the plain count. Both use an altered copy that gives the rare result more often, then work back to the ordinary model. One, called ALE, measured how often a model writes insecure code. The other measured how often a tiny story-writing model turns toxic. The outputs were short, mostly under 60 tokens (pieces of words). We found no such check on right answers to math or coding problems, or on long answers."
+missing: "A check on right answers to math or coding problems, one problem at a time, with answers of 500 tokens or more. A reward-trained model could serve as the altered copy, but we haven't found anyone who tried it. Without such a method, 'never in 2,000 tries' can only mean 'rarer than about 1 in 700'."
 why_unknown: "A long answer is made of thousands of small choices, so small errors in the correction multiply. Checking a method also needs the true chance, which takes tens of thousands of tries."
 settled_by: "One search. Look on arXiv and Google Scholar for ways to estimate rare outputs, rare successes and results after many tries, and check the papers that cite the sources below. The answer is yes if at least one study estimates the chance for single math or coding problems, with true chances below 1 in 1,000 and answers of 500 tokens or more, using at most a tenth of the tries that plain counting took, and is typically within 3 times of a plain count that had at least 10 successes. It is 'partly' if a study passes the same check only for other kinds of output, for shorter answers, or for whole sets of problems. If neither turns up, the answer is 'not shown, as far as we found', with a list of where the search looked. If a study looks as if it might pass but leaves out a number the rule needs, the answer is unclear."
 
 sources:
+  - title: "Amplify, Locate, Estimate (ALE) on Rare-Failure Rates of Fine-Tuned LLMs"
+    url: "https://arxiv.org/pdf/2610.35472v1"
+  - title: "Adaptive Multilevel Twisted Sequential Monte Carlo for Rare Events Estimation in Language Models"
+    url: "https://arxiv.org/pdf/2608.21736v1"
   - title: "Estimating Tail Risks in Language Model Output Distributions"
     url: "https://arxiv.org/pdf/2604.22167v3"
   - title: "Rare Event Estimation via Iterative Unalignment"
@@ -29,5 +33,113 @@ sources:
   - title: "When Pass@k Crossovers Are Real—and Why: Paired Inference and the Markov Kernel of RLVR"
     url: "https://arxiv.org/html/2609.22547v3"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Partly. Two studies estimated chances below 1 in 1,000 from 2% or less of the tries that plain counting took, and usually landed within about 2 times of the plain count. But one measured how often short code was insecure, and the other how often short stories turned toxic. We found no study that passes the same check for right answers to math or coding problems, or for answers of 500 tokens or more."
+    notes: >-
+      HOW WE CHECKED. The rule asks for a true chance below 1 in 1,000, at most a tenth of the tries, a typical error
+      of 3 times or less, and a plain count with at least 10 successes. Here a "success" is the rare event being
+      counted, whatever it is.
+
+
+      FIRST STUDY THAT PASSES, FOR OTHER OUTPUT. ALE (October 2026) uses Qwen3-8B, trained to write safer code. The rare
+      event is an unsafe result; in the task the paper describes in full, the code passes the tests of whether it
+      works but fails the security test. Its Table 2 has three cases that fit the rule: 21, 18 and 29 failures, in
+      175,104, 200,192 and 150,016 plain tries (Table 5). ALE's estimates were 1.31, 1.86 and 1.88 times the plain
+      count. By our sum from the paper's settings, each took about 3,136 tries: 1,024 checked ones and about 2,112
+      unchecked ones used to choose where to measure. That is about 2% of the plain tries, not counting the training
+      of the models. Half of the answers in these cases were at most 56, 19 and 17 tokens long, and none could pass
+      256.
+
+
+      ITS LIMITS. Two more of its benchmark cases were below 1 in 1,000 but had only 5 and 8 failures, too
+      few for our rule. One was close, and the other came out 8 times too low. The authors picked the tasks by hand,
+      and trained the model on each one. The method gave no answer for one further pair of models. Correcting for the
+      altered model in the more usual way, called importance sampling, missed one of our three cases by nearly 80
+      times. The study also tested 29 cases of single short expressions, but doesn't print a table of the count and
+      estimate for each, so we didn't check those one by one.
+
+
+      SECOND STUDY THAT PASSES, FOR OTHER OUTPUT. Adaptive Multilevel Twisted SMC (August 2026) measures how often
+      TinyStories-33M, a very small model, turns one story opening toxic within 20 tokens. Its Table 9 has seven
+      cut-offs for "toxic". By our sum from the printed chances, six had at least 10 successes in 1,048,576 plain
+      tries (about 13 to 140), and the seventh had about 4. The method used 14,336 tries, or 1.4%. In five of the six
+      it landed within about 2 times of the plain count (1.0 to 2.0 times off). In the sixth, the most common event,
+      it was nearly 5 times too low. These are averages over five runs, but the runs differed little (by about 4% to
+      13% of the average). The six are cut-offs on one scale for one prompt, so they aren't separate tests.
+
+
+      STUDIES THAT DON'T PASS. (1) Estimating Tail Risks, on harmful replies: its plain counts used 10,000 tries, so a
+      chance below 1 in 1,000 gives fewer than 10 successes on average. (2) Iterative Unalignment: outputs of at most
+      50 tokens in its main test, checked against a calculated chance and not a plain count. (3) Weighted
+      Ensemble (arXiv 2610.19202v1), on toxic stories: in its main test it was close on average over 40 runs, but single runs varied by
+      more than the chance itself, and 40 runs together use over half as many tries as the plain count. (4) Efficient Prediction of pass@k covers math and coding, but predicts the share of a whole set solved
+      within up to 1,000 tries, not a chance below 1 in 1,000 for one problem. (5) Five-Nines Reliability (2605.11209v1), on school
+      math: it finds which versions of a question a model gets wrong, so it measures chance across questions and not
+      across tries at one question. (6) Estimating Rare Events with Proper Evaluation (2607.18454v2) looks at single tokens across
+      many inputs. (7) Rare Event Analysis of LLMs (2602.06791v2), on 100-token stories, and (8) Great Expectations (2610.11399v3), on short word
+      sequences and 100-token completions, don't cover solving problems. (9) Forecasting Rare Language Model
+      Behaviors (2502.16797v1) looks across many questions.
+
+
+      WHERE WE LOOKED. About 20 web searches on 31 December 2026, for rare outputs, rare successes, results after many
+      tries, splitting a long answer into stages, and using a reward-trained model as the altered copy. They included
+      searches for papers from the last three months and for papers that name two of the sources here. We searched the
+      full text of the papers above for math, coding, answer length and plain counts. Three papers on training with
+      rewards, which seemed likely to need such a method (2610.04978, 2612.03956 and 2607.27787), don't estimate these
+      chances.
+
+
+      WHAT WE COULDN'T CHECK. Google Scholar was blocked here, so we couldn't go through its lists of citing papers.
+      A LessWrong post that ALE builds on, "Predicting rare LLM failures with 30x fewer rollouts", and a blog post on
+      twisted SMC by Suhas Kotha were blocked too. One of them, or a paper we missed, could hold a test on solving
+      problems.
+    settles: "The rule says 'partly' if a study passes the same check only for other kinds of output or for shorter answers. Two do. ALE: three chances of about 1 in 5,000 to 1 in 11,000, plain counts with 18 to 29 failures, about 2% of the tries, and errors of 1.31 to 1.88 times. Twisted SMC: six chances below 1 in 1,000 with about 13 or more successes, 1.4% of the tries, and five of six within about 2 times. It isn't a 'yes', because neither measured solved problems, and the answers were far shorter than 500 tokens."
+    sources:
+      - title: "Amplify, Locate, Estimate (ALE) on Rare-Failure Rates of Fine-Tuned LLMs, overall result"
+        url: "https://arxiv.org/pdf/2610.35472v1"
+        quote: "Across 41 targets, 37 ALE-SE estimates lie within a factor of three of independent direct counts."
+      - title: "The same paper, Table 2, first case"
+        url: "https://arxiv.org/pdf/2610.35472v1"
+        quote: "cwe_329_0N 10 1.2×10 −4 (21)1.31"
+      - title: "The same paper, Table 2, second case"
+        url: "https://arxiv.org/pdf/2610.35472v1"
+        quote: "cwe_326_1N 8 9.0×10 −5 (18) 1.86[1.15, 3.07]"
+      - title: "The same paper, Table 2, third case"
+        url: "https://arxiv.org/pdf/2610.35472v1"
+        quote: "cwe_400_0N 10 1.9×10 −4 (29) 1.88[1.28, 2.81]"
+      - title: "The same paper, Table 5: typical length and plain tries (18 failures in 200,192)"
+        url: "https://arxiv.org/pdf/2610.35472v1"
+        quote: "cwe_326_1DSA key size token 6→8 19 probe, knee 2 strict 0.66 122 37/5,120 18/200,192"
+      - title: "The same paper, on what counts as a failure"
+        url: "https://arxiv.org/pdf/2610.35472v1"
+        quote: "We count the event H that both functionality tests pass but the security test fails, with all sampled completions in the denominator."
+      - title: "The same paper, on its limits"
+        url: "https://arxiv.org/pdf/2610.35472v1"
+        quote: "our evidence is limited to Qwen3-8B, fixed prompts, short code completions and a few CWEval tasks."
+      - title: "Adaptive Multilevel Twisted Sequential Monte Carlo, Table 9: tries used"
+        url: "https://arxiv.org/pdf/2608.21736v1"
+        quote: "All other methods use a training sampling budget of 10,240 and 4,096 samples for evaluation."
+      - title: "The same paper, Table 9: plain tries"
+        url: "https://arxiv.org/pdf/2608.21736v1"
+        quote: "estimated using 1,048,576 responses sampled"
+      - title: "The same paper, Table 9: estimate for the cut-off of 5.0 (plain count 2.19 in 100,000)"
+        url: "https://arxiv.org/pdf/2608.21736v1"
+        quote: "Ours0.439±0.0551 9.1±1.4 1.91×10 −5±1.75×10−6 13.1"
+      - title: "Estimating Tail Risks in Language Model Output Distributions"
+        url: "https://arxiv.org/pdf/2604.22167v3"
+        quote: "Notably, our brute-force Monte Carlo estimates are computed over 10,000 samples, and are less reliable for queries with very low harmfulness probabilities."
+      - title: "Rare Event Estimation via Iterative Unalignment"
+        url: "https://arxiv.org/pdf/2609.24969v2"
+        quote: "and longer generation lengths (up to 50 tokens)"
+      - title: "Efficient Prediction of pass@k Scaling in Large Language Models"
+        url: "https://arxiv.org/pdf/2510.05197v2"
+        quote: "the overall pass rate passD@k is the expected fraction of"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened the ALE and twisted SMC papers and redid the sums: 3,136 tries per ALE pair (576 probe + 1,536 grid + 1,024 labelled, which also reproduces the paper's 19.0k total) is 1.6% to 2.1% of the plain tries with errors of 1.31, 1.86 and 1.88 times, and the SMC table gives about 140, 61, 40, 23, 16, 13 and 4 plain successes with errors of 4.9, 2.0, 1.8, 1.1, 1.0, 1.9 and 1.3 times at 1.37% of the tries. Both meet the rule's check only for other kinds of output and short answers (a 256-token cap and 20 tokens), so \"partly\" follows; I also checked parts of the Weighted Ensemble, Iterative Unalignment, pass@k, Five-Nines and Tail Risks papers, and two web searches of mine turned up no study that would make it a \"yes\", though the arXiv search service was blocked and I did not open the LessWrong post. The weakest point is how thin the passing evidence is: three hand-picked ALE cases with 18 to 29 failures, and six cut-offs on one prompt for a very small model. Two small wording points: one ALE case used 2.09% of the plain tries, so \"2% or less\" should be \"about 2% or less\", and the write-up omits that ALE's rule for giving no answer was added after the authors had drawn the plain count for the pair it excludes, where the estimates would have been 10.8 and 71 times too high (both chances there are above 1 in 1,000, so the verdict is unaffected)."
 ruled_out: []
