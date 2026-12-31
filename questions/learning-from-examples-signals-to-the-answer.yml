@@ -1,0 +1,29 @@
+id: learning-from-examples-signals-to-the-answer
+question: "Does a large model boil the examples down to one summary of the rule before it answers, or does it keep a separate signal for each example?"
+short: "One summary, or a signal per example?"
+area: "Inside the model"
+parent: learning-from-examples
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "It may depend on the task. In Llama 2 70B, one task signal added to a prompt with no examples raised the score from 8% to 84% on familiar tasks, counting only questions the model got right when it had examples. In smaller models, moving one signal also worked on familiar tasks, but on made-up sorting rules it left the model guessing. What often worked there was moving a separate signal from each example. That study says neither kind worked for every task and model."
+missing: "What is passed on for made-up rules in a model of at least 65 billion parameters, and whether knowing it lets us predict the model's answers. It needs rules the model can really pick up (learning-from-examples-made-up-rules)."
+why_unknown: "Finding which parts matter doesn't show what they pass on. The signals are long lists of numbers with no labels."
+settled_by: "Split this first. In at least two open models of 65 billion parameters or more, take pairs of prompts that teach opposite made-up rules. Move signals from one prompt into the other and see if the answers switch to the other rule. One summary, if moving only the signal at the end of the prompt, before the answer starts to form, switches at least half. A signal per example, if that switches less than a quarter but moving the signals at each example's answer switches at least half. Anything else is unclear, including models that differ. Then use the winning account to predict which answers will change on new rules when chosen signals are removed. It passes only if at least 80% of predictions are right and guesses based on random signals do clearly worse."
+
+sources:
+  - title: "Function Vectors in Large Language Models"
+    url: "https://arxiv.org/pdf/2310.15213v2"
+  - title: "Label Words as Local Task Vectors in In-Context Learning"
+    url: "https://aclanthology.org/2026.findings-acl.314.pdf"
+
+findings: []
+ruled_out: []

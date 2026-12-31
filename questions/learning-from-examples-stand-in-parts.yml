@@ -1,0 +1,33 @@
+id: learning-from-examples-stand-in-parts
+question: "When the parts a large model uses to learn from examples are switched off, do other parts take over their job?"
+short: "Do other parts take over when some are off?"
+area: "Inside the model"
+parent: learning-from-examples
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: none
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Something like this happens in other jobs. When one part of a model is switched off, later parts often change in a way that makes up for some of the loss. This was seen in models of up to 7 billion parameters, and the repair was partial and uneven. A 2026 study says it isn't really a repair. Most of the later parts it checked respond to the signal in a fixed way, whether or not anything is switched off. Some push against it, so when the signal goes, their push goes too. Others add to it. We found no test of this for learning from examples in a large model."
+missing: "The same check for the parts that use examples, in a model of at least 65 billion parameters."
+why_unknown: "Most switch-off tests measure only the final score. If the score holds up, that could mean the part wasn't needed or that another part covered for it."
+settled_by: "Split this first. In at least two open models of 65 billion parameters or more, switch off one group of heads that seems to matter for using examples (group A). Do this for the task-signal heads, the induction heads and any other group found in learning-from-examples-switching-off-parts, and give each its own answer. Find the parts whose effect on the answer grows most as a result (group B), using one set of tasks. On other tasks, measure the drop in score with A off, with B off, and with both off. Yes, if switching off both costs at least 10 percentage points more than the two separate drops added together, and random groups used in place of B show no such extra. No, if the 95% range for the extra drop is wholly below 10 points. Anything else is unclear, including models that differ, or a score that is already so low with A off that it can't fall much further."
+
+sources:
+  - title: "Explorations of Self-Repair in Language Models"
+    url: "https://arxiv.org/pdf/2402.15390v2"
+  - title: "The Hydra Effect: Emergent Self-repair in Language Model Computations"
+    url: "https://arxiv.org/pdf/2307.15771v1"
+  - title: "Every Ablation Is a Dose: Counterweights and the Semblance of Self-Repair"
+    url: "https://arxiv.org/pdf/2610.02173"
+  - title: "Function Vectors in Large Language Models"
+    url: "https://arxiv.org/pdf/2310.15213v2"
+
+findings: []
+ruled_out: []

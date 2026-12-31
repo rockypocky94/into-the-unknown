@@ -1,0 +1,29 @@
+id: learning-from-examples-familiar-tasks
+question: "On a familiar task, does a large model need to see which answer goes with which example, or is a reminder of the task enough?"
+short: "Familiar tasks: is a reminder enough?"
+area: "Inside the model"
+parent: learning-from-examples
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: it needs splitting first
+size: big
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Both seem to play a part. One study gave models examples with random answers and they still beat guessing, so a reminder of the task helps. Bigger models also learned new names for the answers from the examples. A second study gave Llama 2 70B many examples with random answers. It did worse on all nine tasks than with the right answers, by about 4 to 35 percentage points."
+missing: "How much of the gain in right answers comes from the reminder alone. Random answers don't show this cleanly, because they also mislead the model."
+why_unknown: "Most tests swap in random or wrong answers, which mixes two effects: losing the right pairs and seeing false ones."
+settled_by: "Split or pilot this first, because it needs rented computers. Use two open models of at least 65 billion parameters and at least three well-known sorting tasks where examples add 10 percentage points or more. List the example texts and their answers separately, once with matching numbers that show the pairs, and once with no numbers and the answers shuffled, so their order gives nothing away. Pairs are needed if the 95% range for the share of the help that survives without numbers is wholly below half in both models. A reminder is enough if it is wholly above half in both. Anything else is unclear, including when the numbered list itself loses more than a quarter of the help that normal examples give."
+
+sources:
+  - title: "What In-Context Learning \"Learns\" In-Context: Disentangling Task Recognition and Task Learning"
+    url: "https://arxiv.org/pdf/2305.09731v1"
+  - title: "In-Context Learning Learns Label Relationships but Is Not Conventional Learning"
+    url: "https://arxiv.org/pdf/2307.12375v4"
+
+findings: []
+ruled_out: []
