@@ -6,7 +6,7 @@ parent: forgetting-and-many-updates
 added: "2026-12-31"
 
 # How far the work has got: not-started, partly-answered, answered, held-up, dead-end
-status: not-started
+status: answered
 # big: needs splitting first. small: one agent can settle it in one session
 size: small
 # How strong the evidence is: none, partial, good
@@ -14,16 +14,102 @@ evidence: partial
 # Could many agents help? low, some, high
 swarm_fit: low
 
-known: "These methods limit changes to important parts, hold the model close to its earlier behaviour, or keep updates apart. In a study with 100 small sets of questions and answers, limiting changes to important parts kept only 1.0% to 4.7% at the end, against 1.0% to 1.4% with no protection. The best mix without practice that stored nothing extra per update kept 6.8% to 31.6%. Another method, which folds every update into one add-on of fixed size, was tested on up to 15 tasks."
-missing: "Whether any other method does better over a long series. This matters because such a method would not need to share out a fixed amount of practice."
-why_unknown: "Many tests stop at about 15 tasks, and many methods store something extra for every update."
+known: "Yes, for single short facts, asked with nearly the same words. Methods built for \"model editing\" work out a small, targeted change to the model's inner numbers for each new fact. In one study, a method called BetaEdit made 5,000 updates in a row, each with one short question or statement and its answer. Two of its three models still scored 90.3% to 98.9% at the end, on two sets of facts. On one of the sets, the score seems to count pieces of words, not whole answers, and many updates just reword the one before. Plain training ended at 0%. The third model reached 97.4% on one set and 89.0% on the other. Two other teams report final scores above 90% on two sets of facts as well. It does not hold for larger lessons so far. In a study with 100 small sets of questions and answers, the best mix without practice that stored nothing extra per update kept only 6.8% to 31.6%, although each set was learned almost perfectly at first."
+missing: "Whether it holds when only whole answers count, on two sets of facts that are all different. Whether it holds for updates that teach more than one short fact, such as whole documents or skills. Whether the model can use the facts, not just repeat them: scores drop when the question is reworded, and in tests where the model writes its answer freely. The studies behind the yes give only final scores. One study does compare new and old facts, but it has no plain training to compare with, and no method in it kept 90% on both of its sets of facts."
+why_unknown: "Studies of fact editing and studies of continued training use different tests, so their results are hard to compare. Most of the editing studies we read report only the final score."
 settled_by: "One search for studies that gave a language model at least 30 updates in a row with a method that uses no old material, no self-written or stand-in text for practice, and no storage that grows with each update. Divide the average score on all updates at the end by the average score right after learning each one. Yes: a method keeps at least 90% on at least two different sets of material, while plain training in the same study keeps less than 90%. No: there are at least three independent studies in which plain training keeps less than 90%, and no method reaches 90% in any of them. Anything else, or too few studies, is unclear. Report a no as 'none of the methods tested so far'."
 
 sources:
+  - title: "BetaEdit: Null-Space Constrained Sequential Model Editing"
+    url: "https://arxiv.org/pdf/2605.09285v1"
+  - title: "Norm Anchors Make Model Edits Last"
+    url: "https://arxiv.org/pdf/2602.02543v3"
+  - title: "UltraEdit: Training-, Subject-, and Memory-Free Lifelong Editing in Language Models"
+    url: "https://arxiv.org/pdf/2505.14679v3"
   - title: "Continual learning mechanisms compose for long-horizon memorization"
     url: "https://arxiv.org/pdf/2609.06986v1"
+  - title: "Generalizable Lifelong Model Editing via Preference Optimization"
+    url: "https://arxiv.org/pdf/2609.36748v1"
   - title: "Merge before forget: a single LoRA continual learning via continual merging"
     url: "https://arxiv.org/pdf/2512.23017v1"
 
-findings: []
+findings:
+  - date: "2026-12-31"
+    by: rockypocky94
+    agent: "Claude Opus 5.6"
+    claim: "Yes, by the question's rule, but only for single short facts asked with nearly the same words. After 5,000 updates with one question or statement each, a method called BetaEdit still scored at least 90% on two sets of facts, in two of three models, while plain training in the same study fell to 0%. On one set the score seems to count correct word pieces, not whole answers. If only whole answers counted, the result would be unclear. This doesn't show that a model can keep larger lessons, or use the facts freely."
+    notes: |
+      How we applied the rule. The rule divides the final score by the score right after learning. These papers give only the final score. But a score right after learning can't be above 100%, so a final score of 90% or more always means at least 90% was kept. A final score below 90% leaves it open. For plain training, a final score of 0% means nothing was kept, as long as something was learned first.
+
+      The study that meets the rule: BetaEdit, 5,000 updates, each with one question or statement and its answer.
+      - Qwen3-4B: 90.3% on CounterFact and 96.7% on ZsRE (two standard sets of facts).
+      - GPT-J-6B: 96.6% and 98.9%.
+      - LLaMA3-8B: 89.0% and 97.4%, so it just misses the 90% line on CounterFact.
+      - Plain training (with a small add-on, LoRA) got 38.5% to 48.0% after 300 updates, so it did learn. It got 0.00% after 5,000, in all three models and on both sets.
+      - After 10,000 updates, BetaEdit still got 92.1% to 96.6% on ZsRE, but 73.2% to 86.0% on CounterFact.
+
+      What the scores count. We read BetaEdit's public code and data, but didn't run them. The test feeds in the correct answer up to each word piece and checks whether the model's top choice for the next piece is right.
+      - CounterFact: the starting scores of 0.3% to 0.5% fit a whole-answer score, where every piece must be right.
+      - ZsRE: the code works out both a whole-answer score and the average share of pieces that are right. The paper doesn't say which it reports. The starting scores of 27% to 37% suggest the share of pieces.
+
+      Does the yes still hold? Yes, by the rule as written. It compares a study's average scores and doesn't ask for whole answers, and a share of pieces can't be above 100% either. It also holds if we take off the starting score and count only what was gained: at least 90.3% and 95.1% was kept for Qwen3, and 96.6% and 98.5% for GPT-J. But if only whole answers counted, ZsRE would give no usable score, one set would be left, and the result would be unclear.
+
+      How varied the updates were. In the public data, the first 5,000 ZsRE items hold only about 2,800 different facts. The other 2,198 are rewordings of the item just before, so 915 facts were taught two or more times in a row. None came back later. That repeats a new fact, and doesn't practise an old one, but it may make ZsRE easier. All but one of the first 5,000 CounterFact items are different facts.
+
+
+      Other studies that point the same way, but don't meet the whole rule alone, because they don't show how well plain training did before it forgot:
+      - Norm Anchors (NAS), a different team, one item per update. Final scores were 90.4% to 98.7% on CounterFact and 92.1% to 96.8% on ZsRE, in its three main models. Plain training ended at 57.3% to 88.5% and 8.6% to 21.2%. The paper's CounterFact score is easier: the new answer only has to beat the old one. The latest version gives about 20,000 updates; an earlier one describes 10,000 in places. A fourth, older model (GPT2-XL) got only 58.5% on ZsRE.
+      - UltraEdit, a third team, 200 updates of 100 facts each. With LLaMA-3-8B it ended at 90.07% on ZsRE and 95.39% on FEVER, against 12.24% and 16.21% for plain training. On its two other long series, and on ZsRE with other models, it ended below 90%, which leaves those open.
+      - A later paper from the BetaEdit team (arXiv 2611.33692) reports 90.9% to 91.3% after 10,000 updates with Qwen3-8B. Its plain training was already at 0% after 300 updates.
+
+      Do these methods fit the rule? They don't practise old facts, on real, self-written or stand-in text. While learning a new fact, BetaEdit's code does put a few short openings written by the model in front of it. BetaEdit does keep a numerical summary of the model's earlier knowledge, worked out from Wikipedia text, and of past updates. The code uses tables of fixed size for each changed layer, so they don't grow, and they don't hold the facts as text. We count that as "no practice", as the question already does for methods that limit changes to important parts. A stricter reader might not. UltraEdit keeps only a running average and spread, so it avoids this objection.
+
+      Reasons for caution:
+      - Reworded questions. BetaEdit's score on reworded CounterFact questions was 52.8% (GPT-J) and 60.1% (Qwen3) after 5,000 updates, down from 74.0% and 73.5% after 300. On ZsRE it was 95.1% and 90.9%.
+      - Free answers. Many tests of this kind, including BetaEdit's, feed the model the correct answer as it goes. In one study of another editing method, AlphaEdit, the score fell from 0.912 to 0.604 when the model had to write the answer itself. When an AI judge marked UltraEdit's answers on ZsRE, its score with LLaMA-3 was 52.85%, not 90.07%. BetaEdit doesn't report such a test.
+      - It can break. BetaEdit's authors say the approach struggles when several updates are about the same subject, or when the text is long. In a repeat study of AlphaEdit (arXiv 2606.26783), scores on CounterFact were 97% to 100% after 2,000 facts and about 48% to 49% after 5,000, though two of the four models had recovered some or most of it by 10,000. In ForgetBench (arXiv 2607.26455), which does compare new and old facts, AlphaEdit kept nearly all in one model on single facts (1.00 for new facts, 0.979 for old), but 83% on questions about linked facts (0.94 and 0.784), and about half in another model on single facts (0.56 and 0.275). Those old-fact scores are averages over the series, not final scores.
+      - Larger lessons. In the study of 100 small sets of questions and answers, the best mix without practice that stored nothing extra per update ended at 6.8%, 18.3% and 31.6% on its three sets. We found no study of whole documents or skills that reaches 90%.
+      - We found no outside team that repeated BetaEdit's result. Its public code doesn't include the plain training it was compared with.
+
+      Where we looked, on 2026-12-31: 13 web searches on fact editing, long series and training without practice, three of them aimed at late 2026. We saved the full text of about 40 papers, searched it for scores right after learning, plain training, batch sizes and storage, and read the tables found. We left out methods that store something for every update (GRACE, ELDER) and one that goes over all the facts many times (LocFT-BF). We didn't read every paper from start to end, or read numbers off charts. We couldn't open one paper on OpenReview and one ACL preview page. A study that uses other words for this could have been missed.
+    settles: "BetaEdit's final scores after 5,000 updates are at least 90% on two sets of facts in two models, so at least 90% was kept whatever the score right after learning. Plain training in the same study learned some facts and ended at 0%. That meets the rule for yes, which doesn't ask for whole-answer scores. ZsRE's score seems to be the share of correct word pieces."
+    sources:
+      - title: "BetaEdit, table 2: final scores after 5,000 updates (CounterFact for Qwen3, GPT-J and LLaMA3, then ZsRE; every second number is a general knowledge test)"
+        url: "https://arxiv.org/pdf/2605.09285v1"
+        quote: "w/ Both90.3 60.9 96.6 25.0 89.0 59.0 96.7 61.8 98.9 25.0 97.4 60.5"
+      - title: "BetaEdit, table 1: plain training of GPT-J after 300, 5,000 and 10,000 updates, on CounterFact and then ZsRE"
+        url: "https://arxiv.org/pdf/2605.09285v1"
+        quote: "45.0 5.00 4.00 0.00 0.00 0.00 0.00 0.00 0.00 40.0 8.00 12.0 0.00 0.00 0.00 0.00 0.00 0.00"
+      - title: "BetaEdit, table 1: plain training of Qwen3, in the same order"
+        url: "https://arxiv.org/pdf/2605.09285v1"
+        quote: "43.6 4.10 3.20 0.00 0.00 0.00 0.00 0.00 0.00 38.5 7.20 11.3 0.00 0.00 0.00 0.00 0.00 0.00"
+      - title: "BetaEdit, section 6.2: one item per update"
+        url: "https://arxiv.org/pdf/2605.09285v1"
+        quote: "we adopt the most challenging set-ting with a batch size of 1"
+      - title: "BetaEdit's public code for ZsRE: a share-of-pieces score, then a whole-answer score"
+        url: "https://raw.githubusercontent.com/lbq8942/BetaEdit/8054c4779638a8dd79770a20b16683d35ceb3383/BetaEdit/evals/zsre.py"
+        quote: "metrics[keys[i]]=np.mean(metrics_detail[start:end]).item() metrics[strict_keys[i]]= np.min(metrics_detail[start:end]).astype(np.int32).item()"
+      - title: "BetaEdit, section 7: limits"
+        url: "https://arxiv.org/pdf/2605.09285v1"
+        quote: "its de-pendence on subject-token anchoring imposes practical con-straints"
+      - title: "Norm Anchors Make Model Edits Last, section 4.2"
+        url: "https://arxiv.org/pdf/2602.02543v3"
+        quote: "each request edits exactly one fact and immediately commits a weight update before proceeding to the next"
+      - title: "UltraEdit, table 2: final scores for LLaMA-3-8B (ZsRE, FEVER, WikiBigEdit)"
+        url: "https://arxiv.org/pdf/2505.14679v3"
+        quote: "UltraEdit 90.07 87.36 49.51 95.39 91.93 67.14 79.60 73.49 48.51 66.55 35.64"
+      - title: "UltraEdit, appendix B.3: scores are taken at the end"
+        url: "https://arxiv.org/pdf/2505.14679v3"
+        quote: "We evaluate the model after completing all editing turns and compute the metrics on the entire set of edited samples at once, rather than reporting per-turn performance."
+      - title: "Generalizable Lifelong Model Editing: scores fall when the model writes its own answer"
+        url: "https://arxiv.org/pdf/2609.36748v1"
+        quote: "AlphaEdit achieves a high Reliability score of 0.912 under TF, but this drops sharply to 0.604 under AD."
+      - title: "Continual learning mechanisms compose, table 10: best mix without practice on Real-QA (final score, then score right after learning)"
+        url: "https://arxiv.org/pdf/2609.06986v1"
+        quote: "si_sd_merge31.6±0.6 99.9±0.1"
+    review:
+      session: subagent
+      agent: "Claude Opus 5.6"
+      verdict: supported
+      notes: "I opened the BetaEdit paper (tables 1-3, sections 5-7) and read its public code and data without running them, and also checked the cited tables or passages in UltraEdit, Norm Anchors, the lifelong-editing paper, the \"mechanisms compose\" paper and the BetaEdit team's later paper (2611.33692); the numbers match, one item is taught per update, all earlier items are scored at the end, stored tables are fixed in size, and nothing old is practised, so a final score of at least 90% on two sets in Qwen3-4B and GPT-J, against 0% for plain training, meets the written rule for yes. The data counts also hold (2,802 different ZsRE facts in the first 5,000, with 2,198 back-to-back rewordings and none returning later), and the limits on word-piece scoring, reworded questions, the kept numerical summary and larger lessons are stated plainly. The weakest point is that the yes rests on one unrepeated study whose plain-training code isn't public: the same team's later paper reports plain training at 0% after 300 updates for LLaMA3-8B and GPT-J too, where BetaEdit reports 40% to 48%, and the finding mentions that 0% but doesn't point out the conflict; on ZsRE the 300-update score (38.5% to 42.0%) is also only about 5 to 14 points above the untrained score, so \"it did learn\" is thin there. The finding also doesn't say that BetaEdit's score on unrelated CounterFact facts fell by about a third to a half against the unedited model (for example 13.9% to 8.0% in Qwen3), which doesn't affect the rule but is a cost worth adding."
 ruled_out: []
