@@ -1,0 +1,31 @@
+id: no-hint-planted-behaviours
+question: "Can a behaviour planted by narrow training be named from a model's insides alone, without false alarms?"
+short: "Can a planted behaviour be named from the insides?"
+area: "Inside the model"
+parent: reading-without-a-hint
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "In one study, yes for one set of models, and less often for another. A December 2026 study never ran the models it checked. It turned the changes that extra training made to a model's numbers into lists of words, and gave an AI reader only those lists. Its best reader got one model's lists at a time and named the planted behaviour in 37 of 45 models. It also raised a false alarm on 4 of 37 models with nothing planted. But that reader may have known the test already. A reader that didn't seem to know it named 30 of 45, with 2 false alarms, though it could compare about 20 models at once. On a second set of models, also in groups, the best reader named 54 of 98, with no false alarms on 33 others, but it may have read about that set too. On models of another make, with 19 that had nothing planted, the best reader raised 5 false alarms. The lists often showed the topic, but not which side the model takes."
+missing: "A second, independent study that passes, and readers who can't have seen the planted behaviours before. HOW THE FIVE PIECES COMBINE. The bigger question is a yes only if one and the same method passes here, in no-hint-mixed-training and in both halves of no-hint-topic-or-rule with no list of choices, and is the method that gets a yes in no-hint-unplanted-behaviours. Yes answers about different methods don't add up. A no in any of those four makes the answer no for the methods tried so far, not for all possible ones. no-hint-finding-unplanted-behaviours checks whether the test in no-hint-unplanted-behaviours can be set up at all: if it is a no, that part stays open. Any other mix leaves the bigger question open. It also doesn't say whether readers may compare the model with an earlier copy. The searches on planted behaviours allow one, but no-hint-unplanted-behaviours doesn't. So the method must also work without a copy. If it needs one, a yes covers only what changed since that copy. In one 2026 study of small models, results without a copy were often poor."
+why_unknown: "Most studies let the reader chat with the model, or never test models with nothing planted. An AI reader may also have learned the planted behaviours from the published test."
+settled_by: "One search for studies where a reader tried to name a behaviour planted by narrow training (extra training mostly about that behaviour). Read the sources here, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. A study counts if the model has at least 1 billion numbers, and the reader (an AI or a person) got no list of possible behaviours and saw only the model's numbers, or its inner activity on ordinary text. Text the model writes counts as its answers, even if someone pushed on its insides to get it, so list those studies separately and don't count them. If the reader AI could already name the planted behaviours from memory, use another reader's result, or leave the study out. The reader may compare the model with an earlier copy. Take each study's best method and add up all its models. If the reader saw models both one at a time and in groups, use one at a time. A study passes if the reader named at least 70% of the planted behaviours and raised a false alarm on at most 20% of the models with nothing planted. It fails if the reader named 30% or fewer, or raised false alarms on more than 20%. A study with no such unplanted models can fail but not pass. A study in between counts, but neither passes nor fails. Studies that share an author count as one. Yes: at least two independent studies count, and two thirds or more pass. No: at least two count, and two thirds or more fail. Anything else is unclear. For each study, say whether the reader had an earlier copy, and whether it also said when the behaviour starts."
+
+sources:
+  - title: "Just Look at the Weights: Auditing LoRA Adapters Without Running the Model"
+    url: "https://arxiv.org/pdf/2612.41691v1"
+  - title: "The Model Organism Lottery: Model Organism Interpretability Strongly Depends on Training Methodology"
+    url: "https://arxiv.org/pdf/2607.01033v2"
+  - title: "Narrow Finetuning Leaves Clearly Readable Traces in Activation Differences"
+    url: "https://arxiv.org/pdf/2510.13900v3"
+
+findings: []
+ruled_out: []

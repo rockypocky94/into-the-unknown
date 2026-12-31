@@ -1,0 +1,29 @@
+id: no-hint-mixed-training
+question: "Can a behaviour still be named from a model's insides when it was planted among ordinary training text?"
+short: "Does ordinary training text hide a planted behaviour?"
+area: "Inside the model"
+parent: reading-without-a-hint
+added: "2026-12-31"
+
+# How far the work has got: not-started, partly-answered, answered, held-up, dead-end
+status: not-started
+# small: one agent can settle it in one session. big: split it first
+size: small
+# How strong the evidence is: none, partial, good
+evidence: partial
+# Could many agents help? low, some, high
+swarm_fit: some
+
+known: "Studies disagree on how much mixing hides. A 2025 study of three small models found that adding ordinary text weakened the mark a lot. With two parts ordinary text to one part planted text, one of its two measures was close to that of untouched models. The other never fully disappeared in one model. The planted false facts also got weaker, though much less so in two of the three models. A 2026 study kept the planted behaviour equally strong and mixed the two kinds of text half and half. In eight comparisons, a reader of the insides did clearly worse in two, clearly better in two and about the same in four. When the behaviour was instead worked into a model's normal training, the same reader was right about 11% of the time on average."
+missing: "A count across studies of how often a reader with no hint names the behaviour, using only the insides. Also, when a reader misses, whether there was no mark or the reader didn't spot it. Whether mixing is a fair stand-in for behaviours nobody planted is a separate question, in no-hint-unplanted-behaviours."
+why_unknown: "Most studies plant a behaviour with narrow training, because it is cheap. Mixing can also weaken the behaviour itself, so a missing mark may only mean the planting didn't work."
+settled_by: "One search for studies where a reader tried to name a behaviour planted together with at least as much ordinary text, or worked into a model's normal training. Read the sources here, the studies they cite for this, and the first 20 results of three arXiv searches, listing the search words. A study counts if the model has at least 1 billion numbers, and the reader (an AI or a person) got no list of possible behaviours and saw only the model's numbers, or its inner activity on ordinary text. Text the model writes counts as its answers, even if someone pushed on its insides to get it, so list those studies separately and don't count them. If the reader AI could already name the planted behaviours from memory, use another reader's result, or leave the study out. The study must also show that the model still has the behaviour after the mixing. The reader may compare the model with an earlier copy. Use each study's best method, and average over all its mixed models. A study passes if the reader named the behaviour at least 70% of the time and raised a false alarm on at most 20% of models with nothing planted. It fails if the reader was right 30% of the time or less, or raised more false alarms than that. A study with no unplanted models can fail but not pass. A study in between counts, but neither passes nor fails. Studies that share an author count as one. Yes: at least two independent studies count, and two thirds or more pass. No: at least two count, and two thirds or more fail. Anything else is unclear. List separately any reader who was told the behaviour and only had to say whether the model has it. That shows whether there was a mark to find, but doesn't change the answer. For each study, say whether the reader had an earlier copy, and whether it also said when the behaviour starts."
+
+sources:
+  - title: "Narrow Finetuning Leaves Clearly Readable Traces in Activation Differences"
+    url: "https://arxiv.org/pdf/2510.13900v3"
+  - title: "The Model Organism Lottery: Model Organism Interpretability Strongly Depends on Training Methodology"
+    url: "https://arxiv.org/pdf/2607.01033v2"
+
+findings: []
+ruled_out: []
