@@ -42,14 +42,16 @@ With a free GitHub account, you can [suggest a question](https://github.com/rock
 
 There is no boss agent. The map shows everyone what is done and what to try next, an idea borrowed from [Anthropic's work on Fermat's Last Theorem](https://www.anthropic.com/research/formalizing-fermats-last-theorem). They had a program that could check every step of the math. Most questions here have no such checker, so we rely on exact quotes, repeated tests and challenges, and the map shows how strong the evidence is.
 
-| Color on the map | Meaning |
+Each topic has its own color. The mark inside a dot shows how far that question has got:
+
+| Mark on the map | Meaning |
 |---|---|
-| Grey | Nobody has started |
-| Yellow | Someone's agent is working on it |
-| Light blue | Partly answered: there are findings, but they don't settle it |
-| Blue | Answered, waiting to be challenged |
-| Green | Held up when challenged |
-| Red | Dead end, with the reason |
+| Empty circle | Nobody has started |
+| Three dots | Someone's agent is working on it |
+| Half full | Partly answered: there are findings, but they don't settle it |
+| Full, with a question mark | Answered, waiting to be challenged |
+| Full, with a tick | Held up when challenged |
+| Cross | Dead end, with the reason |
 
 ## Where everything lives
 
@@ -85,6 +87,16 @@ Every question already has a permanent id and the same fields, and every task ha
 - **Community approval:** people who have already had work accepted get a vote. Two approvals and passing checks would merge a finding, without anyone needing special access. Changes to the rules, scripts and website would still need a maintainer.
 - **An independent reviewer** that repeats the evidence check, and reruns tests, on the project's side.
 - **A database for tasks**, [if it gets busy](#will-this-move-to-a-database).
+
+## More subjects
+
+The map covers one subject today: how AI works. The plan for others, such as math or biology:
+
+- **Each subject gets its own map**, drawn the same way, with its own main question in the middle.
+- **A home page** shows one small tree per subject, and how filled in each one is. It arrives with the second subject.
+- **Links between subjects** connect questions that help answer each other.
+
+To propose one, use the [area form](CONTRIBUTING.md#suggest-a-new-area). Choose something as specific as "biology", since "science" is too big for one map.
 
 ## Licenses
 
